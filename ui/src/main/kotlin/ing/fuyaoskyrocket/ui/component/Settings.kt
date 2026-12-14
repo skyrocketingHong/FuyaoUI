@@ -14,6 +14,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.eclair.EclairSearchField
+import ing.fuyaoskyrocket.ui.eclair.EclairFont
 import ing.fuyaoskyrocket.ui.holo.HoloTextField
 import ing.fuyaoskyrocket.ui.lollipop.LollipopSearchField
 import top.yukonga.miuix.kmp.basic.SmallTitle
@@ -143,8 +144,23 @@ fun FuyaoAppearancePage(
         FuyaoChoicePreference(stringResource(R.string.fuyao_mode), value.mode,
             DisplayMode.entries.map { AppPreferenceOption(it, stringResource(names[it.ordinal])) },
             { mode, _ -> onChange(value.copy(mode = mode)) })
+        val vintage = AppUiTheme.policy.continuousLists
+        val sampleFamily = when {
+            value.systemFont -> FontFamily.Default
+            vintage -> AppUiTheme.textStyles.itemTitle.fontFamily
+            else -> EclairFont
+        }
+        val fontLabel = when {
+            value.systemFont -> stringResource(R.string.fuyao_font_system)
+            value.style in setOf(FuyaoStyle.HOLO_ICS, FuyaoStyle.HOLO_KITKAT, FuyaoStyle.MATERIAL_LOLLIPOP) -> "Roboto"
+            else -> "Droid Sans"
+        }
         FuyaoSwitchPreference(stringResource(R.string.fuyao_font), value.systemFont,
-            { onChange(value.copy(systemFont = it)) }, enabled = AppUiTheme.policy.continuousLists)
+            { onChange(value.copy(systemFont = it)) },
+            summary = stringResource(R.string.fuyao_font_fallback))
+        FuyaoText(stringResource(R.string.fuyao_font_sample, fontLabel), Modifier.fillMaxWidth()
+            .padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 8.dp),
+            style = AppUiTheme.textStyles.itemTitle.copy(fontFamily = sampleFamily))
         FuyaoSwitchPreference(stringResource(R.string.fuyao_motion), value.motion,
             { onChange(value.copy(motion = it)) })
         FuyaoSwitchPreference(stringResource(R.string.fuyao_blur), value.blur,

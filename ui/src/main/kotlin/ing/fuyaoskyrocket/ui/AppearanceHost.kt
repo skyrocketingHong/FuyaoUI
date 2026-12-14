@@ -17,10 +17,18 @@ fun FuyaoAppearanceHost(
     store: SharedPreferences,
     catalog: ThemeCatalog,
     content: @Composable (Appearance, (Appearance) -> Unit) -> Unit,
+) = FuyaoAppearanceHost(store, catalog, Appearance(), content)
+
+@Composable
+fun FuyaoAppearanceHost(
+    store: SharedPreferences,
+    catalog: ThemeCatalog,
+    defaults: Appearance,
+    content: @Composable (Appearance, (Appearance) -> Unit) -> Unit,
 ) {
-    var current by remember(store, catalog) { mutableStateOf(catalog.read(store)) }
-    DisposableEffect(store, catalog) {
-        val listener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, _ -> current = catalog.read(prefs) }
+    var current by remember(store, catalog, defaults) { mutableStateOf(catalog.read(store, defaults)) }
+    DisposableEffect(store, catalog, defaults) {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, _ -> current = catalog.read(prefs, defaults) }
         store.registerOnSharedPreferenceChangeListener(listener)
         onDispose { store.unregisterOnSharedPreferenceChangeListener(listener) }
     }

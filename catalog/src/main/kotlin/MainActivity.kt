@@ -60,7 +60,7 @@ class MainActivity : ComponentActivity() {
                     assets.open("components.json").bufferedReader().use { readExamples(it.readText()) }
                 }
             }
-            FuyaoAppearanceHost(store, catalog) { current, change ->
+            FuyaoAppearanceHost(store, catalog, defaults = Appearance(blur = true, systemFont = false)) { current, change ->
                 FuyaoSystemBars(window)
                 FuyaoThemeReveal {
                     FuyaoSurface(Modifier.fillMaxSize(), color = AppUiTheme.palette.background) {

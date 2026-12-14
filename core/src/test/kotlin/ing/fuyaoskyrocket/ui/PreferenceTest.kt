@@ -29,6 +29,19 @@ class PreferenceTest {
         assertEquals(mapOf("style" to "FUTURE", "color_mode" to "SCHEDULED", "more_blur" to true), values)
     }
 
+    @Test fun catalogDefaultsDoNotOverwriteUserChoices() {
+        val catalog = ThemeCatalog()
+        val defaults = Appearance(blur = true, systemFont = false)
+        val initial = catalog.read(store, defaults)
+        assertTrue(initial.blur)
+        assertFalse(initial.systemFont)
+        assertTrue(values.isEmpty())
+        val changed = initial.copy(blur = false, systemFont = true)
+        catalog.save(store, initial, changed)
+        assertEquals(changed, catalog.read(store, defaults))
+        assertEquals(mapOf("more_blur" to false, "system_font_for_retro" to true), values)
+    }
+
     @Test fun rememberBothSidesOfStyleChange() {
         values["style"] = "FROYO"
         val catalog = ThemeCatalog()

@@ -14,4 +14,7 @@
     <string name="fuyao_refresh">更新</string>
     <string name="fuyao_back">戻る</string>
     <string name="fuyao_top">先頭に戻る</string>
+    <string name="fuyao_font_system">システムフォント</string>
+    <string name="fuyao_font_fallback">旧バージョンの書体のプレビューです。未収録の文字はシステムフォントで表示します。</string>
+    <string name="fuyao_font_sample">%1$s  あア Aa Gg Qq 0123456789</string>
 </resources>

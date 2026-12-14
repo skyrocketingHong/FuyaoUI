@@ -14,4 +14,7 @@
     <string name="fuyao_refresh">Refresh</string>
     <string name="fuyao_back">Back</string>
     <string name="fuyao_top">Scroll to top</string>
+    <string name="fuyao_font_system">System font</string>
+    <string name="fuyao_font_fallback">Preview of vintage typography. Missing glyphs use system fonts.</string>
+    <string name="fuyao_font_sample">%1$s  Aa Gg Qq 0123456789</string>
 </resources>

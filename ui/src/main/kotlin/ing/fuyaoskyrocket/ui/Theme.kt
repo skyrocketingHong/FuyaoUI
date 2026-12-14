@@ -13,7 +13,7 @@ import ing.fuyaoskyrocket.ui.material.MaterialAppTheme
 import ing.fuyaoskyrocket.ui.material2.RoundedMaterialTheme
 import ing.fuyaoskyrocket.ui.miuix.MiuixAppTheme
 
-val LocalAppearance = staticCompositionLocalOf { Appearance() }
+val LocalAppearance = compositionLocalOf { Appearance() }
 val LocalDockHeight = compositionLocalOf { 0.dp }
 
 @Composable internal fun glassNavigationBarClearance() = LocalDockHeight.current

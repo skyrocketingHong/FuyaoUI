@@ -14,4 +14,7 @@
     <string name="fuyao_refresh">刷新</string>
     <string name="fuyao_back">返回</string>
     <string name="fuyao_top">回到顶部</string>
+    <string name="fuyao_font_system">系统字体</string>
+    <string name="fuyao_font_fallback">年代字体预览。原字体缺少的中文字形由系统补齐。</string>
+    <string name="fuyao_font_sample">%1$s  扶摇 Aa Gg Qq 0123456789</string>
 </resources>

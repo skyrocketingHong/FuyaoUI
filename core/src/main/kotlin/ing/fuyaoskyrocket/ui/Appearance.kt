@@ -47,13 +47,15 @@ class ThemeCatalog(
     fun previousVariant(style: FuyaoStyle, store: SharedPreferences) =
         previousVariant(style, store.getString("last_variant." + style.legacyKey, null))
 
-    fun read(store: SharedPreferences) = Appearance(
+    fun read(store: SharedPreferences) = read(store, Appearance())
+
+    fun read(store: SharedPreferences, defaults: Appearance) = Appearance(
         style = resolve(store.getString("style", null)),
-        mode = DisplayMode.entries.firstOrNull { it.name == store.getString("color_mode", null) } ?: DisplayMode.SYSTEM,
-        systemFont = store.getBoolean("system_font_for_retro", true),
-        motion = store.getBoolean("motion", true),
-        blur = store.getBoolean("more_blur", false),
-        glass = store.getBoolean("liquid_glass_navigation_bar", false),
+        mode = DisplayMode.entries.firstOrNull { it.name == store.getString("color_mode", null) } ?: defaults.mode,
+        systemFont = store.getBoolean("system_font_for_retro", defaults.systemFont),
+        motion = store.getBoolean("motion", defaults.motion),
+        blur = store.getBoolean("more_blur", defaults.blur),
+        glass = store.getBoolean("liquid_glass_navigation_bar", defaults.glass),
     )
 
     /** Only write explicit changes. Unavailable styles and future preference values survive unrelated edits. */

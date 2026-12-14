@@ -29,7 +29,7 @@ internal fun HoneycombAlertContent(
         HoneycombDialogTitle(title)
         Box(Modifier.fillMaxWidth().weight(1f, false).verticalScroll(rememberScrollState())
             .padding(horizontal = 32.dp, vertical = 32.dp)) {
-            HoloText(message, style = TextStyle(fontFamily = HoneycombFontFamily, fontSize = 16.sp), color = colors.primary)
+            HoloText(message, style = TextStyle(fontFamily = LocalHoloFontFamily.current, fontSize = 16.sp), color = colors.primary)
         }
         HoloDivider(Modifier.padding(horizontal = 16.dp))
         Row(Modifier.fillMaxWidth().heightIn(min = 54.dp).padding(horizontal = 2.dp)) {
@@ -47,7 +47,7 @@ internal fun HoneycombAlertContent(
 @Composable
 private fun HoneycombDialogTitle(title: String) {
     Box(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = 32.dp), contentAlignment = Alignment.CenterStart) {
-        HoloText(title, style = TextStyle(fontFamily = HoneycombFontFamily, fontSize = 18.sp), color = LocalHoloTextColors.current.primary)
+        HoloText(title, style = TextStyle(fontFamily = LocalHoloFontFamily.current, fontSize = 18.sp), color = LocalHoloTextColors.current.primary)
     }
     Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(4.dp)
         .legacyBackground(rememberLegacyDrawable(R.drawable.honeycomb_divider_strong_holo)))

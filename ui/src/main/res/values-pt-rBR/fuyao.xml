@@ -14,4 +14,7 @@
     <string name="fuyao_refresh">Atualizar</string>
     <string name="fuyao_back">Voltar</string>
     <string name="fuyao_top">Ir para o início</string>
+    <string name="fuyao_font_system">Fonte do sistema</string>
+    <string name="fuyao_font_fallback">Prévia da tipografia clássica. Glifos ausentes usam fontes do sistema.</string>
+    <string name="fuyao_font_sample">%1$s  Ação Aa Gg Qq 0123456789</string>
 </resources>

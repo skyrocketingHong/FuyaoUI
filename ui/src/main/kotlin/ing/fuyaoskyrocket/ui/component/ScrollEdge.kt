@@ -2,12 +2,13 @@ package ing.fuyaoskyrocket.ui.component
 
 import android.os.Build
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.*
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.layer.CompositingStrategy
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.platform.LocalView
@@ -18,42 +19,61 @@ import ing.fuyaoskyrocket.ui.LocalAppearance
 import ing.fuyaoskyrocket.ui.edgeStrength
 import kotlin.math.ceil
 
-/** Attach only to a safe scrolling body. The title and any fixed preview stay outside this layer. */
+/** Keep the fixed foreground and unsafe media outside this modifier. */
 @Composable
 fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean = true): Modifier {
     val appearance = LocalAppearance.current
     if (!safe || Build.VERSION.SDK_INT < 31 || !LocalView.current.isHardwareAccelerated ||
         !appearance.style.effects || !appearance.blur || height <= 0.dp) return this
+
     val source = rememberGraphicsLayer()
-    val blurred = rememberGraphicsLayer()
-    val masked = rememberGraphicsLayer()
+    val light = rememberGraphicsLayer()
+    val medium = rememberGraphicsLayer()
+    val strong = rememberGraphicsLayer()
+    val lightMask = rememberGraphicsLayer()
+    val mediumMask = rememberGraphicsLayer()
+    val strongMask = rememberGraphicsLayer()
+    val masks = remember(lightMask, mediumMask, strongMask) { listOf(lightMask, mediumMask, strongMask) }
+    val levels = remember(light, medium, strong) { listOf(light, medium, strong) }
+
     return drawWithContent {
-        val edge = height.toPx().coerceAtMost(size.height)
-        val intensity = edgeStrength(distancePx(), edge, 0f)
-        if (intensity == 0f || size.isEmpty()) {
+        val progress = edgeStrength(distancePx(), 24.dp.toPx(), 0f)
+        if (progress <= 0f || size.isEmpty()) {
             drawContent()
-        } else {
-            val radius = 18.dp.toPx() * intensity
-            val extent = IntSize(size.width.toInt(), ceil(edge + radius * 3).toInt().coerceAtMost(size.height.toInt()))
-            source.record { this@drawWithContent.drawContent() }
-            val transition = ceil(edge).coerceAtMost(size.height)
-            clipRect(top = transition) { drawLayer(source) }
-            val stops = List(17) { i -> Color.Black.copy(alpha = edgeStrength(intensity, 1f, i / 16f)) }
-            val mask = Brush.verticalGradient(stops, endY = edge)
-            blurred.renderEffect = BlurEffect(radius, radius, TileMode.Clamp)
-            blurred.record(size = extent) { drawLayer(source) }
-            masked.compositingStrategy = androidx.compose.ui.graphics.layer.CompositingStrategy.Offscreen
-            masked.record(size = IntSize(extent.width, ceil(edge).toInt())) {
-                drawLayer(blurred)
-                drawRect(mask, blendMode = BlendMode.DstIn)
-            }
-            // Remove exactly the fraction we replace. Transparent text must not leave a sharp ghost.
-            masked.blendMode = BlendMode.Plus
-            clipRect(bottom = transition) {
-                drawContext.canvas.withSaveLayer(Rect(Offset.Zero, size), Paint()) {
-                    drawLayer(source)
+            return@drawWithContent
+        }
+        val bar = height.toPx()
+        // Start the transition below the measured bar. A fade confined to the
+        // bar is already transparent where the first line starts scrolling under it.
+        val edge = ceil(bar + 32.dp.toPx()).coerceAtMost(size.height)
+        val bounds = Rect(0f, 0f, size.width, edge)
+        source.record { this@drawWithContent.drawContent() }
+        clipRect(top = edge) { drawLayer(source) }
+        clipRect(bottom = edge) {
+            drawContext.canvas.withSaveLayer(bounds, Paint()) {
+                drawLayer(source)
+                levels.forEachIndexed { i, layer ->
+                    val radius = (4 + i * 8).dp.toPx()
+                    val extent = edge * (1f - i * .19f)
+                    val pixels = ceil(extent + 3f * radius).coerceAtMost(size.height).toInt()
+                    layer.renderEffect = BlurEffect(radius, radius, TileMode.Clamp)
+                    layer.record(size = IntSize(size.width.toInt(), pixels)) { drawLayer(source) }
+                    val fadeStart = (extent - 40.dp.toPx()).coerceAtLeast(0f)
+                    val mask = Brush.verticalGradient(
+                        listOf(Color.Black.copy(alpha = progress), Color.Transparent),
+                        startY = fadeStart, endY = extent,
+                    )
+                    // Mix premultiplied pixels even when the scrolling body is transparent.
+                    // No theme color or overlay is painted across the lower edge.
+                    val blend = masks[i]
+                    blend.compositingStrategy = CompositingStrategy.Offscreen
+                    blend.blendMode = BlendMode.Plus
+                    blend.record(size = IntSize(size.width.toInt(), ceil(extent).toInt())) {
+                        drawLayer(layer)
+                        drawRect(mask, blendMode = BlendMode.DstIn)
+                    }
                     drawRect(mask, blendMode = BlendMode.DstOut)
-                    drawLayer(masked)
+                    drawLayer(blend)
                 }
             }
         }

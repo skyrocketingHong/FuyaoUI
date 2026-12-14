@@ -11,10 +11,10 @@ import ing.fuyaoskyrocket.ui.LocalAppearance
  * with an OEM's regular-only custom-font fallback. */
 @Composable
 internal fun legacyFontFamily(original: FontFamily): FontFamily =
-    if (LocalAppearance.current.systemFont) FontFamily.SansSerif else original
+    if (LocalAppearance.current.systemFont) FontFamily.Default else original
 
 @Composable
 internal fun TextStyle.withLegacyFontCompatibility(): TextStyle = copy(
-    fontFamily = if (LocalAppearance.current.systemFont) FontFamily.SansSerif else fontFamily,
+    fontFamily = if (fontFamily == FontFamily.Monospace) fontFamily else legacyFontFamily(fontFamily ?: FontFamily.Default),
     fontSynthesis = FontSynthesis.Weight,
 )
