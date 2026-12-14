@@ -19,7 +19,7 @@ import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.legacy.*
 
 @Composable
-internal fun EclairSearchField(value: String, onValueChange: (String) -> Unit, hint: String, modifier: Modifier = Modifier) {
+internal fun EclairSearchField(value: String, onValueChange: (String) -> Unit, hint: String, modifier: Modifier = Modifier, imeAction: ImeAction = ImeAction.Search) {
     val interaction = remember { MutableInteractionSource() }
     val state = legacyControlState(interaction)
     val drawable = rememberClassicDrawable(R.drawable.eclair_edit_text)
@@ -30,7 +30,7 @@ internal fun EclairSearchField(value: String, onValueChange: (String) -> Unit, h
         modifier.heightIn(min = 48.dp).semantics { contentDescription = hint },
         textStyle = eclairTextStyle(18).copy(color = eclairColor(R.color.eclair_primary_text_light, state)),
         singleLine = true, interactionSource = interaction, cursorBrush = SolidColor(Color.Black),
-        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardOptions = KeyboardOptions(imeAction = imeAction),
         decorationBox = { field ->
             Box(Modifier.fillMaxWidth().legacyBackground(drawable, state)
                 .padding(with(density) { PaddingValues(rect.left.toDp(), rect.top.toDp(), rect.right.toDp(), rect.bottom.toDp()) }),

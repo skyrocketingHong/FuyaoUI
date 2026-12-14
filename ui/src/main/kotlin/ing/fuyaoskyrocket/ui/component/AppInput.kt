@@ -165,7 +165,9 @@ fun FuyaoRefresh(
             content = content,
         )
 
-        AppControlFamily.Lollipop, AppControlFamily.Eclair, AppControlFamily.Holo -> androidx.compose.foundation.layout.Box(modifier = modifier) {
+        AppControlFamily.Lollipop, AppControlFamily.Eclair, AppControlFamily.Holo -> androidx.compose.foundation.layout.Column(modifier) {
+            FuyaoTextButton(stringResource(R.string.fuyao_refresh), onRefresh, enabled = !isRefreshing)
+            if (isRefreshing) FuyaoLinearProgress()
             content()
         }
 

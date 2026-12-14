@@ -1,4 +1,17 @@
 <resources>
     <string name="fuyao_clear_search">清除搜索</string>
     <string name="fuyao_menu">菜单</string>
+    <string name="fuyao_style">设计风格</string>
+    <string name="fuyao_display">显示与特效</string>
+    <string name="fuyao_mode">显示模式</string>
+    <string name="fuyao_system">跟随系统</string>
+    <string name="fuyao_light">浅色</string>
+    <string name="fuyao_dark">深色</string>
+    <string name="fuyao_font">年代主题使用系统字体</string>
+    <string name="fuyao_motion">动画</string>
+    <string name="fuyao_blur">背景模糊</string>
+    <string name="fuyao_glass">液态玻璃底栏</string>
+    <string name="fuyao_refresh">刷新</string>
+    <string name="fuyao_back">返回</string>
+    <string name="fuyao_top">回到顶部</string>
 </resources>

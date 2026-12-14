@@ -1,4 +1,17 @@
 <resources>
     <string name="fuyao_clear_search">Clear search</string>
     <string name="fuyao_menu">Menu</string>
+    <string name="fuyao_style">Design style</string>
+    <string name="fuyao_display">Display and effects</string>
+    <string name="fuyao_mode">Display mode</string>
+    <string name="fuyao_system">System</string>
+    <string name="fuyao_light">Light</string>
+    <string name="fuyao_dark">Dark</string>
+    <string name="fuyao_font">System font for vintage styles</string>
+    <string name="fuyao_motion">Animations</string>
+    <string name="fuyao_blur">Background blur</string>
+    <string name="fuyao_glass">Liquid glass navigation</string>
+    <string name="fuyao_refresh">Refresh</string>
+    <string name="fuyao_back">Back</string>
+    <string name="fuyao_top">Scroll to top</string>
 </resources>

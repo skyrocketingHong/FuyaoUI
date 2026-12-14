@@ -18,7 +18,7 @@ import ing.fuyaoskyrocket.ui.legacy.*
 
 @Composable
 internal fun LollipopSearchField(value: String, onValueChange: (String) -> Unit, hint: String,
-    modifier: Modifier = Modifier, onSearch: () -> Unit = {}) {
+    modifier: Modifier = Modifier, onSearch: () -> Unit = {}, imeAction: ImeAction = ImeAction.Search) {
     val interaction = remember { MutableInteractionSource() }
     val state = legacyControlState(interaction)
     val colors = LocalLollipopColors.current
@@ -29,7 +29,7 @@ internal fun LollipopSearchField(value: String, onValueChange: (String) -> Unit,
     BasicTextField(value, onValueChange, modifier.heightIn(min = 48.dp).semantics { contentDescription = hint },
         textStyle = lollipopTextStyle(18).copy(color = ink), singleLine = true,
         interactionSource = interaction, cursorBrush = SolidColor(colors.accent),
-        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { onSearch() }),
+        keyboardOptions = KeyboardOptions(imeAction = imeAction), keyboardActions = KeyboardActions(onSearch = { onSearch() }),
         decorationBox = { field ->
             Box(Modifier.fillMaxWidth().padding(4.dp).legacyBackground(drawable, state).padding(vertical = 8.dp), contentAlignment = Alignment.CenterStart) {
                 if (value.isEmpty()) BasicText(hint, style = lollipopTextStyle(18).copy(color = supporting.copy(alpha = .7f)))

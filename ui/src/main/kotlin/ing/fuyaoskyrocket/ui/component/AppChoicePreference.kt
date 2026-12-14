@@ -49,6 +49,19 @@ fun <T : Any> FuyaoChoicePreference(
     onSelected: (T, FocusRequester) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    require(options.isNotEmpty() && options.map { it.value }.distinct().size == options.size)
+    require(options.any { it.value == selected })
+    if (AppUiTheme.policy.controls == ing.fuyaoskyrocket.ui.AppControlFamily.Miuix && options.all { it.summary == null && it.section == null }) {
+        val trigger = remember { FocusRequester() }
+        top.yukonga.miuix.kmp.preference.OverlayDropdownPreference(
+            title = title, items = options.map { it.title }, selectedIndex = options.indexOfFirst { it.value == selected },
+            modifier = modifier.focusRequester(trigger),
+            onSelectedIndexChange = { index ->
+                options.getOrNull(index)?.takeIf { it.value != selected }?.let { onSelected(it.value, trigger) }
+            },
+        )
+        return
+    }
     val keyboardFocus = remember { ChoiceSheetKeyboardFocus() }
     val inputMode = LocalInputModeManager.current
     val scope = rememberCoroutineScope()

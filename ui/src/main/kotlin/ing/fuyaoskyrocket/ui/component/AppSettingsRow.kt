@@ -31,8 +31,8 @@ fun FuyaoPreference(
     title: String,
     modifier: Modifier = Modifier,
     summary: String? = null,
-    titleMaxLines: Int = 1,
-    summaryMaxLines: Int = 2,
+    titleMaxLines: Int = Int.MAX_VALUE,
+    summaryMaxLines: Int = Int.MAX_VALUE,
     titleColor: Color = Color.Unspecified,
     summaryColor: Color = Color.Unspecified,
     onClick: (() -> Unit)? = null,
@@ -93,7 +93,7 @@ fun FuyaoPreference(
         top.yukonga.miuix.kmp.basic.BasicComponent(
             modifier = modifier,
             insideMargin = androidx.compose.foundation.layout.PaddingValues(
-                horizontal = AppUiTheme.spacing.contentInset, vertical = androidx.compose.ui.unit.Dp(16f)),
+                horizontal = 16.dp, vertical = androidx.compose.ui.unit.Dp(16f)),
             startAction = leading,
             endActions = if (trailing != null) {
                 { trailing() }
