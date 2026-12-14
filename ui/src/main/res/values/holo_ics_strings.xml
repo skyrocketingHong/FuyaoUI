@@ -5,8 +5,4 @@
 <resources>
     <string name="holo_ics_switch_on">ON</string>
     <string name="holo_ics_switch_off">OFF</string>
-    <string name="appearance_mode">Display mode</string>
-    <string name="appearance_mode_light">Day mode</string>
-    <string name="appearance_mode_dark">Night mode</string>
-    <string name="appearance_mode_system">Follow system</string>
 </resources>

@@ -63,13 +63,11 @@ internal class LegacyDrawableNode(
     }
 
     override fun onAttach() {
-        super.onAttach()
         drawable.callback = callback
     }
 
     override fun onDetach() {
         releaseDrawable()
-        super.onDetach()
     }
 
     fun releaseDrawable() {
@@ -88,9 +86,9 @@ internal class LegacyDrawableNode(
         drawable.apply {
             setLayoutDirection(
                 if (composeDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) {
-                    android.util.LayoutDirection.RTL
+                    android.view.View.LAYOUT_DIRECTION_RTL
                 } else {
-                    android.util.LayoutDirection.LTR
+                    android.view.View.LAYOUT_DIRECTION_LTR
                 },
             )
             setState(controlState.toStateSet())

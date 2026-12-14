@@ -9,3 +9,4 @@ ui/src/main/res/**/honeycomb_*.xml -text whitespace=-trailing-space
 ui/src/main/res/**/holo_ics_*.xml -text whitespace=-trailing-space
 ui/src/main/res/**/kitkat_*.xml -text whitespace=-trailing-space
 ui/src/main/res/**/lollipop_*.xml -text whitespace=-trailing-space
+docs/assets/inputs/**/*.xml -text whitespace=-trailing-space

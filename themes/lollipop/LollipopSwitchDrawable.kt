@@ -13,7 +13,11 @@ import kotlin.math.roundToInt
 internal class LollipopSwitchDrawable(private val thumb: Drawable, private val track: Drawable) : Drawable(), Drawable.Callback {
     private val thumbPadding = Rect().also { thumb.getPadding(it) }
     private val trackPadding = Rect().also { track.getPadding(it) }
-    private val optical = thumb.opticalInsets
+    // The red optical guides coincide with the thumb padding in the bundled 5.0
+    // frames. Public Drawable optical insets only exist on API 29 and newer.
+    private val optical = if (android.os.Build.VERSION.SDK_INT >= 29) {
+        thumb.opticalInsets.let { Rect(it.left, it.top, it.right, it.bottom) }
+    } else Rect(thumbPadding)
     private val thumbWidth = thumb.intrinsicWidth - thumbPadding.left - thumbPadding.right
     override fun getIntrinsicWidth() = 2 * thumbWidth + max(trackPadding.left, optical.left) + max(trackPadding.right, optical.right)
     override fun getIntrinsicHeight() = max(thumb.intrinsicHeight, track.intrinsicHeight)

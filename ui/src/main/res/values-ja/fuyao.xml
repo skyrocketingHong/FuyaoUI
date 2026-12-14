@@ -1,0 +1,17 @@
+<resources>
+    <string name="fuyao_clear_search">検索をクリア</string>
+    <string name="fuyao_menu">メニュー</string>
+    <string name="fuyao_style">デザインスタイル</string>
+    <string name="fuyao_display">表示とエフェクト</string>
+    <string name="fuyao_mode">表示モード</string>
+    <string name="fuyao_system">システムに従う</string>
+    <string name="fuyao_light">ライト</string>
+    <string name="fuyao_dark">ダーク</string>
+    <string name="fuyao_font">旧バージョンのスタイルでシステムフォントを使う</string>
+    <string name="fuyao_motion">アニメーション</string>
+    <string name="fuyao_blur">背景のぼかし</string>
+    <string name="fuyao_glass">液体ガラスのナビゲーションバー</string>
+    <string name="fuyao_refresh">更新</string>
+    <string name="fuyao_back">戻る</string>
+    <string name="fuyao_top">先頭に戻る</string>
+</resources>

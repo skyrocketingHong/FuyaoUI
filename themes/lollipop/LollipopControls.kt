@@ -29,7 +29,7 @@ import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.legacy.*
 import kotlin.math.cos
 import kotlin.math.PI
-import java.util.Locale
+import androidx.compose.ui.platform.LocalConfiguration
 
 /** Widget.Material.Button: 48dp target, 36dp visible surface, 2dp corners, 1+2dp elevation. */
 @Composable
@@ -49,7 +49,7 @@ internal fun LollipopButton(text: String, onClick: () -> Unit, modifier: Modifie
             .shadow(z.dp, RoundedCornerShape(2.dp)).clip(RoundedCornerShape(2.dp))
             .then(if (borderless) Modifier else Modifier.legacyBackground(inner, state))
             .indication(interaction, LollipopRipple(colors.ripple)))
-        BasicText(text.uppercase(Locale.getDefault()), labelModifier.padding(horizontal = 12.dp, vertical = 10.dp),
+        BasicText(text.uppercase(LocalConfiguration.current.locales[0]), labelModifier.padding(horizontal = 12.dp, vertical = 10.dp),
             style = lollipopTextStyle(14, FontWeight.Medium).copy(color = labelColor.copy(alpha = labelColor.alpha * if (enabled) 1f else .3f)))
     }
 }

@@ -1,0 +1,17 @@
+<resources>
+    <string name="fuyao_clear_search">Limpar pesquisa</string>
+    <string name="fuyao_menu">Menu</string>
+    <string name="fuyao_style">Estilo da interface</string>
+    <string name="fuyao_display">Tela e efeitos</string>
+    <string name="fuyao_mode">Modo de exibição</string>
+    <string name="fuyao_system">Seguir o sistema</string>
+    <string name="fuyao_light">Claro</string>
+    <string name="fuyao_dark">Escuro</string>
+    <string name="fuyao_font">Fonte do sistema nos estilos clássicos</string>
+    <string name="fuyao_motion">Animações</string>
+    <string name="fuyao_blur">Desfoque do fundo</string>
+    <string name="fuyao_glass">Barra de navegação de vidro líquido</string>
+    <string name="fuyao_refresh">Atualizar</string>
+    <string name="fuyao_back">Voltar</string>
+    <string name="fuyao_top">Ir para o início</string>
+</resources>

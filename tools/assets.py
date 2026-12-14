@@ -68,6 +68,22 @@ def import_assets(repo, dest):
                                     sha256=digest(data), change=rule, license='See FuyaoLocale-NOTICE')
             if key in rewrites:
                 records[key]['adaptation'] = {k: v for k, v in rewrites[key].items() if k != 'target'}
+            if path.suffix == '.xml':
+                # Original Eclair selectors contain U+FEFF inside XML elements.
+                # Keep a verbatim input when adapting framework files for AAPT.
+                output_bytes = data.replace(b'\xef\xbb\xbf', b'')
+                if path.name == 'holo_ics_strings.xml':
+                    output_bytes = b''.join(line for line in output_bytes.splitlines(keepends=True)
+                                            if b'<string name="appearance_mode' not in line)
+                if output_bytes != data:
+                    original = DOCS / 'inputs' / key
+                    original.parent.mkdir(parents=True, exist_ok=True)
+                    original.write_bytes(data)
+                    records[key]['inputSha256'] = digest(data)
+                    records[key]['conversion'] = ('Keep only ON and OFF. The host owns the appearance labels.'
+                                                   if path.name == 'holo_ics_strings.xml' else 'Remove embedded U+FEFF.')
+                    data = output_bytes
+                    records[key]['sha256'] = digest(data)
             output = dest / key
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_bytes(data)
@@ -82,6 +98,8 @@ def verify(dest):
         raise ValueError('Unexpected inventory or duplicate resource paths')
     for row in records:
         key = row['target']
+        if 'inputSha256' in row and digest((DOCS / 'inputs' / key).read_bytes()) != row['inputSha256']:
+            raise ValueError(f'Invalid conversion source {key}')
         if digest(files[key].read_bytes()) != row['sha256']:
             raise ValueError(key)
     print(f'{len(files)} resources verified')

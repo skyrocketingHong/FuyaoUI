@@ -69,45 +69,53 @@
     "source": "core/res/res/color/primary_text_dark.xml",
     "target": "color/eclair_primary_text_dark.xml",
     "sourceSha256": "93aad160429926323c259ad43c3bad152743f2f1590de27c1c20c0dc418d0432",
-    "sha256": "4dec4eaa2fd97bd1a728c17fa1019df416a51582c138c8e35465ff4076a49fa3",
+    "sha256": "2d53d849aad2fc44ba9655f0092e11fb5736699711c560debc79df072aa799fb",
     "size": 1257,
     "density": "color",
     "license": "Apache-2.0",
     "change": "resource references prefixed",
-    "era": "eclair"
+    "era": "eclair",
+    "inputSha256": "4dec4eaa2fd97bd1a728c17fa1019df416a51582c138c8e35465ff4076a49fa3",
+    "conversion": "Remove embedded U+FEFF."
   },
   {
     "source": "core/res/res/color/primary_text_light.xml",
     "target": "color/eclair_primary_text_light.xml",
     "sourceSha256": "56b72a8ed2356395bf79e91e010a400005e06b8061038eb69b60f52510205cc7",
-    "sha256": "f6602023b10b9ec9185f8a8ca0260ee0d0ae415192b47620015135c12351dd63",
+    "sha256": "07f79195bf2737e13502d0a258a61b4d322c1c8d72cc7e092b06888076ebc78b",
     "size": 1253,
     "density": "color",
     "license": "Apache-2.0",
     "change": "resource references prefixed",
-    "era": "eclair"
+    "era": "eclair",
+    "inputSha256": "f6602023b10b9ec9185f8a8ca0260ee0d0ae415192b47620015135c12351dd63",
+    "conversion": "Remove embedded U+FEFF."
   },
   {
     "source": "core/res/res/color/secondary_text_dark.xml",
     "target": "color/eclair_secondary_text_dark.xml",
     "sourceSha256": "c07efa50e613136a70e9a04b22a2a6b993f601bfcf768f73c23b5a3553c9476c",
-    "sha256": "0960762ced7b393fb241426e9ae16743f0c3d01c6eda97a754913d27caabb9ce",
+    "sha256": "cd69acbb0ae7a8bf0fd53f60dc0480ad4c68134df21323cee1aa6fcf5c59123d",
     "size": 1658,
     "density": "color",
     "license": "Apache-2.0",
     "change": "resource references prefixed",
-    "era": "eclair"
+    "era": "eclair",
+    "inputSha256": "0960762ced7b393fb241426e9ae16743f0c3d01c6eda97a754913d27caabb9ce",
+    "conversion": "Remove embedded U+FEFF."
   },
   {
     "source": "core/res/res/color/secondary_text_light.xml",
     "target": "color/eclair_secondary_text_light.xml",
     "sourceSha256": "b176008cde052e91ba1bd416ea67687c876985bbf433a30320102b2f92b392c4",
-    "sha256": "88c70bc916692ed1796f90cdf78e7117d65d17099ca18d45765f217f5cd8f2fa",
+    "sha256": "711ae36d208627801c17e9b000ba36cc84e345bc7b2f93660be4cf77a77ea750",
     "size": 1773,
     "density": "color",
     "license": "Apache-2.0",
     "change": "resource references prefixed",
-    "era": "eclair"
+    "era": "eclair",
+    "inputSha256": "88c70bc916692ed1796f90cdf78e7117d65d17099ca18d45765f217f5cd8f2fa",
+    "conversion": "Remove embedded U+FEFF."
   },
   {
     "source": "core/res/res/color/tab_indicator_text.xml",
@@ -26980,23 +26988,27 @@
     "source": "core/res/res/drawable/btn_default.xml",
     "target": "drawable/eclair_btn_default.xml",
     "sourceSha256": "25de26c782cdb06ec07bd454504df1cb6fd025d4723c2d210f21011b6339740e",
-    "sha256": "f39acfba801412b630e6344d04113b11aac8f604d06bf21396d3b87c04d4c4c5",
+    "sha256": "5143a38df7a00aa9b07c9160d445858a1775bd16e265e9507648ed2f715d1ef2",
     "size": 1606,
     "density": "drawable",
     "license": "Apache-2.0",
     "change": "resource references prefixed",
-    "era": "eclair"
+    "era": "eclair",
+    "inputSha256": "f39acfba801412b630e6344d04113b11aac8f604d06bf21396d3b87c04d4c4c5",
+    "conversion": "Remove embedded U+FEFF."
   },
   {
     "source": "core/res/res/drawable/btn_default_small.xml",
     "target": "drawable/eclair_btn_default_small.xml",
     "sourceSha256": "665a6281f7072c4767471fea4159b621347f2ca6df4678999f37a8f6acee265a",
-    "sha256": "d8a301529ba4ca9fa657ffdbf0da0a41bbf4afd8d558d5526a216273e66a33f5",
+    "sha256": "71b0326cdbfd91d3fa33d813a3b935bd724a3588a34dfead75fe40f0f0993c64",
     "size": 1649,
     "density": "drawable",
     "license": "Apache-2.0",
     "change": "resource references prefixed",
-    "era": "eclair"
+    "era": "eclair",
+    "inputSha256": "d8a301529ba4ca9fa657ffdbf0da0a41bbf4afd8d558d5526a216273e66a33f5",
+    "conversion": "Remove embedded U+FEFF."
   },
   {
     "source": "core/res/res/drawable/btn_dropdown.xml",
@@ -27035,12 +27047,14 @@
     "source": "core/res/res/drawable/edit_text.xml",
     "target": "drawable/eclair_edit_text.xml",
     "sourceSha256": "5e8dc388a49449d49467336c23d6e87cd6168601d1a81a114cd35ca4c81b39ae",
-    "sha256": "3dda7a87a50a9fd63f988692801f48302bb5d8cde0791f9a177a7ea4a08b1876",
+    "sha256": "98674076071abf7274f064b096e9e66fa62f502c59b4813b1b24d889255cbe8b",
     "size": 1540,
     "density": "drawable",
     "license": "Apache-2.0",
     "change": "resource references prefixed",
-    "era": "eclair"
+    "era": "eclair",
+    "inputSha256": "3dda7a87a50a9fd63f988692801f48302bb5d8cde0791f9a177a7ea4a08b1876",
+    "conversion": "Remove embedded U+FEFF."
   },
   {
     "source": "core/res/res/drawable/light_header_dither.xml",
@@ -29097,9 +29111,11 @@
     "target": "values-ja/holo_ics_strings.xml",
     "source": "app/src/main/res/values-ja/holo_ics_strings.xml",
     "sourceCommit": "d0131de63b573cdfca9f6a005fb36079742be432",
-    "sha256": "b7d2b771948ec611129a538f20003dc0c5ada1467b782e439de98b330584c85c",
+    "sha256": "4b0cfccb4393ca1554d2743b25f89c1026092fa7a97e6e9dd50a06c16f03b17a",
     "change": "FuyaoLocale translation of framework switch labels",
-    "license": "See FuyaoLocale-NOTICE"
+    "license": "See FuyaoLocale-NOTICE",
+    "inputSha256": "b7d2b771948ec611129a538f20003dc0c5ada1467b782e439de98b330584c85c",
+    "conversion": "Keep only ON and OFF. The host owns the appearance labels."
   },
   {
     "target": "values-land/holo_ics_dimens.xml",
@@ -29139,9 +29155,11 @@
     "target": "values-pt-rBR/holo_ics_strings.xml",
     "source": "app/src/main/res/values-pt-rBR/holo_ics_strings.xml",
     "sourceCommit": "d0131de63b573cdfca9f6a005fb36079742be432",
-    "sha256": "cc7b4f3bfbc3bedc68ef2e3bceac1f707f381650abd34d39c18c12a2f18b0495",
+    "sha256": "3d3900e33ffa4b8bb6eff2917d108c2f3f9371941cfa61228c567f0645c6898d",
     "change": "FuyaoLocale translation of framework switch labels",
-    "license": "See FuyaoLocale-NOTICE"
+    "license": "See FuyaoLocale-NOTICE",
+    "inputSha256": "cc7b4f3bfbc3bedc68ef2e3bceac1f707f381650abd34d39c18c12a2f18b0495",
+    "conversion": "Keep only ON and OFF. The host owns the appearance labels."
   },
   {
     "target": "values-sw600dp/holo_ics_dimens.xml",
@@ -29181,9 +29199,11 @@
     "target": "values-zh-rCN/holo_ics_strings.xml",
     "source": "app/src/main/res/values-zh-rCN/holo_ics_strings.xml",
     "sourceCommit": "d0131de63b573cdfca9f6a005fb36079742be432",
-    "sha256": "8752aadedc4f4794d901bb6e2c13f0e98ec637aa9ad7c8983a29a226b4edbfe3",
+    "sha256": "c4c5369af6659fb0507c27e0c7b85e1e9531bb77e4784dd79d162b9864626368",
     "change": "FuyaoLocale translation of framework switch labels",
-    "license": "See FuyaoLocale-NOTICE"
+    "license": "See FuyaoLocale-NOTICE",
+    "inputSha256": "8752aadedc4f4794d901bb6e2c13f0e98ec637aa9ad7c8983a29a226b4edbfe3",
+    "conversion": "Keep only ON and OFF. The host owns the appearance labels."
   },
   {
     "sources": [
@@ -29237,9 +29257,11 @@
     "target": "values/holo_ics_strings.xml",
     "source": "app/src/main/res/values/holo_ics_strings.xml",
     "sourceCommit": "d0131de63b573cdfca9f6a005fb36079742be432",
-    "sha256": "491d1ac499d97d8c3c41cd830723e1b96f169484358fee66fee6b5557bc66563",
+    "sha256": "f8bd0ab238b189c59eff8bc7c9a43572ca40d409e4426efb6b49a887a95c9ae7",
     "change": "FuyaoLocale translation of framework switch labels",
-    "license": "See FuyaoLocale-NOTICE"
+    "license": "See FuyaoLocale-NOTICE",
+    "inputSha256": "491d1ac499d97d8c3c41cd830723e1b96f169484358fee66fee6b5557bc66563",
+    "conversion": "Keep only ON and OFF. The host owns the appearance labels."
   },
   {
     "sources": [

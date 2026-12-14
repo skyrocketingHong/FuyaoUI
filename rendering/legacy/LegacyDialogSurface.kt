@@ -32,7 +32,7 @@ internal fun rememberLegacyContentPadding(drawable: Drawable): PaddingValues {
     val density = LocalDensity.current
     val direction = LocalLayoutDirection.current
     val padding = remember(drawable, direction) {
-        drawable.setLayoutDirection(if (direction == LayoutDirection.Rtl) android.util.LayoutDirection.RTL else android.util.LayoutDirection.LTR)
+        drawable.setLayoutDirection(if (direction == LayoutDirection.Rtl) android.view.View.LAYOUT_DIRECTION_RTL else android.view.View.LAYOUT_DIRECTION_LTR)
         Rect().also { drawable.getPadding(it) }
     }
     return with(density) { PaddingValues.Absolute(padding.left.toDp(), padding.top.toDp(), padding.right.toDp(), padding.bottom.toDp()) }
