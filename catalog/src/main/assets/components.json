@@ -1,0 +1,2856 @@
+[
+  {
+    "id": "FuyaoSplashScreen",
+    "path": "core/src/main/kotlin/ing/fuyaoskyrocket/ui/Appearance.kt",
+    "coords": [
+      "androidx.core:core-splashscreen:1.2.0"
+    ],
+    "group": "主题",
+    "title": "启动屏（Splash Screen）",
+    "source": "FuyaoSplashScreen",
+    "hosts": {
+      "Color": "MainActivity、Theme.FuyaoColor",
+      "Locale": "MainActivity、windowSplashScreenBackground",
+      "Photos": "MainActivity、receivePhotos",
+      "Keyboard": "MainActivity、ImeSettingsActivity"
+    },
+    "themes": {
+      "ECLAIR": "共享：系统启动屏与首帧交接",
+      "FROYO": "共享：系统启动屏与首帧交接",
+      "GINGERBREAD": "共享：系统启动屏与首帧交接",
+      "HOLO_HONEYCOMB": "共享：系统启动屏与首帧交接",
+      "HOLO_ICS": "共享：系统启动屏与首帧交接",
+      "HOLO_KITKAT": "共享：系统启动屏与首帧交接",
+      "MATERIAL_LOLLIPOP": "共享：系统启动屏与首帧交接",
+      "MATERIAL_ROUNDED": "共享：系统启动屏与首帧交接",
+      "MATERIAL_YOU": "共享：系统启动屏与首帧交接",
+      "MATERIAL3_EXPRESSIVE": "共享：系统启动屏与首帧交接",
+      "MIUIX": "共享：系统启动屏与首帧交接"
+    },
+    "check": "按系统版本兼容，冷温启动不重复，热启动不重播。日夜无闪色，外部入口只处理一次，输入法唤起不显示"
+  },
+  {
+    "id": "FuyaoTheme",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/Theme.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "主题",
+    "title": "应用主题",
+    "source": "FuyaoTheme",
+    "hosts": {
+      "Color": "FuyaoColorTheme",
+      "Locale": "AppTheme、AppThemeProvider",
+      "Photos": "PhotoInfoTheme",
+      "Keyboard": "FuyaoKeyboardTheme"
+    },
+    "themes": {
+      "ECLAIR": "EclairAppTheme / ECLAIR",
+      "FROYO": "EclairAppTheme / FROYO",
+      "GINGERBREAD": "EclairAppTheme / GINGERBREAD",
+      "HOLO_HONEYCOMB": "HoneycombAppTheme",
+      "HOLO_ICS": "HoloAppTheme",
+      "HOLO_KITKAT": "KitKatAppTheme",
+      "MATERIAL_LOLLIPOP": "LollipopAppTheme",
+      "MATERIAL_ROUNDED": "RoundedMaterialTheme",
+      "MATERIAL_YOU": "MaterialTheme",
+      "MATERIAL3_EXPRESSIVE": "MaterialExpressiveTheme",
+      "MIUIX": "MiuixTheme"
+    },
+    "check": "切换后保留当前页及草稿"
+  },
+  {
+    "id": "FuyaoAppearanceHost",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppearanceHost.kt",
+    "coords": [
+      "androidx.activity:activity-compose:1.13.0",
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00"
+    ],
+    "group": "主题",
+    "title": "外观状态",
+    "source": "FuyaoAppearanceHost",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppAppearanceHost",
+      "Photos": "ThemeSettingsContent、ThemePreview",
+      "Keyboard": "ThemeOptions"
+    },
+    "themes": {
+      "ECLAIR": "共享：宿主偏好",
+      "FROYO": "共享：宿主偏好",
+      "GINGERBREAD": "共享：宿主偏好",
+      "HOLO_HONEYCOMB": "共享：宿主偏好",
+      "HOLO_ICS": "共享：宿主偏好",
+      "HOLO_KITKAT": "共享：宿主偏好",
+      "MATERIAL_LOLLIPOP": "共享：宿主偏好",
+      "MATERIAL_ROUNDED": "共享：宿主偏好",
+      "MATERIAL_YOU": "共享：宿主偏好",
+      "MATERIAL3_EXPRESSIVE": "共享：宿主偏好",
+      "MIUIX": "共享：宿主偏好"
+    },
+    "check": "识别旧标识，未知值不覆盖"
+  },
+  {
+    "id": "FuyaoThemeReveal",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppearanceHost.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "主题",
+    "title": "外观切换",
+    "source": "FuyaoThemeReveal",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppThemeReveal",
+      "Photos": "ThemeReveal",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "适配：淡入或即时",
+      "FROYO": "适配：淡入或即时",
+      "GINGERBREAD": "适配：淡入或即时",
+      "HOLO_HONEYCOMB": "适配：淡入或即时",
+      "HOLO_ICS": "适配：淡入或即时",
+      "HOLO_KITKAT": "适配：淡入或即时",
+      "MATERIAL_LOLLIPOP": "适配：淡入或即时",
+      "MATERIAL_ROUNDED": "适配：淡入",
+      "MATERIAL_YOU": "适配：颜色揭示",
+      "MATERIAL3_EXPRESSIVE": "适配：颜色揭示",
+      "MIUIX": "适配：主题过渡"
+    },
+    "check": "减少动效时即时切换，不重启业务"
+  },
+  {
+    "id": "FuyaoSystemBars",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppearanceHost.kt",
+    "coords": [
+      "androidx.activity:activity-compose:1.13.0",
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00"
+    ],
+    "group": "主题",
+    "title": "系统栏",
+    "source": "FuyaoSystemBars",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppSystemBars、AppPageHeaderInset",
+      "Photos": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "黑色边界",
+      "FROYO": "黑色边界",
+      "GINGERBREAD": "黑色边界",
+      "HOLO_HONEYCOMB": "黑色边界",
+      "HOLO_ICS": "黑色边界",
+      "HOLO_KITKAT": "黑色边界",
+      "MATERIAL_LOLLIPOP": "主色深阶",
+      "MATERIAL_ROUNDED": "主题表面",
+      "MATERIAL_YOU": "系统语义色",
+      "MATERIAL3_EXPRESSIVE": "系统语义色",
+      "MIUIX": "surface"
+    },
+    "check": "状态栏和桌面标题栏取并集"
+  },
+  {
+    "id": "FuyaoText",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppText.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "基础",
+    "title": "语义文本",
+    "source": "FuyaoText",
+    "hosts": {
+      "Color": "Text",
+      "Locale": "AppText、LegacyText、HoloText、MaterialText、MiuixText、Text",
+      "Photos": "Text",
+      "Keyboard": "Text"
+    },
+    "themes": {
+      "ECLAIR": "LegacyText",
+      "FROYO": "LegacyText",
+      "GINGERBREAD": "LegacyText（2.3 资源）",
+      "HOLO_HONEYCOMB": "HoloText",
+      "HOLO_ICS": "HoloText",
+      "HOLO_KITKAT": "HoloText（4.4 资源）",
+      "MATERIAL_LOLLIPOP": "BasicText + Roboto",
+      "MATERIAL_ROUNDED": "Text",
+      "MATERIAL_YOU": "Text",
+      "MATERIAL3_EXPRESSIVE": "Text",
+      "MIUIX": "Text"
+    },
+    "check": "系统字体、原版字体、中文缺字和字重"
+  },
+  {
+    "id": "FuyaoIcon",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppControls.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "基础",
+    "title": "图标",
+    "source": "FuyaoIcon",
+    "hosts": {
+      "Color": "Icon",
+      "Locale": "AppIcon、AppSymbolIcon、AppSymbolVector、Icon",
+      "Photos": "Icon",
+      "Keyboard": "Icon"
+    },
+    "themes": {
+      "ECLAIR": "EclairSymbolIcon",
+      "FROYO": "EclairSymbolIcon",
+      "GINGERBREAD": "EclairSymbolIcon（2.3 资源）",
+      "HOLO_HONEYCOMB": "HoloSymbolIcon",
+      "HOLO_ICS": "HoloSymbolIcon",
+      "HOLO_KITKAT": "HoloSymbolIcon（4.4 资源）",
+      "MATERIAL_LOLLIPOP": "LollipopSymbolIcon",
+      "MATERIAL_ROUNDED": "Icon",
+      "MATERIAL_YOU": "Icon",
+      "MATERIAL3_EXPRESSIVE": "Icon",
+      "MIUIX": "Icon + Symbol"
+    },
+    "check": "缺图形时采用同义文字，图标动作有可访问名称"
+  },
+  {
+    "id": "FuyaoSurface",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppSurfaces.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "基础",
+    "title": "内容表面",
+    "source": "FuyaoSurface",
+    "hosts": {
+      "Color": "Surface",
+      "Locale": "AppSurface、AppPanel、AppSectionSurface、Surface",
+      "Photos": "Surface",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "连续底图",
+      "FROYO": "连续底图",
+      "GINGERBREAD": "连续底图",
+      "HOLO_HONEYCOMB": "版本背景",
+      "HOLO_ICS": "HoloSurface",
+      "HOLO_KITKAT": "HoloSurface",
+      "MATERIAL_LOLLIPOP": "LollipopSurface",
+      "MATERIAL_ROUNDED": "Surface",
+      "MATERIAL_YOU": "Surface",
+      "MATERIAL3_EXPRESSIVE": "Surface",
+      "MIUIX": "主题背景或 Card"
+    },
+    "check": "同一表面仅绘制一次背景"
+  },
+  {
+    "id": "FuyaoCard",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppSurfaces.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "基础",
+    "title": "分组表面",
+    "source": "FuyaoCard",
+    "hosts": {
+      "Color": "Card",
+      "Locale": "AppCard、Card",
+      "Photos": "·",
+      "Keyboard": "Card"
+    },
+    "themes": {
+      "ECLAIR": "替代：连续分隔",
+      "FROYO": "替代：连续分隔",
+      "GINGERBREAD": "替代：连续分隔",
+      "HOLO_HONEYCOMB": "替代：连续分隔",
+      "HOLO_ICS": "HoloCard",
+      "HOLO_KITKAT": "HoloCard",
+      "MATERIAL_LOLLIPOP": "LollipopSurface",
+      "MATERIAL_ROUNDED": "Card",
+      "MATERIAL_YOU": "Card",
+      "MATERIAL3_EXPRESSIVE": "Card",
+      "MIUIX": "Card"
+    },
+    "check": "外轮廓统一裁切反馈，避免嵌套背景"
+  },
+  {
+    "id": "FuyaoDivider",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppText.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "基础",
+    "title": "分隔线",
+    "source": "FuyaoDivider",
+    "hosts": {
+      "Color": "HorizontalDivider",
+      "Locale": "AppDivider、AppInfoSectionDivider、HorizontalDivider",
+      "Photos": "HorizontalDivider",
+      "Keyboard": "SettingsDivider、HorizontalDivider"
+    },
+    "themes": {
+      "ECLAIR": "EclairDivider",
+      "FROYO": "EclairDivider",
+      "GINGERBREAD": "EclairDivider",
+      "HOLO_HONEYCOMB": "HoloDivider",
+      "HOLO_ICS": "HoloDivider",
+      "HOLO_KITKAT": "HoloDivider",
+      "MATERIAL_LOLLIPOP": "LollipopDivider",
+      "MATERIAL_ROUNDED": "Divider",
+      "MATERIAL_YOU": "HorizontalDivider",
+      "MATERIAL3_EXPRESSIVE": "HorizontalDivider",
+      "MIUIX": "HorizontalDivider"
+    },
+    "check": "首尾和列表缩进正确"
+  },
+  {
+    "id": "FuyaoStatusLabel",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppStatusLabel.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "基础",
+    "title": "状态文字",
+    "source": "FuyaoStatusLabel",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppStatusLabel",
+      "Photos": "·",
+      "Keyboard": "NoteText"
+    },
+    "themes": {
+      "ECLAIR": "主题文字",
+      "FROYO": "主题文字",
+      "GINGERBREAD": "主题文字",
+      "HOLO_HONEYCOMB": "主题文字",
+      "HOLO_ICS": "主题文字",
+      "HOLO_KITKAT": "主题文字",
+      "MATERIAL_LOLLIPOP": "主题文字",
+      "MATERIAL_ROUNDED": "Text",
+      "MATERIAL_YOU": "Text",
+      "MATERIAL3_EXPRESSIVE": "Text",
+      "MIUIX": "Text"
+    },
+    "check": "状态不能只使用颜色"
+  },
+  {
+    "id": "FuyaoBadge",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "基础",
+    "title": "徽标",
+    "source": "FuyaoBadge",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppBadge",
+      "Photos": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "替代：计数文字",
+      "FROYO": "替代：计数文字",
+      "GINGERBREAD": "替代：计数文字",
+      "HOLO_HONEYCOMB": "替代：计数文字",
+      "HOLO_ICS": "替代：计数文字",
+      "HOLO_KITKAT": "替代：计数文字",
+      "MATERIAL_LOLLIPOP": "替代：计数文字",
+      "MATERIAL_ROUNDED": "Badge",
+      "MATERIAL_YOU": "Badge",
+      "MATERIAL3_EXPRESSIVE": "Badge",
+      "MIUIX": "适配：标记或计数"
+    },
+    "check": "数值溢出与读屏不丢信息"
+  },
+  {
+    "id": "FuyaoButton",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppControls.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "操作",
+    "title": "主按钮",
+    "source": "FuyaoButton",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppButton、AppActionButton、ThemeActionButton、Button",
+      "Photos": "Button",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "EclairButton",
+      "FROYO": "EclairButton",
+      "GINGERBREAD": "EclairButton（2.3 资源）",
+      "HOLO_HONEYCOMB": "HoloButton",
+      "HOLO_ICS": "HoloButton",
+      "HOLO_KITKAT": "HoloButton（4.4 资源）",
+      "MATERIAL_LOLLIPOP": "LollipopButton",
+      "MATERIAL_ROUNDED": "Button",
+      "MATERIAL_YOU": "Button",
+      "MATERIAL3_EXPRESSIVE": "ExpressiveButton",
+      "MIUIX": "Button"
+    },
+    "check": "按下、聚焦、禁用、忙碌只提交一次"
+  },
+  {
+    "id": "FuyaoTonalButton",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppControls.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "操作",
+    "title": "次级实底按钮",
+    "source": "FuyaoTonalButton",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppFilledTonalButton、FilledTonalButton",
+      "Photos": "FilledTonalButton",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "替代：普通按钮",
+      "FROYO": "替代：普通按钮",
+      "GINGERBREAD": "替代：普通按钮",
+      "HOLO_HONEYCOMB": "替代：普通按钮",
+      "HOLO_ICS": "替代：普通按钮",
+      "HOLO_KITKAT": "替代：普通按钮",
+      "MATERIAL_LOLLIPOP": "替代：普通按钮",
+      "MATERIAL_ROUNDED": "适配：Button",
+      "MATERIAL_YOU": "FilledTonalButton",
+      "MATERIAL3_EXPRESSIVE": "FilledTonalButton",
+      "MIUIX": "适配：Button"
+    },
+    "check": "与主操作保持明确层级"
+  },
+  {
+    "id": "FuyaoOutlinedButton",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppControls.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "操作",
+    "title": "描边按钮",
+    "source": "FuyaoOutlinedButton",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppOutlinedButton、OutlinedButton",
+      "Photos": "OutlinedButton",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "替代：普通按钮",
+      "FROYO": "替代：普通按钮",
+      "GINGERBREAD": "替代：普通按钮",
+      "HOLO_HONEYCOMB": "替代：无边框按钮",
+      "HOLO_ICS": "替代：无边框按钮",
+      "HOLO_KITKAT": "替代：无边框按钮",
+      "MATERIAL_LOLLIPOP": "替代：文字按钮",
+      "MATERIAL_ROUNDED": "OutlinedButton",
+      "MATERIAL_YOU": "OutlinedButton",
+      "MATERIAL3_EXPRESSIVE": "OutlinedButton",
+      "MIUIX": "替代：次级 Button"
+    },
+    "check": "低对比度下保留可识别边界或完整文字"
+  },
+  {
+    "id": "FuyaoTextButton",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppControls.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "操作",
+    "title": "文字操作",
+    "source": "FuyaoTextButton",
+    "hosts": {
+      "Color": "TextButton",
+      "Locale": "AppTextButton、TextButton",
+      "Photos": "TextButton",
+      "Keyboard": "TextButton、CancelButton、DeleteButton"
+    },
+    "themes": {
+      "ECLAIR": "EclairButton",
+      "FROYO": "EclairButton",
+      "GINGERBREAD": "EclairButton",
+      "HOLO_HONEYCOMB": "HoloBorderlessButton",
+      "HOLO_ICS": "HoloBorderlessButton",
+      "HOLO_KITKAT": "HoloBorderlessButton",
+      "MATERIAL_LOLLIPOP": "LollipopButton",
+      "MATERIAL_ROUNDED": "TextButton",
+      "MATERIAL_YOU": "TextButton",
+      "MATERIAL3_EXPRESSIVE": "TextButton",
+      "MIUIX": "TextButton"
+    },
+    "check": "取消与破坏性操作不混淆"
+  },
+  {
+    "id": "FuyaoIconButton",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppControls.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "操作",
+    "title": "图标操作",
+    "source": "FuyaoIconButton",
+    "hosts": {
+      "Color": "IconButton、ResultIconAction",
+      "Locale": "AppIconButton、IconButton",
+      "Photos": "FuyaoIconButton、IconButton、PreviewMediaButton",
+      "Keyboard": "IconButton、ToolButton"
+    },
+    "themes": {
+      "ECLAIR": "EclairToolbarButton",
+      "FROYO": "EclairToolbarButton",
+      "GINGERBREAD": "EclairToolbarButton",
+      "HOLO_HONEYCOMB": "HoloActionButton",
+      "HOLO_ICS": "HoloActionButton",
+      "HOLO_KITKAT": "HoloActionButton",
+      "MATERIAL_LOLLIPOP": "LollipopActionButton",
+      "MATERIAL_ROUNDED": "IconButton",
+      "MATERIAL_YOU": "IconButton",
+      "MATERIAL3_EXPRESSIVE": "ExpressiveIconButton",
+      "MIUIX": "IconButton"
+    },
+    "check": "48 dp 命中区与图形尺寸分别验证"
+  },
+  {
+    "id": "FuyaoTonalIconButton",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppControls.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "操作",
+    "title": "填充图标操作",
+    "source": "FuyaoTonalIconButton",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppFilledTonalIconButton、FilledTonalIconButton",
+      "Photos": "FilledTonalIconButton",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "替代：工具栏按钮",
+      "FROYO": "替代：工具栏按钮",
+      "GINGERBREAD": "替代：工具栏按钮",
+      "HOLO_HONEYCOMB": "替代：工具栏按钮",
+      "HOLO_ICS": "替代：工具栏按钮",
+      "HOLO_KITKAT": "替代：工具栏按钮",
+      "MATERIAL_LOLLIPOP": "替代：工具栏按钮",
+      "MATERIAL_ROUNDED": "RoundedIconButton",
+      "MATERIAL_YOU": "FilledTonalIconButton",
+      "MATERIAL3_EXPRESSIVE": "FilledTonalIconButton",
+      "MIUIX": "适配：IconButton"
+    },
+    "check": "禁用时不响应，焦点可见"
+  },
+  {
+    "id": "FuyaoOutlinedIconButton",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppControls.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "操作",
+    "title": "描边图标操作",
+    "source": "FuyaoOutlinedIconButton",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppOutlinedIconButton、OutlinedIconButton",
+      "Photos": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "替代：工具栏按钮",
+      "FROYO": "替代：工具栏按钮",
+      "GINGERBREAD": "替代：工具栏按钮",
+      "HOLO_HONEYCOMB": "替代：工具栏按钮",
+      "HOLO_ICS": "替代：工具栏按钮",
+      "HOLO_KITKAT": "替代：工具栏按钮",
+      "MATERIAL_LOLLIPOP": "替代：工具栏按钮",
+      "MATERIAL_ROUNDED": "RoundedIconButton",
+      "MATERIAL_YOU": "OutlinedIconButton",
+      "MATERIAL3_EXPRESSIVE": "OutlinedIconButton",
+      "MIUIX": "适配：IconButton"
+    },
+    "check": "悬浮提示不替代读屏名称"
+  },
+  {
+    "id": "FuyaoIconToggle",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "操作",
+    "title": "二态图标",
+    "source": "FuyaoIconToggle",
+    "hosts": {
+      "Color": "·",
+      "Locale": "·",
+      "Photos": "FilledIconToggleButton",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "替代：勾选菜单",
+      "FROYO": "替代：勾选菜单",
+      "GINGERBREAD": "替代：勾选菜单",
+      "HOLO_HONEYCOMB": "替代：勾选菜单",
+      "HOLO_ICS": "替代：勾选菜单",
+      "HOLO_KITKAT": "替代：勾选菜单",
+      "MATERIAL_LOLLIPOP": "替代：勾选菜单",
+      "MATERIAL_ROUNDED": "IconToggleButton",
+      "MATERIAL_YOU": "FilledIconToggleButton",
+      "MATERIAL3_EXPRESSIVE": "FilledIconToggleButton",
+      "MIUIX": "适配：IconButton"
+    },
+    "check": "使用同一控件切换，选中语义可读"
+  },
+  {
+    "id": "FuyaoToolbarAction",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppToolbarIconButton.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "操作",
+    "title": "栏内动作",
+    "source": "FuyaoToolbarAction",
+    "hosts": {
+      "Color": "PickerAppBarAction",
+      "Locale": "AppToolbarIconButton、AppToolbarActions、AppHomePageActions",
+      "Photos": "FuyaoAppBarAction",
+      "Keyboard": "GlassIconButton"
+    },
+    "themes": {
+      "ECLAIR": "EclairMenuCommand",
+      "FROYO": "EclairMenuCommand",
+      "GINGERBREAD": "EclairMenuCommand",
+      "HOLO_HONEYCOMB": "HoloActionButton",
+      "HOLO_ICS": "HoloActionButton",
+      "HOLO_KITKAT": "HoloActionButton",
+      "MATERIAL_LOLLIPOP": "LollipopActionButton",
+      "MATERIAL_ROUNDED": "IconButton",
+      "MATERIAL_YOU": "IconButton",
+      "MATERIAL3_EXPRESSIVE": "ExpressiveIconButton",
+      "MIUIX": "GlassIconButton 或 IconButton"
+    },
+    "check": "短窗收纳次要动作，保留主要操作"
+  },
+  {
+    "id": "FuyaoFloatingAction",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "操作",
+    "title": "浮动主操作",
+    "source": "FuyaoFloatingAction",
+    "hosts": {
+      "Color": "·",
+      "Locale": "floatingActionButton",
+      "Photos": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "替代：菜单",
+      "FROYO": "替代：菜单",
+      "GINGERBREAD": "替代：菜单",
+      "HOLO_HONEYCOMB": "替代：操作栏",
+      "HOLO_ICS": "替代：操作栏",
+      "HOLO_KITKAT": "替代：操作栏",
+      "MATERIAL_LOLLIPOP": "适配：初代 FAB",
+      "MATERIAL_ROUNDED": "FloatingActionButton",
+      "MATERIAL_YOU": "FloatingActionButton",
+      "MATERIAL3_EXPRESSIVE": "FloatingActionButton",
+      "MIUIX": "适配：悬浮操作"
+    },
+    "check": "避开底栏和键盘，没有明确主操作时不显示"
+  },
+  {
+    "id": "FuyaoTextField",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "输入",
+    "title": "文本输入",
+    "source": "FuyaoTextField",
+    "hosts": {
+      "Color": "·",
+      "Locale": "BasicTextField",
+      "Photos": "BasicTextField、OutlinedTextField、LensNameField、RangeFields",
+      "Keyboard": "TextField"
+    },
+    "themes": {
+      "ECLAIR": "适配：原版输入框",
+      "FROYO": "适配：原版输入框",
+      "GINGERBREAD": "适配：原版输入框（2.3 资源）",
+      "HOLO_HONEYCOMB": "HoloTextField",
+      "HOLO_ICS": "HoloTextField",
+      "HOLO_KITKAT": "HoloTextField（4.4 资源）",
+      "MATERIAL_LOLLIPOP": "适配：初代下划线输入",
+      "MATERIAL_ROUNDED": "TextField",
+      "MATERIAL_YOU": "TextField",
+      "MATERIAL3_EXPRESSIVE": "TextField",
+      "MIUIX": "TextField"
+    },
+    "check": "保留组合文本、选区、校验与撤销"
+  },
+  {
+    "id": "FuyaoSearchField",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppInput.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "输入",
+    "title": "搜索",
+    "source": "FuyaoSearchField",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppSearchField、SearchBar",
+      "Photos": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "EclairSearchField",
+      "FROYO": "EclairSearchField",
+      "GINGERBREAD": "EclairSearchField",
+      "HOLO_HONEYCOMB": "HoloSearchTextField",
+      "HOLO_ICS": "HoloSearchTextField",
+      "HOLO_KITKAT": "HoloSearchTextField",
+      "MATERIAL_LOLLIPOP": "LollipopSearchField",
+      "MATERIAL_ROUNDED": "RoundedSearchField",
+      "MATERIAL_YOU": "SearchBar",
+      "MATERIAL3_EXPRESSIVE": "SearchBar",
+      "MIUIX": "SearchBar"
+    },
+    "check": "输入随时可编辑，清除和退出分开"
+  },
+  {
+    "id": "FuyaoSearchClear",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "输入",
+    "title": "清除查询",
+    "source": "FuyaoSearchClear",
+    "hosts": {
+      "Color": "·",
+      "Locale": "MaterialSearchClearAction、MiuixSearchClearAction、SearchToolbarClearAction",
+      "Photos": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "文字动作",
+      "FROYO": "文字动作",
+      "GINGERBREAD": "文字动作",
+      "HOLO_HONEYCOMB": "原版清除图形",
+      "HOLO_ICS": "原版清除图形",
+      "HOLO_KITKAT": "原版清除图形",
+      "MATERIAL_LOLLIPOP": "原版清除图形",
+      "MATERIAL_ROUNDED": "IconButton",
+      "MATERIAL_YOU": "IconButton",
+      "MATERIAL3_EXPRESSIVE": "IconButton",
+      "MIUIX": "适配：搜索清除"
+    },
+    "check": "清空查询不退出搜索"
+  },
+  {
+    "id": "FuyaoSwitch",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppControls.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "输入",
+    "title": "二态开关",
+    "source": "FuyaoSwitch",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppSwitch、Switch、DraggableMaterialSwitch",
+      "Photos": "Switch、ThemeSwitch、MetadataSwitch",
+      "Keyboard": "Switch"
+    },
+    "themes": {
+      "ECLAIR": "替代：EclairCheckbox",
+      "FROYO": "替代：EclairCheckbox",
+      "GINGERBREAD": "替代：EclairCheckbox（2.3 资源）",
+      "HOLO_HONEYCOMB": "替代：HoloCheckbox",
+      "HOLO_ICS": "HoloSwitch",
+      "HOLO_KITKAT": "HoloSwitch（4.4 资源）",
+      "MATERIAL_LOLLIPOP": "LollipopSwitch",
+      "MATERIAL_ROUNDED": "Switch",
+      "MATERIAL_YOU": "Switch（核对 DraggableMaterialSwitch）",
+      "MATERIAL3_EXPRESSIVE": "Switch",
+      "MIUIX": "Switch"
+    },
+    "check": "拖动取消不提交，RTL 滑块只镜像一次"
+  },
+  {
+    "id": "FuyaoCheckbox",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppControls.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "输入",
+    "title": "复选框",
+    "source": "FuyaoCheckbox",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppCheckbox、Checkbox",
+      "Photos": "Checkbox",
+      "Keyboard": "Checkbox、CheckboxPreference"
+    },
+    "themes": {
+      "ECLAIR": "EclairCheckbox",
+      "FROYO": "EclairCheckbox",
+      "GINGERBREAD": "EclairCheckbox（2.3 资源）",
+      "HOLO_HONEYCOMB": "HoloCheckbox",
+      "HOLO_ICS": "HoloCheckbox",
+      "HOLO_KITKAT": "HoloCheckbox（4.4 资源）",
+      "MATERIAL_LOLLIPOP": "LollipopCheckbox",
+      "MATERIAL_ROUNDED": "Checkbox",
+      "MATERIAL_YOU": "Checkbox",
+      "MATERIAL3_EXPRESSIVE": "Checkbox",
+      "MIUIX": "Checkbox"
+    },
+    "check": "整行与控件合并语义，禁用不触发"
+  },
+  {
+    "id": "FuyaoRadioButton",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppControls.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "输入",
+    "title": "单选",
+    "source": "FuyaoRadioButton",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppRadioButton、RadioButton",
+      "Photos": "·",
+      "Keyboard": "RadioButtonPreference"
+    },
+    "themes": {
+      "ECLAIR": "EclairRadioButton",
+      "FROYO": "EclairRadioButton",
+      "GINGERBREAD": "EclairRadioButton（2.3 资源）",
+      "HOLO_HONEYCOMB": "HoloRadioButton",
+      "HOLO_ICS": "HoloRadioButton",
+      "HOLO_KITKAT": "HoloRadioButton（4.4 资源）",
+      "MATERIAL_LOLLIPOP": "LollipopRadioButton",
+      "MATERIAL_ROUNDED": "RadioButton",
+      "MATERIAL_YOU": "RadioButton",
+      "MATERIAL3_EXPRESSIVE": "RadioButton",
+      "MIUIX": "RadioButton"
+    },
+    "check": "同组互斥，方向键与读屏一致"
+  },
+  {
+    "id": "FuyaoSlider",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "输入",
+    "title": "连续数值",
+    "source": "FuyaoSlider",
+    "hosts": {
+      "Color": "·",
+      "Locale": "·",
+      "Photos": "Slider、CardStyleSlider",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "适配：年代 SeekBar",
+      "FROYO": "适配：年代 SeekBar",
+      "GINGERBREAD": "适配：年代 SeekBar",
+      "HOLO_HONEYCOMB": "适配：年代 SeekBar",
+      "HOLO_ICS": "适配：年代 SeekBar",
+      "HOLO_KITKAT": "适配：年代 SeekBar",
+      "MATERIAL_LOLLIPOP": "适配：年代 SeekBar",
+      "MATERIAL_ROUNDED": "Slider",
+      "MATERIAL_YOU": "Slider",
+      "MATERIAL3_EXPRESSIVE": "Slider",
+      "MIUIX": "Slider"
+    },
+    "check": "拖动跟手，松手按契约提交，数值槽不跳动"
+  },
+  {
+    "id": "FuyaoFilterChip",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppChips.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "输入",
+    "title": "筛选",
+    "source": "FuyaoFilterChip",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppFilterChip、AppFilterControls、FilterChip",
+      "Photos": "FilterChip",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "替代：EclairDropdownButton",
+      "FROYO": "替代：EclairDropdownButton（Froyo 下拉状态）",
+      "GINGERBREAD": "替代：EclairDropdownButton",
+      "HOLO_HONEYCOMB": "替代：HoloDropdownButton",
+      "HOLO_ICS": "替代：HoloDropdownButton",
+      "HOLO_KITKAT": "替代：HoloDropdownButton",
+      "MATERIAL_LOLLIPOP": "替代：LollipopDropdownButton",
+      "MATERIAL_ROUNDED": "FilterChip",
+      "MATERIAL_YOU": "FilterChip",
+      "MATERIAL3_EXPRESSIVE": "FilterChip",
+      "MIUIX": "适配：MiuixChip"
+    },
+    "check": "筛选含义、顺序、清除保持一致"
+  },
+  {
+    "id": "FuyaoAssistChip",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppChips.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "输入",
+    "title": "辅助操作",
+    "source": "FuyaoAssistChip",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppAssistChip、AssistChip",
+      "Photos": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "替代：EclairButton",
+      "FROYO": "替代：EclairButton",
+      "GINGERBREAD": "替代：EclairButton",
+      "HOLO_HONEYCOMB": "替代：HoloBorderlessButton",
+      "HOLO_ICS": "替代：HoloBorderlessButton",
+      "HOLO_KITKAT": "替代：HoloBorderlessButton",
+      "MATERIAL_LOLLIPOP": "替代：LollipopDropdownButton",
+      "MATERIAL_ROUNDED": "Chip",
+      "MATERIAL_YOU": "AssistChip",
+      "MATERIAL3_EXPRESSIVE": "AssistChip",
+      "MIUIX": "适配：MiuixChip"
+    },
+    "check": "辅助动作有标签并可键盘激活"
+  },
+  {
+    "id": "FuyaoDropdownButton",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppListAppearance.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "输入",
+    "title": "下拉触发器",
+    "source": "FuyaoDropdownButton",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppDropdownButton",
+      "Photos": "ExposedDropdownMenuBox",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "EclairDropdownButton",
+      "FROYO": "EclairDropdownButton（Froyo 下拉状态）",
+      "GINGERBREAD": "EclairDropdownButton",
+      "HOLO_HONEYCOMB": "HoloDropdownButton",
+      "HOLO_ICS": "HoloDropdownButton",
+      "HOLO_KITKAT": "HoloDropdownButton",
+      "MATERIAL_LOLLIPOP": "LollipopDropdownButton",
+      "MATERIAL_ROUNDED": "适配：锚定按钮",
+      "MATERIAL_YOU": "适配：锚定按钮",
+      "MATERIAL3_EXPRESSIVE": "适配：锚定按钮",
+      "MIUIX": "适配：下拉按钮"
+    },
+    "check": "展开状态可读，取消后恢复焦点"
+  },
+  {
+    "id": "FuyaoScaffold",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Scaffold.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "页面",
+    "title": "页面宿主",
+    "source": "FuyaoScaffold",
+    "hosts": {
+      "Color": "Scaffold",
+      "Locale": "AppScaffold、Scaffold",
+      "Photos": "FuyaoScaffold、Scaffold",
+      "Keyboard": "FuyaoScreen、SettingsScaffold、Scaffold"
+    },
+    "themes": {
+      "ECLAIR": "EclairScaffold",
+      "FROYO": "EclairScaffold",
+      "GINGERBREAD": "EclairScaffold",
+      "HOLO_HONEYCOMB": "HoloScaffold",
+      "HOLO_ICS": "HoloScaffold",
+      "HOLO_KITKAT": "HoloScaffold",
+      "MATERIAL_LOLLIPOP": "LollipopScaffold",
+      "MATERIAL_ROUNDED": "Scaffold",
+      "MATERIAL_YOU": "Scaffold",
+      "MATERIAL3_EXPRESSIVE": "Scaffold",
+      "MIUIX": "Scaffold"
+    },
+    "check": "安全区只消费一次，宿主不持有业务状态"
+  },
+  {
+    "id": "FuyaoPage",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Scaffold.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "页面",
+    "title": "滚动页面",
+    "source": "FuyaoPage",
+    "hosts": {
+      "Color": "·",
+      "Locale": "·",
+      "Photos": "FuyaoPageColumn、FuyaoFormPage",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "共享：Column 滚动",
+      "FROYO": "共享：Column 滚动",
+      "GINGERBREAD": "共享：Column 滚动",
+      "HOLO_HONEYCOMB": "共享：Column 滚动",
+      "HOLO_ICS": "共享：Column 滚动",
+      "HOLO_KITKAT": "共享：Column 滚动",
+      "MATERIAL_LOLLIPOP": "共享：Column 滚动",
+      "MATERIAL_ROUNDED": "共享：Column 滚动",
+      "MATERIAL_YOU": "共享：Column 滚动",
+      "MATERIAL3_EXPRESSIVE": "共享：Column 滚动",
+      "MIUIX": "适配：滚动与回弹"
+    },
+    "check": "页面滚动视口不因固定栏缩小"
+  },
+  {
+    "id": "FuyaoLazyPage",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Scaffold.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "页面",
+    "title": "长列表",
+    "source": "FuyaoLazyPage",
+    "hosts": {
+      "Color": "LazyColumn",
+      "Locale": "LazyColumn",
+      "Photos": "FuyaoPageList、LazyColumn",
+      "Keyboard": "LazyColumn"
+    },
+    "themes": {
+      "ECLAIR": "共享：LazyColumn",
+      "FROYO": "共享：LazyColumn",
+      "GINGERBREAD": "共享：LazyColumn",
+      "HOLO_HONEYCOMB": "共享：LazyColumn",
+      "HOLO_ICS": "共享：LazyColumn",
+      "HOLO_KITKAT": "共享：LazyColumn",
+      "MATERIAL_LOLLIPOP": "共享：LazyColumn",
+      "MATERIAL_ROUNDED": "共享：LazyColumn",
+      "MATERIAL_YOU": "共享：LazyColumn",
+      "MATERIAL3_EXPRESSIVE": "共享：LazyColumn",
+      "MIUIX": "适配：原生回弹"
+    },
+    "check": "稳定行键、末项可达、主题切换保留锚点"
+  },
+  {
+    "id": "FuyaoPageHeading",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Scaffold.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "页面",
+    "title": "页头",
+    "source": "FuyaoPageHeading",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppPageHeading、AppHomeTopAppBar",
+      "Photos": "FuyaoPageIntro、PageIntroHeading、PhotoImportCard",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "标题条",
+      "FROYO": "标题条",
+      "GINGERBREAD": "标题条",
+      "HOLO_HONEYCOMB": "Action Bar",
+      "HOLO_ICS": "Action Bar",
+      "HOLO_KITKAT": "Action Bar",
+      "MATERIAL_LOLLIPOP": "Toolbar",
+      "MATERIAL_ROUNDED": "适配：原生页头",
+      "MATERIAL_YOU": "适配：标题或任务卡",
+      "MATERIAL3_EXPRESSIVE": "适配：标题或任务卡",
+      "MIUIX": "原生标题栏"
+    },
+    "check": "每页只有一个标题和一套必要操作"
+  },
+  {
+    "id": "FuyaoAdaptiveLayout",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Scaffold.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "页面",
+    "title": "宽窄布局",
+    "source": "FuyaoAdaptiveLayout",
+    "hosts": {
+      "Color": "AdaptivePickerContent",
+      "Locale": "AppListDetailLayout、AppListDetailRow",
+      "Photos": "FuyaoAdaptivePage、AdaptiveEditorRegions",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "共享：单双栏",
+      "FROYO": "共享：单双栏",
+      "GINGERBREAD": "共享：单双栏",
+      "HOLO_HONEYCOMB": "适配：平板双栏",
+      "HOLO_ICS": "共享：单双栏",
+      "HOLO_KITKAT": "共享：单双栏",
+      "MATERIAL_LOLLIPOP": "共享：单双栏",
+      "MATERIAL_ROUNDED": "共享：单双栏",
+      "MATERIAL_YOU": "适配：Adaptive",
+      "MATERIAL3_EXPRESSIVE": "适配：Adaptive",
+      "MIUIX": "共享：单双栏"
+    },
+    "check": "分离铰链留空，正文宽度由任务决定"
+  },
+  {
+    "id": "FuyaoFixedPreview",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Scaffold.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "页面",
+    "title": "固定预览",
+    "source": "FuyaoFixedPreview",
+    "hosts": {
+      "Color": "·",
+      "Locale": "·",
+      "Photos": "FixedPhotoPreviewListPage、PhotoPreviewStage",
+      "Keyboard": "KeyboardPreview"
+    },
+    "themes": {
+      "ECLAIR": "共享：固定预览槽",
+      "FROYO": "共享：固定预览槽",
+      "GINGERBREAD": "共享：固定预览槽",
+      "HOLO_HONEYCOMB": "共享：固定预览槽",
+      "HOLO_ICS": "共享：固定预览槽",
+      "HOLO_KITKAT": "共享：固定预览槽",
+      "MATERIAL_LOLLIPOP": "共享：固定预览槽",
+      "MATERIAL_ROUNDED": "共享：固定预览槽",
+      "MATERIAL_YOU": "共享：固定预览槽",
+      "MATERIAL3_EXPRESSIVE": "共享：固定预览槽",
+      "MIUIX": "共享：固定预览槽"
+    },
+    "check": "预览内容由宿主管理，滚动与固定层不互相遮挡"
+  },
+  {
+    "id": "FuyaoListRow",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "页面",
+    "title": "通用列表行",
+    "source": "FuyaoListRow",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppListRow、ListItem、BasicComponent",
+      "Photos": "ListItem",
+      "Keyboard": "BasicComponent"
+    },
+    "themes": {
+      "ECLAIR": "原始选择器",
+      "FROYO": "原始选择器",
+      "GINGERBREAD": "原始选择器",
+      "HOLO_HONEYCOMB": "原始选择器",
+      "HOLO_ICS": "原始选择器",
+      "HOLO_KITKAT": "原始选择器",
+      "MATERIAL_LOLLIPOP": "水波纹列表",
+      "MATERIAL_ROUNDED": "ListItem",
+      "MATERIAL_YOU": "ListItem",
+      "MATERIAL3_EXPRESSIVE": "ListItem",
+      "MIUIX": "BasicComponent"
+    },
+    "check": "长值重排，整行命中、选中和禁用明确"
+  },
+  {
+    "id": "FuyaoChoiceRow",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppLocaleChoiceRow.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "页面",
+    "title": "可选列表行",
+    "source": "FuyaoChoiceRow",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppLocaleChoiceRow、ChoiceCheckSlot、ChoiceTrailingSlots",
+      "Photos": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "EclairChoiceRow",
+      "FROYO": "EclairChoiceRow",
+      "GINGERBREAD": "EclairChoiceRow",
+      "HOLO_HONEYCOMB": "HoloChoiceRow",
+      "HOLO_ICS": "HoloChoiceRow",
+      "HOLO_KITKAT": "HoloChoiceRow",
+      "MATERIAL_LOLLIPOP": "LollipopChoiceRow",
+      "MATERIAL_ROUNDED": "适配：单选行",
+      "MATERIAL_YOU": "适配：单选行",
+      "MATERIAL3_EXPRESSIVE": "适配：单选行",
+      "MIUIX": "RadioButtonPreference"
+    },
+    "check": "行内独立操作与选中动作分开"
+  },
+  {
+    "id": "FuyaoReorderRow",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "页面",
+    "title": "排序行",
+    "source": "FuyaoReorderRow",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppReorderRow、AppDragSurface",
+      "Photos": "·",
+      "Keyboard": "ReorderRows"
+    },
+    "themes": {
+      "ECLAIR": "共享：原版行拖动",
+      "FROYO": "共享：原版行拖动",
+      "GINGERBREAD": "共享：原版行拖动",
+      "HOLO_HONEYCOMB": "共享：原版行拖动",
+      "HOLO_ICS": "共享：原版行拖动",
+      "HOLO_KITKAT": "共享：原版行拖动",
+      "MATERIAL_LOLLIPOP": "共享：原版行拖动",
+      "MATERIAL_ROUNDED": "共享：拖动适配",
+      "MATERIAL_YOU": "共享：拖动适配",
+      "MATERIAL3_EXPRESSIVE": "共享：拖动适配",
+      "MIUIX": "共享：拖动适配"
+    },
+    "check": "仅拖动手柄起拖，保留无障碍等价动作"
+  },
+  {
+    "id": "FuyaoRowAffordance",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "页面",
+    "title": "行尾提示",
+    "source": "FuyaoRowAffordance",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppRowAffordance、AppSelectionSlot",
+      "Photos": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "文字或原版图标",
+      "FROYO": "文字或原版图标",
+      "GINGERBREAD": "文字或原版图标",
+      "HOLO_HONEYCOMB": "文字或原版图标",
+      "HOLO_ICS": "文字或原版图标",
+      "HOLO_KITKAT": "文字或原版图标",
+      "MATERIAL_LOLLIPOP": "文字或原版图标",
+      "MATERIAL_ROUNDED": "Icon",
+      "MATERIAL_YOU": "Icon",
+      "MATERIAL3_EXPRESSIVE": "Icon",
+      "MIUIX": "Icon"
+    },
+    "check": "隐藏时释放焦点且不拦截触摸"
+  },
+  {
+    "id": "FuyaoScrollBar",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppScrollBar.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "页面",
+    "title": "滚动条",
+    "source": "FuyaoScrollBar",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppVerticalScrollBar、VerticalScrollBar",
+      "Photos": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "LegacyVerticalScrollBar",
+      "FROYO": "LegacyVerticalScrollBar",
+      "GINGERBREAD": "LegacyVerticalScrollBar",
+      "HOLO_HONEYCOMB": "HoloVerticalScrollBar",
+      "HOLO_ICS": "HoloVerticalScrollBar",
+      "HOLO_KITKAT": "HoloVerticalScrollBar",
+      "MATERIAL_LOLLIPOP": "LollipopVerticalScrollBar",
+      "MATERIAL_ROUNDED": "替代：原生滚动反馈",
+      "MATERIAL_YOU": "替代：原生滚动反馈",
+      "MATERIAL3_EXPRESSIVE": "替代：原生滚动反馈",
+      "MIUIX": "VerticalScrollBar"
+    },
+    "check": "读取原列表状态，不建立第二个滚动状态"
+  },
+  {
+    "id": "FuyaoRefresh",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppInput.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "页面",
+    "title": "刷新",
+    "source": "FuyaoRefresh",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppPullToRefresh、PullToRefreshBox、PullToRefresh",
+      "Photos": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "替代：显式刷新",
+      "FROYO": "替代：显式刷新",
+      "GINGERBREAD": "替代：显式刷新",
+      "HOLO_HONEYCOMB": "替代：显式刷新",
+      "HOLO_ICS": "替代：显式刷新",
+      "HOLO_KITKAT": "替代：显式刷新",
+      "MATERIAL_LOLLIPOP": "替代：显式刷新",
+      "MATERIAL_ROUNDED": "RoundedPullToRefresh",
+      "MATERIAL_YOU": "PullToRefreshBox",
+      "MATERIAL3_EXPRESSIVE": "PullToRefreshBox",
+      "MIUIX": "PullToRefresh"
+    },
+    "check": "刷新不清除草稿，保留非手势入口"
+  },
+  {
+    "id": "FuyaoScrollEdge",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/ScrollEdge.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00"
+    ],
+    "group": "页面",
+    "title": "顶部渐进式模糊",
+    "source": "FuyaoScrollEdge",
+    "hosts": {
+      "Color": "·",
+      "Locale": "·",
+      "Photos": "FuyaoScrollEdge、scrollEdgeProgress",
+      "Keyboard": "GlassTopAppBar、progressiveTextureBlur"
+    },
+    "themes": {
+      "ECLAIR": "原生栏位，不加分割线",
+      "FROYO": "原生栏位，不加分割线",
+      "GINGERBREAD": "原生栏位，不加分割线",
+      "HOLO_HONEYCOMB": "原生栏位，不加分割线",
+      "HOLO_ICS": "原生栏位，不加分割线",
+      "HOLO_KITKAT": "原生栏位，不加分割线",
+      "MATERIAL_LOLLIPOP": "原生栏位，不加分割线",
+      "MATERIAL_ROUNDED": "原生栏位，不加分割线",
+      "MATERIAL_YOU": "滚入正文渐进模糊",
+      "MATERIAL3_EXPRESSIVE": "滚入正文渐进模糊",
+      "MIUIX": "原生渐进模糊，不重复叠加"
+    },
+    "check": "顶部最强，下沿连续淡至清晰。停住保持，回顶归零。无横线、硬阴影或色带。固定前景清晰，排除媒体，低版本透明回退"
+  },
+  {
+    "id": "FuyaoNavigationHost",
+    "path": "navigation/src/Navigation.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "导航",
+    "title": "导航宿主",
+    "source": "FuyaoNavigationHost",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppChromeHost、AppNavigationDestination",
+      "Photos": "PhotoPageNavigation",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "顶部标签",
+      "FROYO": "顶部标签",
+      "GINGERBREAD": "顶部标签",
+      "HOLO_HONEYCOMB": "操作栏标签",
+      "HOLO_ICS": "操作栏标签",
+      "HOLO_KITKAT": "操作栏标签",
+      "MATERIAL_LOLLIPOP": "工具栏标签",
+      "MATERIAL_ROUNDED": "底栏或侧栏",
+      "MATERIAL_YOU": "底栏或侧栏",
+      "MATERIAL3_EXPRESSIVE": "底栏或侧栏",
+      "MIUIX": "底栏或侧栏"
+    },
+    "check": "只有一套真实目的地和回栈"
+  },
+  {
+    "id": "FuyaoTopAppBar",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Scaffold.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "导航",
+    "title": "标题栏",
+    "source": "FuyaoTopAppBar",
+    "hosts": {
+      "Color": "TopAppBar",
+      "Locale": "AppTopAppBar、TopAppBar",
+      "Photos": "TopAppBar",
+      "Keyboard": "GlassTopAppBar"
+    },
+    "themes": {
+      "ECLAIR": "EclairTitleBar",
+      "FROYO": "EclairTitleBar",
+      "GINGERBREAD": "EclairTitleBar",
+      "HOLO_HONEYCOMB": "HoloActionBar",
+      "HOLO_ICS": "HoloActionBar",
+      "HOLO_KITKAT": "HoloActionBar",
+      "MATERIAL_LOLLIPOP": "LollipopToolbar",
+      "MATERIAL_ROUNDED": "TopAppBar",
+      "MATERIAL_YOU": "TopAppBar",
+      "MATERIAL3_EXPRESSIVE": "适配：Expressive 标题栏",
+      "MIUIX": "GlassTopAppBar 或普通标题栏"
+    },
+    "check": "真实行高和窗口安全区分开计算"
+  },
+  {
+    "id": "FuyaoSearchTopBar",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Scaffold.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "导航",
+    "title": "搜索栏",
+    "source": "FuyaoSearchTopBar",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppSearchableTopAppBar、HomeSearchTransitionHost",
+      "Photos": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "替代：经典输入",
+      "FROYO": "替代：经典输入",
+      "GINGERBREAD": "替代：经典输入",
+      "HOLO_HONEYCOMB": "替代：操作栏搜索",
+      "HOLO_ICS": "替代：操作栏搜索",
+      "HOLO_KITKAT": "替代：操作栏搜索",
+      "MATERIAL_LOLLIPOP": "适配：工具栏搜索",
+      "MATERIAL_ROUNDED": "RoundedSearchField",
+      "MATERIAL_YOU": "SearchBar",
+      "MATERIAL3_EXPRESSIVE": "SearchBar",
+      "MIUIX": "SearchBar"
+    },
+    "check": "搜索转场只有一份可编辑输入框"
+  },
+  {
+    "id": "FuyaoSelectionBar",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Scaffold.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "导航",
+    "title": "上下文多选",
+    "source": "FuyaoSelectionBar",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppSelectionScaffold、SelectionTopAppBar、BatchBottomAppBar、BatchBarContent",
+      "Photos": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "EclairBatchPanel",
+      "FROYO": "EclairBatchPanel",
+      "GINGERBREAD": "EclairBatchPanel",
+      "HOLO_HONEYCOMB": "HoloContextualBar",
+      "HOLO_ICS": "HoloContextualBar",
+      "HOLO_KITKAT": "HoloContextualBar",
+      "MATERIAL_LOLLIPOP": "LollipopSelectionBar",
+      "MATERIAL_ROUNDED": "适配：工具栏",
+      "MATERIAL_YOU": "适配：上下文栏",
+      "MATERIAL3_EXPRESSIVE": "适配：上下文栏",
+      "MIUIX": "适配：多选操作区"
+    },
+    "check": "退出仅清选择，批量动作由宿主命名"
+  },
+  {
+    "id": "FuyaoNavigationBar",
+    "path": "navigation/src/Bars.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "导航",
+    "title": "普通底栏",
+    "source": "FuyaoNavigationBar",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppNavigationBar、NavigationBar、NavigationBarItem",
+      "Photos": "FuyaoBottomNavigation、PhotoBottomBar、NavigationBar、NavigationBarItem",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "替代：EclairTopTabs",
+      "FROYO": "替代：EclairTopTabs",
+      "GINGERBREAD": "替代：EclairTopTabs（2.3 资源）",
+      "HOLO_HONEYCOMB": "替代：HoloTopTabs",
+      "HOLO_ICS": "替代：HoloTopTabs",
+      "HOLO_KITKAT": "替代：HoloTopTabs（4.4 资源）",
+      "MATERIAL_LOLLIPOP": "替代：LollipopTopTabs",
+      "MATERIAL_ROUNDED": "BottomNavigation",
+      "MATERIAL_YOU": "NavigationBar",
+      "MATERIAL3_EXPRESSIVE": "NavigationBar",
+      "MIUIX": "NavigationBar"
+    },
+    "check": "目的地由标识匹配，切换不重复入栈"
+  },
+  {
+    "id": "FuyaoNavigationRail",
+    "path": "navigation/src/Bars.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "导航",
+    "title": "侧栏",
+    "source": "FuyaoNavigationRail",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppNavigationRail、NavigationRail、NavigationRailItem",
+      "Photos": "PhotoSideRail、NavigationRail、NavigationRailItem",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "替代：顶部标签",
+      "FROYO": "替代：顶部标签",
+      "GINGERBREAD": "替代：顶部标签",
+      "HOLO_HONEYCOMB": "替代：顶部标签",
+      "HOLO_ICS": "替代：顶部标签",
+      "HOLO_KITKAT": "替代：顶部标签",
+      "MATERIAL_LOLLIPOP": "替代：顶部标签",
+      "MATERIAL_ROUNDED": "NavigationRail",
+      "MATERIAL_YOU": "NavigationRail",
+      "MATERIAL3_EXPRESSIVE": "NavigationRail",
+      "MIUIX": "NavigationRail"
+    },
+    "check": "仅宽窗使用，侧栏不叠玻璃底栏"
+  },
+  {
+    "id": "FuyaoTabs",
+    "path": "navigation/src/Navigation.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "导航",
+    "title": "页内标签",
+    "source": "FuyaoTabs",
+    "hosts": {
+      "Color": "ColorValueTabRow、SecondaryScrollableTabRow、Tab",
+      "Locale": "·",
+      "Photos": "FuyaoPrimaryTabs、FuyaoTabPanel、PrimaryTabRow、Tab",
+      "Keyboard": "GlassScrollableTabRow"
+    },
+    "themes": {
+      "ECLAIR": "EclairTopTabs",
+      "FROYO": "EclairTopTabs",
+      "GINGERBREAD": "EclairTopTabs（2.3 资源）",
+      "HOLO_HONEYCOMB": "HoloTopTabs",
+      "HOLO_ICS": "HoloTopTabs",
+      "HOLO_KITKAT": "HoloTopTabs（4.4 资源）",
+      "MATERIAL_LOLLIPOP": "LollipopTopTabs",
+      "MATERIAL_ROUNDED": "TabRow",
+      "MATERIAL_YOU": "PrimaryTabRow",
+      "MATERIAL3_EXPRESSIVE": "PrimaryTabRow",
+      "MIUIX": "TabRow 或 GlassScrollableTabRow"
+    },
+    "check": "活动标签自动可见，页内切换不改主导航"
+  },
+  {
+    "id": "FuyaoPager",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "导航",
+    "title": "分页",
+    "source": "FuyaoPager",
+    "hosts": {
+      "Color": "·",
+      "Locale": "HorizontalPager",
+      "Photos": "HorizontalPager",
+      "Keyboard": "HorizontalPager"
+    },
+    "themes": {
+      "ECLAIR": "共享：分页坐标",
+      "FROYO": "共享：分页坐标",
+      "GINGERBREAD": "共享：分页坐标",
+      "HOLO_HONEYCOMB": "共享：分页坐标",
+      "HOLO_ICS": "共享：分页坐标",
+      "HOLO_KITKAT": "共享：分页坐标",
+      "MATERIAL_LOLLIPOP": "共享：分页坐标",
+      "MATERIAL_ROUNDED": "共享：分页坐标",
+      "MATERIAL_YOU": "共享：分页坐标",
+      "MATERIAL3_EXPRESSIVE": "共享：分页坐标",
+      "MIUIX": "共享：分页坐标"
+    },
+    "check": "滑动只驱动预览，确认页面后才切换业务"
+  },
+  {
+    "id": "FuyaoNavigationIndicator",
+    "path": "navigation/liquidglass/src/main/kotlin/LiquidGlass.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "导航",
+    "title": "导航指示",
+    "source": "FuyaoLiquidGlassBar",
+    "hosts": {
+      "Color": "·",
+      "Locale": "·",
+      "Photos": "FuyaoNavigationIndicator、PrimaryIndicator",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "橙色活动图",
+      "FROYO": "橙色活动图",
+      "GINGERBREAD": "橙色活动图（2.3 资源）",
+      "HOLO_HONEYCOMB": "版本指示器",
+      "HOLO_ICS": "原始标签选择器",
+      "HOLO_KITKAT": "原始标签选择器（4.4 资源）",
+      "MATERIAL_LOLLIPOP": "初代标签条",
+      "MATERIAL_ROUNDED": "原生选中态",
+      "MATERIAL_YOU": "原生选中态",
+      "MATERIAL3_EXPRESSIVE": "原生选中态",
+      "MIUIX": "原生选中态"
+    },
+    "check": "按实际位置测量，拖动与取消连续"
+  },
+  {
+    "id": "FuyaoBackHandler",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt",
+    "coords": [
+      "androidx.activity:activity-compose:1.13.0",
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00"
+    ],
+    "group": "导航",
+    "title": "返回行为",
+    "source": "FuyaoBackHandler",
+    "hosts": {
+      "Color": "·",
+      "Locale": "BackHandler、PredictiveBackHandler",
+      "Photos": "PredictiveBackHandler、SystemBackObserver",
+      "Keyboard": "BackHandler"
+    },
+    "themes": {
+      "ECLAIR": "共享：宿主返回",
+      "FROYO": "共享：宿主返回",
+      "GINGERBREAD": "共享：宿主返回",
+      "HOLO_HONEYCOMB": "共享：宿主返回",
+      "HOLO_ICS": "共享：宿主返回",
+      "HOLO_KITKAT": "共享：宿主返回",
+      "MATERIAL_LOLLIPOP": "共享：宿主返回",
+      "MATERIAL_ROUNDED": "共享：宿主返回",
+      "MATERIAL_YOU": "共享：宿主返回",
+      "MATERIAL3_EXPRESSIVE": "共享：宿主返回",
+      "MIUIX": "共享：宿主返回"
+    },
+    "check": "优先退出临时状态，手势取消保留草稿"
+  },
+  {
+    "id": "FuyaoLiquidGlassBar",
+    "path": "navigation/liquidglass/src/main/kotlin/LiquidGlass.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "玻璃",
+    "title": "液态玻璃底栏",
+    "source": "FuyaoLiquidGlassBar",
+    "hosts": {
+      "Color": "·",
+      "Locale": "LiquidGlassNavigationBar",
+      "Photos": "LiquidBottomTabs、LiquidBottomTab",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "关闭：顶部标签",
+      "FROYO": "关闭：顶部标签",
+      "GINGERBREAD": "关闭：顶部标签",
+      "HOLO_HONEYCOMB": "关闭：顶部标签",
+      "HOLO_ICS": "关闭：顶部标签",
+      "HOLO_KITKAT": "关闭：顶部标签",
+      "MATERIAL_LOLLIPOP": "关闭：顶部标签",
+      "MATERIAL_ROUNDED": "关闭：普通底栏",
+      "MATERIAL_YOU": "可选：公共液态玻璃",
+      "MATERIAL3_EXPRESSIVE": "可选：公共液态玻璃",
+      "MIUIX": "可选：公共液态玻璃"
+    },
+    "check": "真实点击区唯一，支持减弱动效和反向拖动"
+  },
+  {
+    "id": "FuyaoNavigationBackdrop",
+    "path": "navigation/src/Backdrop.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00"
+    ],
+    "group": "玻璃",
+    "title": "安全背景来源",
+    "source": "FuyaoNavigationBackdrop",
+    "hosts": {
+      "Color": "·",
+      "Locale": "rememberLayerBackdrop、layerBackdrop",
+      "Photos": "NavigationBackdrop、LocalNavigationBackdrop、rememberNavigationBackdrop、navigationBackdropSource、rememberLayerBackdrop、layerBackdrop",
+      "Keyboard": "rememberLayerBackdrop、layerBackdrop"
+    },
+    "themes": {
+      "ECLAIR": "关闭：不采样",
+      "FROYO": "关闭：不采样",
+      "GINGERBREAD": "关闭：不采样",
+      "HOLO_HONEYCOMB": "关闭：不采样",
+      "HOLO_ICS": "关闭：不采样",
+      "HOLO_KITKAT": "关闭：不采样",
+      "MATERIAL_LOLLIPOP": "关闭：不采样",
+      "MATERIAL_ROUNDED": "关闭：不采样",
+      "MATERIAL_YOU": "可选：登记 SDR 背景",
+      "MATERIAL3_EXPRESSIVE": "可选：登记 SDR 背景",
+      "MIUIX": "可选：登记 SDR 背景"
+    },
+    "check": "排除 HDR、导出画布、独立弹窗及玻璃层本身"
+  },
+  {
+    "id": "FuyaoDockGeometry",
+    "path": "navigation/src/Navigation.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00"
+    ],
+    "group": "玻璃",
+    "title": "占位与避让",
+    "source": "FuyaoNavigationHost",
+    "hosts": {
+      "Color": "·",
+      "Locale": "LocalBottomDockMetrics、BottomDockFormState、glassNavigationBarClearance",
+      "Photos": "LocalBottomNavigationInset",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "顶部标签实测",
+      "FROYO": "顶部标签实测",
+      "GINGERBREAD": "顶部标签实测",
+      "HOLO_HONEYCOMB": "顶部标签实测",
+      "HOLO_ICS": "顶部标签实测",
+      "HOLO_KITKAT": "顶部标签实测",
+      "MATERIAL_LOLLIPOP": "顶部标签实测",
+      "MATERIAL_ROUNDED": "实测普通栏",
+      "MATERIAL_YOU": "实测普通栏或胶囊",
+      "MATERIAL3_EXPRESSIVE": "实测普通栏或胶囊",
+      "MIUIX": "实测普通栏或胶囊"
+    },
+    "check": "列表、悬浮按钮与反馈只避让一次"
+  },
+  {
+    "id": "FuyaoDockGesture",
+    "path": "navigation/liquidglass/src/main/kotlin/LiquidGlass.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00"
+    ],
+    "group": "玻璃",
+    "title": "滑动和回顶",
+    "source": "dockGesture",
+    "hosts": {
+      "Color": "·",
+      "Locale": "DampedDragAnimation、InteractiveHighlight、rememberTabDoubleTapDetector、tabTouchTapObserver",
+      "Photos": "DampedDragAnimation、InteractiveHighlight",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "适配：标签点击",
+      "FROYO": "适配：标签点击",
+      "GINGERBREAD": "适配：标签点击",
+      "HOLO_HONEYCOMB": "适配：标签点击",
+      "HOLO_ICS": "适配：标签点击",
+      "HOLO_KITKAT": "适配：标签点击",
+      "MATERIAL_LOLLIPOP": "适配：标签点击",
+      "MATERIAL_ROUNDED": "适配：普通栏",
+      "MATERIAL_YOU": "可选：阻尼拖动",
+      "MATERIAL3_EXPRESSIVE": "可选：阻尼拖动",
+      "MIUIX": "可选：阻尼拖动"
+    },
+    "check": "单击立刻响应，回顶只对当前标签生效"
+  },
+  {
+    "id": "FuyaoSettingsPage",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Scaffold.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "设置",
+    "title": "设置容器",
+    "source": "FuyaoSettingsPage",
+    "hosts": {
+      "Color": "·",
+      "Locale": "SettingsScreen",
+      "Photos": "SettingsScreen",
+      "Keyboard": "SettingsScreen、SettingsScaffold"
+    },
+    "themes": {
+      "ECLAIR": "连续偏好页",
+      "FROYO": "连续偏好页",
+      "GINGERBREAD": "连续偏好页",
+      "HOLO_HONEYCOMB": "平板偏好页",
+      "HOLO_ICS": "连续偏好页",
+      "HOLO_KITKAT": "连续偏好页",
+      "MATERIAL_LOLLIPOP": "分节偏好页",
+      "MATERIAL_ROUNDED": "分组列表",
+      "MATERIAL_YOU": "分组列表",
+      "MATERIAL3_EXPRESSIVE": "分组列表",
+      "MIUIX": "原生标题与分组"
+    },
+    "check": "手机分类、宽窗分栏，保存策略不变"
+  },
+  {
+    "id": "FuyaoSettingsGroup",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "设置",
+    "title": "设置分组",
+    "source": "FuyaoSettingsGroup",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppFormSection",
+      "Photos": "FuyaoFormSection、ThemeSettingsSection、DetailGroup",
+      "Keyboard": "SettingsGroup"
+    },
+    "themes": {
+      "ECLAIR": "连续列表",
+      "FROYO": "连续列表",
+      "GINGERBREAD": "连续列表",
+      "HOLO_HONEYCOMB": "连续列表",
+      "HOLO_ICS": "HoloSectionSurface",
+      "HOLO_KITKAT": "HoloSectionSurface",
+      "MATERIAL_LOLLIPOP": "分节列表",
+      "MATERIAL_ROUNDED": "Surface",
+      "MATERIAL_YOU": "Surface",
+      "MATERIAL3_EXPRESSIVE": "Surface",
+      "MIUIX": "Card"
+    },
+    "check": "只保留一层表面，原生内缩计入总边距"
+  },
+  {
+    "id": "FuyaoSectionHeading",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppListAppearance.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "设置",
+    "title": "分组标题",
+    "source": "FuyaoSectionHeading",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppSectionHeading、AppPreferenceCategory、SectionHeader",
+      "Photos": "SectionHeading",
+      "Keyboard": "SectionHeader、SmallTitle"
+    },
+    "themes": {
+      "ECLAIR": "EclairCategory",
+      "FROYO": "EclairCategory",
+      "GINGERBREAD": "EclairCategory",
+      "HOLO_HONEYCOMB": "HoloPreferenceCategory",
+      "HOLO_ICS": "HoloPreferenceCategory",
+      "HOLO_KITKAT": "HoloPreferenceCategory",
+      "MATERIAL_LOLLIPOP": "LollipopCategory",
+      "MATERIAL_ROUNDED": "Text",
+      "MATERIAL_YOU": "Text",
+      "MATERIAL3_EXPRESSIVE": "Text",
+      "MIUIX": "SmallTitle"
+    },
+    "check": "标题语义，分组正文基线对齐"
+  },
+  {
+    "id": "FuyaoPreference",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppSettingsRow.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06"
+    ],
+    "group": "设置",
+    "title": "普通设置行",
+    "source": "FuyaoPreference",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppSettingsRow、BasicComponent",
+      "Photos": "·",
+      "Keyboard": "SettingsAction、BasicComponent"
+    },
+    "themes": {
+      "ECLAIR": "EclairSettingsRow",
+      "FROYO": "EclairSettingsRow",
+      "GINGERBREAD": "EclairSettingsRow",
+      "HOLO_HONEYCOMB": "HoloSettingsRow",
+      "HOLO_ICS": "HoloSettingsRow",
+      "HOLO_KITKAT": "HoloSettingsRow",
+      "MATERIAL_LOLLIPOP": "LollipopSettingsRow",
+      "MATERIAL_ROUNDED": "ListItem",
+      "MATERIAL_YOU": "ListItem",
+      "MATERIAL3_EXPRESSIVE": "ListItem",
+      "MIUIX": "BasicComponent"
+    },
+    "check": "点击和说明分离，独立子操作可达"
+  },
+  {
+    "id": "FuyaoNavigationPreference",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+    ],
+    "group": "设置",
+    "title": "分类入口",
+    "source": "FuyaoNavigationPreference",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppSettingsCategoryItem",
+      "Photos": "·",
+      "Keyboard": "Destination、ArrowPreference"
+    },
+    "themes": {
+      "ECLAIR": "EclairSettingsRow",
+      "FROYO": "EclairSettingsRow",
+      "GINGERBREAD": "EclairSettingsRow",
+      "HOLO_HONEYCOMB": "HoloSettingsRow",
+      "HOLO_ICS": "HoloSettingsRow",
+      "HOLO_KITKAT": "HoloSettingsRow",
+      "MATERIAL_LOLLIPOP": "LollipopSettingsRow",
+      "MATERIAL_ROUNDED": "ListItem",
+      "MATERIAL_YOU": "ListItem",
+      "MATERIAL3_EXPRESSIVE": "ListItem",
+      "MIUIX": "ArrowPreference"
+    },
+    "check": "进入下一级并保留来源滚动"
+  },
+  {
+    "id": "FuyaoSwitchPreference",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06"
+    ],
+    "group": "设置",
+    "title": "布尔设置",
+    "source": "FuyaoSwitchPreference",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppBooleanPreference",
+      "Photos": "·",
+      "Keyboard": "SwitchPreference"
+    },
+    "themes": {
+      "ECLAIR": "替代：经典复选框行",
+      "FROYO": "替代：经典复选框行",
+      "GINGERBREAD": "替代：经典复选框行（2.3 资源）",
+      "HOLO_HONEYCOMB": "替代：复选框行",
+      "HOLO_ICS": "HoloSwitch + 行",
+      "HOLO_KITKAT": "HoloSwitch + 行（4.4 资源）",
+      "MATERIAL_LOLLIPOP": "LollipopSwitch + 行",
+      "MATERIAL_ROUNDED": "Switch + 行",
+      "MATERIAL_YOU": "Switch + 行",
+      "MATERIAL3_EXPRESSIVE": "Switch + 行",
+      "MIUIX": "SwitchPreference"
+    },
+    "check": "整行与滑块共用一次提交，拖动可取消"
+  },
+  {
+    "id": "FuyaoChoicePreference",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppChoicePreference.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06"
+    ],
+    "group": "设置",
+    "title": "单选设置",
+    "source": "FuyaoChoicePreference",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppChoicePreference",
+      "Photos": "SettingsChoiceRow",
+      "Keyboard": "OverlayDropdownPreference"
+    },
+    "themes": {
+      "ECLAIR": "EclairChoiceContent",
+      "FROYO": "EclairChoiceContent",
+      "GINGERBREAD": "EclairChoiceContent",
+      "HOLO_HONEYCOMB": "HoneycombChoiceContent",
+      "HOLO_ICS": "HoloChoiceDialogContent",
+      "HOLO_KITKAT": "HoloChoiceDialogContent",
+      "MATERIAL_LOLLIPOP": "LollipopChoiceContent",
+      "MATERIAL_ROUNDED": "适配：单选面板",
+      "MATERIAL_YOU": "适配：单选面板",
+      "MATERIAL3_EXPRESSIVE": "适配：单选面板",
+      "MIUIX": "OverlayDropdownPreference"
+    },
+    "check": "展示完整当前值，关闭后恢复触发焦点"
+  },
+  {
+    "id": "FuyaoSliderPreference",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06"
+    ],
+    "group": "设置",
+    "title": "数值设置",
+    "source": "FuyaoSliderPreference",
+    "hosts": {
+      "Color": "·",
+      "Locale": "·",
+      "Photos": "CardStyleSlider",
+      "Keyboard": "SliderPreference"
+    },
+    "themes": {
+      "ECLAIR": "适配：SeekBar 行",
+      "FROYO": "适配：SeekBar 行",
+      "GINGERBREAD": "适配：SeekBar 行",
+      "HOLO_HONEYCOMB": "适配：SeekBar 行",
+      "HOLO_ICS": "适配：SeekBar 行",
+      "HOLO_KITKAT": "适配：SeekBar 行",
+      "MATERIAL_LOLLIPOP": "适配：SeekBar 行",
+      "MATERIAL_ROUNDED": "Slider + 行",
+      "MATERIAL_YOU": "Slider + 行",
+      "MATERIAL3_EXPRESSIVE": "Slider + 行",
+      "MIUIX": "SliderPreference"
+    },
+    "check": "合法区间、单位与复位一致"
+  },
+  {
+    "id": "FuyaoTextPreference",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06"
+    ],
+    "group": "设置",
+    "title": "文本设置",
+    "source": "FuyaoTextPreference",
+    "hosts": {
+      "Color": "·",
+      "Locale": "·",
+      "Photos": "LensNameField、FieldControl",
+      "Keyboard": "Editor"
+    },
+    "themes": {
+      "ECLAIR": "适配：文本对话框",
+      "FROYO": "适配：文本对话框",
+      "GINGERBREAD": "适配：文本对话框",
+      "HOLO_HONEYCOMB": "适配：文本对话框",
+      "HOLO_ICS": "适配：文本对话框",
+      "HOLO_KITKAT": "适配：文本对话框",
+      "MATERIAL_LOLLIPOP": "适配：文本对话框",
+      "MATERIAL_ROUNDED": "TextField + 行",
+      "MATERIAL_YOU": "TextField + 行",
+      "MATERIAL3_EXPRESSIVE": "TextField + 行",
+      "MIUIX": "TextField + 行"
+    },
+    "check": "输入中间值与已保存值分开"
+  },
+  {
+    "id": "FuyaoInfoRow",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "设置",
+    "title": "信息行",
+    "source": "FuyaoInfoRow",
+    "hosts": {
+      "Color": "PhotoInfoRow、PhotoInfoValue",
+      "Locale": "AppInfoSection",
+      "Photos": "DetailValueRow",
+      "Keyboard": "InfoRow"
+    },
+    "themes": {
+      "ECLAIR": "文本列表",
+      "FROYO": "文本列表",
+      "GINGERBREAD": "文本列表",
+      "HOLO_HONEYCOMB": "文本列表",
+      "HOLO_ICS": "文本列表",
+      "HOLO_KITKAT": "文本列表",
+      "MATERIAL_LOLLIPOP": "文本列表",
+      "MATERIAL_ROUNDED": "ListItem",
+      "MATERIAL_YOU": "ListItem",
+      "MATERIAL3_EXPRESSIVE": "ListItem",
+      "MIUIX": "BasicComponent"
+    },
+    "check": "技术值完整可复制，窄屏上下排"
+  },
+  {
+    "id": "FuyaoAboutPage",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "设置",
+    "title": "关于",
+    "source": "FuyaoAboutPage",
+    "hosts": {
+      "Color": "AboutDialog",
+      "Locale": "·",
+      "Photos": "AboutContent",
+      "Keyboard": "AboutFragment"
+    },
+    "themes": {
+      "ECLAIR": "经典对话框或详情",
+      "FROYO": "经典对话框或详情",
+      "GINGERBREAD": "经典对话框或详情",
+      "HOLO_HONEYCOMB": "Holo 详情",
+      "HOLO_ICS": "Holo 详情",
+      "HOLO_KITKAT": "Holo 详情",
+      "MATERIAL_LOLLIPOP": "初代详情",
+      "MATERIAL_ROUNDED": "原生详情",
+      "MATERIAL_YOU": "原生详情",
+      "MATERIAL3_EXPRESSIVE": "原生详情",
+      "MIUIX": "原生详情"
+    },
+    "check": "名称、版本、许可由应用传入"
+  },
+  {
+    "id": "FuyaoLicensePage",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "设置",
+    "title": "许可清单",
+    "source": "FuyaoLicensePage",
+    "hosts": {
+      "Color": "·",
+      "Locale": "·",
+      "Photos": "·",
+      "Keyboard": "LicensesFragment、License"
+    },
+    "themes": {
+      "ECLAIR": "共享：可检索列表",
+      "FROYO": "共享：可检索列表",
+      "GINGERBREAD": "共享：可检索列表",
+      "HOLO_HONEYCOMB": "共享：可检索列表",
+      "HOLO_ICS": "共享：可检索列表",
+      "HOLO_KITKAT": "共享：可检索列表",
+      "MATERIAL_LOLLIPOP": "共享：可检索列表",
+      "MATERIAL_ROUNDED": "共享：可检索列表",
+      "MATERIAL_YOU": "共享：可检索列表",
+      "MATERIAL3_EXPRESSIVE": "共享：可检索列表",
+      "MIUIX": "共享：可检索列表"
+    },
+    "check": "保留许可原文、上游名称和来源"
+  },
+  {
+    "id": "FuyaoAppearancePage",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06"
+    ],
+    "group": "设置",
+    "title": "外观页",
+    "source": "FuyaoAppearancePage",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppThemePreference、AppColorModePreference",
+      "Photos": "ThemeSettingsContent、ThemeSeedPicker",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "共享：平级单选",
+      "FROYO": "共享：平级单选",
+      "GINGERBREAD": "共享：平级单选",
+      "HOLO_HONEYCOMB": "共享：平级单选",
+      "HOLO_ICS": "共享：平级单选",
+      "HOLO_KITKAT": "共享：平级单选",
+      "MATERIAL_LOLLIPOP": "共享：平级单选",
+      "MATERIAL_ROUNDED": "共享：平级单选",
+      "MATERIAL_YOU": "共享：平级单选",
+      "MATERIAL3_EXPRESSIVE": "共享：平级单选",
+      "MIUIX": "共享：平级单选"
+    },
+    "check": "预览不改偏好，确认后保留原有专属参数"
+  },
+  {
+    "id": "FuyaoDialog",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppOverlays.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "弹层",
+    "title": "通用弹窗",
+    "source": "FuyaoDialog",
+    "hosts": {
+      "Color": "·",
+      "Locale": "Dialog、WindowDialog",
+      "Photos": "·",
+      "Keyboard": "WindowDialog、OverlayDialog、hostedDialog"
+    },
+    "themes": {
+      "ECLAIR": "EclairDialog",
+      "FROYO": "EclairDialog",
+      "GINGERBREAD": "EclairDialog",
+      "HOLO_HONEYCOMB": "Honeycomb 窗口",
+      "HOLO_ICS": "HoloDialog",
+      "HOLO_KITKAT": "HoloDialog",
+      "MATERIAL_LOLLIPOP": "LollipopDialog",
+      "MATERIAL_ROUNDED": "Dialog",
+      "MATERIAL_YOU": "BasicAlertDialog",
+      "MATERIAL3_EXPRESSIVE": "BasicAlertDialog",
+      "MIUIX": "OverlayDialog 或 WindowDialog"
+    },
+    "check": "窗口挂载覆盖退出时段，恢复焦点"
+  },
+  {
+    "id": "FuyaoConfirmDialog",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "弹层",
+    "title": "确认与警告",
+    "source": "FuyaoConfirmDialog",
+    "hosts": {
+      "Color": "AlertDialog",
+      "Locale": "AppAlertDialog、AlertDialog",
+      "Photos": "AlertDialog、ExportDialog、LensHardwareBindingDialog",
+      "Keyboard": "ConfirmAction"
+    },
+    "themes": {
+      "ECLAIR": "EclairAlertContent",
+      "FROYO": "EclairAlertContent",
+      "GINGERBREAD": "EclairAlertContent",
+      "HOLO_HONEYCOMB": "HoneycombAlertContent",
+      "HOLO_ICS": "HoloAlertScaffold",
+      "HOLO_KITKAT": "HoloAlertScaffold",
+      "MATERIAL_LOLLIPOP": "LollipopAlertContent",
+      "MATERIAL_ROUNDED": "AlertDialog",
+      "MATERIAL_YOU": "AlertDialog",
+      "MATERIAL3_EXPRESSIVE": "AlertDialog",
+      "MIUIX": "WindowDialog"
+    },
+    "check": "不丢弃脏数据，确认回调最多一次"
+  },
+  {
+    "id": "FuyaoBottomSheet",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppSheet.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "弹层",
+    "title": "底部面板",
+    "source": "FuyaoBottomSheet",
+    "hosts": {
+      "Color": "ModalBottomSheet、PhotoInfoSheet",
+      "Locale": "AppModalBottomSheet、AppPickerWindowContent、ModalBottomSheet",
+      "Photos": "ModalBottomSheet、PhotoInfoSheet",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "替代：经典对话框",
+      "FROYO": "替代：经典对话框",
+      "GINGERBREAD": "替代：经典对话框",
+      "HOLO_HONEYCOMB": "替代：Honeycomb 选择窗",
+      "HOLO_ICS": "替代：HoloDialog",
+      "HOLO_KITKAT": "替代：HoloDialog",
+      "MATERIAL_LOLLIPOP": "替代：LollipopDialog",
+      "MATERIAL_ROUNDED": "RoundedModalSheet",
+      "MATERIAL_YOU": "ModalBottomSheet",
+      "MATERIAL3_EXPRESSIVE": "ModalBottomSheet",
+      "MIUIX": "WindowBottomSheet"
+    },
+    "check": "关闭和重开可中断，独立窗口清除采样"
+  },
+  {
+    "id": "FuyaoDropdownMenu",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppOverlays.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "弹层",
+    "title": "锚定菜单",
+    "source": "FuyaoDropdownMenu",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppDropdownMenu、AppDropdownItem、DropdownMenu、DropdownMenuItem、WindowListPopup",
+      "Photos": "DropdownMenu、DropdownMenuItem",
+      "Keyboard": "DropdownMenu、DropdownMenuItem"
+    },
+    "themes": {
+      "ECLAIR": "EclairMenu",
+      "FROYO": "EclairMenu",
+      "GINGERBREAD": "EclairMenu",
+      "HOLO_HONEYCOMB": "HoloMenu",
+      "HOLO_ICS": "HoloMenu",
+      "HOLO_KITKAT": "HoloMenu",
+      "MATERIAL_LOLLIPOP": "LollipopMenu",
+      "MATERIAL_ROUNDED": "DropdownMenu",
+      "MATERIAL_YOU": "DropdownMenu",
+      "MATERIAL3_EXPRESSIVE": "DropdownMenu",
+      "MIUIX": "WindowListPopup 或 OverlayDropdownMenu"
+    },
+    "check": "位置跟随锚点，退出时禁用旧点击"
+  },
+  {
+    "id": "FuyaoTooltip",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "弹层",
+    "title": "功能提示",
+    "source": "FuyaoTooltip",
+    "hosts": {
+      "Color": "TooltipBox、PlainTooltip",
+      "Locale": "·",
+      "Photos": "TooltipBox、PlainTooltip",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "替代：可读标签",
+      "FROYO": "替代：可读标签",
+      "GINGERBREAD": "替代：可读标签",
+      "HOLO_HONEYCOMB": "替代：可读标签",
+      "HOLO_ICS": "替代：可读标签",
+      "HOLO_KITKAT": "替代：可读标签",
+      "MATERIAL_LOLLIPOP": "替代：可读标签",
+      "MATERIAL_ROUNDED": "适配：文字提示",
+      "MATERIAL_YOU": "TooltipBox",
+      "MATERIAL3_EXPRESSIVE": "TooltipBox",
+      "MIUIX": "适配：可读标签"
+    },
+    "check": "图标始终保留无障碍名称"
+  },
+  {
+    "id": "FuyaoSnackbar",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppOverlays.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "反馈",
+    "title": "状态反馈",
+    "source": "FuyaoSnackbar",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppSnackbarHost、AppSnackbarHostState、SnackbarHost",
+      "Photos": "SnackbarHost、Snackbar",
+      "Keyboard": "SnackbarHost、ShowMessages"
+    },
+    "themes": {
+      "ECLAIR": "EclairToastHost",
+      "FROYO": "EclairToastHost",
+      "GINGERBREAD": "EclairToastHost",
+      "HOLO_HONEYCOMB": "HoloToastHost",
+      "HOLO_ICS": "HoloToastHost",
+      "HOLO_KITKAT": "HoloToastHost",
+      "MATERIAL_LOLLIPOP": "LollipopToastHost",
+      "MATERIAL_ROUNDED": "SnackbarHost",
+      "MATERIAL_YOU": "SnackbarHost",
+      "MATERIAL3_EXPRESSIVE": "SnackbarHost",
+      "MIUIX": "SnackbarHost"
+    },
+    "check": "年代提示无法交互时在页面保留重试或撤销动作"
+  },
+  {
+    "id": "FuyaoCircularProgress",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppControls.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "反馈",
+    "title": "圆形进度",
+    "source": "FuyaoCircularProgress",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppCircularProgressIndicator、CircularProgressIndicator",
+      "Photos": "CircularProgressIndicator",
+      "Keyboard": "CircularProgressIndicator"
+    },
+    "themes": {
+      "ECLAIR": "EclairProgress",
+      "FROYO": "EclairProgress",
+      "GINGERBREAD": "EclairProgress",
+      "HOLO_HONEYCOMB": "HoloCircularProgress",
+      "HOLO_ICS": "HoloCircularProgress",
+      "HOLO_KITKAT": "HoloCircularProgress",
+      "MATERIAL_LOLLIPOP": "LollipopProgress",
+      "MATERIAL_ROUNDED": "CircularProgressIndicator",
+      "MATERIAL_YOU": "CircularProgressIndicator",
+      "MATERIAL3_EXPRESSIVE": "适配：官方加载组件",
+      "MIUIX": "CircularProgressIndicator"
+    },
+    "check": "定量数值与实际任务同步，不定量不伪造百分比"
+  },
+  {
+    "id": "FuyaoLinearProgress",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppControls.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "反馈",
+    "title": "横向进度",
+    "source": "FuyaoLinearProgress",
+    "hosts": {
+      "Color": "·",
+      "Locale": "AppLinearProgressIndicator、LinearProgressIndicator",
+      "Photos": "LinearProgressIndicator",
+      "Keyboard": "LinearProgressIndicator"
+    },
+    "themes": {
+      "ECLAIR": "EclairProgress",
+      "FROYO": "EclairProgress（Froyo 横向帧）",
+      "GINGERBREAD": "EclairProgress",
+      "HOLO_HONEYCOMB": "HoloLinearProgress",
+      "HOLO_ICS": "HoloLinearProgress",
+      "HOLO_KITKAT": "HoloLinearProgress",
+      "MATERIAL_LOLLIPOP": "LollipopProgress",
+      "MATERIAL_ROUNDED": "LinearProgressIndicator",
+      "MATERIAL_YOU": "LinearProgressIndicator",
+      "MATERIAL3_EXPRESSIVE": "LinearProgressIndicator",
+      "MIUIX": "LinearProgressIndicator"
+    },
+    "check": "控件卸载停止帧任务，减弱动效保留语义"
+  },
+  {
+    "id": "FuyaoLoading",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "反馈",
+    "title": "操作中",
+    "source": "FuyaoLoading",
+    "hosts": {
+      "Color": "·",
+      "Locale": "·",
+      "Photos": "SaveProgressAction、SavingSymbol",
+      "Keyboard": "ProgressRow"
+    },
+    "themes": {
+      "ECLAIR": "共享：进度及文字",
+      "FROYO": "共享：进度及文字",
+      "GINGERBREAD": "共享：进度及文字",
+      "HOLO_HONEYCOMB": "共享：进度及文字",
+      "HOLO_ICS": "共享：进度及文字",
+      "HOLO_KITKAT": "共享：进度及文字",
+      "MATERIAL_LOLLIPOP": "共享：进度及文字",
+      "MATERIAL_ROUNDED": "共享：进度及文字",
+      "MATERIAL_YOU": "共享：进度及文字",
+      "MATERIAL3_EXPRESSIVE": "共享：进度及文字",
+      "MIUIX": "共享：进度及文字"
+    },
+    "check": "保持按钮槽和真实处理计数"
+  },
+  {
+    "id": "FuyaoEmptyState",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "反馈",
+    "title": "空态",
+    "source": "FuyaoEmptyState",
+    "hosts": {
+      "Color": "EmptyImagePanel",
+      "Locale": "·",
+      "Photos": "EmptyImagePanel、PhotoImportCard",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "共享：正文和动作",
+      "FROYO": "共享：正文和动作",
+      "GINGERBREAD": "共享：正文和动作",
+      "HOLO_HONEYCOMB": "共享：正文和动作",
+      "HOLO_ICS": "共享：正文和动作",
+      "HOLO_KITKAT": "共享：正文和动作",
+      "MATERIAL_LOLLIPOP": "共享：正文和动作",
+      "MATERIAL_ROUNDED": "共享：正文和动作",
+      "MATERIAL_YOU": "共享：正文和动作",
+      "MATERIAL3_EXPRESSIVE": "共享：正文和动作",
+      "MIUIX": "共享：正文和动作"
+    },
+    "check": "第一步明确，空态没有假数据"
+  },
+  {
+    "id": "FuyaoErrorState",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "反馈",
+    "title": "失败与重试",
+    "source": "FuyaoErrorState",
+    "hosts": {
+      "Color": "·",
+      "Locale": "·",
+      "Photos": "ExportNotice",
+      "Keyboard": "UiMessage"
+    },
+    "themes": {
+      "ECLAIR": "共享：错误和恢复控件",
+      "FROYO": "共享：错误和恢复控件",
+      "GINGERBREAD": "共享：错误和恢复控件",
+      "HOLO_HONEYCOMB": "共享：错误和恢复控件",
+      "HOLO_ICS": "共享：错误和恢复控件",
+      "HOLO_KITKAT": "共享：错误和恢复控件",
+      "MATERIAL_LOLLIPOP": "共享：错误和恢复控件",
+      "MATERIAL_ROUNDED": "共享：错误和恢复控件",
+      "MATERIAL_YOU": "共享：错误和恢复控件",
+      "MATERIAL3_EXPRESSIVE": "共享：错误和恢复控件",
+      "MIUIX": "共享：错误和恢复控件"
+    },
+    "check": "失败原因和恢复路径由应用提供"
+  },
+  {
+    "id": "FuyaoHaptics",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "反馈",
+    "title": "触觉反馈",
+    "source": "FuyaoHaptics",
+    "hosts": {
+      "Color": "·",
+      "Locale": "·",
+      "Photos": "·",
+      "Keyboard": "scrollEndHaptic"
+    },
+    "themes": {
+      "ECLAIR": "共享：系统反馈",
+      "FROYO": "共享：系统反馈",
+      "GINGERBREAD": "共享：系统反馈",
+      "HOLO_HONEYCOMB": "共享：系统反馈",
+      "HOLO_ICS": "共享：系统反馈",
+      "HOLO_KITKAT": "共享：系统反馈",
+      "MATERIAL_LOLLIPOP": "共享：系统反馈",
+      "MATERIAL_ROUNDED": "共享：系统反馈",
+      "MATERIAL_YOU": "共享：系统反馈",
+      "MATERIAL3_EXPRESSIVE": "共享：系统反馈",
+      "MIUIX": "适配：原生反馈"
+    },
+    "check": "尊重系统设置，输入法专有振动由应用独立维护"
+  },
+  {
+    "id": "FuyaoMotion",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppMotionPolicy.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "反馈",
+    "title": "动效与取消",
+    "source": "rememberSystemMotionEnabled",
+    "hosts": {
+      "Color": "·",
+      "Locale": "LocalAppMotionEnabled、AppAnimatedChromeHeight",
+      "Photos": "LocalPhotoMotionEnabled",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "选择器或静态",
+      "FROYO": "选择器或静态",
+      "GINGERBREAD": "选择器或静态",
+      "HOLO_HONEYCOMB": "版本窗口曲线",
+      "HOLO_ICS": "Holo 窗口曲线",
+      "HOLO_KITKAT": "Holo 窗口曲线",
+      "MATERIAL_LOLLIPOP": "LollipopRipple",
+      "MATERIAL_ROUNDED": "原生动效",
+      "MATERIAL_YOU": "MotionScheme",
+      "MATERIAL3_EXPRESSIVE": "Expressive MotionScheme",
+      "MIUIX": "原生动效"
+    },
+    "check": "反向不中断业务，减弱动效仍可操作"
+  }
+]

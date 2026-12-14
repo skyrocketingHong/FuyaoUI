@@ -12,7 +12,7 @@ subprojects {
         apply(plugin = "maven-publish")
         extensions.configure<com.android.build.api.dsl.LibraryExtension> {
             compileSdk = 37
-            compileSdkMinor = 2
+            compileSdkMinor = if (project.name == "core") 0 else 2
             defaultConfig.minSdk = 26
             compileOptions {
                 sourceCompatibility = JavaVersion.VERSION_17
@@ -31,3 +31,11 @@ subprojects {
         }
     }
 }
+
+fun registerAudit(name: String, tool: String, vararg options: String) = tasks.register<Exec>(name) {
+    group = "verification"
+    commandLine("python3", "tools/$tool.py", *options)
+}
+registerAudit("verifyAssets", "assets")
+registerAudit("verifyComponents", "registry", "--check")
+registerAudit("generateComponents", "registry")
