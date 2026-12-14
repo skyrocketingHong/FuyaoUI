@@ -10,6 +10,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -74,7 +75,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun Catalog(examples: List<Example>, appearance: Appearance, catalog: ThemeCatalog, change: (Appearance) -> Unit) {
     val entries = listOf(
-        Destination("index", label("Library", "组件"), Icons.Default.List),
+        Destination("index", label("Library", "组件"), Icons.AutoMirrored.Filled.List),
         Destination("motion", label("Preview", "预览"), Icons.Default.PlayArrow),
         Destination("theme", label("Appearance", "外观"), Icons.Default.Settings),
     )

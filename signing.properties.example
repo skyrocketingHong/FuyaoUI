@@ -1,0 +1,4 @@
+storeFile=path/to/local-release.jks
+storePassword=replace-locally
+keyAlias=release
+keyPassword=replace-locally

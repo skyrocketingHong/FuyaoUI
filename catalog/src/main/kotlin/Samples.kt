@@ -7,6 +7,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.listSaver
@@ -177,7 +178,7 @@ private fun license(): String {
 private fun NavigationSample(id: String) {
     val entries = listOf(
         Destination("0", label("Home", "主页"), Icons.Default.Home),
-        Destination("1", label("List", "列表"), Icons.Default.List),
+        Destination("1", label("List", "列表"), Icons.AutoMirrored.Filled.List),
         Destination("2", label("Settings", "设置"), Icons.Default.Settings),
     )
     var paged by rememberSaveable { mutableStateOf(true) }

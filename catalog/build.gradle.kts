@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.application)
     alias(libs.plugins.compose)
@@ -18,19 +20,32 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    val privateFile = rootProject.file("signing.properties")
+    val releaseKey = if (privateFile.isFile) {
+        val props = Properties().apply { privateFile.inputStream().use { load(it) } }
+        fun required(key: String) = requireNotNull(props.getProperty(key)?.takeIf(String::isNotBlank)) {
+            "Missing $key in signing.properties"
+        }
+        signingConfigs.create("privateRelease") {
+            storeFile = rootProject.file(required("storeFile"))
+            storePassword = required("storePassword")
+            keyAlias = required("keyAlias")
+            keyPassword = required("keyPassword")
+        }
+    } else signingConfigs.getByName("debug")
     buildTypes {
         release {
-            resValue("string", "app_name", "FuyaoUI Catalog")
+            signingConfig = releaseKey
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
         debug {
             applicationIdSuffix = ".debug"
-            resValue("string", "app_name", "FuyaoUI Catalog Debug")
         }
         create("releaseUnsigned") {
             initWith(getByName("release"))
+            signingConfig = null
             applicationIdSuffix = ".unsigned"
             resValue("string", "app_name", "FuyaoUI Catalog Unsigned")
             matchingFallbacks += "release"
@@ -42,6 +57,8 @@ android {
             resValue("string", "app_name", "FuyaoUI Catalog Debug Unsigned")
             matchingFallbacks += "debug"
         }
+        release { resValue("string", "app_name", "FuyaoUI Catalog") }
+        debug { resValue("string", "app_name", "FuyaoUI Catalog Debug") }
     }
 }
 dependencies {
