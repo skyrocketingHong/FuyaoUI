@@ -17,6 +17,10 @@ description: 设计、实现、迁移或审查 Fuyao 系列 Android 和 Apple �
 - 动画、连续输入、进度和转场，读 [动效](references/motion.md)。核对当前平台及系统减少动态效果设置。
 - 需要复核旧约定、更新规范或重新学习页面时，读 [来源与样本](references/sources.md)。其中的源码路径用于查证，技能不依赖本机目录。
 
+## 组件库实施入口
+
+仓库内按 [接入说明](../../docs/Integration_ZH.md) 和 [组件索引](../../docs/Components_ZH.md) 定位实现。独立安装技能时，在实际 FuyaoUI 检出中按同名文档定位。矩阵中的名称可能代表组合行为。先核对索引所指的 Kotlin 入口，再填写调用代码。修改公开组件后同步 `registry/components.json`，运行 `generateComponents` 和 `verifyComponents`，再验证对应模块及消费端。
+
 ## 修改前先确定四件事
 
 1. **业务由谁持有。** 追踪路由、选中项、草稿、保存、取消、加载与错误。外观切换不能重新执行导入、部署、请求权限或提交数据。公共组件只接收渲染所需的值与事件。

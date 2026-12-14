@@ -7,6 +7,8 @@ FuyaoPhotos 使用 Compose Material 3。本参考提炼页面构图、任务顺�
 <a id="splash-screen"></a>
 ## 启动屏（Splash Screen）
 
+FuyaoUI 的 `Activity.FuyaoSplashScreen()` 封装 AndroidX 安装调用。参考 Catalog 的 `MainActivity`、清单及 `Theme.FuyaoCatalog.Starting`。未使用 core 的应用保留其平台调用，同一入口只安装一次。
+
 1. 查实际启动 Activity、别名、各变体合并清单及主题继承链。按 [Android 官方指南](https://developer.android.com/develop/ui/views/launch/splash-screen/migrate) 复用系统启动窗口。API 31 起由平台呈现，较低版本核对 AndroidX Core SplashScreen 兼容路径与静态图标。不要另建启动 Activity、Compose 倒计时页或路由。
 2. 核对 `Theme.SplashScreen`、`windowSplashScreenBackground`、`windowSplashScreenAnimatedIcon`、`postSplashScreenTheme` 和 `installSplashScreen()` 在 `super.onCreate()` 之前的调用顺序。启动图标取当前应用及变体的资源，核对遮罩安全区。系统读取日夜资源时应用偏好可能尚未就绪，首帧按已恢复外观检查底色、系统栏前景和边距。
 3. 默认随首帧退出。确需短暂等待本地启动状态时，保留条件只读已就绪标志并有明确退出上限。不要在逐帧判断中执行 I/O，或等待网络、授权、媒体解码和输入方案部署。长任务及失败重试留在目标页。
@@ -90,6 +92,8 @@ Photos 卡片、元数据和色彩未选图时只显示任务卡与真实来源�
 
 <a id="top-edge"></a>
 ## 顶部渐进式模糊
+
+库内 `FuyaoScaffold` 实测栏高并扣除父级已消费的安全区。`FuyaoPage` 和 `FuyaoLazyPage` 接收内容内距。自建视口可在安全正文上调用 `Modifier.FuyaoScrollEdge(height, distancePx, safe)`，传入当前滚入的像素距离。独立媒体视口和已有原生渐进模糊的区域传 `safe = false`。
 
 优先核对项目中的 `FuyaoScrollEdge` 或原生顶栏实现。每个滚动视口只指定一个顶部效果绘制者。正文可以滚到顶栏背后，标题、返回、搜索、标签和固定预览留在清晰的前景层。不要在栏下加横线、硬边阴影、实色遮挡条或主题色渐变。此规则限于顶部衔接，不删除列表内部有语义的分组线。
 

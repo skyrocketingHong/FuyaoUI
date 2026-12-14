@@ -1,6 +1,6 @@
 # FuyaoUI 设计与实施方案
 
-2026 年 12 月 14 日　|　Android · Kotlin · Jetpack Compose　|　方案评审稿
+2026 年 12 月 14 日　|　Android · Kotlin · Jetpack Compose　|　设计基线，实施状态见[接入与验收](docs/Integration_ZH.md)
 
 **四个应用共用一套组件接口，11 套主题在工程、组件目录和用户选择器中平级。液态玻璃底栏由 FuyaoUI 统一维护，应用决定页面、导航目标和可采样内容。** 先用 FuyaoLocale 验证 11 套主题与旧偏好兼容性，再用 Fuyao Photos 验证 HDR 隔离和底栏交互。库和消费端均通过验收后，才清理原实现。
 
@@ -60,7 +60,7 @@
 
 ### 2.1 目录和依赖
 
-`FuyaoUI` 作为独立 Android 组件库设计。以下是目标结构，当前目录交付设计方案和配套技能。主题平级指源码位置、注册和选择方式一致。Gradle 模块按依赖和发布边界拆分，无须为每套主题重复一份构建逻辑。
+`FuyaoUI` 作为独立 Android 组件库设计。以下是职责划分。实际 Gradle 模块为 `core`、`ui`、`liquidglass` 和 `catalog`。主题平级指源码位置、注册和选择方式一致。Gradle 模块按依赖和发布边界拆分，无须为每套主题重复一份构建逻辑。
 
 ```text
 FuyaoUI/
@@ -102,7 +102,7 @@ flowchart TB
 
 ### 2.2 统一调用方式
 
-下列名称用于约定未来接口。开发时先核对已发布或已落地的符号。公共组件按真实使用场景提取，普通 Compose 布局直接使用平台能力。
+实际符号和组合行为见[组件索引](docs/Components_ZH.md)。公共组件按真实使用场景提取，普通 Compose 布局直接使用平台能力。
 
 | 公共入口 | 应用提供 | FuyaoUI 负责 |
 |---|---|---|
@@ -266,4 +266,4 @@ Catalog 应使用真实公共组件展示同一组页面，覆盖入口、长列
 | [FuyaoKeyboard](https://github.com/skyrocketingHong/FuyaoKeyboard) | `5b001bff` | `ui/compose/FuyaoKeyboardTheme.kt`、`SettingsScaffold.kt`、`ui/main/MainFragment.kt` |
 | [Material 3](https://developer.android.com/develop/ui/compose/designsystems/material3) 与 [miuix](https://github.com/compose-miuix-ui/miuix) | 以消费端实际解析版本为准 | 官方设计规范、发布版本源码、AAR 清单与编译平台声明 |
 
-本次已完成源码、依赖元数据与现有资源摘要核对。上述接口、工程目录、迁移和验收步骤属于拟实施内容。
+以上提交为方案制定时的来源。当前联调以 [tools/consumers.py](tools/consumers.py) 固定的版本为准。库、Catalog 和四端试构建均有独立入口。正式迁移与旧实现清理须等待设备验收。

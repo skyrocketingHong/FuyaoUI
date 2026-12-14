@@ -6,9 +6,16 @@
 
 优先复用真实公共组件。若多个应用遇到同类问题，检查公共层的职责再修改。宿主传递数据、文案和行为。组件负责视觉、焦点、布局和真实操作反馈。主题库不得依赖应用资源类、业务目的地枚举、ViewModel、特权服务或输入法服务。
 
+## 工程入口与核验
+
+- `core` 提供 `FuyaoStyle`、`ThemeCatalog`、`Appearance`、`navigationCapabilities` 和 `Activity.FuyaoSplashScreen()`。`ui` 将 `themes/`、`rendering/` 与 `navigation/src/` 编到同一个 AAR，组件入口位于 `ing.fuyaoskyrocket.ui.component`。可选折射独立编到 `liquidglass`。
+- 核对 `ThemeCatalog.styles`、`FuyaoTheme` 分发和 `FuyaoAppearancePage` 的实际调用。`FuyaoAppearanceHost` 接收宿主存储，自行管理偏好的应用直接传 `Appearance`。保留原有业务配色时传 `materialColors`。对照预览独立持有外观，不写正式偏好。
+- 新增主题或组件后核对 `registry/components.json`、`tools/registry.py` 和 Catalog 样例。版本取自 `gradle/libs.versions.toml` 与各模块锁文件。只有主动检查升级才运行 `checkUpstream`。先预览 `updateUpstream` 的选版差异。变更后复核清单、依赖图、Release 缩减资源和独立消费结果。
+- `tools/consumers.py` 在隔离目录将接入补丁应用到固定提交，使用本地 Maven 制品。该结果只证明试构建所覆盖的代码，正式工程的接入状态仍需从各仓库核对。
+
 ## 平级主题与存储
 
-目标目录在 `themes/` 下直接放置 11 个同级实现。注册和用户可见的选择器采用同一份已装配目录，按下表排序。禁止新增按年代高低划分的父级或二次选择。共享绘制机制可以独立复用。下列标识来自 FuyaoLocale，目录名为设计约定。
+源码在 `themes/` 下直接放置 11 个同级实现。注册和用户可见的选择器采用同一份已装配目录，按下表排序。禁止新增按年代高低划分的父级或二次选择。共享绘制机制可以独立复用。下列标识来自 FuyaoLocale，目录名为设计约定。
 
 | 目录 | 稳定标识 | 选型与复核 |
 |---|---|---|
