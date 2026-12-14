@@ -1,0 +1,20 @@
+# Local tools and build output
+.DS_Store
+.idea/
+.gradle/
+.kotlin/
+*.iml
+build/
+.cxx/
+.externalNativeBuild/
+*.apk
+*.aab
+__pycache__/
+
+# Local SDK and signing credentials
+local.properties
+signing.properties
+*.jks
+*.keystore
+*.p12
+*.pfx

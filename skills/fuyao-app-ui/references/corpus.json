@@ -1,0 +1,773 @@
+{
+  "snapshot_date": "2026-10-19",
+  "timezone": "Asia/Shanghai",
+  "repository": "skyrocketingHong/FuyaoPhotos",
+  "head": "f6289cf928fd2cce829b5ace403691cdc796264d",
+  "snapshot_scope": "working_copy_including_local_ignored_design_documents",
+  "visual_verification": "not_performed",
+  "source_count": 55,
+  "sources": [
+    {
+      "id": "D01",
+      "category": "共用，显式约定",
+      "path": "docs/design/UI_RULES_ZH.md",
+      "entry_points": "",
+      "topic": "内容边界、15 项页面规则、固定与滚动模式、后续订正",
+      "sha256": "5b26f4c0205ad1f35f5dac6e195fdb47d06fb4515203c714ecd763166cd52edc",
+      "evidence": "static_contract_or_implementation_review"
+    },
+    {
+      "id": "D02",
+      "category": "共用，结构对照",
+      "path": "docs/design/PHONE_PAD_ZH.md",
+      "entry_points": "",
+      "topic": "Phone 与 Pad 的空间关系及平台映射；原型不作运行证据",
+      "sha256": "e77d9450cf1ac75433d6a69a744c117e1a475272f6649bb0bdfd6387803a4154",
+      "evidence": "static_contract_or_implementation_review"
+    },
+    {
+      "id": "D03",
+      "category": "共用，维护索引",
+      "path": "docs/design/UI_MAPPING_ZH.md",
+      "entry_points": "",
+      "topic": "从页面职责定位平台组件",
+      "sha256": "aa8059b9cf2246a3b2a7c41960201b4d0385e4cbe63fe8938176654167e37aaf",
+      "evidence": "static_contract_or_implementation_review"
+    },
+    {
+      "id": "D04",
+      "category": "共用，最新项目约定",
+      "path": "AGENTS.md",
+      "entry_points": "",
+      "topic": "统一几何、原生字体、草稿、媒体专用范围",
+      "sha256": "e404007e126ac01c7e915b962f2cedbcb5863aa53b70e870cb6cbea71ae56849",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file"
+    },
+    {
+      "id": "D05",
+      "category": "Apple，最新平台约定",
+      "path": "apple/AGENTS.md",
+      "entry_points": "",
+      "topic": "控件、材质、字体、确认和部署范围",
+      "sha256": "38f45bbd98ee454037d44953031807331d895a432cd083ae998b5136cd5c2046",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file"
+    },
+    {
+      "id": "A01",
+      "category": "Apple，token",
+      "path": "apple/Sources/DesignSystem/DesignConstants.swift",
+      "entry_points": "Spacing、FontSize",
+      "topic": "间距词汇与语义 text style；旧通用常量不等于全局硬约束",
+      "sha256": "e974debb431986540e09c85791bcffac19f6b83c7c161295a8d7333f95f09bd4",
+      "evidence": "static_contract_or_implementation_review"
+    },
+    {
+      "id": "A02",
+      "category": "Apple，页面原语",
+      "path": "apple/Sources/App/PhotoPageStyle.swift",
+      "entry_points": "PhotoPageIntro、photoPageForm",
+      "topic": "唯一介绍标题、辅助字号重排、原生 Form",
+      "sha256": "ee8d1e20c5c56d1b931aa39c819291432787e4b0ed83056ea985821bbba56c4b",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file"
+    },
+    {
+      "id": "A03",
+      "category": "Apple，信息行",
+      "path": "apple/Sources/Features/PhotoMap/Views/PhotoLibrary/PhotoInformationRow.swift",
+      "entry_points": "",
+      "topic": "完整值、文本选择、水平与垂直切换",
+      "sha256": "87d42d3721644175d3d40dd246d106871441bcec8b28230dd2946e76bc9c20b9",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file"
+    },
+    {
+      "id": "A04",
+      "category": "Apple，几何策略",
+      "path": "apple/Sources/Features/PhotoInfo/Rendering/PhotoPreviewMetrics.swift",
+      "entry_points": "",
+      "topic": "主体优先、480/64/8 与检查器范围",
+      "sha256": "68b662d14cb28f7b0423a57cc7a47f9159717676589964fc26359f101bbeae77",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file"
+    },
+    {
+      "id": "A05",
+      "category": "Apple，环境隔离",
+      "path": "apple/Sources/DesignSystem/NativePresentationDefaults.swift",
+      "entry_points": "",
+      "topic": "弹层恢复字体、控件和 tint 默认值",
+      "sha256": "d5826551de2c23d0676d11c911c9a0310677b84ee576b6e1a54967320c54914c",
+      "evidence": "static_contract_or_implementation_review"
+    },
+    {
+      "id": "A06",
+      "category": "Apple，图标操作",
+      "path": "apple/Sources/DesignSystem/Components/PhotoActionStyle.swift",
+      "entry_points": "",
+      "topic": "移动端玻璃、macOS bordered、命中和反馈外边距",
+      "sha256": "71e101bd27c90b739ff785c1dafc71ea43916b9f2d340ba214b0ce845b0b2e97",
+      "evidence": "static_contract_or_implementation_review"
+    },
+    {
+      "id": "A07",
+      "category": "Apple，连续输入",
+      "path": "apple/Sources/DesignSystem/Components/PhotoContinuousSlider.swift",
+      "entry_points": "",
+      "topic": "原生连续拖动、参考刻度与 RTL",
+      "sha256": "ee50bce8e01c725c1a4c34d4c23c2fd7a72eb53f45de77e072aea5a01dbeb34c",
+      "evidence": "static_contract_or_implementation_review"
+    },
+    {
+      "id": "A08",
+      "category": "Apple，稳定编辑器",
+      "path": "apple/Sources/Features/PhotoInfo/Views/CardAdjustmentPanel.swift",
+      "entry_points": "",
+      "topic": "稳定选择拥有者、短窗菜单、固定输入槽",
+      "sha256": "acc6d1ad65cd6995dd795bead6e6113aa5e1633c15f35b8496be0fc03baf6ee5",
+      "evidence": "static_contract_or_implementation_review"
+    },
+    {
+      "id": "A09",
+      "category": "Apple，真实进度",
+      "path": "apple/Sources/DesignSystem/Components/SaveProgressLabel.swift",
+      "entry_points": "",
+      "topic": "同按钮槽位、真实计数、减少动态效果与读屏",
+      "sha256": "270b5db6249303646f13b58c00339a74de3c35f80f76ae4f1956dc93a44ee09f",
+      "evidence": "static_contract_or_implementation_review"
+    },
+    {
+      "id": "A10",
+      "category": "Apple，桌面结构",
+      "path": "apple/Sources/App/DesktopWorkspaceView.swift",
+      "entry_points": "",
+      "topic": "原生分栏、工具栏、布局分支之外的状态",
+      "sha256": "137b2d3b8bf69d6897928b337c5419c5c5aec06745f6a86c13119d7e797df0d6",
+      "evidence": "static_contract_or_implementation_review"
+    },
+    {
+      "id": "A11",
+      "category": "Apple，预览模式",
+      "path": "apple/Sources/DesignSystem/PhotoPreviewStage.swift",
+      "entry_points": "PhotoPreviewPage、InlinePhotoPreviewPage",
+      "topic": "固定工作区与随页滚动详情的区别",
+      "sha256": "c560f1e62139ed06c15dc055570c21dceb328102ba0d49908623aa6d38f34a77",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file"
+    },
+    {
+      "id": "A12",
+      "category": "Apple，主导航",
+      "path": "apple/Sources/Features/PhotoMap/Views/ContentView.swift",
+      "entry_points": "",
+      "topic": "唯一 TabView、sidebarAdaptable、44 pt 地图工具",
+      "sha256": "69fae174ad64d90e55e6a9aa83126356fe02330a4ce0bf90459c1cc42811fe2e",
+      "evidence": "static_contract_or_implementation_review"
+    },
+    {
+      "id": "A13",
+      "category": "Apple，数值槽",
+      "path": "apple/Sources/DesignSystem/Components/PhotoFormSlider.swift",
+      "entry_points": "",
+      "topic": "用最大格式预留数值宽度，轨道保持稳定",
+      "sha256": "511d82232b14076689f761af39170ab7332f0cf079c1c9d55eb91a88acd65e1b",
+      "evidence": "static_contract_or_implementation_review"
+    },
+    {
+      "id": "A14",
+      "category": "Apple，图形尺度",
+      "path": "apple/Sources/DesignSystem/Components/PhotoPreviewActionIcon.swift",
+      "entry_points": "",
+      "topic": "20 pt artwork 与 24 pt label slot 的区别",
+      "sha256": "bcbeef2e8a67cd2242a3bcf3523a08cae8183cc98db8280375ae377288cd7d4b",
+      "evidence": "static_contract_or_implementation_review"
+    },
+    {
+      "id": "N01",
+      "category": "Android，页面 token",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/designsystem/FuyaoDesign.kt",
+      "entry_points": "",
+      "topic": "48 dp 子页栏、28 dp 顶栏图形、48 dp 命中、语义字体",
+      "sha256": "240e216bfb87ee08b3875cb37247927d547040b0903086e03adc25d54215fcae",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file"
+    },
+    {
+      "id": "N02",
+      "category": "Android，分组原语",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/designsystem/FuyaoFormSection.kt",
+      "entry_points": "",
+      "topic": "单层分区背景、8/12 dp 节奏",
+      "sha256": "a5a9e929218e68b50b969aec2e8d96becfcac738570d89ae91c87d4466f8926d",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file"
+    },
+    {
+      "id": "N03",
+      "category": "Android，主题入口",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/theme/PhotoInfoTheme.kt",
+      "entry_points": "",
+      "topic": "系统外观、动态种子、Typography 与 Shapes",
+      "sha256": "2a3f1832c8bc977dc1f48d2f07f5192395c6ea74ef3677385096a6d987a8f7a2",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file"
+    },
+    {
+      "id": "N04",
+      "category": "Android，自适应策略",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/designsystem/FuyaoAdaptivePage.kt",
+      "entry_points": "",
+      "topic": "宽度、字号、铰链与有界双栏",
+      "sha256": "c1151d4748ad70e90adb4a10e1672f77fc5090734e2be24f545a79625eacab04",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file"
+    },
+    {
+      "id": "N05",
+      "category": "Android，页面原语",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/designsystem/FuyaoPage.kt",
+      "entry_points": "",
+      "topic": "介绍卡、可读正文、组间边界",
+      "sha256": "4cb474cceb314ef28e2cf21599f331a900cd25766d0851e37156a985c3d385c6",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file"
+    },
+    {
+      "id": "N06",
+      "category": "Android，连续输入",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/CardStyleSlider.kt",
+      "entry_points": "",
+      "topic": "原生 Slider、单个参考标记、固定数值槽",
+      "sha256": "1378f753d543e2ccefa3f01da467c89c1dd79eca0d972781f5633624e8997c0a",
+      "evidence": "static_contract_or_implementation_review"
+    },
+    {
+      "id": "N07",
+      "category": "Android，选值重排",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/designsystem/SettingsChoiceRow.kt",
+      "entry_points": "",
+      "topic": "窄窗与大字号重排、勾选与状态语义",
+      "sha256": "32f13b7752f295f25a6507610bf84499f764d40377876fddf34d480a05d64681",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file"
+    },
+    {
+      "id": "N08",
+      "category": "Android，导航与生命周期",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/EditorScreen.kt",
+      "entry_points": "",
+      "topic": "Rail、Navigation Compose、最后一次导航意图",
+      "sha256": "1f2e1faaa1587439ee2f96d672930a131dc9e50582e5e1e20d7101af14608e57",
+      "evidence": "static_contract_or_implementation_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "root_navigation_and_workspace_sections"
+    },
+    {
+      "id": "N09",
+      "category": "Android，导入反馈",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/designsystem/PhotoImportCard.kt",
+      "entry_points": "",
+      "topic": "按钮状态不跳布局、主次动作、live region",
+      "sha256": "da4f458c3cabdb6dbe135336a4b68dd04648c9c701d9cdb56f41255122c534e7",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file"
+    },
+    {
+      "id": "N10",
+      "category": "Android，设置页面",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/SettingsScreen.kt",
+      "entry_points": "",
+      "topic": "分类栏、类别滚动起点、即时偏好与草稿",
+      "sha256": "12d7fdc27c1b59a5a6767a652eba7801f75b8e2c6e64c2f4d9d2c92375df6269",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file"
+    },
+    {
+      "id": "N11",
+      "category": "Android，系统偏好",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/theme/PhotoMotion.kt",
+      "entry_points": "",
+      "topic": "动画设置监听与前台刷新",
+      "sha256": "92b409cc3fa2ee063a13db75854a1878c0b52ccfa45c2352b9856abd66b5139f",
+      "evidence": "static_contract_or_implementation_review"
+    },
+    {
+      "id": "N12",
+      "category": "Android，滚动边缘",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/designsystem/FuyaoScrollEdge.kt",
+      "entry_points": "",
+      "topic": "真实滚入渐进保护与旧系统回退",
+      "sha256": "805d8db15066206b5703f1faa34c67d4a003e4081a56309556fc6a8807a7e1a5",
+      "evidence": "static_contract_or_implementation_review"
+    },
+    {
+      "id": "N13",
+      "category": "Android，布局基准",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/domain/layout/PageGeometry.kt",
+      "entry_points": "",
+      "topic": "20 dp 边界及滚动边缘计算",
+      "sha256": "ae53f44006ea1b6f1e60ce841cc62367393d0385061641548346686b2087d8ab",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file"
+    },
+    {
+      "id": "N14",
+      "category": "Android，媒体布局",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/domain/layout/EditorWorkspacePolicy.kt",
+      "entry_points": "",
+      "topic": "媒体列与检查器的宽高、字号及 IME 策略",
+      "sha256": "a9d8a8f380d9631e3a10c76b5bee9e51880df36f247d30f20ac279269859d762",
+      "evidence": "static_contract_or_implementation_review"
+    },
+    {
+      "id": "M01",
+      "category": "共用，token 权威源",
+      "path": "shared/motion/tokens.json",
+      "entry_points": "",
+      "topic": "离散反馈时长与专用效果参数",
+      "sha256": "aeeec8161f5c3da2b9c4e38a8ffd58a7c388b91fe8537ebcd0b8ef95678e4049",
+      "evidence": "static_contract_or_implementation_review"
+    },
+    {
+      "id": "M02",
+      "category": "共用，动效契约",
+      "path": "shared/motion/IMPLEMENTATION_ZH.md",
+      "entry_points": "",
+      "topic": "业务与动画分离、来源许可、单层交接与取消",
+      "sha256": "654cfe4773c1e74cb894fd2c508cd45be13a64ec4cea158ef0a68e40e7f351ac",
+      "evidence": "static_contract_or_implementation_review"
+    },
+    {
+      "id": "N15",
+      "category": "Android，完整页面或组件",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/LensProfilesScreen.kt",
+      "entry_points": "LensProfilesScreen",
+      "topic": "configuration_list",
+      "sha256": "a5ac2c9ee18bf87a3bb4d6219d23451f395c90c6baed671080fb9c8677c2c038",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "configuration_list",
+      "title_owner": "intro_and_source_toolbar_exception"
+    },
+    {
+      "id": "N16",
+      "category": "Android，完整页面或组件",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/LensEditScreen.kt",
+      "entry_points": "LensEditScreen",
+      "topic": "native_editor",
+      "sha256": "8ce37f91ce15e91da9338b34b5e8c1c2fb949f52e7497aa5d91d5af3e2fb6148",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "native_editor",
+      "title_owner": "native_toolbar_without_intro"
+    },
+    {
+      "id": "N17",
+      "category": "Android，完整页面或组件",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/PhotoMetadataScreen.kt",
+      "entry_points": "PhotoMetadataScreen",
+      "topic": "media_workspace",
+      "sha256": "052c6266a73833d809041ca35880a354ff3789d1c371735ce8f1062fb2a70812",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "media_workspace",
+      "title_owner": "import_card_then_workspace"
+    },
+    {
+      "id": "N18",
+      "category": "Android，完整页面或组件",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/features/colors/ColorsScreen.kt",
+      "entry_points": "ColorsScreen",
+      "topic": "media_workspace",
+      "sha256": "09725889600732f83615d43e9dc762f9d519ccf854204a28aafa353a049ec612",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "media_workspace",
+      "title_owner": "import_card_then_workspace"
+    },
+    {
+      "id": "N19",
+      "category": "Android，完整页面或组件",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/map/PhotoMapScreen.kt",
+      "entry_points": "PhotoMapScreen",
+      "topic": "map",
+      "sha256": "d4fd341e16774285be8b6b70cbb1dc4ad5c023baa9bd94b29cfc3e3ad4e3f972",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "map",
+      "title_owner": "page_specific"
+    },
+    {
+      "id": "N20",
+      "category": "Android，完整页面或组件",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/ThemeSettingsContent.kt",
+      "entry_points": "ThemeSettingsContent",
+      "topic": "settings_content",
+      "sha256": "d3ea05b95c5890cc09c895d2a2694dba89c1c83016b572c78e1c12b080214faa",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "settings_content",
+      "title_owner": "parent_category_card"
+    },
+    {
+      "id": "N21",
+      "category": "Android，完整页面或组件",
+      "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/EditorWorkspace.kt",
+      "entry_points": "EditorWorkspace",
+      "topic": "workspace_component",
+      "sha256": "b6b444a64fb4736f512152d38ecd8378e86c9cc4ee65405bb4cbed0e95011ae5",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "workspace_component",
+      "title_owner": "parent_owned"
+    },
+    {
+      "id": "A15",
+      "category": "Apple，完整页面或组件",
+      "path": "apple/Sources/DesignSystem/PhotoImportForm.swift",
+      "entry_points": "PhotoImportForm",
+      "topic": "entry",
+      "sha256": "e4e2bbc12b8bebfd965f620755e0972ffd617310c26fd4f5404959d0c79b3f30",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "entry",
+      "title_owner": "native_section_card"
+    },
+    {
+      "id": "A16",
+      "category": "Apple，完整页面或组件",
+      "path": "apple/Sources/DesignSystem/PhotoImportPage.swift",
+      "entry_points": "PhotoImportPage",
+      "topic": "entry",
+      "sha256": "e6f09e958fbd7883aad351bf8f81128c51decf9c7979abd95ef177c0d83448f1",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "entry",
+      "title_owner": "native_section_card"
+    },
+    {
+      "id": "A17",
+      "category": "Apple，完整页面或组件",
+      "path": "apple/Sources/Features/PhotoMap/Views/Settings/SettingsView.swift",
+      "entry_points": "SettingsView",
+      "topic": "settings",
+      "sha256": "b27d3d8a8869be738dc781098e84bc0df0419e9d3cc6b6c0e42ad394b468f42f",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "settings",
+      "title_owner": "root_card_child_source_exception"
+    },
+    {
+      "id": "A18",
+      "category": "Apple，完整页面或组件",
+      "path": "apple/Sources/Features/PhotoInfo/Views/LensProfilesView.swift",
+      "entry_points": "LensProfilesView",
+      "topic": "configuration_list",
+      "sha256": "f2578852e3c6e7b66287cc84e6fb002125257c0bc60d40272a734f787867737f",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "configuration_list",
+      "title_owner": "intro_and_source_toolbar_exception"
+    },
+    {
+      "id": "A19",
+      "category": "Apple，完整页面或组件",
+      "path": "apple/Sources/Features/PhotoMap/Views/PhotoLibrary/PhotoInformationSheet.swift",
+      "entry_points": "PhotoInformationSheet",
+      "topic": "standalone_detail",
+      "sha256": "06cc7219b88b4c41dcae624cb78c1ee460ba1c45a350e4e85779e81667182cd7",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "standalone_detail",
+      "title_owner": "native_toolbar_without_intro"
+    },
+    {
+      "id": "A20",
+      "category": "Apple，完整页面或组件",
+      "path": "apple/Sources/Features/Colors/ColorsScreen.swift",
+      "entry_points": "ColorsScreen",
+      "topic": "media_workspace",
+      "sha256": "1a8c8ddc684e8e215e4dde2cd08783cdbfe322621305586b0d26816d676b73b9",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "media_workspace",
+      "title_owner": "import_card_then_workspace"
+    },
+    {
+      "id": "A21",
+      "category": "Apple，完整页面或组件",
+      "path": "apple/Sources/Features/PhotoInfo/Views/PhotoCardScreen.swift",
+      "entry_points": "PhotoCardScreen",
+      "topic": "media_workspace",
+      "sha256": "04084d466a7349272eaee4144bed1f5bd3e5f6504af9b34955b7ea454987c351",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "media_workspace",
+      "title_owner": "import_card_then_workspace"
+    },
+    {
+      "id": "A22",
+      "category": "Apple，完整页面或组件",
+      "path": "apple/Sources/Features/PhotoInfo/Views/CardCanvas.swift",
+      "entry_points": "CardCanvas",
+      "topic": "workspace",
+      "sha256": "858e7eead5150ca7918ac489e43e9bd61c4291450472a22af706f5c841e68efa",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "workspace",
+      "title_owner": "parent_owned"
+    },
+    {
+      "id": "A23",
+      "category": "Apple，完整页面或组件",
+      "path": "apple/Sources/Features/PhotoInfo/Views/MetadataScreen.swift",
+      "entry_points": "MetadataScreen",
+      "topic": "media_workspace",
+      "sha256": "39150aa1e9b0098602eeae24ab630b7e16e5fb2c1c108120a30f41d261f90921",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "media_workspace",
+      "title_owner": "import_card_then_workspace"
+    },
+    {
+      "id": "A24",
+      "category": "Apple，完整页面或组件",
+      "path": "apple/Sources/Features/PhotoMap/Views/Settings/SettingsCategoryLabel.swift",
+      "entry_points": "SettingsCategoryLabel",
+      "topic": "settings_component",
+      "sha256": "6233bb0611cbf24e87463a591d5097719b08013231ff5d477a9e255d4040cd99",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "settings_component",
+      "title_owner": "parent_owned"
+    },
+    {
+      "id": "A25",
+      "category": "Apple，完整页面或组件",
+      "path": "apple/Sources/DesignSystem/Components/PhotoFormMenuPickerStyle.swift",
+      "entry_points": "PhotoFormMenuPickerStyle",
+      "topic": "settings_component",
+      "sha256": "16bc4affc0f0b113f8cf9e96f07969ad579f8bc362905f803f8ba1800e4a11e2",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "settings_component",
+      "title_owner": "parent_owned"
+    },
+    {
+      "id": "A26",
+      "category": "Apple，完整页面或组件",
+      "path": "apple/Sources/DesignSystem/Components/NativeFormToggleStyle.swift",
+      "entry_points": "NativeFormToggleStyle",
+      "topic": "settings_component",
+      "sha256": "28c25352e9ffc2371f9f656363477999021f6f2f27c7d96833c55e74ef6b46bc",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "settings_component",
+      "title_owner": "parent_owned"
+    },
+    {
+      "id": "A27",
+      "category": "Apple，完整页面或组件",
+      "path": "apple/Sources/Features/PhotoMap/Views/Settings/SettingsSidebarAbout.swift",
+      "entry_points": "SettingsSidebarAbout",
+      "topic": "settings_component",
+      "sha256": "2c635675faa209a946820d5f1ff1fb31776c9ae8856299748598cc602278ab03",
+      "evidence": "current_full_source_review",
+      "review_pass": "2026-10-19-relearning",
+      "read_scope": "complete_file",
+      "page_pattern": "settings_component",
+      "title_owner": "parent_owned"
+    }
+  ],
+  "review_pass": "2026-10-19-relearning",
+  "reviewed_this_pass": [
+    "D04",
+    "D05",
+    "A02",
+    "A03",
+    "A04",
+    "A11",
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N07",
+    "N08",
+    "N09",
+    "N10",
+    "N13",
+    "N15",
+    "N16",
+    "N17",
+    "N18",
+    "N19",
+    "N20",
+    "N21",
+    "A15",
+    "A16",
+    "A17",
+    "A18",
+    "A19",
+    "A20",
+    "A21",
+    "A22",
+    "A23",
+    "A24",
+    "A25",
+    "A26",
+    "A27"
+  ],
+  "source_exceptions": [
+    "Android SettingsScreen and LensProfilesScreen duplicate child toolbar and card titles",
+    "Apple settings categories and lens list duplicate child navigation and card titles"
+  ],
+  "target_correction": "FuyaoLocale keeps its top task cards and removes ordinary title toolbars while preserving real actions",
+  "android_review": {
+    "date": "2026-12-14",
+    "scope": "selected_sources_only",
+    "visual_verification": "not_performed",
+    "repositories": [
+      {
+        "repository": "skyrocketingHong/FuyaoLocale",
+        "head": "0073d28bc4ef05c841879ab3490f560d457df1f1",
+        "sources": [
+          {
+            "path": "app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/AppThemeCatalog.kt",
+            "sha256": "34a0d9e208bfc0dea0cbb27d67a8152c5ed3dd7faaac4c70087184946c4f0e79"
+          },
+          {
+            "path": "app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/AppThemeStyle.kt",
+            "sha256": "71b29a8c1e66ad692a0daf9c67e98245f44def7410b2feea2edfc034ce05bb26"
+          },
+          {
+            "path": "app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/AppChromeHost.kt",
+            "sha256": "6b70ce9115b063f3daa1a0c0bb64fa705acace7b68dc18034ddec7b2a8315dd3"
+          },
+          {
+            "path": "app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/AppEffectCapabilities.kt",
+            "sha256": "88c236a4461203636aea739fa73af3be6ee3b02731d917e34444d03aae278386"
+          },
+          {
+            "path": "app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/glass/LiquidGlassNavigationBar.kt",
+            "sha256": "5ff3d0db48913b97fa19601f8ceac257dc125b3c29c928db625c94e7aacafb34"
+          },
+          {
+            "path": "app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/eclair/EclairChrome.kt",
+            "sha256": "a3fb479af5c2f6c0599a3aedd3003f5bae60d0212371475e1767e6cc3e6bf606"
+          },
+          {
+            "path": "app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/holo/HoloActionBar.kt",
+            "sha256": "97b29e1ea603f5f50d516e75b41bbf6387fe01b2d6fe117f72c7c4251bbb9ed8"
+          },
+          {
+            "path": "app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/legacy/LegacyDrawableState.kt",
+            "sha256": "cb4bd481fe8f57b27394321cdf3a20b45476b080d42b1c8a84728d5937802a8c"
+          },
+          {
+            "path": "app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/material/Theme.kt",
+            "sha256": "16d4903089d05786ed571e4fea06b48f92198bdb94f35a811520f0570f8299e6"
+          },
+          {
+            "path": "app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/miuix/Theme.kt",
+            "sha256": "08ed55a5f36bbab4e459d904c15721ecf11a267cf73f501361a71085c294d54b"
+          }
+        ]
+      },
+      {
+        "repository": "skyrocketingHong/FuyaoPhotos",
+        "head": "5b4733e1524a3b1f6e4f7b477557f67a760a1947",
+        "sources": [
+          {
+            "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/NavigationBackdrop.kt",
+            "sha256": "34149ca14c947005e049e20c889878ef99b1f9c0845bb1352f425128ca50fda3"
+          },
+          {
+            "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/GlassNavigationSurface.kt",
+            "sha256": "17888a77bd3d9e3f2492f4207ebb212e7b44a1944f3f7eb0451e1cc4fe2ca0e5"
+          },
+          {
+            "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/liquid/LiquidBottomTabs.kt",
+            "sha256": "8d2763241503f9f0b253382bc9dafc6151e6e2aa1d59cbf2257f17bafa1db7d6"
+          },
+          {
+            "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/EditorScreen.kt",
+            "sha256": "1c00cd8840dd55430ac8597900c5b4a60d0e13254a0c1a4c7f4f16849aa08f20"
+          },
+          {
+            "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/designsystem/FuyaoPage.kt",
+            "sha256": "4cb474cceb314ef28e2cf21599f331a900cd25766d0851e37156a985c3d385c6"
+          }
+        ]
+      },
+      {
+        "repository": "skyrocketingHong/FuyaoKeyboard",
+        "head": "5b001bffdc906bcd4f6f70d8590893c2198ce622",
+        "sources": [
+          {
+            "path": "app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/FuyaoKeyboardTheme.kt",
+            "sha256": "cf29ad3f42c25e1bb8bc551c2b15106d25397292fa67a09d20e524237116e643"
+          },
+          {
+            "path": "app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/SettingsScaffold.kt",
+            "sha256": "ec466d31647546cb7bb33061416d9168ac73b64b75b714f35ef921e152f98cb9"
+          },
+          {
+            "path": "app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.kt",
+            "sha256": "d92d886f936a24611d272dc6b9965a932c58e7c8c9b980ae372eabfede45b5c4"
+          }
+        ]
+      },
+      {
+        "repository": "skyrocketingHong/FuyaoColorPicker",
+        "head": "da57177beddfcd04ce1dc418ba2ad2d4088fbeed",
+        "sources": [
+          {
+            "path": "app/src/main/java/ing/fuyaoskyrocket/colorpicker/FuyaoColorTheme.kt",
+            "sha256": "f7537758e883293876db1f7de96c25b90e9e3d419b26cf5d67e575ed8744f15a"
+          },
+          {
+            "path": "app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/screen/ColorPickerScreen.kt",
+            "sha256": "d21e66b83ff8cabc0339d992b368d702f2a0680a05432f23ce7824bdea2f8d1b"
+          }
+        ]
+      }
+    ]
+  }
+}
