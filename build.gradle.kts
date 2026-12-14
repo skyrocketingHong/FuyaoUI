@@ -39,3 +39,28 @@ fun registerAudit(name: String, tool: String, vararg options: String) = tasks.re
 registerAudit("verifyAssets", "assets")
 registerAudit("verifyComponents", "registry", "--check")
 registerAudit("generateComponents", "registry")
+
+val selectedGroups = providers.gradleProperty("groups").orElse("")
+val selectedVersions = providers.gradleProperty("versions").orElse("")
+val applyUpdate = providers.gradleProperty("applyUpdate").orNull == "true"
+val crossMajor = providers.gradleProperty("crossMajor").orNull == "true"
+val offline = gradle.startParameter.isOffline
+
+tasks.register<Exec>("checkUpstream") {
+    group = "maintenance"
+    description = "Check registered Maven coordinates without changing product versions."
+    commandLine("python3", "tools/upstream.py", "check", "--groups", selectedGroups.get())
+    if (offline) args("--offline")
+}
+tasks.register<Exec>("updateUpstream") {
+    group = "maintenance"
+    description = "Preview selected groups or validate and apply them in isolation."
+    commandLine("python3", "tools/upstream.py", "update", "--versions", selectedVersions.get())
+    if (applyUpdate) args("--apply")
+    if (crossMajor) args("--cross-major")
+}
+tasks.register<Exec>("rollbackUpstream") {
+    group = "maintenance"
+    description = "Restore the last validated change if the affected files are still unchanged."
+    commandLine("python3", "tools/upstream.py", "rollback")
+}
