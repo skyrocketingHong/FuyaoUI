@@ -12,3 +12,9 @@ apply to the original project. Resource records are under docs/assets.
 The Android framework resources and fonts keep their original notices.
 The Gradle wrapper is from Gradle (Apache-2.0).
 No change to upstream terms or blanket relicensing is intended.
+
+navigation/liquidglass/src/main/kotlin/Lens.kt adapts the non-dispersion
+shader from FuyaoLocale's glass/Lens.kt at the same commit. Copyright 2026
+compose-miuix-ui contributors, based on Kyant0/AndroidLiquidGlass, Apache-2.0.
+The Android runtime effect, input and registration code targets explicit
+SDR layers without including miuix's API 33 blur library.

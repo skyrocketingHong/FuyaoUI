@@ -1,0 +1,85 @@
+package ing.fuyaoskyrocket.ui
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.BottomNavigationItem
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
+import ing.fuyaoskyrocket.ui.component.*
+import top.yukonga.miuix.kmp.basic.NavigationBar as MiBar
+import top.yukonga.miuix.kmp.basic.NavigationBarItem as MiItem
+import top.yukonga.miuix.kmp.basic.NavigationRail as MiRail
+import top.yukonga.miuix.kmp.basic.NavigationRailItem as MiRailItem
+
+@Composable
+private fun NavigationItems.forItems(render: @Composable (Destination, Boolean, () -> Unit, Modifier, Boolean) -> Unit) {
+    items.forEach { item ->
+        key(item.id) { render(item, selected == item.id, { request(item.id) }, itemModifier(item), active && item.enabled) }
+    }
+}
+
+@Composable
+fun FuyaoNavigationBar(state: NavigationItems, background: DockBackground? = null) {
+    val radius = with(LocalDensity.current) { 18.dp.toPx() }
+    val effect = remember(radius) { BlurEffect(radius, radius, TileMode.Clamp) }
+    val modifier = background?.modifier(effect) ?: Modifier
+    val color = if (background == null) AppUiTheme.palette.surface else Color.Transparent
+    when (AppUiTheme.policy.controls) {
+        AppControlFamily.Material2 -> androidx.compose.material.BottomNavigation(
+            modifier = Modifier.navigationBarsPadding(), backgroundColor = color, contentColor = AppUiTheme.palette.foreground,
+        ) {
+            state.forItems { item, selected, click, mod, enabled ->
+                BottomNavigationItem(selected, click, { FuyaoIcon(item.icon, null) },
+                    modifier = mod, enabled = enabled, label = { FuyaoText(item.label) })
+            }
+        }
+        AppControlFamily.Miuix -> MiBar(modifier, color = color) {
+            state.forItems { item, selected, click, mod, enabled ->
+                MiItem(selected, click, item.icon, item.label, modifier = mod, enabled = enabled)
+            }
+        }
+        AppControlFamily.Material3 -> if (AppUiTheme.style == FuyaoStyle.MATERIAL3_EXPRESSIVE) {
+            androidx.compose.material3.ShortNavigationBar(modifier = modifier, containerColor = color) {
+                state.forItems { item, selected, click, mod, enabled ->
+                    androidx.compose.material3.ShortNavigationBarItem(selected, click, { FuyaoIcon(item.icon, null) },
+                        label = { androidx.compose.material3.Text(item.label) }, modifier = mod, enabled = enabled)
+                }
+            }
+        } else {
+            androidx.compose.material3.NavigationBar(modifier = modifier, containerColor = color) {
+                state.forItems { item, selected, click, mod, enabled ->
+                    NavigationBarItem(selected, click, { FuyaoIcon(item.icon, null) },
+                        label = { androidx.compose.material3.Text(item.label) }, modifier = mod, enabled = enabled)
+                }
+            }
+        }
+        else -> error("Vintage styles use top tabs")
+    }
+}
+
+@Composable
+fun FuyaoNavigationRail(state: NavigationItems) {
+    when (AppUiTheme.policy.controls) {
+        AppControlFamily.Material2 -> androidx.compose.material.NavigationRail(Modifier.safeDrawingPadding()) {
+            state.forItems { item, selected, click, mod, enabled ->
+                androidx.compose.material.NavigationRailItem(selected, click, { FuyaoIcon(item.icon, null) },
+                    modifier = mod, enabled = enabled, label = { FuyaoText(item.label) })
+            }
+        }
+        AppControlFamily.Miuix -> MiRail {
+            state.forItems { item, selected, click, mod, enabled ->
+                MiRailItem(selected, click, item.icon, item.label, modifier = mod, enabled = enabled)
+            }
+        }
+        AppControlFamily.Material3 -> androidx.compose.material3.NavigationRail {
+            state.forItems { item, selected, click, mod, enabled ->
+                androidx.compose.material3.NavigationRailItem(selected, click, { FuyaoIcon(item.icon, null) },
+                    label = { androidx.compose.material3.Text(item.label) }, modifier = mod, enabled = enabled)
+            }
+        }
+        else -> error("Vintage styles use top tabs")
+    }
+}

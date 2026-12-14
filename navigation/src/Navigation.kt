@@ -1,0 +1,220 @@
+package ing.fuyaoskyrocket.ui
+
+import android.os.Build
+import android.os.SystemClock
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.*
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.geometry.isSpecified
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.*
+import androidx.compose.ui.layout.SubcomposeLayout
+import androidx.compose.ui.platform.*
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.offset
+import ing.fuyaoskyrocket.ui.component.*
+import ing.fuyaoskyrocket.ui.eclair.*
+import ing.fuyaoskyrocket.ui.holo.*
+import ing.fuyaoskyrocket.ui.legacy.*
+import ing.fuyaoskyrocket.ui.lollipop.*
+
+data class Destination(val id: String, val label: String, val icon: ImageVector, val enabled: Boolean = true)
+
+class NavigationItems internal constructor(
+    val items: List<Destination>,
+    val selected: String,
+    val page: Float?,
+    val active: Boolean,
+    val request: (String) -> Unit,
+    val reselect: ((String) -> Unit)?,
+) {
+    @Composable
+    fun itemModifier(item: Destination): Modifier {
+        val action = reselect
+        val label = stringResource(R.string.fuyao_top)
+        return Modifier.semantics {
+            if (active && action != null && this@NavigationItems.selected == item.id && item.enabled) {
+                customActions = listOf(CustomAccessibilityAction(label) { action(item.id); true })
+            }
+        }
+    }
+}
+
+typealias GlassBar = @Composable (NavigationItems, DockBackground) -> Unit
+
+/** The host owns the route. Preview coordinates never change selected semantics. */
+@Composable
+fun FuyaoNavigationHost(
+    destinations: List<Destination>,
+    selected: String,
+    onNavigate: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    visible: Boolean = true,
+    page: Float? = null,
+    onReselect: ((String) -> Unit)? = null,
+    glassBar: GlassBar? = null,
+    content: @Composable (NavigationCapabilities) -> Unit,
+) {
+    require(destinations.all { it.id.isNotBlank() } && destinations.distinctBy { it.id }.size == destinations.size)
+    require(!visible || destinations.isEmpty() || destinations.any { it.id == selected })
+    val view = LocalView.current
+    val registry = remember(view) { BackdropRegistry(view) }
+    val appearance = LocalAppearance.current
+    val motion = LocalAppMotionEnabled.current
+    val colors = AppUiTheme.palette
+    val labelStyle = AppUiTheme.textStyles.label
+    val measure = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val horizontal = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
+    val direction = LocalLayoutDirection.current
+    val tapTimeout = LocalViewConfiguration.current.doubleTapTimeoutMillis
+    var lastTap by remember { mutableStateOf<Pair<String, Long>?>(null) }
+    val latestRequest by rememberUpdatedState(onNavigate)
+    val latestReselect by rememberUpdatedState(onReselect)
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        val width = constraints.maxWidth - horizontal.getLeft(density, direction) - horizontal.getRight(density, direction)
+        val cell = (width - with(density) { 32.dp.roundToPx() }) / destinations.size.coerceAtLeast(1)
+        val fits = remember(cell, destinations, labelStyle, measure, density) {
+            with(density) {
+                cell >= 48.dp.roundToPx() && destinations.all {
+                    val size = measure.measure(it.label, labelStyle, maxLines = 1).size
+                    size.width + 12.dp.roundToPx() <= cell && size.height <= 28.dp.roundToPx()
+                }
+            }
+        }
+        val eligible = visible && destinations.isNotEmpty()
+        val wide = width >= with(density) { 600.dp.roundToPx() }
+        val supported = Build.VERSION.SDK_INT >= 31 && view.isHardwareAccelerated
+        val capabilities = navigationCapabilities(appearance, eligible, wide, fits,
+            registry.sources.any { it.position.isSpecified }, supported, Build.VERSION.SDK_INT >= 33 && glassBar != null)
+        val form = capabilities.form
+        val target = form.takeIf { it == NavigationForm.Bar || it == NavigationForm.Glass }
+        var shown by remember { mutableStateOf(target) }
+        val progress = remember { Animatable(if (target == null) 0f else 1f) }
+        LaunchedEffect(target, motion) {
+            if (!motion) {
+                shown = target
+                progress.snapTo(if (target == null) 0f else 1f)
+            } else {
+                if (target != shown && shown != null) progress.animateTo(0f, tween(180))
+                shown = target
+                if (shown != null) progress.animateTo(1f, tween(220))
+            }
+        }
+        val active = shown == target && eligible
+        val dock = shown
+        val recording = supported && (dock == NavigationForm.Glass ||
+            dock == NavigationForm.Bar && appearance.blur && capabilities.blurAvailable)
+        SideEffect { registry.recording = recording }
+        val state = NavigationItems(destinations, selected, page, active, { id ->
+            if (active && destinations.any { it.id == id && it.enabled }) {
+                val now = SystemClock.uptimeMillis()
+                val prior = lastTap
+                if (id != selected) latestRequest(id)
+                else if (prior?.first == id && now - prior.second <= tapTimeout) latestReselect?.invoke(id)
+                lastTap = id to now
+            }
+        }, onReselect)
+        val background = DockBackground(registry, colors.surface, appearance.blur)
+        SubcomposeLayout(Modifier.fillMaxSize()) { bounds ->
+            val loose = bounds.copy(minWidth = 0, minHeight = 0)
+            val rail = subcompose("rail") {
+                if (form == NavigationForm.Rail) FuyaoNavigationRail(state)
+            }.singleOrNull()?.measure(loose)
+            val railWidth = rail?.width ?: 0
+            val tabs = subcompose("tabs") {
+                if (form == NavigationForm.Tabs) FuyaoTabs(state)
+            }.singleOrNull()?.measure(loose)
+            val tabsHeight = tabs?.height ?: 0
+            val bottom = subcompose("dock") {
+                if (dock != null && destinations.any { it.id == selected }) {
+                    val blocked = if (active) Modifier else Modifier.clearAndSetSemantics {}
+                        .focusProperties { canFocus = false }
+                        .pointerInput(Unit) {
+                            awaitPointerEventScope {
+                                while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
+                            }
+                        }
+                    Box(Modifier.fillMaxWidth().graphicsLayer {
+                        translationY = size.height * (1 - progress.value)
+                        alpha = progress.value
+                    }.then(blocked).windowInsetsPadding(horizontal)) {
+                        if (dock == NavigationForm.Glass && glassBar != null) glassBar(state, background)
+                        else FuyaoNavigationBar(state, if (recording) background else null)
+                    }
+                }
+            }.singleOrNull()?.measure(loose)
+            val contentBounds = bounds.offset(-railWidth, -tabsHeight)
+            val body = subcompose("body") {
+                val safeRegistry = if (appearance.style.effects && supported && ((!wide && eligible) || dock != null)) registry else null
+                CompositionLocalProvider(LocalDockHeight provides (bottom?.height ?: 0).toDp(),
+                    LocalGlassBackdrop provides safeRegistry) {
+                    val consumed = if (tabsHeight > 0) WindowInsets.safeDrawing.only(WindowInsetsSides.Top) else WindowInsets(0)
+                    Box(Modifier.fillMaxSize().consumeWindowInsets(consumed)) { content(capabilities) }
+                }
+            }.single().measure(contentBounds)
+            layout(bounds.maxWidth, bounds.maxHeight) {
+                body.placeRelative(railWidth, tabsHeight)
+                rail?.placeRelative(0, 0)
+                tabs?.placeRelative(0, 0)
+                bottom?.placeRelative(0, bounds.maxHeight - bottom.height)
+            }
+        }
+    }
+}
+
+@Composable
+fun FuyaoTabs(state: NavigationItems) {
+    val family = AppUiTheme.policy.controls
+    val stacked = when (family) {
+        AppControlFamily.Holo -> Modifier.holoBackground(rememberHoloDrawable(HoloAsset.ActionBarStacked))
+        AppControlFamily.Lollipop -> Modifier.background(LocalLollipopColors.current.primary)
+        else -> Modifier.background(AppUiTheme.palette.background)
+    }
+    Row(Modifier.fillMaxWidth().then(stacked).windowInsetsPadding(WindowInsets.safeDrawing.only(
+        WindowInsetsSides.Top + WindowInsetsSides.Horizontal)).horizontalScroll(rememberScrollState()).selectableGroup()) {
+        state.items.forEach { item ->
+            key(item.id) {
+                val selected = state.selected == item.id
+                val input = remember { MutableInteractionSource() }
+                val enabled = state.active && item.enabled
+                val control = legacyControlState(input, enabled, selected = selected)
+                val face = when (family) {
+                    AppControlFamily.Holo -> Modifier.holoBackground(rememberHoloDrawable(HoloAsset.TabIndicator), control)
+                    AppControlFamily.Lollipop -> Modifier.legacyBackground(
+                        rememberLollipopDrawable(R.drawable.lollipop_tab_indicator_material, control), control)
+                    else -> Modifier.legacyBackground(rememberClassicDrawable(R.drawable.eclair_tab_indicator),
+                        control.copy(focused = selected || control.focused))
+                }
+                val indication = if (family == AppControlFamily.Lollipop) LocalIndication.current else null
+                Column(
+                    Modifier.widthIn(min = 80.dp).heightIn(min = maxOf(48.dp, AppUiTheme.metrics.tabHeight))
+                        .then(face).selectable(selected, input, indication, enabled, Role.Tab) { state.request(item.id) }
+                        .then(state.itemModifier(item)).revealSelectedTab(selected)
+                        .padding(horizontal = 16.dp, vertical = 6.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+                ) {
+                    if (family == AppControlFamily.Eclair) FuyaoIcon(item.icon, null)
+                    val color = when (family) {
+                        AppControlFamily.Holo -> LocalHoloTextColors.current.primary
+                        AppControlFamily.Lollipop -> Color.White
+                        else -> eclairColor(R.color.eclair_tab_indicator_text, control)
+                    }
+                    FuyaoText(item.label, style = AppUiTheme.textStyles.label, color = color, softWrap = false)
+                }
+            }
+        }
+    }
+}

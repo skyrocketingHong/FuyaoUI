@@ -14,7 +14,6 @@ import ing.fuyaoskyrocket.ui.material2.RoundedMaterialTheme
 import ing.fuyaoskyrocket.ui.miuix.MiuixAppTheme
 
 val LocalAppearance = staticCompositionLocalOf { Appearance() }
-internal val LocalGlassBackdrop = compositionLocalOf<Any?> { null }
 internal val LocalDockHeight = compositionLocalOf { 0.dp }
 
 @Composable internal fun glassNavigationBarClearance() = LocalDockHeight.current
