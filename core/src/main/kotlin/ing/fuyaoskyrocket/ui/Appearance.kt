@@ -44,6 +44,9 @@ class ThemeCatalog(
     fun previousVariant(style: FuyaoStyle, raw: String?) =
         styles.firstOrNull { it.legacyKey == style.legacyKey && it.name == raw } ?: style
 
+    fun previousVariant(style: FuyaoStyle, store: SharedPreferences) =
+        previousVariant(style, store.getString("last_variant." + style.legacyKey, null))
+
     fun read(store: SharedPreferences) = Appearance(
         style = resolve(store.getString("style", null)),
         mode = DisplayMode.entries.firstOrNull { it.name == store.getString("color_mode", null) } ?: DisplayMode.SYSTEM,
