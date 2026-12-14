@@ -39,10 +39,15 @@ internal fun Modifier.switchDrag(
     rtl: Boolean,
     onCheckedChange: ((Boolean) -> Unit)?,
 ): Modifier {
+    val interactive = enabled && onCheckedChange != null
+    val canCommit by rememberUpdatedState(interactive)
     val latestChecked by rememberUpdatedState(checked)
     val callback by rememberUpdatedState(onCheckedChange)
     val scope = rememberCoroutineScope()
-    return if (!enabled || onCheckedChange == null) this else pointerInput(state, enabled, travel, rtl) {
+    DisposableEffect(state, interactive, travel, rtl) {
+        onDispose { state.dragging = false }
+    }
+    return if (!interactive) this else pointerInput(state, travel, rtl) {
         detectHorizontalDragGestures(
             onDragStart = {
                 state.draggedFraction = state.position.value
@@ -56,7 +61,7 @@ internal fun Modifier.switchDrag(
                 val target = state.draggedFraction >= .5f
                 scope.launch {
                     state.position.snapTo(state.draggedFraction)
-                    if (target != latestChecked) callback?.invoke(target)
+                    if (canCommit && state.dragging && target != latestChecked) callback?.invoke(target)
                     state.dragging = false
                 }
             },

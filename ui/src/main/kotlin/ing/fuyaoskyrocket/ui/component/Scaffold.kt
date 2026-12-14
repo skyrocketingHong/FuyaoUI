@@ -81,16 +81,18 @@ fun FuyaoScaffold(
     val background = LocalHoloWindowBackground.current
     val surface = if (background != null) Modifier.holoBackground(rememberLegacyDrawable(background))
         else Modifier.background(AppUiTheme.palette.background)
-    SubcomposeLayout(modifier.fillMaxSize().then(surface)) { constraints ->
-        val top = insets.getTop(this)
-        val left = insets.getLeft(this, layoutDirection)
-        val right = insets.getRight(this, layoutDirection)
+    var consumed by remember { mutableStateOf(WindowInsets(0)) }
+    val remaining = insets.exclude(consumed)
+    SubcomposeLayout(modifier.fillMaxSize().then(surface).onConsumedWindowInsetsChanged { consumed = it }) { constraints ->
+        val top = remaining.getTop(this)
+        val left = remaining.getLeft(this, layoutDirection)
+        val right = remaining.getRight(this, layoutDirection)
         val bar = subcompose("bar") {
             Box(Modifier.fillMaxWidth().consumeWindowInsets(insets)) { topBar() }
         }.single().measure(constraints.copy(minWidth = 0, minHeight = 0,
             maxWidth = (constraints.maxWidth - left - right).coerceAtLeast(0)))
         val padding = PaddingValues.Absolute(left.toDp(), (top + bar.height).toDp(), right.toDp(),
-            maxOf(insets.getBottom(this).toDp(), dock))
+            maxOf(remaining.getBottom(this).toDp(), dock))
         val body = subcompose("body") {
             CompositionLocalProvider(LocalAppContentPadding provides padding) {
                 Box(Modifier.fillMaxSize().consumeWindowInsets(insets)) { content(padding) }

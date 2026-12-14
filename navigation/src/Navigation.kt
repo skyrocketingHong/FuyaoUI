@@ -104,9 +104,12 @@ fun FuyaoNavigationHost(
             registry.sources.any { it.position.isSpecified }, supported, Build.VERSION.SDK_INT >= 33 && glassBar != null)
         val form = capabilities.form
         val target = form.takeIf { it == NavigationForm.Bar || it == NavigationForm.Glass }
-        var shown by remember { mutableStateOf(target) }
-        val progress = remember { Animatable(if (target == null) 0f else 1f) }
-        LaunchedEffect(target, motion) {
+        // A restored content tree may move directly from a Material dock to
+        // a classic TabWidget. Never call a departing renderer in the new family.
+        val supportsDock = appearance.style.effects || appearance.style == FuyaoStyle.MATERIAL_ROUNDED
+        var shown by remember(supportsDock) { mutableStateOf(target) }
+        val progress = remember(supportsDock) { Animatable(if (target == null) 0f else 1f) }
+        LaunchedEffect(target, motion, progress) {
             if (!motion) {
                 shown = target
                 progress.snapTo(if (target == null) 0f else 1f)
