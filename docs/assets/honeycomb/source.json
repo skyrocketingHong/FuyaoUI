@@ -1,0 +1,6 @@
+{
+  "version": "Android SDK Platform 3.0 / API 11 / revision 2 / HONEYCOMB 104254",
+  "archiveUrl": "https://dl.google.com/android/repository/android-3.0_r02-linux.zip",
+  "archiveSha256": "1cacae7b6e1b5a5d73c06f5d29d2ea92d16674df8fd5507681290e77d1647a1c",
+  "license": "Apache-2.0"
+}

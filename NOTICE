@@ -1,0 +1,14 @@
+FuyaoUI
+
+The rendering, vintage themes, theme tokens and controls in ui, themes and
+rendering are adapted from FuyaoLocale (AGPL-3.0-only), Copyright (C) 2026
+skyrocketingHong. See LICENSES/FuyaoLocale-* and LICENSES/Apache-2.0.txt.
+Original files: app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem
+and app/src/main/res at d0131de63b573cdfca9f6a005fb36079742be432.
+The port moves resource and Kotlin namespaces, removes application services,
+parameterizes preferences and navigation and adapts AndroidX and miuix APIs.
+The upstream notice is kept verbatim for attribution. Its description and paths
+apply to the original project. Resource records are under docs/assets.
+The Android framework resources and fonts keep their original notices.
+The Gradle wrapper is from Gradle (Apache-2.0).
+No change to upstream terms or blanket relicensing is intended.

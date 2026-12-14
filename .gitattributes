@@ -1,1 +1,11 @@
 *.csv text eol=crlf
+gradlew.bat text eol=crlf
+# Preserve upstream notices and exact XML bytes checked by tools/assets.py.
+docs/assets/**/*NOTICE.txt whitespace=-blank-at-eof
+ui/src/main/res/**/eclair_*.xml -text whitespace=-trailing-space,-space-before-tab
+ui/src/main/res/**/froyo_*.xml -text whitespace=-trailing-space
+ui/src/main/res/**/gingerbread_*.xml -text whitespace=-trailing-space,-space-before-tab
+ui/src/main/res/**/honeycomb_*.xml -text whitespace=-trailing-space
+ui/src/main/res/**/holo_ics_*.xml -text whitespace=-trailing-space
+ui/src/main/res/**/kitkat_*.xml -text whitespace=-trailing-space
+ui/src/main/res/**/lollipop_*.xml -text whitespace=-trailing-space

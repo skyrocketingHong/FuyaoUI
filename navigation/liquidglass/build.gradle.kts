@@ -1,0 +1,11 @@
+plugins {
+    alias(libs.plugins.library)
+    alias(libs.plugins.compose)
+}
+android {
+    namespace = "ing.fuyaoskyrocket.ui.liquidglass"
+    buildFeatures.compose = true
+}
+dependencies {
+    api(project(":ui"))
+}

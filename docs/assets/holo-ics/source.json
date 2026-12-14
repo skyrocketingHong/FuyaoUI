@@ -1,0 +1,7 @@
+{
+  "repository": "https://android.googlesource.com/platform/frameworks/base",
+  "tag": "android-4.0.4_r2.1",
+  "commit": "df331873c8576e0ae34ae1ee3cc258beed373535",
+  "license": "Apache-2.0",
+  "note": "All bitmaps/fonts imported byte-identical (prefix rename only) from the fixed AOSP commit. ic_clear_normal.png has no xhdpi variant upstream (NOT_FOUND at that commit); Android resource scaling supplies it from mdpi/hdpi exactly as the original did."
+}

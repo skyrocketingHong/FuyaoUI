@@ -1,0 +1,190 @@
+package ing.fuyaoskyrocket.ui.component
+
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import ing.fuyaoskyrocket.ui.AppLayout
+import ing.fuyaoskyrocket.ui.AppSpacing
+import ing.fuyaoskyrocket.ui.AppUiTheme
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+
+data class AppPreferenceOption<T : Any>(
+    val value: T,
+    val title: String,
+    val summary: String? = null,
+    val section: String? = null,
+)
+
+/** A setting with a current value and a theme-native single-choice window. */
+@Composable
+fun <T : Any> FuyaoChoicePreference(
+    title: String,
+    selected: T,
+    options: List<AppPreferenceOption<T>>,
+    onSelected: (T, FocusRequester) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val keyboardFocus = remember { ChoiceSheetKeyboardFocus() }
+    val inputMode = LocalInputModeManager.current
+    val scope = rememberCoroutineScope()
+    var visible by remember { mutableStateOf(false) }
+    var pending by remember { mutableStateOf<AppPreferenceOption<T>?>(null) }
+    val continuousRows = AppUiTheme.policy.continuousLists
+    FuyaoPreference(
+        title = title,
+        summary = options.first { it.value == selected }.title,
+        summaryMaxLines = Int.MAX_VALUE,
+        modifier = modifier.focusRequester(keyboardFocus.trigger),
+        onClick = {
+            pending = null
+            keyboardFocus.open(inputMode.inputMode)
+            visible = true
+        },
+        trailing = if (continuousRows) null else {
+            {
+                FuyaoIcon(
+                    imageVector = AppSymbolVector(AppSymbol.Forward),
+                    contentDescription = null,
+                    tint = AppUiTheme.palette.muted,
+                )
+            }
+        },
+    )
+    FuyaoBottomSheet(
+        visible = visible,
+        title = title,
+        onDismiss = { visible = false },
+        onDismissFinished = {
+            // ASVS 2.3.1: close the outgoing window before committing the choice.
+            val choice = pending?.takeIf { it.value != selected }
+            pending = null
+            keyboardFocus.close(scope, restore = true)
+            choice?.let { onSelected(it.value, keyboardFocus.trigger) }
+        },
+    ) {
+        val state = rememberLazyListState()
+        val firstChoice = initialChoiceFocusKey(state, visible && keyboardFocus.openedWithKeyboard)
+        LazyColumn(
+            state = state,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(max = LocalConfiguration.current.screenHeightDp.dp * 0.7f),
+            contentPadding = PaddingValues(vertical = AppSpacing.sm),
+        ) {
+            options.forEachIndexed { index, option ->
+                if (option.section != null && (index == 0 || options[index - 1].section != option.section)) {
+                    item(key = "section-${option.section}", contentType = "section") {
+                        if (continuousRows) {
+                            FuyaoSectionHeading(option.section)
+                        } else {
+                            FuyaoText(
+                                text = option.section,
+                                style = AppUiTheme.textStyles.label,
+                                color = AppUiTheme.palette.muted,
+                                modifier = Modifier
+                                    .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm)
+                                    .semantics { heading() },
+                            )
+                        }
+                    }
+                }
+                item(key = option.value, contentType = ChoiceSheetOptionContentType) {
+                    FuyaoChoiceRow(
+                        title = option.title,
+                        subtitle = option.summary,
+                        selected = option.value == selected,
+                        onSelect = {
+                            if (visible) {
+                                pending = option
+                                visible = false
+                            }
+                        },
+                        titleMaxLines = Int.MAX_VALUE,
+                        subtitleMaxLines = Int.MAX_VALUE,
+                        modifier = Modifier
+                            .focusChoiceOnOpen(firstChoice == option.value)
+                            .padding(horizontal = if (continuousRows) 0.dp else AppLayout.localeRowOuterMargin),
+                    )
+                }
+            }
+        }
+    }
+}
+
+internal const val ChoiceSheetOptionContentType = "choice"
+
+internal class ChoiceSheetKeyboardFocus {
+    val trigger = FocusRequester()
+    var openedWithKeyboard by mutableStateOf(false)
+        private set
+    private var opening = 0
+
+    fun open(inputMode: InputMode) {
+        opening++
+        openedWithKeyboard = inputMode == InputMode.Keyboard
+    }
+
+    fun close(scope: CoroutineScope, restore: Boolean) {
+        val restoreTrigger = restore && openedWithKeyboard
+        openedWithKeyboard = false
+        if (restoreTrigger) {
+            val closedOpening = opening
+            scope.launch {
+                // A native window may still be disposing in the finish callback.
+                withFrameNanos { }
+                if (opening == closedOpening) runCatching { trigger.requestFocus() }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun initialChoiceFocusKey(state: LazyListState, enabled: Boolean): Any? {
+    var key by remember(state, enabled) { mutableStateOf<Any?>(null) }
+    LaunchedEffect(state, enabled) {
+        if (enabled) {
+            key = snapshotFlow {
+                state.layoutInfo.visibleItemsInfo.firstOrNull {
+                    it.contentType == ChoiceSheetOptionContentType
+                }?.key
+            }.filterNotNull().first()
+        }
+    }
+    return key
+}
+
+@Composable
+internal fun Modifier.focusChoiceOnOpen(enabled: Boolean): Modifier {
+    if (!enabled) return this
+    val requester = remember { FocusRequester() }
+    LaunchedEffect(requester) {
+        withFrameNanos { }
+        runCatching { requester.requestFocus() }
+    }
+    return focusRequester(requester)
+}

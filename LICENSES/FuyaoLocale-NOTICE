@@ -1,0 +1,143 @@
+Fuyao Locale
+Copyright (C) 2026 skyrocketingHong
+
+Fuyao Locale is licensed as a whole under the GNU Affero General Public
+License, version 3 only (AGPL-3.0-only). See LICENSE.
+
+This project is a substantial rewrite based on concepts and functionality
+from Language Selector:
+  https://github.com/VegaBobo/Language-Selector
+
+Language Selector was distributed under the Apache License, Version 2.0.
+The upstream license is retained at LICENSES/Apache-2.0.txt. Copyright,
+license, and attribution notices applicable to upstream-derived portions
+remain in effect. Refer to the upstream repository and its Git history for
+the original contributors and complete provenance.
+
+Fuyao Locale changes include the new product identity and package namespace,
+Kotlin and Jetpack Compose architecture, Material 3 interface, application
+and locale list pipelines, batch locale workflows, saved configurations,
+adaptive layouts, localization, and build and signing setup.
+
+Holo ICS theme assets
+---------------------
+The "Holo ICS" interface style embeds Android framework resources and fonts
+taken verbatim from Android Open Source Project tag android-4.0.4_r2.1
+(frameworks/base commit df331873c8576e0ae34ae1ee3cc258beed373535),
+Copyright (C) The Android Open Source Project, licensed under the Apache
+License, Version 2.0 (LICENSES/Apache-2.0.txt). The complete per-file source
+mapping, densities, and SHA-256 checksums are recorded in
+docs/holo-ics/asset-manifest.json. Files were renamed with the holo_ics_
+prefix; no pixel content was modified.
+
+Android 4.4 KitKat framework resources and Roboto fonts
+Copyright The Android Open Source Project
+Licensed under the Apache License, Version 2.0.
+Fixed source: frameworks/base android-4.4_r1, commit
+1aed5ea2dcf7cb0bf35635f378b2326461ba0df0.
+Source paths, checksums and namespace changes:
+docs/android-themes/kitkat/asset-manifest.json.
+
+Android 2.0 Eclair framework resources and Droid Sans fonts
+Copyright The Android Open Source Project
+Licensed under the Apache License, Version 2.0.
+Fixed source: frameworks/base android-2.0_r1, commit
+92d82787e911d24b8b0ee24bb87c2922a595d9c4.
+Source paths, hashes, resource transformations and font notice:
+docs/android-themes/eclair/asset-manifest.json and FONT_NOTICE.txt.
+
+Android 3.0 Honeycomb framework resources and Droid Sans fonts
+Copyright The Android Open Source Project
+Licensed under the Apache License, Version 2.0.
+Source: official Android SDK Platform 3.0 revision 2 (API 11),
+HONEYCOMB build 104254, data/res and data/fonts.
+Package identity, resource notice and checksums:
+docs/android-themes/honeycomb/SOURCE.md, RESOURCE_NOTICE.txt and asset-manifest.json.
+
+Android 5.0 Lollipop framework resources, Roboto fonts and adapted drawing logic
+Copyright (C) 2014 The Android Open Source Project
+Licensed under the Apache License, Version 2.0.
+Fixed source: frameworks/base android-5.0.0_r1, commit
+ba35a77c7c4494c9eb74e87d8eaa9a7205c426d2.
+Source resources, font notice, namespace adaptations, and Ripple/Switch sources:
+docs/android-themes/lollipop/asset-manifest.json, FONT_NOTICE.txt,
+framework-sources.json and SOURCE_DIFFERENCES.md.
+
+Android 2.2 Froyo framework resource differences
+----------------------------------------------
+The Froyo dropdown-state and progress resources come from the Android Open
+Source Project, frameworks/base android-2.2_r1, commit
+71beeab14a891297b6658c4aeb47557083091aa1, under Apache License 2.0.
+Resources confirmed identical to Eclair, including Droid Sans, are shared.
+See docs/android-themes/froyo/import-spec.json, asset-manifest.json, and
+SOURCE_DIFFERENCES.md for provenance and adaptation details.
+
+Android 2.3 Gingerbread framework resources and Droid Sans fonts
+--------------------------------------------------------------
+Copyright The Android Open Source Project
+Licensed under the Apache License, Version 2.0 (LICENSES/Apache-2.0.txt).
+Fixed source: frameworks/base android-2.3.7_r1, commit
+3f2821425f1ab6eddb76a8725e3f2c3edb5d8b07.
+Source paths, hashes, resource transformations, and font notice:
+docs/android-themes/gingerbread/asset-manifest.json and FONT_NOTICE.txt.
+
+Material 3 switch geometry and color-role adaptation
+--------------------------------------------------
+Based on AndroidX Compose Material 3 1.5.0-alpha27 Switch.kt,
+Copyright The Android Open Source Project, Apache License 2.0.
+Fuyao Locale retains the source dimensions, state colors and motion scheme,
+and adds continuous pointer dragging with a single release-time callback.
+Source artifact: androidx.compose.material3:material3-android:1.5.0-alpha27.
+
+IntentX document transfer
+------------------------
+Copyright (C) 2026 IntentX contributors. GNU GPL version 3.
+The complete license is retained in LICENSES/GPL-3.0.txt.
+DocumentAccess.kt is ported from:
+https://github.com/wxxsfxyzm/IntentX/blob/5870f2f849c4b17518444518f9bc8a8f7e2972e7/app/src/main/java/io/github/wxxsfxyzm/intentx/framework/intent/DocumentAccess.kt
+The source algorithm is retained; package namespace, dependency injection,
+cache filename prefix and the local transfer-limit constant are adapted.
+Fuyao Locale connects this utility to its existing JSON configuration format.
+
+FuyaoPhotos motion components
+----------------------------
+Copyright (C) 2026 skyrocketingHong. AGPL-3.0-only (see LICENSE).
+Fixed source: skyrocketingHong/FuyaoPhotos commit
+eaf3172c1aecdd67df80bdec16f45a6d852bf8e4.
+The Android PhotoMotion, ThemeReveal, DissolvingRow, ParticleMotion and
+PhotoMotionTokens sources provide animation preference observation, circular
+theme reveal, deletion particles and motion constants. EditorScreen supplies
+the Navigation Compose detail transition settings. Package names and local
+preference access are adapted; theme capture/reveal connects to Fuyao Locale's
+existing asynchronous appearance transaction. Particle equations and motion
+tokens are unchanged. The particle regression fixture is retained.
+
+Existing liquid glass navigation
+--------------------------------
+The existing glass navigation sources retain their miuix and
+Kyant0/AndroidLiquidGlass source notices. This integration keeps that renderer
+and adds the application motion preference; it does not replace the glass
+implementation with a separately drawn imitation.
+
+LibChecker package observation
+------------------------------
+Copyright LibChecker contributors. Apache License 2.0
+(LICENSES/Apache-2.0.txt).
+LocaleGuardPackageObserver adapts LocalPackageChangeObserver from
+LibChecker/LibChecker commit d0d2f7bc855f7d853d3d6773257a8eae8fa7d76c.
+The receiver, package-data filter and one-second queue are retained. The app
+owns registration for its process lifetime and forwards changes to the daemon;
+this receiver alone does not provide monitoring after the app process exits.
+
+FuyaoPhotos page and settings layouts
+------------------------------------
+Copyright (C) 2026 skyrocketingHong. AGPL-3.0-only (see LICENSE).
+Fixed source: skyrocketingHong/FuyaoPhotos commit
+eaf3172c1aecdd67df80bdec16f45a6d852bf8e4, Android FuyaoPage.kt,
+FuyaoFormSection.kt, FuyaoAdaptivePage.kt, FuyaoDesign.kt and SettingsScreen.kt.
+The page-intro geometry, viewfinder mark, Material surfaces, form grouping,
+20 dp page spacing, 280 dp category pane and 840/1120 dp adaptive thresholds
+are retained. Business labels and icons are replaced with locale functions.
+Native theme dispatch preserves the existing historical and miuix controls;
+category navigation uses FuyaoLocale's existing single NavController, and
+settings keep their existing immediate-persistence semantics.

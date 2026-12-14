@@ -1,0 +1,6 @@
+{
+  "version": "android-5.0.0_r1",
+  "archiveUrl": "https://android.googlesource.com/platform/frameworks/base/+archive/ba35a77c7c4494c9eb74e87d8eaa9a7205c426d2/core/res/res.tar.gz",
+  "archiveSha256": "f5a2089c0c2c2b9a7019cf724755a9b3f5e02915a630da4a12dc44101f0eb6ca",
+  "license": "Apache-2.0"
+}
