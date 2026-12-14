@@ -1,6 +1,6 @@
 ---
 name: fuyao-app-ui
-description: 设计、实现、迁移或审查 Fuyao 系列 Android 和 Apple 应用界面。用于 FuyaoUI 公共组件、平级主题、历史 Android 控件、Material 3、miuix、液态玻璃底栏、设置、编辑工作区及自适应布局。保留现有业务状态和平台交互。营销网页、照片导出卡片排版另行处理。
+description: 设计、实现、迁移或审查 Fuyao 系列 Android 和 Apple 应用界面。用于 FuyaoUI 公共组件、平级主题、历史 Android 控件、Material 3、miuix、顶部渐进式模糊、液态玻璃底栏、设置、编辑工作区及自适应布局。保留现有业务状态和平台交互。营销网页、照片导出卡片排版另行处理。
 ---
 
 # Fuyao App UI
@@ -10,7 +10,8 @@ description: 设计、实现、迁移或审查 Fuyao 系列 Android 和 Apple �
 ## 按任务读取
 
 - Android 公共界面、跨应用统一样式、MD3、miuix、年代主题或主题切换，先读 [FuyaoUI 主题与组件](references/fuyaoui.md)。核对现有依赖、主题入口、页面宿主和设置读写。只引用真实存在的公共接口。
-- 液态玻璃底栏、分页联动、底栏占位、宽窗切换或背景采样，读 [Android 液态玻璃底栏](references/liquid-glass.md)。先检查当前页面是否有底部主导航。
+- 顶栏、固定标签和滚动内容的衔接，读 [Android 顶部渐进式模糊](references/android.md#top-edge)。仅模糊滚入的内容，向正文平滑淡出，顶部不用硬分割。
+- 液态玻璃底栏、分页联动、底栏占位或底栏背景采样，读 [Android 液态玻璃底栏](references/liquid-glass.md)。先检查当前页面是否有底部主导航。
 - 入口、分组、工具页、详情或编辑工作区，读 [页面结构与状态](references/design-dna.md)，按平台选 [Android 页面配方](references/android.md) 或 [Apple 原生配方](references/apple.md)。照片工作区的局部尺寸仅用于相应场景。
 - 动画、连续输入、进度和转场，读 [动效](references/motion.md)。核对当前平台及系统减少动态效果设置。
 - 需要复核旧约定、更新规范或重新学习页面时，读 [来源与样本](references/sources.md)。其中的源码路径用于查证，技能不依赖本机目录。

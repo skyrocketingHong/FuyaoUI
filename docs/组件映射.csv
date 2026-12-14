@@ -42,7 +42,7 @@
 页面,FuyaoRowAffordance,行尾提示,·,AppRowAffordance、AppSelectionSlot,·,·,文字或原版图标,文字或原版图标,文字或原版图标,文字或原版图标,文字或原版图标,文字或原版图标,文字或原版图标,Icon,Icon,Icon,Icon,隐藏时释放焦点且不拦截触摸
 页面,FuyaoScrollBar,滚动条,·,AppVerticalScrollBar、VerticalScrollBar,·,·,LegacyVerticalScrollBar,LegacyVerticalScrollBar,LegacyVerticalScrollBar,HoloVerticalScrollBar,HoloVerticalScrollBar,HoloVerticalScrollBar,LollipopVerticalScrollBar,替代：原生滚动反馈,替代：原生滚动反馈,替代：原生滚动反馈,VerticalScrollBar,读取原列表状态，不建立第二个滚动状态
 页面,FuyaoRefresh,刷新,·,AppPullToRefresh、PullToRefreshBox、PullToRefresh,·,·,替代：显式刷新,替代：显式刷新,替代：显式刷新,替代：显式刷新,替代：显式刷新,替代：显式刷新,替代：显式刷新,RoundedPullToRefresh,PullToRefreshBox,PullToRefreshBox,PullToRefresh,刷新不清除草稿，保留非手势入口
-页面,FuyaoScrollEdge,滚动边缘,·,·,FuyaoScrollEdge,progressiveTextureBlur,关闭：原生边界,关闭：原生边界,关闭：原生边界,关闭：原生边界,关闭：原生边界,关闭：原生边界,关闭：原生边界,关闭：普通表面,适配：渐进模糊,适配：渐进模糊,适配：渐进模糊,滚回顶部不残留蒙层，采样排除媒体
+页面,FuyaoScrollEdge,顶部渐进式模糊,·,·,FuyaoScrollEdge、scrollEdgeProgress,GlassTopAppBar、progressiveTextureBlur,原生栏位，不加分割线,原生栏位，不加分割线,原生栏位，不加分割线,原生栏位，不加分割线,原生栏位，不加分割线,原生栏位，不加分割线,原生栏位，不加分割线,原生栏位，不加分割线,滚入正文渐进模糊,滚入正文渐进模糊,原生渐进模糊，不重复叠加,顶部最强，下沿连续淡至清晰。停住保持，回顶归零。无横线、硬阴影或色带。固定前景清晰，排除媒体，低版本透明回退
 导航,FuyaoNavigationHost,导航宿主,·,AppChromeHost、AppNavigationDestination,PhotoPageNavigation,·,顶部标签,顶部标签,顶部标签,操作栏标签,操作栏标签,操作栏标签,工具栏标签,底栏或侧栏,底栏或侧栏,底栏或侧栏,底栏或侧栏,只有一套真实目的地和回栈
 导航,FuyaoTopAppBar,标题栏,TopAppBar,AppTopAppBar、TopAppBar,TopAppBar,GlassTopAppBar,EclairTitleBar,EclairTitleBar,EclairTitleBar,HoloActionBar,HoloActionBar,HoloActionBar,LollipopToolbar,TopAppBar,TopAppBar,适配：Expressive 标题栏,GlassTopAppBar 或普通标题栏,真实行高和窗口安全区分开计算
 导航,FuyaoSearchTopBar,搜索栏,·,AppSearchableTopAppBar、HomeSearchTransitionHost,·,·,替代：经典输入,替代：经典输入,替代：经典输入,替代：操作栏搜索,替代：操作栏搜索,替代：操作栏搜索,适配：工具栏搜索,RoundedSearchField,SearchBar,SearchBar,SearchBar,搜索转场只有一份可编辑输入框

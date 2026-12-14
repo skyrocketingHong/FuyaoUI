@@ -2,7 +2,9 @@
 
 ## Android 多主题补充核对
 
-2026 年 12 月 14 日补充核对 FuyaoLocale、FuyaoPhotos、FuyaoKeyboard 和 FuyaoColorPicker。见 [Android 主题及底栏规则](fuyaoui.md) 和 [来源数据](corpus.json) 的 android_review 字段。记录工作副本中的局部源码检查，未执行应用构建或设备验收。11 个平级主题、公共液态玻璃底栏是 FuyaoUI 的设计目标，实际接入情况以消费端为准。
+2026 年 12 月 14 日补充核对 FuyaoLocale、FuyaoPhotos、FuyaoKeyboard 和 FuyaoColorPicker。见 [Android 主题与组件](fuyaoui.md) 和 [来源数据](corpus.json) 的 android_review 字段。记录工作副本中的局部源码检查，未执行应用构建或设备验收。11 个平级主题、公共顶部滚动边缘和液态玻璃底栏是 FuyaoUI 的设计目标，实际接入情况以消费端为准。
+
+[顶部渐进式模糊](android.md#top-edge) 的滚入阈值与分层遮罩取自 Photos 的 FuyaoScrollEdge 和 PageGeometry。可折叠顶栏、固定预览与滚动层分离参考 Keyboard 的 SettingsScaffold 与 KeyboardSettingsFragment。两个项目的具体参数分别保留，不共用固定高度。
 
 ## FuyaoPhotos 初始快照
 

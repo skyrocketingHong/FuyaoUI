@@ -733,6 +733,14 @@
           {
             "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/designsystem/FuyaoPage.kt",
             "sha256": "4cb474cceb314ef28e2cf21599f331a900cd25766d0851e37156a985c3d385c6"
+          },
+          {
+            "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/designsystem/FuyaoScrollEdge.kt",
+            "sha256": "805d8db15066206b5703f1faa34c67d4a003e4081a56309556fc6a8807a7e1a5"
+          },
+          {
+            "path": "android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/domain/layout/PageGeometry.kt",
+            "sha256": "ae53f44006ea1b6f1e60ce841cc62367393d0385061641548346686b2087d8ab"
           }
         ]
       },
@@ -751,6 +759,10 @@
           {
             "path": "app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.kt",
             "sha256": "d92d886f936a24611d272dc6b9965a932c58e7c8c9b980ae372eabfede45b5c4"
+          },
+          {
+            "path": "app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/behavior/KeyboardSettingsFragment.kt",
+            "sha256": "edfbac2bd13b1e60f99aae299e5a7c65c3c1c478ea47c3ce85abda5d90d92b8f"
           }
         ]
       },
