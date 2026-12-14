@@ -106,10 +106,9 @@ fun FuyaoLiquidGlassBar(state: NavigationItems, background: DockBackground) {
     val selected = state.items.indexOfFirst { it.id == state.selected }
     if (selected < 0) return
     var preview by remember(state.items, state.active) { mutableStateOf<Float?>(null) }
-    val page = state.page?.takeIf { it.isFinite() }?.coerceIn(0f, state.items.lastIndex.toFloat())
-    val target = preview ?: page ?: selected.toFloat()
+    val target = preview ?: selected.toFloat()
     val follow by animateFloatAsState(target,
-        if (preview != null || page != null || !motion) snap() else spring(.88f, 480f), label = "tab")
+        if (preview != null || state.page != null || !motion) snap() else spring(.88f, 480f), label = "tab")
     BoxWithConstraints(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp)
         .height(64.dp).clip(CircleShape)) {
         val width = constraints.maxWidth
@@ -122,7 +121,11 @@ fun FuyaoLiquidGlassBar(state: NavigationItems, background: DockBackground) {
                 Color.Transparent, palette.foreground.copy(alpha = .12f))), CircleShape))
         val tab = maxWidth / state.items.size
         val step = with(density) { tab.toPx() }
-        Box(Modifier.offset { IntOffset((follow * step).roundToInt(), 0) }.width(tab)
+        Box(Modifier.offset {
+            val page = state.page?.invoke()?.takeIf { it.isFinite() }?.coerceIn(0f, state.items.lastIndex.toFloat())
+            val position = preview ?: page ?: follow
+            IntOffset((position * step).roundToInt(), 0)
+        }.width(tab)
             .fillMaxHeight().padding(4.dp).graphicsLayer {
                 scaleX = if (preview != null && motion) 1.04f else 1f
             }.background(palette.accent.copy(alpha = .18f), CircleShape))

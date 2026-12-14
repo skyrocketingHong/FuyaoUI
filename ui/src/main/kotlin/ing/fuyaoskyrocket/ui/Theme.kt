@@ -14,13 +14,13 @@ import ing.fuyaoskyrocket.ui.material2.RoundedMaterialTheme
 import ing.fuyaoskyrocket.ui.miuix.MiuixAppTheme
 
 val LocalAppearance = staticCompositionLocalOf { Appearance() }
-internal val LocalDockHeight = compositionLocalOf { 0.dp }
+val LocalDockHeight = compositionLocalOf { 0.dp }
 
 @Composable internal fun glassNavigationBarClearance() = LocalDockHeight.current
 @Composable internal fun isGlassNavigationBarVisible() = LocalDockHeight.current > 0.dp
 
 @Composable
-fun FuyaoTheme(appearance: Appearance, content: @Composable () -> Unit) {
+fun FuyaoTheme(appearance: Appearance, materialColors: androidx.compose.material3.ColorScheme? = null, content: @Composable () -> Unit) {
     val dark = when (appearance.mode) {
         DisplayMode.SYSTEM -> isSystemInDarkTheme()
         DisplayMode.DARK -> true
@@ -41,8 +41,8 @@ fun FuyaoTheme(appearance: Appearance, content: @Composable () -> Unit) {
             FuyaoStyle.HOLO_KITKAT -> KitKatAppTheme(dark, body)
             FuyaoStyle.MATERIAL_LOLLIPOP -> LollipopAppTheme(dark, body)
             FuyaoStyle.MATERIAL_ROUNDED -> RoundedMaterialTheme(dark, body)
-            FuyaoStyle.MATERIAL_YOU -> MaterialAppTheme(dark, content = body)
-            FuyaoStyle.MATERIAL3_EXPRESSIVE -> MaterialAppTheme(dark, expressive = true, content = body)
+            FuyaoStyle.MATERIAL_YOU -> MaterialAppTheme(dark, colors = materialColors, content = body)
+            FuyaoStyle.MATERIAL3_EXPRESSIVE -> MaterialAppTheme(dark, expressive = true, colors = materialColors, content = body)
             FuyaoStyle.MIUIX -> MiuixAppTheme(dark, body)
         }
     }

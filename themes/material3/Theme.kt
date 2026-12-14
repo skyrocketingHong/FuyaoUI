@@ -43,10 +43,11 @@ internal val ModernPresentationPolicy = AppPresentationPolicy(
 internal fun MaterialAppTheme(
     darkTheme: Boolean,
     expressive: Boolean = false,
+    colors: ColorScheme? = null,
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
-    val colorScheme = when {
+    val colorScheme = colors ?: when {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         darkTheme -> androidx.compose.material3.darkColorScheme()

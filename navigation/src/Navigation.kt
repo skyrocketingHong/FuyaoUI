@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.*
 import androidx.compose.ui.layout.SubcomposeLayout
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.*
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
@@ -35,7 +36,7 @@ data class Destination(val id: String, val label: String, val icon: ImageVector,
 class NavigationItems internal constructor(
     val items: List<Destination>,
     val selected: String,
-    val page: Float?,
+    val page: (() -> Float)?,
     val active: Boolean,
     val request: (String) -> Unit,
     val reselect: ((String) -> Unit)?,
@@ -62,9 +63,11 @@ fun FuyaoNavigationHost(
     onNavigate: (String) -> Unit,
     modifier: Modifier = Modifier,
     visible: Boolean = true,
-    page: Float? = null,
+    page: (() -> Float)? = null,
     onReselect: ((String) -> Unit)? = null,
     glassBar: GlassBar? = null,
+    useRail: Boolean? = null,
+    onRailWidth: (Int) -> Unit = {},
     content: @Composable (NavigationCapabilities) -> Unit,
 ) {
     require(destinations.all { it.id.isNotBlank() } && destinations.distinctBy { it.id }.size == destinations.size)
@@ -95,7 +98,7 @@ fun FuyaoNavigationHost(
             }
         }
         val eligible = visible && destinations.isNotEmpty()
-        val wide = width >= with(density) { 600.dp.roundToPx() }
+        val wide = useRail ?: (width >= with(density) { 600.dp.roundToPx() })
         val supported = Build.VERSION.SDK_INT >= 31 && view.isHardwareAccelerated
         val capabilities = navigationCapabilities(appearance, eligible, wide, fits,
             registry.sources.any { it.position.isSpecified }, supported, Build.VERSION.SDK_INT >= 33 && glassBar != null)
@@ -131,7 +134,7 @@ fun FuyaoNavigationHost(
         SubcomposeLayout(Modifier.fillMaxSize()) { bounds ->
             val loose = bounds.copy(minWidth = 0, minHeight = 0)
             val rail = subcompose("rail") {
-                if (form == NavigationForm.Rail) FuyaoNavigationRail(state)
+                if (form == NavigationForm.Rail) Box(Modifier.onSizeChanged { onRailWidth(it.width) }) { FuyaoNavigationRail(state) }
             }.singleOrNull()?.measure(loose)
             val railWidth = rail?.width ?: 0
             val tabs = subcompose("tabs") {

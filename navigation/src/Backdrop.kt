@@ -37,6 +37,15 @@ fun FuyaoNavigationBackdrop(
     priority: Int = 0,
     content: @Composable () -> Unit,
 ) {
+    val capture = modifier.FuyaoNavigationBackdrop(priority)
+    CompositionLocalProvider(LocalGlassBackdrop provides null) {
+        Box(capture, propagateMinConstraints = true) { content() }
+    }
+}
+
+/** Use on a leaf SDR layer only. Never attach to the host, a media viewport or an export canvas. */
+@Composable
+fun Modifier.FuyaoNavigationBackdrop(priority: Int = 0): Modifier {
     val owner = LocalGlassBackdrop.current
     var capture: Modifier = Modifier
     if (owner != null && owner.view === LocalView.current) {
@@ -54,9 +63,7 @@ fun FuyaoNavigationBackdrop(
                 } else drawContent()
             }
     }
-    CompositionLocalProvider(LocalGlassBackdrop provides null) {
-        Box(modifier.then(capture), propagateMinConstraints = true) { content() }
-    }
+    return then(capture)
 }
 
 class DockBackground internal constructor(
