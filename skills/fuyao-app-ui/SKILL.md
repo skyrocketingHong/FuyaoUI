@@ -9,6 +9,7 @@ description: 设计、实现、迁移或审查 Fuyao 系列 Android 和 Apple �
 
 ## 按任务读取
 
+- Android 启动屏（Splash Screen）、启动主题或首帧交接，读 [启动屏接入与验收](references/android.md#splash-screen)。核对实际入口，不在系统启动屏后重复展示品牌页。
 - Android 公共界面、跨应用统一样式、MD3、miuix、年代主题或主题切换，先读 [FuyaoUI 主题与组件](references/fuyaoui.md)。核对现有依赖、主题入口、页面宿主和设置读写。只引用真实存在的公共接口。
 - 顶栏、固定标签和滚动内容的衔接，读 [Android 顶部渐进式模糊](references/android.md#top-edge)。仅模糊滚入的内容，向正文平滑淡出，顶部不用硬分割。
 - 液态玻璃底栏、分页联动、底栏占位或底栏背景采样，读 [Android 液态玻璃底栏](references/liquid-glass.md)。先检查当前页面是否有底部主导航。

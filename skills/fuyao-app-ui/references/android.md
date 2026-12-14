@@ -4,6 +4,14 @@
 
 FuyaoPhotos 使用 Compose Material 3。本参考提炼页面构图、任务顺序和状态边界；其动态配色、底栏模糊和可选液态底栏都属于这套主题。目标 App 已有 miuix、Hyperion 或其他后端时，以对应后端的真实原生组件表达相同结构，不以 Material 3 控件换色冒充，也不删除已接受的主题体系。
 
+<a id="splash-screen"></a>
+## 启动屏（Splash Screen）
+
+1. 查实际启动 Activity、别名、各变体合并清单及主题继承链。按 [Android 官方指南](https://developer.android.com/develop/ui/views/launch/splash-screen/migrate) 复用系统启动窗口。API 31 起由平台呈现，较低版本核对 AndroidX Core SplashScreen 兼容路径与静态图标。不要另建启动 Activity、Compose 倒计时页或路由。
+2. 核对 `Theme.SplashScreen`、`windowSplashScreenBackground`、`windowSplashScreenAnimatedIcon`、`postSplashScreenTheme` 和 `installSplashScreen()` 在 `super.onCreate()` 之前的调用顺序。启动图标取当前应用及变体的资源，核对遮罩安全区。系统读取日夜资源时应用偏好可能尚未就绪，首帧按已恢复外观检查底色、系统栏前景和边距。
+3. 默认随首帧退出。确需短暂等待本地启动状态时，保留条件只读已就绪标志并有明确退出上限。不要在逐帧判断中执行 I/O，或等待网络、授权、媒体解码和输入方案部署。长任务及失败重试留在目标页。
+4. 分别验收桌面、分享、快捷磁贴和系统设置入口。保留 Intent、恢复状态及返回栈，配置重建不重复执行导入。热启动和输入法服务唤起不主动显示启动屏。Catalog 内的静态样例不能替代真实冷、温启动验收。
+
 ## 标题由谁拥有
 
 先选择标题的唯一拥有者，再安排导航和动作。不能先保留旧顶栏，再在正文增加同名卡片。
