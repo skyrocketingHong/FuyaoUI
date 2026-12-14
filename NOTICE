@@ -13,8 +13,14 @@ The Android framework resources and fonts keep their original notices.
 The Gradle wrapper is from Gradle (Apache-2.0).
 No change to upstream terms or blanket relicensing is intended.
 
-navigation/liquidglass/src/main/kotlin/Lens.kt adapts the non-dispersion
-shader from FuyaoLocale's glass/Lens.kt at the same commit. Copyright 2026
-compose-miuix-ui contributors, based on Kyant0/AndroidLiquidGlass, Apache-2.0.
-The Android runtime effect, input and registration code targets explicit
-SDR layers without including miuix's API 33 blur library.
+The optional liquidglass module calls LiquidBottomTabs and LiquidBottomTab from
+skyrocketingHong/FuyaoPhotos at 992387907eb9489810e5d38f01ad81c77e7c91b1,
+android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/liquid/.
+These five Apache-2.0 files are in navigation/liquidglass/src/main/kotlin/photos.
+FuyaoUI relocates their package, supplies its motion preference and pager
+position, and reconciles drag release with the host's confirmed destination.
+The original renderer and glass effects come from Kyant0/AndroidLiquidGlass
+1.0.6, commit 896a94a3ade1cc1a940b92365f942a34971fecda. Backdrop 1.0.6 and
+Shapes 1.2.0 are by Kyant, licensed under Apache-2.0. See LICENSES/Apache-2.0.txt.
+https://github.com/Kyant0/AndroidLiquidGlass/tree/1.0.6/catalog
+https://github.com/Kyant0/Shapes

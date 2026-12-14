@@ -88,7 +88,11 @@ fun FuyaoNavigationHost(
     val latestReselect by rememberUpdatedState(onReselect)
     BoxWithConstraints(modifier.fillMaxSize()) {
         val width = constraints.maxWidth - horizontal.getLeft(density, direction) - horizontal.getRight(density, direction)
-        val cell = (width - with(density) { 32.dp.roundToPx() }) / destinations.size.coerceAtLeast(1)
+        // Photos reserves 20 dp on each side and 4 dp inside the capsule.
+        val cell = with(density) {
+            ((width - 40.dp.roundToPx()).coerceAtMost(600.dp.roundToPx()) - 8.dp.roundToPx()) /
+                destinations.size.coerceAtLeast(1)
+        }
         val fits = remember(cell, destinations, labelStyle, measure, density) {
             with(density) {
                 cell >= 48.dp.roundToPx() && destinations.all {
@@ -133,7 +137,9 @@ fun FuyaoNavigationHost(
                 lastTap = id to now
             }
         }, onReselect)
-        val background = DockBackground(registry, colors.surface, appearance.blur)
+        val background = remember(registry, colors.surface, appearance.blur) {
+            DockBackground(registry, colors.surface, appearance.blur)
+        }
         SubcomposeLayout(Modifier.fillMaxSize()) { bounds ->
             val loose = bounds.copy(minWidth = 0, minHeight = 0)
             val rail = subcompose("rail") {

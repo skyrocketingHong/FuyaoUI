@@ -1327,7 +1327,7 @@
   "FuyaoNavigationIndicator": {
     "group": "导航",
     "title": "导航指示",
-    "source": "FuyaoLiquidGlassBar",
+    "source": "LiquidBottomTabs",
     "hosts": {
       "Color": "·",
       "Locale": "·",
@@ -1452,7 +1452,7 @@
   "FuyaoDockGesture": {
     "group": "玻璃",
     "title": "滑动和回顶",
-    "source": "dockGesture",
+    "source": "LiquidBottomTabs",
     "hosts": {
       "Color": "·",
       "Locale": "DampedDragAnimation、InteractiveHighlight、rememberTabDoubleTapDetector、tabTouchTapObserver",

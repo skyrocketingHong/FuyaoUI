@@ -1794,19 +1794,16 @@
   },
   {
     "id": "FuyaoNavigationIndicator",
-    "path": "navigation/liquidglass/src/main/kotlin/LiquidGlass.kt",
+    "path": "navigation/liquidglass/src/main/kotlin/photos/LiquidBottomTabs.kt",
     "coords": [
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
-      "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
-      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
-      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+      "io.github.kyant0:backdrop:1.0.6",
+      "io.github.kyant0:shapes:1.2.0"
     ],
     "group": "导航",
     "title": "导航指示",
-    "source": "FuyaoLiquidGlassBar",
+    "source": "LiquidBottomTabs",
     "hosts": {
       "Color": "·",
       "Locale": "·",
@@ -1833,7 +1830,7 @@
     "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt",
     "coords": [
       "androidx.activity:activity-compose:1.13.0",
-      "androidx.compose.foundation:foundation @ BOM 2026.12.00"
+      "androidx.navigation:navigation-compose:2.9.8"
     ],
     "group": "导航",
     "title": "返回行为",
@@ -1864,12 +1861,9 @@
     "path": "navigation/liquidglass/src/main/kotlin/LiquidGlass.kt",
     "coords": [
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
-      "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
-      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
-      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
+      "io.github.kyant0:backdrop:1.0.6",
+      "io.github.kyant0:shapes:1.2.0"
     ],
     "group": "玻璃",
     "title": "液态玻璃底栏",
@@ -1957,13 +1951,16 @@
   },
   {
     "id": "FuyaoDockGesture",
-    "path": "navigation/liquidglass/src/main/kotlin/LiquidGlass.kt",
+    "path": "navigation/liquidglass/src/main/kotlin/photos/LiquidBottomTabs.kt",
     "coords": [
-      "androidx.compose.foundation:foundation @ BOM 2026.12.00"
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "io.github.kyant0:backdrop:1.0.6",
+      "io.github.kyant0:shapes:1.2.0"
     ],
     "group": "玻璃",
     "title": "滑动和回顶",
-    "source": "dockGesture",
+    "source": "LiquidBottomTabs",
     "hosts": {
       "Color": "·",
       "Locale": "DampedDragAnimation、InteractiveHighlight、rememberTabDoubleTapDetector、tabTouchTapObserver",

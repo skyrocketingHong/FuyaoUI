@@ -8,4 +8,6 @@ android {
 }
 dependencies {
     api(project(":ui"))
+    implementation(libs.backdrop)
+    implementation(libs.shapes)
 }

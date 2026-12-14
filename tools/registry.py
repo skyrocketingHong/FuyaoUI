@@ -32,7 +32,11 @@ def versions():
 def aliases(key):
     if key == 'FuyaoSplashScreen':
         return ['splash']
-    if key in ('FuyaoAppearanceHost', 'FuyaoSystemBars', 'FuyaoBackHandler'):
+    if key == 'FuyaoBackHandler':
+        return ['activity', 'navigation']
+    if key in ('FuyaoLiquidGlassBar', 'FuyaoDockGesture', 'FuyaoNavigationIndicator'):
+        return ['foundation', 'material3', 'backdrop', 'shapes']
+    if key in ('FuyaoAppearanceHost', 'FuyaoSystemBars'):
         return ['activity', 'foundation']
     if key in ('FuyaoScrollEdge', 'FuyaoNavigationBackdrop', 'FuyaoDockGesture', 'FuyaoDockGeometry'):
         return ['foundation']

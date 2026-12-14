@@ -6,8 +6,14 @@ miuix = "0.9.5-rc06"
 activity = "1.13.0"
 splash = "1.2.0"
 junit = "4.13.2"
+backdrop = "1.0.6"
+shapes = "1.2.0"
+navigation = "2.9.8"
 
 [libraries]
+backdrop = { module = "io.github.kyant0:backdrop", version.ref = "backdrop" }
+shapes = { module = "io.github.kyant0:shapes", version.ref = "shapes" }
+navigation = { module = "androidx.navigation:navigation-compose", version.ref = "navigation" }
 bom = { module = "androidx.compose:compose-bom", version.ref = "compose" }
 foundation = { module = "androidx.compose.foundation:foundation" }
 material = { module = "androidx.compose.material:material" }

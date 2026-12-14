@@ -159,7 +159,7 @@ flowchart TB
 <a id="dock"></a>
 ## 三、液态玻璃底栏纳入 FuyaoUI
 
-### 3.1 合并两套现有实现
+### 3.1 直接调用原版底栏
 
 液态玻璃是底部导航的一种可选呈现方式。11 套设计风格之外不再增加“液态玻璃主题”。应用只接入一个导航宿主，不另外放置第二条底栏。
 
@@ -169,7 +169,7 @@ flowchart TB
 | Locale 的 `LiquidGlassNavigationBar` 与 `DampedDragAnimation`、`InteractiveHighlight`、`Lens`、`InnerShadow`、`Vibrancy`、`CombinedBackdrop` | 胶囊、指示器、折射、高光、指针阻尼、分页联动、键盘和读屏 | 目的地、实际跳转、双击回顶回调、页面滚动状态 |
 | Photos 的 `NavigationBackdrop`、`GlassNavigationSurface`、`LiquidBottomTabs` | 安全采样源登记与撤销、背景顺序、无分页导航、字号和宽度适配 | 识别 HDR 视口、全屏预览、未保存编辑、真实导出和保存状态 |
 
-以 Locale 的底栏状态与手势为基础，吸收 Photos 的显式安全采样和非分页选择方式。先在 Catalog 中对照两套来源，核对材质、点击、拖动、回退与资源消耗，再确定单一生产渲染实现。保留 miuix、Kyant Backdrop、AndroidLiquidGlass 等已有来源和许可。原生 miuix 玻璃顶栏与输入法窗口的系统模糊继续按各自职责维护。
+FuyaoUI 直接调用 Photos 的 `LiquidBottomTabs` 和 `LiquidBottomTab`，原组件负责底栏形状、折射、高光、拖动和选中反馈。Kyant 发布的 Backdrop 制品不含示例底栏，故按 [NOTICE](NOTICE) 固定原组件源码和依赖。Locale 保留自己的原有调用。共享层只协调导航状态、布局、登记图层和回退。原生 miuix 顶栏与输入法系统窗口仍各自维护。
 
 ### 3.2 决定显示哪种导航
 

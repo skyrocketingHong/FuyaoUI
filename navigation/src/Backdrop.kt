@@ -9,6 +9,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -71,6 +72,19 @@ class DockBackground internal constructor(
     private val surface: Color,
     private val blur: Boolean,
 ) {
+    /** Draw only registered layers, in root coordinates, for the active dock renderer. */
+    fun drawSources(scope: DrawScope, origin: Offset) = with(scope) {
+        drawRect(surface)
+        if (origin.isSpecified && owner.recording) {
+            owner.sources.sortedBy { it.priority }.forEach { source ->
+                if (source.position.isSpecified && !source.layer.isReleased) {
+                    val offset = source.position - origin
+                    translate(offset.x, offset.y) { drawLayer(source.layer) }
+                }
+            }
+        }
+    }
+
     @Composable
     fun modifier(refraction: RenderEffect? = null): Modifier {
         val layer = rememberGraphicsLayer()
@@ -79,15 +93,7 @@ class DockBackground internal constructor(
             val origin = position
             if (origin.isSpecified && owner.recording) {
                 layer.renderEffect = refraction
-                layer.record {
-                    drawRect(surface)
-                    owner.sources.sortedBy { it.priority }.forEach { source ->
-                        if (source.position.isSpecified && !source.layer.isReleased) {
-                            val offset = source.position - origin
-                            translate(offset.x, offset.y) { drawLayer(source.layer) }
-                        }
-                    }
-                }
+                layer.record { drawSources(this, origin) }
                 drawLayer(layer)
                 drawRect(surface.copy(alpha = if (blur) .48f else .64f))
             } else drawRect(surface)
