@@ -1,0 +1,457 @@
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -11,6 +11,11 @@
+ dependencyResolutionManagement {
+     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+     repositories {
++        exclusiveContent {
++            forRepository { maven { url = uri(providers.gradleProperty("fuyaoRepository").get()) } }
++            filter { includeGroup("ing.fuyaoskyrocket.ui") }
++        }
++
+         google()
+         mavenCentral()
+     }
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -187,6 +187,7 @@
+ }
+
+ dependencies {
++    implementation("ing.fuyaoskyrocket.ui:ui:27.0.0")
+     implementation(project(":alwave"))
+     implementation(project(":skins:core"))
+     implementation(project(":skins:classic"))
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -78,7 +78,7 @@
+             android:name=".ui.main.CropImageActivity"
+             android:exported="false" />
+         <activity
+-            android:name=".ui.main.MainActivity"
++            android:name=".ui.main.MainActivity" android:theme="@style/Theme.Fuyao.Starting"
+             android:windowSoftInputMode="adjustResize"
+             android:exported="true"
+             android:launchMode="singleTask">
+@@ -95,7 +95,7 @@
+         <!-- Settings opens an explicit component with MAIN or IME_LANGUAGE_SETTINGS.
+              Keep both component names independent of the launcher intent filters. -->
+         <activity
+-            android:name=".ui.main.ImeSettingsActivity"
++            android:name=".ui.main.ImeSettingsActivity" android:theme="@style/Theme.Fuyao.Starting"
+             android:exported="true"
+             android:taskAffinity="${applicationId}.settings"
+             android:configChanges="keyboardHidden|keyboard"
+diff --git a/app/src/main/res/values-night/fuyao_launch.xml b/app/src/main/res/values-night/fuyao_launch.xml
+new file mode 100644
+--- /dev/null
++++ b/app/src/main/res/values-night/fuyao_launch.xml
+@@ -0,0 +1,3 @@
++<resources>
++    <color name="fuyao_launch">#18171B</color>
++</resources>
+diff --git a/app/src/main/res/values/fuyao_launch.xml b/app/src/main/res/values/fuyao_launch.xml
+new file mode 100644
+--- /dev/null
++++ b/app/src/main/res/values/fuyao_launch.xml
+@@ -0,0 +1,8 @@
++<resources>
++    <color name="fuyao_launch">#FFFBFE</color>
++    <style name="Theme.Fuyao.Starting" parent="Theme.SplashScreen">
++        <item name="windowSplashScreenBackground">@color/fuyao_launch</item>
++        <item name="windowSplashScreenAnimatedIcon">@mipmap/app_icon</item>
++        <item name="postSplashScreenTheme">@style/Theme.KeyboardAppTheme</item>
++    </style>
++</resources>
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainActivity.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainActivity.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainActivity.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainActivity.kt
+@@ -4,6 +4,7 @@
+  */
+ package ing.fuyaoskyrocket.keyboard.ui.main
+
++import ing.fuyaoskyrocket.ui.FuyaoSplashScreen
+ import android.Manifest
+ import android.content.Intent
+ import android.content.pm.PackageManager
+@@ -31,7 +32,7 @@
+ import ing.fuyaoskyrocket.keyboard.rime.update.UpdateState
+ import ing.fuyaoskyrocket.keyboard.rime.update.ui.FirstInstallScreen
+ import ing.fuyaoskyrocket.keyboard.rime.update.ui.UpdateViewModel
+-import ing.fuyaoskyrocket.keyboard.ui.compose.FuyaoKeyboardTheme
++import ing.fuyaoskyrocket.keyboard.ui.compose.SettingsTheme
+ import ing.fuyaoskyrocket.keyboard.ui.compose.LocalPageHeader
+ import ing.fuyaoskyrocket.keyboard.ui.compose.PageHeader
+ import ing.fuyaoskyrocket.keyboard.ui.compose.drawBehindSystemBars
+@@ -54,6 +55,7 @@
+     private var hasPendingIntent = false
+
+     override fun onCreate(savedInstanceState: Bundle?) {
++        FuyaoSplashScreen()
+         super.onCreate(savedInstanceState)
+         drawBehindSystemBars()
+         setContentView(R.layout.activity_main)
+@@ -65,7 +67,7 @@
+                 val install = findViewById<ComposeView>(R.id.schema_install)
+                 install.isVisible = true
+                 install.setContent {
+-                    FuyaoKeyboardTheme {
++                    SettingsTheme {
+                         val title = stringResource(R.string.rime_setup_title)
+                         CompositionLocalProvider(LocalPageHeader provides PageHeader(title, null)) {
+                             FirstInstallScreen(installer)
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/InterfaceStyle.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/InterfaceStyle.kt
+new file mode 100644
+--- /dev/null
++++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/InterfaceStyle.kt
+@@ -0,0 +1,49 @@
++package ing.fuyaoskyrocket.keyboard
++
++import androidx.compose.material3.MaterialTheme
++import androidx.compose.runtime.*
++import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.res.stringResource
++import ing.fuyaoskyrocket.ui.*
++import ing.fuyaoskyrocket.ui.component.AppPreferenceOption
++import ing.fuyaoskyrocket.ui.component.FuyaoChoicePreference
++
++private val styles = ThemeCatalog(listOf(FuyaoStyle.MATERIAL_YOU, FuyaoStyle.MIUIX), FuyaoStyle.MIUIX)
++private val LocalSelect = staticCompositionLocalOf<(FuyaoStyle) -> Unit> { error("Missing interface host") }
++
++@Composable
++internal fun InterfaceHost(
++    mode: DisplayMode = DisplayMode.SYSTEM,
++    blur: Boolean = false,
++    glass: Boolean = false,
++    content: @Composable () -> Unit,
++) {
++    val context = LocalContext.current
++    val store = remember(context) { context.getSharedPreferences("app_theme", 0) }
++    var current by remember(store) { mutableStateOf(styles.read(store)) }
++    DisposableEffect(store) {
++        val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
++            current = styles.read(store)
++        }
++        store.registerOnSharedPreferenceChangeListener(listener)
++        onDispose { store.unregisterOnSharedPreferenceChangeListener(listener) }
++    }
++    CompositionLocalProvider(LocalSelect provides { style ->
++        val next = current.copy(style = style)
++        styles.save(store, current, next, explicitStyle = true)
++        current = next
++    }) {
++        FuyaoTheme(current.copy(mode = mode, blur = blur, glass = glass),
++            materialColors = MaterialTheme.colorScheme, content = content)
++    }
++}
++
++@Composable
++internal fun InterfaceChoice() {
++    val select = LocalSelect.current
++    FuyaoChoicePreference(
++        stringResource(ing.fuyaoskyrocket.ui.R.string.fuyao_style), LocalAppearance.current.style,
++        styles.styles.map { AppPreferenceOption(it, it.label) },
++        { style, _ -> select(style) },
++    )
++}
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/FuyaoKeyboardTheme.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/FuyaoKeyboardTheme.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/FuyaoKeyboardTheme.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/FuyaoKeyboardTheme.kt
+@@ -5,6 +5,7 @@
+
+ package ing.fuyaoskyrocket.keyboard.ui.compose
+
++import ing.fuyaoskyrocket.keyboard.InterfaceHost
+ import androidx.compose.foundation.isSystemInDarkTheme
+ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+ import androidx.compose.material3.MaterialTheme
+@@ -60,6 +61,13 @@
+     }
+ }
+
++@Composable
++fun SettingsTheme(content: @Composable () -> Unit) {
++    FuyaoKeyboardTheme {
++        InterfaceHost(blur = true, content = content)
++    }
++}
++
+ private fun Colors.withReadableRoles(): Colors {
+     fun contrast(foreground: Color, background: Color): Float {
+         val ink = foreground.compositeOver(background).luminance()
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/backup/RimeBackupActivity.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/backup/RimeBackupActivity.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/backup/RimeBackupActivity.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/backup/RimeBackupActivity.kt
+@@ -45,7 +45,7 @@
+ import androidx.lifecycle.viewModelScope
+ import ing.fuyaoskyrocket.keyboard.R
+ import ing.fuyaoskyrocket.keyboard.data.prefs.SettingsGroup
+-import ing.fuyaoskyrocket.keyboard.ui.compose.FuyaoKeyboardTheme
++import ing.fuyaoskyrocket.keyboard.ui.compose.SettingsTheme
+ import ing.fuyaoskyrocket.keyboard.ui.compose.LocalPageHeader
+ import ing.fuyaoskyrocket.keyboard.ui.compose.PageHeader
+ import ing.fuyaoskyrocket.keyboard.ui.compose.SettingsScreen
+@@ -80,7 +80,7 @@
+         super.onCreate(savedInstanceState)
+         drawBehindSystemBars()
+         if (savedInstanceState == null) receive(intent)
+-        setContent { FuyaoKeyboardTheme { BackupScreen(model, ::finish) } }
++        setContent { SettingsTheme { BackupScreen(model, ::finish) } }
+     }
+
+     override fun onNewIntent(intent: Intent) {
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/HostedDialog.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/HostedDialog.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/HostedDialog.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/HostedDialog.kt
+@@ -22,7 +22,7 @@
+     val dialog = ComponentDialog(this, android.R.style.Theme_Translucent_NoTitleBar)
+     dialog.setContentView(ComposeView(dialog.context).apply {
+         setContent {
+-            FuyaoKeyboardTheme {
++            SettingsTheme {
+                 var visible by remember { mutableStateOf(true) }
+                 Scaffold(containerColor = Color.Transparent) {
+                     OverlayDialog(show = visible, title = stringResource(title), summary = stringResource(summary),
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScreen.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScreen.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScreen.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScreen.kt
+@@ -69,7 +69,7 @@
+         return ComposeView(requireContext()).apply {
+             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+             setContent {
+-                FuyaoKeyboardTheme {
++                SettingsTheme {
+                     val header = PageHeader(pageTitle() ?: label, back)
+                     CompositionLocalProvider(LocalPageHeader provides header) {
+                         this@ComposeFragment.Content()
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/setup/SetupActivity.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/setup/SetupActivity.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/setup/SetupActivity.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/setup/SetupActivity.kt
+@@ -4,6 +4,9 @@
+  */
+ package ing.fuyaoskyrocket.keyboard.ui.setup
+
++import ing.fuyaoskyrocket.ui.component.FuyaoCard
++import ing.fuyaoskyrocket.ui.component.FuyaoButton
++import ing.fuyaoskyrocket.ui.component.FuyaoTextButton
+ import android.app.NotificationChannel
+ import android.app.NotificationManager
+ import android.app.PendingIntent
+@@ -26,7 +29,7 @@
+ import androidx.fragment.app.FragmentActivity
+ import ing.fuyaoskyrocket.keyboard.R
+ import ing.fuyaoskyrocket.keyboard.input.KeyboardMotion
+-import ing.fuyaoskyrocket.keyboard.ui.compose.FuyaoKeyboardTheme
++import ing.fuyaoskyrocket.keyboard.ui.compose.SettingsTheme
+ import ing.fuyaoskyrocket.keyboard.ui.compose.centeredPadding
+ import ing.fuyaoskyrocket.keyboard.ui.compose.drawBehindSystemBars
+ import ing.fuyaoskyrocket.keyboard.ui.compose.settingsScroll
+@@ -45,7 +48,7 @@
+         drawBehindSystemBars()
+         refreshSteps()
+         setContent {
+-            FuyaoKeyboardTheme { Guide() }
++            SettingsTheme { Guide() }
+         }
+         shown = true
+         createNotificationChannel()
+@@ -83,24 +86,24 @@
+                         Text(stringResource(R.string.app_name), Modifier.weight(1f), style = MiuixTheme.textStyles.title2)
+                         Text("${index + 1}/${pages.size}", style = MiuixTheme.textStyles.subtitle)
+                     }
+-                    Card(Modifier.fillMaxWidth().padding(vertical = 20.dp)) {
++                    FuyaoCard(Modifier.fillMaxWidth().padding(vertical = 20.dp)) {
+                         Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                             Text(page.getButtonText(this@SetupActivity).toString(), style = MiuixTheme.textStyles.title3)
+                             Text(page.getHintText(this@SetupActivity).toString(), style = MiuixTheme.textStyles.body1)
+                             if (done) Text(stringResource(R.string.done), color = MiuixTheme.colorScheme.primary)
+-                            else TextButton(page.getButtonText(this@SetupActivity).toString(),
++                            else FuyaoButton(page.getButtonText(this@SetupActivity).toString(),
+                                 onClick = { page.getButtonAction(this@SetupActivity) },
+-                                modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.textButtonColorsPrimary())
++                                modifier = Modifier.fillMaxWidth())
+                         }
+                     }
+                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+-                        if (!allDone) TextButton(stringResource(R.string.skip), onClick = ::finish, modifier = Modifier.weight(1f))
+-                        if (index > 0) TextButton(stringResource(R.string.prev), onClick = { go(index - 1) },
++                        if (!allDone) FuyaoTextButton(stringResource(R.string.skip), onClick = ::finish, modifier = Modifier.weight(1f))
++                        if (index > 0) FuyaoTextButton(stringResource(R.string.prev), onClick = { go(index - 1) },
+                             modifier = Modifier.weight(1f))
+                         if (index < pages.lastIndex) {
+-                            TextButton(stringResource(R.string.next), onClick = { go(index + 1) }, modifier = Modifier.weight(1f))
+-                        } else if (allDone) TextButton(stringResource(R.string.done), onClick = ::finish,
+-                            modifier = Modifier.weight(1f), colors = ButtonDefaults.textButtonColorsPrimary())
++                            FuyaoTextButton(stringResource(R.string.next), onClick = { go(index + 1) }, modifier = Modifier.weight(1f))
++                        } else if (allDone) FuyaoButton(stringResource(R.string.done), onClick = ::finish,
++                            modifier = Modifier.weight(1f))
+                     }
+                 }
+             }
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/ClipboardEditActivity.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/ClipboardEditActivity.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/ClipboardEditActivity.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/ClipboardEditActivity.kt
+@@ -42,7 +42,7 @@
+ import ing.fuyaoskyrocket.keyboard.R
+ import ing.fuyaoskyrocket.keyboard.data.clipboard.ClipboardManager
+ import ing.fuyaoskyrocket.keyboard.data.clipboard.db.ClipboardEntry
+-import ing.fuyaoskyrocket.keyboard.ui.compose.FuyaoKeyboardTheme
++import ing.fuyaoskyrocket.keyboard.ui.compose.SettingsTheme
+ import ing.fuyaoskyrocket.keyboard.utils.clipboardManager
+ import ing.fuyaoskyrocket.keyboard.utils.toast
+ import kotlinx.coroutines.CancellationException
+@@ -67,7 +67,7 @@
+         setRecentsScreenshotEnabled(false)
+         if (draft.entry == null) loadEntry(intent)
+         setContent {
+-            FuyaoKeyboardTheme {
++            SettingsTheme {
+                 draft.entry?.let { entry -> key(entry.id) { Editor(entry) } }
+             }
+         }
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/theme/CustomThemeActivity.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/theme/CustomThemeActivity.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/theme/CustomThemeActivity.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/theme/CustomThemeActivity.kt
+@@ -51,7 +51,7 @@
+ import ing.fuyaoskyrocket.keyboard.data.theme.ThemeManager
+ import ing.fuyaoskyrocket.keyboard.data.theme.ThemeMonet
+ import ing.fuyaoskyrocket.keyboard.data.theme.ThemePreset
+-import ing.fuyaoskyrocket.keyboard.ui.compose.FuyaoKeyboardTheme
++import ing.fuyaoskyrocket.keyboard.ui.compose.SettingsTheme
+ import ing.fuyaoskyrocket.keyboard.ui.compose.LocalPageHeader
+ import ing.fuyaoskyrocket.keyboard.ui.compose.PageHeader
+ import ing.fuyaoskyrocket.keyboard.ui.compose.SettingsScreen
+@@ -156,7 +156,7 @@
+         }
+         if (draft.bitmap != null) showImage()
+         else if (!creating && draft.theme.backgroundImage != null) loadCrop(null)
+-        setContent { FuyaoKeyboardTheme { Editor() } }
++        setContent { SettingsTheme { Editor() } }
+     }
+
+     private fun loadCrop(result: CropResult.Success?) {
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.kt
+@@ -4,6 +4,8 @@
+  */
+ package ing.fuyaoskyrocket.keyboard.ui.main
+
++import ing.fuyaoskyrocket.keyboard.InterfaceChoice
++import ing.fuyaoskyrocket.ui.component.FuyaoPreference
+ import androidx.compose.foundation.layout.size
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.unit.dp
+@@ -55,6 +57,7 @@
+             }
+             SectionHeader(stringResource(R.string.settings_group_app))
+             SettingsGroup {
++                InterfaceChoice()
+                 Destination(R.string.settings_app_language, R.drawable.gb_key_globe) {
+                     openLanguageSettings()
+                 }
+@@ -80,9 +83,9 @@
+         summary: String? = null,
+         onClick: () -> Unit
+     ) {
+-        ArrowPreference(
++        FuyaoPreference(
+             title = stringResource(label), summary = summary,
+-            startAction = { Icon(painterResource(icon), null, Modifier.size(24.dp), tint = MiuixTheme.colorScheme.primary) },
++            leading = { Icon(painterResource(icon), null, Modifier.size(24.dp), tint = MiuixTheme.colorScheme.primary) },
+             onClick = onClick
+         )
+     }
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/SettingsScaffold.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/SettingsScaffold.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/SettingsScaffold.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/SettingsScaffold.kt
+@@ -1,6 +1,11 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ package ing.fuyaoskyrocket.keyboard.ui.compose
+
++import ing.fuyaoskyrocket.ui.LocalAppearance
++import ing.fuyaoskyrocket.ui.FuyaoStyle
++import ing.fuyaoskyrocket.ui.component.FuyaoScaffold
++import ing.fuyaoskyrocket.ui.component.FuyaoTopAppBar
++import ing.fuyaoskyrocket.ui.component.FuyaoScrollEdge
+ import androidx.compose.foundation.background
+ import androidx.compose.foundation.gestures.Orientation
+ import androidx.compose.foundation.gestures.ScrollableState
+@@ -62,6 +67,17 @@
+     content: @Composable (PaddingValues) -> Unit
+ ) {
+     val header = LocalPageHeader.current
++    if (LocalAppearance.current.style == FuyaoStyle.MATERIAL_YOU) {
++        FuyaoScaffold(modifier, topBar = {
++            val drag = if (scrollState == null) Modifier else Modifier.pageDrag(scrollState)
++            FuyaoTopAppBar(header.title, modifier = drag, back = header.back, actions = actions)
++        }) { insets ->
++            BoxWithConstraints(Modifier.fillMaxSize()) {
++                content(centeredPadding(insets, maxWidth, contentWidth))
++            }
++        }
++        return
++    }
+     val size = LocalConfiguration.current
+     val expand = !fixedTitle && size.screenWidthDp < 600 && size.screenHeightDp >= 480
+     val surface = MiuixTheme.colorScheme.surface
+@@ -128,7 +144,8 @@
+     val scroll = rememberScrollState()
+     SettingsScaffold(modifier, scrollState = scroll) { insets ->
+         Column(
+-            modifier = Modifier.fillMaxSize().settingsScroll()
++            modifier = Modifier.fillMaxSize().FuyaoScrollEdge(insets.calculateTopPadding(),
++                { scroll.value.toFloat() }, safe = LocalAppearance.current.style == FuyaoStyle.MATERIAL_YOU).settingsScroll()
+                 .verticalScroll(scroll, overscrollEffect = null)
+                 .padding(insets).consumeWindowInsets(insets).padding(top = 8.dp),
+             content = content
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/data/prefs/ManagedSettings.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/data/prefs/ManagedSettings.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/data/prefs/ManagedSettings.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/data/prefs/ManagedSettings.kt
+@@ -4,6 +4,10 @@
+  */
+ package ing.fuyaoskyrocket.keyboard.data.prefs
+
++import ing.fuyaoskyrocket.ui.component.FuyaoCard
++import ing.fuyaoskyrocket.ui.component.FuyaoSwitchPreference
++import ing.fuyaoskyrocket.ui.component.FuyaoChoicePreference
++import ing.fuyaoskyrocket.ui.component.AppPreferenceOption
+ import androidx.compose.foundation.clickable
+ import androidx.compose.ui.Alignment
+
+@@ -123,7 +127,7 @@
+
+ @Composable
+ internal fun SettingsGroup(content: @Composable () -> Unit) {
+-    Card(modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 12.dp)) {
++    FuyaoCard(modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 12.dp)) {
+         content()
+     }
+ }
+@@ -154,8 +158,8 @@
+ private fun SwitchRow(entry: ManagedPreferenceUi.Switch, preference: ManagedPreference.PBool, checked: Boolean) {
+     var reset by rememberSaveable { mutableStateOf(false) }
+     val title = stringResource(entry.title)
+-    SwitchPreference(
+-        checked = checked, onCheckedChange = preference::setValue, title = title,
++    FuyaoSwitchPreference(
++        checked = checked, onChange = preference::setValue, title = title,
+         summary = entry.summary?.let { stringResource(it) },
+         modifier = Modifier.pointerInput(entry.key) {
+             // Observe the press without consuming a normal tap intended for SwitchPreference.
+@@ -194,8 +198,9 @@
+ @Composable
+ private fun ChoiceRow(@StringRes title: Int, labels: List<String>, selected: Int, choose: (Int) -> Unit) {
+     if (labels.isEmpty()) return
+-    OverlayDropdownPreference(
+-        title = stringResource(title), items = labels, selectedIndex = selected.coerceIn(labels.indices),
+-        onSelectedIndexChange = { index -> if (index in labels.indices) choose(index) }
++    FuyaoChoicePreference(
++        title = stringResource(title), selected = selected.coerceIn(labels.indices),
++        options = labels.mapIndexed { index, text -> AppPreferenceOption(index, text) },
++        onSelected = { index, _ -> if (index in labels.indices) choose(index) }
+     )
+ }

@@ -1,0 +1,327 @@
+diff --git a/android/settings.gradle.kts b/android/settings.gradle.kts
+--- a/android/settings.gradle.kts
++++ b/android/settings.gradle.kts
+@@ -1,7 +1,12 @@
+ pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+ dependencyResolutionManagement {
+     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+-    repositories { google(); mavenCentral() }
++    repositories {
++        exclusiveContent {
++            forRepository { maven { url = uri(providers.gradleProperty("fuyaoRepository").get()) } }
++            filter { includeGroup("ing.fuyaoskyrocket.ui") }
++        }
++ google(); mavenCentral() }
+ }
+ rootProject.name = "FuyaoPhotos"
+ include(":app")
+diff --git a/android/app/build.gradle.kts b/android/app/build.gradle.kts
+--- a/android/app/build.gradle.kts
++++ b/android/app/build.gradle.kts
+@@ -99,6 +99,7 @@
+ android {
+     namespace = "ing.fuyaoskyrocket.photoinfo"
+     compileSdk = 37
++    compileSdkMinor = 2
+     // Vendored x265 still encoder; 32-bit ABIs build a stub and fall back to the
+     // platform encoder at runtime.
+     externalNativeBuild {
+@@ -222,6 +223,7 @@
+ }
+
+ dependencies {
++    implementation("ing.fuyaoskyrocket.ui:liquidglass:27.0.0")
+     // Android's snapshot DOM on the host, using a JDK 17-compatible runtime.
+     // This isolated test configuration is never packaged in the application.
+     add(androidDomRuntime.name, "org.robolectric:android-all:14-robolectric-10818077") { isTransitive = false }
+diff --git a/android/app/src/main/AndroidManifest.xml b/android/app/src/main/AndroidManifest.xml
+--- a/android/app/src/main/AndroidManifest.xml
++++ b/android/app/src/main/AndroidManifest.xml
+@@ -16,7 +16,7 @@
+       android:exported="false" android:grantUriPermissions="true">
+       <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/camera_paths" />
+     </provider>
+-    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:resizeableActivity="true"
++    <activity android:name=".MainActivity" android:theme="@style/Theme.Fuyao.Starting" android:exported="true" android:launchMode="singleTask" android:resizeableActivity="true"
+       android:windowSoftInputMode="adjustResize">
+       <intent-filter>
+         <action android:name="android.intent.action.MAIN" />
+diff --git a/android/app/src/main/res/values-night/fuyao_launch.xml b/android/app/src/main/res/values-night/fuyao_launch.xml
+new file mode 100644
+--- /dev/null
++++ b/android/app/src/main/res/values-night/fuyao_launch.xml
+@@ -0,0 +1,3 @@
++<resources>
++    <color name="fuyao_launch">#111411</color>
++</resources>
+diff --git a/android/app/src/main/res/values/fuyao_launch.xml b/android/app/src/main/res/values/fuyao_launch.xml
+new file mode 100644
+--- /dev/null
++++ b/android/app/src/main/res/values/fuyao_launch.xml
+@@ -0,0 +1,8 @@
++<resources>
++    <color name="fuyao_launch">#F8FAF8</color>
++    <style name="Theme.Fuyao.Starting" parent="Theme.SplashScreen">
++        <item name="windowSplashScreenBackground">@color/fuyao_launch</item>
++        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
++        <item name="postSplashScreenTheme">@style/Theme.FuyaoPhotoInfo</item>
++    </style>
++</resources>
+diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/MainActivity.kt b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/MainActivity.kt
+--- a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/MainActivity.kt
++++ b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/MainActivity.kt
+@@ -1,5 +1,7 @@
+ package ing.fuyaoskyrocket.photoinfo
+
++import ing.fuyaoskyrocket.ui.DisplayMode
++import ing.fuyaoskyrocket.ui.FuyaoSplashScreen
+ import android.os.Bundle
+ import android.content.Intent
+ import androidx.activity.viewModels
+@@ -14,11 +16,15 @@
+ class MainActivity : ComponentActivity() {
+     private val editor: EditorViewModel by viewModels()
+     override fun onCreate(savedInstanceState: Bundle?) {
++        FuyaoSplashScreen()
+         super.onCreate(savedInstanceState)
+         enableFuyaoEdgeToEdge()
+         if (savedInstanceState == null) receivePhotos(intent)
+         setContent { PhotoInfoTheme(workspace = editor.state.settings.workspace) {
+-            EditorScreen(vm = editor, onExit = ::finishAndRemoveTask)
++            val workspace = editor.state.settings.workspace
++            InterfaceHost(DisplayMode.valueOf(workspace.appearance.name), workspace.blurNavigation, workspace.glassNavigation) {
++                EditorScreen(vm = editor, onExit = ::finishAndRemoveTask)
++            }
+         } }
+     }
+     override fun onNewIntent(intent: Intent) {
+diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/InterfaceStyle.kt b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/InterfaceStyle.kt
+new file mode 100644
+--- /dev/null
++++ b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/InterfaceStyle.kt
+@@ -0,0 +1,49 @@
++package ing.fuyaoskyrocket.photoinfo
++
++import androidx.compose.material3.MaterialTheme
++import androidx.compose.runtime.*
++import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.res.stringResource
++import ing.fuyaoskyrocket.ui.*
++import ing.fuyaoskyrocket.ui.component.AppPreferenceOption
++import ing.fuyaoskyrocket.ui.component.FuyaoChoicePreference
++
++private val styles = ThemeCatalog(listOf(FuyaoStyle.MATERIAL_YOU, FuyaoStyle.MIUIX), FuyaoStyle.MATERIAL_YOU)
++private val LocalSelect = staticCompositionLocalOf<(FuyaoStyle) -> Unit> { error("Missing interface host") }
++
++@Composable
++internal fun InterfaceHost(
++    mode: DisplayMode = DisplayMode.SYSTEM,
++    blur: Boolean = false,
++    glass: Boolean = false,
++    content: @Composable () -> Unit,
++) {
++    val context = LocalContext.current
++    val store = remember(context) { context.getSharedPreferences("app_theme", 0) }
++    var current by remember(store) { mutableStateOf(styles.read(store)) }
++    DisposableEffect(store) {
++        val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
++            current = styles.read(store)
++        }
++        store.registerOnSharedPreferenceChangeListener(listener)
++        onDispose { store.unregisterOnSharedPreferenceChangeListener(listener) }
++    }
++    CompositionLocalProvider(LocalSelect provides { style ->
++        val next = current.copy(style = style)
++        styles.save(store, current, next, explicitStyle = true)
++        current = next
++    }) {
++        FuyaoTheme(current.copy(mode = mode, blur = blur, glass = glass),
++            materialColors = MaterialTheme.colorScheme, content = content)
++    }
++}
++
++@Composable
++internal fun InterfaceChoice() {
++    val select = LocalSelect.current
++    FuyaoChoicePreference(
++        stringResource(ing.fuyaoskyrocket.ui.R.string.fuyao_style), LocalAppearance.current.style,
++        styles.styles.map { AppPreferenceOption(it, it.label) },
++        { style, _ -> select(style) },
++    )
++}
+diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/ThemeSettingsContent.kt b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/ThemeSettingsContent.kt
+--- a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/ThemeSettingsContent.kt
++++ b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/ThemeSettingsContent.kt
+@@ -1,5 +1,8 @@
+ package ing.fuyaoskyrocket.photoinfo.ui
+
++import ing.fuyaoskyrocket.photoinfo.InterfaceChoice
++import ing.fuyaoskyrocket.ui.component.FuyaoSwitchPreference
++import ing.fuyaoskyrocket.ui.component.FuyaoSettingsGroup
+ import android.os.Build
+ import androidx.compose.foundation.background
+ import androidx.compose.foundation.isSystemInDarkTheme
+@@ -40,6 +43,7 @@
+         photoColorScheme(seed, dark, settings.themePalette, settings.themeContrast, settings.themeColorSpec, settings.pureBlackTheme)
+     }
+     ThemePreview(preview)
++    InterfaceChoice()
+     ThemeSettingsSection(stringResource(R.string.theme_material3)) {
+         SettingsChoiceRow(stringResource(R.string.appearance), settings.appearance, AppAppearance.entries.associateWith {
+             stringResource(when (it) { AppAppearance.SYSTEM -> R.string.appearance_system; AppAppearance.LIGHT -> R.string.appearance_light; AppAppearance.DARK -> R.string.appearance_dark })
+@@ -91,7 +95,7 @@
+
+ @Composable
+ private fun ThemeSettingsSection(title: String, content: @Composable ColumnScope.() -> Unit) {
+-    FuyaoFormSection(title = title, content = content)
++    FuyaoSettingsGroup(title = title, content = content)
+ }
+
+ @OptIn(ExperimentalLayoutApi::class)
+@@ -121,15 +125,7 @@
+
+ @Composable
+ private fun ThemeSwitch(title: String, hint: String, checked: Boolean, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
+-    Row(Modifier.fillMaxWidth().heightIn(min = 56.dp)
+-        .toggleable(checked, enabled = enabled, role = Role.Switch, onValueChange = onChange).padding(vertical = 4.dp),
+-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+-            Text(title, style = MaterialTheme.typography.bodyLarge)
+-            Text(hint, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+-        }
+-        Switch(checked, onCheckedChange = null, enabled = enabled)
+-    }
++    FuyaoSwitchPreference(title, checked, onChange, summary = hint, enabled = enabled)
+ }
+
+ @OptIn(ExperimentalLayoutApi::class)
+diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/EditorScreen.kt b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/EditorScreen.kt
+--- a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/EditorScreen.kt
++++ b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/EditorScreen.kt
+@@ -1,5 +1,11 @@
+ package ing.fuyaoskyrocket.photoinfo.ui
+
++import ing.fuyaoskyrocket.ui.FuyaoNavigationHost
++import ing.fuyaoskyrocket.ui.Destination as UiDestination
++import ing.fuyaoskyrocket.ui.LocalDockHeight
++import ing.fuyaoskyrocket.ui.glass.rememberGlassBar
++import androidx.compose.ui.graphics.vector.ImageVector
++import androidx.compose.ui.res.vectorResource
+ import android.Manifest
+ import android.net.Uri
+ import android.content.pm.PackageManager
+@@ -212,7 +218,7 @@
+             }
+         }
+     }
+-    val backdrop = rememberNavigationBackdrop(state.settings.workspace.blurNavigation || state.settings.workspace.glassNavigation)
++    val backdrop = rememberNavigationBackdrop(false)
+     val focus = LocalFocusManager.current
+     var closingFeature by remember { mutableStateOf<PhotoFeature?>(null) }
+     fun photosFor(owner: PhotoFeature) = when (owner) {
+@@ -505,23 +511,21 @@
+         else if (topLevelRoutes.indexOf(to) > topLevelRoutes.indexOf(from)) rootDirection else -rootDirection
+     SharedTransitionLayout {
+     val photoSharing = this
+-    Scaffold(
+-        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+-        bottomBar = {
+-            if (!useRail && !imeVisible && currentPage in topLevelPages) PhotoBottomBar(
+-                currentPage ?: PhotoPage.EDITOR, !state.exporting && !state.closing && !metadataEdits.busy,
+-                backdrop, state.settings.workspace,
+-                ::selectTab)
+-        },
+-    ) { outerPadding ->
+-    val bottomInset = outerPadding.calculateBottomPadding()
++    val available = !state.exporting && !state.closing && !metadataEdits.busy
++    val items = topLevelTabs.map { tab ->
++        UiDestination(tab.page.name, stringResource(tab.label), ImageVector.vectorResource(tab.icon), available)
++    }
++    FuyaoNavigationHost(
++        destinations = items, selected = (currentPage ?: PhotoPage.EDITOR).name,
++        onNavigate = { selectTab(PhotoPage.valueOf(it)) },
++        visible = currentPage in topLevelPages && (useRail || !imeVisible),
++        glassBar = rememberGlassBar(), useRail = useRail, onRailWidth = { editorRailWidth = it },
++    ) {
++    val bottomInset = LocalDockHeight.current
++    val outerPadding = PaddingValues(bottom = bottomInset)
+     if (currentPage == PhotoPage.EDITOR) SideEffect { editorBottomInset = bottomInset }
+     CompositionLocalProvider(LocalBottomNavigationInset provides bottomInset) {
+     Row(Modifier.fillMaxSize().consumeWindowInsets(outerPadding)) {
+-    if (useRail && currentPage in topLevelPages) PhotoSideRail(
+-        currentPage ?: PhotoPage.EDITOR, !state.exporting && !state.closing && !metadataEdits.busy,
+-        Modifier.onSizeChanged { editorRailWidth = it.width }, ::selectTab,
+-    )
+     Box(Modifier.weight(1f).fillMaxHeight()) {
+     NavHost(
+         navController = navigation,
+diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/NavigationBackdrop.kt b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/NavigationBackdrop.kt
+--- a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/NavigationBackdrop.kt
++++ b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/NavigationBackdrop.kt
+@@ -1,5 +1,6 @@
+ package ing.fuyaoskyrocket.photoinfo.ui.components
+
++import ing.fuyaoskyrocket.ui.FuyaoNavigationBackdrop
+ import android.os.Build
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.runtime.*
+@@ -45,7 +46,7 @@
+ @Composable
+ fun Modifier.navigationBackdropSource(priority: Int = 1): Modifier {
+     val owner = LocalNavigationBackdrop.current ?: return this
+-    if (!owner.enabled) return this
++    if (!owner.enabled) return FuyaoNavigationBackdrop(priority)
+     val layer = rememberLayerBackdrop()
+     DisposableEffect(owner, layer, priority) {
+         owner.sources[layer] = NavigationBackdrop.Source(priority, owner.nextOrder++)
+diff --git a/android/gradle/wrapper/gradle-wrapper.properties b/android/gradle/wrapper/gradle-wrapper.properties
+--- a/android/gradle/wrapper/gradle-wrapper.properties
++++ b/android/gradle/wrapper/gradle-wrapper.properties
+@@ -1,7 +1,7 @@
+ distributionBase=GRADLE_USER_HOME
+ distributionPath=wrapper/dists
+ distributionSha256Sum=9c0f7faeeb306cb14e4279a3e084ca6b596894089a0638e68a07c945a32c9e14
+-distributionUrl=https\://services.gradle.org/distributions/gradle-9.6.1-bin.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-bin.zip
+ networkTimeout=10000
+ retries=0
+ retryBackOffMs=500
+diff --git a/android/build.gradle.kts b/android/build.gradle.kts
+--- a/android/build.gradle.kts
++++ b/android/build.gradle.kts
+@@ -1,4 +1,4 @@
+ plugins {
+-    id("com.android.application") version "9.2.1" apply false
+-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.10" apply false
++    id("com.android.application") version "9.5.3" apply false
++    id("org.jetbrains.kotlin.plugin.compose") version "2.4.21" apply false
+ }
+diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/CardStyleSlider.kt b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/CardStyleSlider.kt
+--- a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/CardStyleSlider.kt
++++ b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/CardStyleSlider.kt
+@@ -1,5 +1,6 @@
+ package ing.fuyaoskyrocket.photoinfo.ui.components
+
++import androidx.compose.material3.rememberSliderState
+ import androidx.compose.animation.core.animateFloatAsState
+ import androidx.compose.animation.core.spring
+ import androidx.compose.foundation.layout.*
+@@ -58,15 +59,16 @@
+             tint = if (atMinimum) MaterialTheme.colorScheme.primary
+                 else MaterialTheme.colorScheme.onSurfaceVariant)
+         Spacer(Modifier.width(4.dp))
++        val slider = rememberSliderState(value, 0, valueRange)
++        slider.value = value
+         Slider(
+-            value = value,
++            state = slider,
+             onValueChange = onValueChange,
+             modifier = Modifier.weight(1f).semantics {
+                 contentDescription = label
+                 stateDescription = valueText
+             },
+             enabled = enabled,
+-            valueRange = valueRange,
+             track = { sliderState ->
+                 SliderDefaults.Track(
+                     sliderState = sliderState,

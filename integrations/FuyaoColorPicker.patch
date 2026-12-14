@@ -1,0 +1,399 @@
+diff --git a/settings.gradle.kts b/settings.gradle.kts
+--- a/settings.gradle.kts
++++ b/settings.gradle.kts
+@@ -9,6 +9,11 @@
+ dependencyResolutionManagement {
+     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+     repositories {
++        exclusiveContent {
++            forRepository { maven { url = uri(providers.gradleProperty("fuyaoRepository").get()) } }
++            filter { includeGroup("ing.fuyaoskyrocket.ui") }
++        }
++
+         google()
+         mavenCentral()
+     }
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -22,6 +22,7 @@
+ android {
+     namespace = "ing.fuyaoskyrocket.colorpicker"
+     compileSdk = 37
++    compileSdkMinor = 2
+
+     defaultConfig {
+         applicationId = "ing.fuyaoskyrocket.colorpicker"
+@@ -89,6 +90,7 @@
+ }
+
+ dependencies {
++    implementation("ing.fuyaoskyrocket.ui:ui:27.0.0")
+     implementation("androidx.core:core-ktx:1.16.0")
+     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
+     implementation("androidx.activity:activity-compose:1.11.0")
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -14,7 +14,7 @@
+         tools:targetApi="33">
+
+         <activity
+-            android:name=".MainActivity"
++            android:name=".MainActivity" android:theme="@style/Theme.Fuyao.Starting"
+             android:exported="true">
+             <intent-filter>
+                 <action android:name="android.intent.action.MAIN" />
+diff --git a/app/src/main/res/values-night/fuyao_launch.xml b/app/src/main/res/values-night/fuyao_launch.xml
+new file mode 100644
+--- /dev/null
++++ b/app/src/main/res/values-night/fuyao_launch.xml
+@@ -0,0 +1,3 @@
++<resources>
++    <color name="fuyao_launch">#18171B</color>
++</resources>
+diff --git a/app/src/main/res/values/fuyao_launch.xml b/app/src/main/res/values/fuyao_launch.xml
+new file mode 100644
+--- /dev/null
++++ b/app/src/main/res/values/fuyao_launch.xml
+@@ -0,0 +1,8 @@
++<resources>
++    <color name="fuyao_launch">#FFFBFE</color>
++    <style name="Theme.Fuyao.Starting" parent="Theme.SplashScreen">
++        <item name="windowSplashScreenBackground">@color/fuyao_launch</item>
++        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
++        <item name="postSplashScreenTheme">@style/Theme.FuyaoColor</item>
++    </style>
++</resources>
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/MainActivity.kt b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/MainActivity.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/MainActivity.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/MainActivity.kt
+@@ -1,5 +1,6 @@
+ package ing.fuyaoskyrocket.colorpicker
+
++import ing.fuyaoskyrocket.ui.FuyaoSplashScreen
+ import android.os.Bundle
+ import androidx.activity.ComponentActivity
+ import androidx.activity.compose.setContent
+@@ -20,13 +21,14 @@
+ class MainActivity : ComponentActivity() {
+     override fun onCreate(savedInstanceState: Bundle?) {
+         enableGestureIndicatorEdgeToEdge()
++        FuyaoSplashScreen()
+         super.onCreate(savedInstanceState)
+         setContent {
+             FuyaoColorTheme(darkTheme = isSystemInDarkTheme()) {
+                 Surface(modifier = Modifier.fillMaxSize()) {
+                     val vm: ColorPickerViewModel = viewModel()
+                     LaunchedEffect(Unit) { vm.restoreIfNeeded() }
+-                    ColorPickerScreen(vm = vm)
++                    InterfaceHost { ColorPickerScreen(vm = vm) }
+                 }
+             }
+         }
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/InterfaceStyle.kt b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/InterfaceStyle.kt
+new file mode 100644
+--- /dev/null
++++ b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/InterfaceStyle.kt
+@@ -0,0 +1,49 @@
++package ing.fuyaoskyrocket.colorpicker
++
++import androidx.compose.material3.MaterialTheme
++import androidx.compose.runtime.*
++import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.res.stringResource
++import ing.fuyaoskyrocket.ui.*
++import ing.fuyaoskyrocket.ui.component.AppPreferenceOption
++import ing.fuyaoskyrocket.ui.component.FuyaoChoicePreference
++
++private val styles = ThemeCatalog(listOf(FuyaoStyle.MATERIAL_YOU, FuyaoStyle.MIUIX), FuyaoStyle.MATERIAL_YOU)
++private val LocalSelect = staticCompositionLocalOf<(FuyaoStyle) -> Unit> { error("Missing interface host") }
++
++@Composable
++internal fun InterfaceHost(
++    mode: DisplayMode = DisplayMode.SYSTEM,
++    blur: Boolean = false,
++    glass: Boolean = false,
++    content: @Composable () -> Unit,
++) {
++    val context = LocalContext.current
++    val store = remember(context) { context.getSharedPreferences("app_theme", 0) }
++    var current by remember(store) { mutableStateOf(styles.read(store)) }
++    DisposableEffect(store) {
++        val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
++            current = styles.read(store)
++        }
++        store.registerOnSharedPreferenceChangeListener(listener)
++        onDispose { store.unregisterOnSharedPreferenceChangeListener(listener) }
++    }
++    CompositionLocalProvider(LocalSelect provides { style ->
++        val next = current.copy(style = style)
++        styles.save(store, current, next, explicitStyle = true)
++        current = next
++    }) {
++        FuyaoTheme(current.copy(mode = mode, blur = blur, glass = glass),
++            materialColors = MaterialTheme.colorScheme, content = content)
++    }
++}
++
++@Composable
++internal fun InterfaceChoice() {
++    val select = LocalSelect.current
++    FuyaoChoicePreference(
++        stringResource(ing.fuyaoskyrocket.ui.R.string.fuyao_style), LocalAppearance.current.style,
++        styles.styles.map { AppPreferenceOption(it, it.label) },
++        { style, _ -> select(style) },
++    )
++}
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/screen/ColorPickerScreen.kt b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/screen/ColorPickerScreen.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/screen/ColorPickerScreen.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/screen/ColorPickerScreen.kt
+@@ -1,6 +1,11 @@
+ package ing.fuyaoskyrocket.colorpicker.ui.screen
+
++import ing.fuyaoskyrocket.colorpicker.InterfaceChoice
++import ing.fuyaoskyrocket.ui.component.*
++import androidx.compose.foundation.layout.windowInsetsPadding
++import androidx.compose.foundation.layout.Box
+ import androidx.compose.foundation.layout.WindowInsets
++import androidx.compose.foundation.layout.captionBar
+ import androidx.compose.foundation.layout.WindowInsetsSides
+ import androidx.compose.foundation.layout.consumeWindowInsets
+ import androidx.compose.foundation.layout.fillMaxSize
+@@ -73,6 +78,7 @@
+     val activity = remember(context) { requireNotNull(context.findActivity()) }
+     val appLabel = remember(context) { context.applicationLabel() }
+     var showPhotoInfo by rememberSaveable { mutableStateOf(false) }
++    var showAppearance by rememberSaveable { mutableStateOf(false) }
+     var showAbout by rememberSaveable { mutableStateOf(false) }
+
+     val imageActions = rememberImageInputActions(vm::loadImage)
+@@ -110,25 +116,10 @@
+             WindowInsetsSides.Horizontal,
+         ),
+         topBar = {
+-            TopAppBar(
+-                title = {
+-                    Row(verticalAlignment = Alignment.CenterVertically) {
+-                        Icon(
+-                            painter = painterResource(R.drawable.ic_colorize),
+-                            contentDescription = null,
+-                            tint = MaterialTheme.colorScheme.primary,
+-                            modifier = Modifier.size(FuyaoDimensions.appBarIconSize),
+-                        )
+-                        Spacer(modifier = Modifier.width(FuyaoSpacing.small))
+-                        Text(
+-                            text = appLabel,
+-                            style = MaterialTheme.typography.titleLarge,
+-                            fontWeight = FontWeight.SemiBold,
+-                            maxLines = 1,
+-                            overflow = TextOverflow.Ellipsis,
+-                        )
+-                    }
+-                },
++            FuyaoTopAppBar(
++                title = appLabel,
++                modifier = Modifier.windowInsetsPadding(WindowInsets.statusBars.union(WindowInsets.captionBar)
++                    .only(WindowInsetsSides.Top).union(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))),
+                 actions = {
+                     PickerAppBarAction(
+                         iconResource = R.drawable.ic_photo_library,
+@@ -140,25 +131,16 @@
+                         contentDescription = stringResource(R.string.camera),
+                         onClick = imageActions.openCamera,
+                     )
+-                    PickerAppBarAction(
+-                        iconResource = R.drawable.ic_info,
+-                        contentDescription = stringResource(R.string.about_action),
+-                        onClick = { showAbout = true },
+-                    )
++                    Box {
++                        var menu by remember { mutableStateOf(false) }
++                        val style = stringResource(ing.fuyaoskyrocket.ui.R.string.fuyao_style)
++                        FuyaoToolbarAction(AppSymbol.Menu, stringResource(ing.fuyaoskyrocket.ui.R.string.fuyao_menu), { menu = true })
++                        FuyaoDropdownMenu(menu, { menu = false }, listOf(
++                            AppDropdownItem(style) { menu = false; showAppearance = true },
++                            AppDropdownItem(stringResource(R.string.about_action)) { menu = false; showAbout = true },
++                        ))
++                    }
+                 },
+-                colors = TopAppBarDefaults.topAppBarColors(
+-                    containerColor = MaterialTheme.colorScheme.surface,
+-                    titleContentColor = MaterialTheme.colorScheme.onSurface,
+-                    actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+-                ),
+-                expandedHeight = FuyaoDimensions.compactAppBarHeight,
+-                // Use the actual status-bar height at the top instead of safeDrawing's broader
+-                // top inset, while still protecting horizontal cutout areas.
+-                windowInsets = WindowInsets.statusBars
+-                    .only(WindowInsetsSides.Top)
+-                    .union(
+-                        WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal),
+-                    ),
+             )
+         },
+     ) { innerPadding ->
+@@ -183,6 +165,7 @@
+         )
+     }
+
++    FuyaoBottomSheet(showAppearance, { showAppearance = false }) { InterfaceChoice() }
+     if (showAbout) {
+         AboutDialog(onDismiss = { showAbout = false })
+     }
+@@ -202,7 +185,7 @@
+         tooltip = { PlainTooltip { Text(contentDescription) } },
+         state = rememberTooltipState(),
+     ) {
+-        IconButton(onClick = onClick) {
++        FuyaoIconButton(onClick = onClick) {
+             Icon(
+                 painter = painterResource(iconResource),
+                 contentDescription = contentDescription,
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/PhotoInfoSheet.kt b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/PhotoInfoSheet.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/PhotoInfoSheet.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/PhotoInfoSheet.kt
+@@ -1,5 +1,7 @@
+ package ing.fuyaoskyrocket.colorpicker.ui.components
+
++import ing.fuyaoskyrocket.ui.component.FuyaoBottomSheet
++import ing.fuyaoskyrocket.ui.component.FuyaoInfoRow
+ import androidx.compose.foundation.layout.Arrangement
+ import androidx.compose.foundation.layout.BoxWithConstraints
+ import androidx.compose.foundation.layout.Column
+@@ -35,16 +37,7 @@
+     hdrDisplayEnabled: Boolean,
+     onDismiss: () -> Unit,
+ ) {
+-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+-    ModalBottomSheet(
+-        onDismissRequest = onDismiss,
+-        sheetState = sheetState,
+-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+-        shape = MaterialTheme.shapes.extraLarge,
+-        sheetMaxWidth = 640.dp,
+-        // Keep the modal surface edge-to-edge as well: do not reserve the gesture-indicator area.
+-        contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
+-    ) {
++    FuyaoBottomSheet(visible = true, onDismiss = onDismiss) {
+         LazyColumn(
+             modifier = Modifier
+                 .widthIn(max = 640.dp)
+@@ -185,21 +178,5 @@
+     value: String,
+     modifier: Modifier = Modifier,
+ ) {
+-    Surface(
+-        modifier = modifier,
+-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+-        shape = MaterialTheme.shapes.medium,
+-    ) {
+-        Column(modifier = Modifier.padding(FuyaoSpacing.compact)) {
+-            Text(
+-                text = label,
+-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+-                style = MaterialTheme.typography.labelSmall,
+-            )
+-            Text(
+-                text = value,
+-                style = MaterialTheme.typography.bodyMedium,
+-            )
+-        }
+-    }
++    Column(modifier) { FuyaoInfoRow(label, value) }
+ }
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorResultPanel.kt b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorResultPanel.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorResultPanel.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorResultPanel.kt
+@@ -1,5 +1,7 @@
+ package ing.fuyaoskyrocket.colorpicker.ui.components
+
++import ing.fuyaoskyrocket.ui.component.FuyaoText
++import ing.fuyaoskyrocket.ui.AppUiTheme
+ import android.graphics.Bitmap
+ import androidx.annotation.DrawableRes
+ import androidx.compose.foundation.layout.Arrangement
+@@ -267,22 +269,19 @@
+         horizontalArrangement = Arrangement.spacedBy(FuyaoSpacing.small),
+         verticalAlignment = Alignment.CenterVertically,
+     ) {
+-        Text(
++        FuyaoText(
+             text = label,
+-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+-            style = MaterialTheme.typography.labelMedium,
++            color = AppUiTheme.palette.muted,
++            style = AppUiTheme.textStyles.label,
+             fontWeight = FontWeight.Medium,
+             maxLines = 1,
+         )
+-        Text(
++        FuyaoText(
+             text = value,
+             modifier = Modifier.weight(1f),
+-            color = MaterialTheme.colorScheme.onSurface,
+-            style = MaterialTheme.typography.labelMedium,
++            color = AppUiTheme.palette.foreground,
++            style = AppUiTheme.textStyles.label.copy(fontFamily = FontFamily.Monospace),
+             fontWeight = FontWeight.Medium,
+-            fontFamily = FontFamily.Monospace,
+-            maxLines = 1,
+-            overflow = TextOverflow.Ellipsis,
+         )
+     }
+ }
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/AboutDialog.kt b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/AboutDialog.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/AboutDialog.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/AboutDialog.kt
+@@ -1,5 +1,7 @@
+ package ing.fuyaoskyrocket.colorpicker.ui.components
+
++import ing.fuyaoskyrocket.ui.component.FuyaoTextButton
++import ing.fuyaoskyrocket.ui.component.FuyaoText
+ import android.content.pm.PackageManager
+ import android.os.Build
+ import androidx.compose.foundation.Image
+@@ -80,10 +82,7 @@
+         },
+         text = {
+             Column {
+-                Text(
+-                    text = stringResource(R.string.about_description),
+-                    style = MaterialTheme.typography.bodyMedium,
+-                )
++                FuyaoText(stringResource(R.string.about_description))
+                 Spacer(modifier = Modifier.height(FuyaoSpacing.medium))
+                 Text(
+                     text = stringResource(R.string.about_features),
+@@ -118,9 +117,7 @@
+             }
+         },
+         confirmButton = {
+-            TextButton(onClick = onDismiss) {
+-                Text(stringResource(R.string.close))
+-            }
++            FuyaoTextButton(stringResource(R.string.close), onDismiss)
+         },
+     )
+ }
+diff --git a/gradle/wrapper/gradle-wrapper.properties b/gradle/wrapper/gradle-wrapper.properties
+--- a/gradle/wrapper/gradle-wrapper.properties
++++ b/gradle/wrapper/gradle-wrapper.properties
+@@ -1,6 +1,6 @@
+ distributionBase=GRADLE_USER_HOME
+ distributionPath=wrapper/dists
+-distributionUrl=https\://services.gradle.org/distributions/gradle-9.6.1-bin.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-bin.zip
+ networkTimeout=10000
+ retries=0
+ retryBackOffMs=500
+diff --git a/build.gradle.kts b/build.gradle.kts
+--- a/build.gradle.kts
++++ b/build.gradle.kts
+@@ -1,4 +1,4 @@
+ plugins {
+-    id("com.android.application") version "9.2.1" apply false
+-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.10" apply false
++    id("com.android.application") version "9.5.3" apply false
++    id("org.jetbrains.kotlin.plugin.compose") version "2.4.21" apply false
+ }
