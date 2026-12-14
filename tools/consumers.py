@@ -22,6 +22,13 @@ CLIENTS = list(PINS)[:4]
 def extract(name, directory, sources):
     output = directory / name
     output.mkdir(parents=True)
+    if name == 'Keyboard':
+        # The host build-metadata plugin requires a real, detached Git HEAD.
+        subprocess.run(['git', 'init', '--quiet', output], check=True)
+        subprocess.run(['git', '-C', output, 'fetch', '--no-tags', '--quiet', '--depth=1',
+                        (sources / name).resolve(), PINS[name]], check=True)
+        subprocess.run(['git', '-C', output, 'checkout', '--quiet', '--detach', PINS[name]], check=True)
+        return output
     with tempfile.TemporaryDirectory() as tmp:
         archive = Path(tmp) / 'client.tar'
         subprocess.run(['git', '-C', sources/name, 'archive', '-o', archive, PINS[name]], check=True)
