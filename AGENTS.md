@@ -1,12 +1,8 @@
 # FuyaoUI 项目约定
 
-- 从 [Fuyao App UI](skills/fuyao-app-ui/SKILL.md) 读取与任务相关的参考资料。设计方向见 [FuyaoUI 设计与实施方案](FuyaoUI设计与实施方案.md)。引用组件前核对真实源码、依赖和消费端接口。
-- 所有主题在 `themes/`、主题注册和选择器中平级。共享绘制机制按能力组织。保留既有主题标识和用户偏好，兼容逻辑不新增选择层级。
-- MD3 以 Google 官方 Compose Material 3 为准，miuix 以 Fuyao Keyboard 的应用设置为准。移植年代控件时保留原始资源、来源、许可和转换记录。
-- 滚动内容进入顶部时使用渐进式模糊，向正文连续淡出，回到顶部完全消失。标题、操作和固定预览保持清晰。顶部衔接处不加分割线、硬阴影、实色遮挡或主题色渐变，已有原生渐进效果时不重复叠加。
-- 液态玻璃底栏归 FuyaoUI 导航组件统一维护。宿主拥有路由、编辑状态和可采样图层。禁止采样 HDR 原图、视频、导出画布和底栏自身。保证不支持特效的应用仍可编译并使用普通导航。
-- 公共组件、主题或底栏契约变更时，同步更新项目内技能的对应参考资料和验收项。区分库构建、消费端验证和人工界面验收。
+Read relevant [skill references](skills/fuyao-app-ui/SKILL.md) and [design](FuyaoUI设计与实施方案.md). Check actual component source, deps & consumers. Sync skill references and acceptance criteria for component/theme/bar contract changes. Report library build, consumer verification and manual QA separately.
+Keep themes flat across themes/, registry and selector. Preserve IDs/preferences, share drawing by capability. MD3 follows official Compose Material 3, miuix follows Fuyao Keyboard settings. Retain vintage assets, provenance, licenses & conversion notes.
+Progressive blur on content scrolling under top edge, fade into body, disappear at rest. Keep titles/actions/fixed previews sharp. No divider, hard shadow, solid mask, theme gradient or duplicate native fade.
+FuyaoUI navigation owns glass bottom bar. Host owns routes, edits and eligible sampling layers. Never sample HDR originals, video, export canvas or bar itself. Plain navigation must build and work without effects.
 
-## 规则维护
-
-- 只记录可公开的项目约定，使用仓库相对路径和脱敏示例。个人设置、真实设备标识、凭据、内部地址及现场运维记录留在仓库外。提交前核对差异及引用文件，保留必要的验证与安全约束。
+Public-safe rules only: relative paths, sanitized examples. Keep personal settings, credentials, device IDs, internal endpoints and ops notes out. Check diff and references before commit. Preserve safety checks.
