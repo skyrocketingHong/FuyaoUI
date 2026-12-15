@@ -1,6 +1,9 @@
 package ing.fuyaoskyrocket.ui.component
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -104,7 +107,9 @@ fun <T : Any> FuyaoChoicePreference(
             }
         },
     )
-    FuyaoBottomSheet(
+    val hostBottom = WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding()
+    SheetWindow(
+        scrollable = true,
         visible = visible,
         title = title,
         onDismiss = { visible = false },
@@ -116,7 +121,18 @@ fun <T : Any> FuyaoChoicePreference(
             choice?.let { onSelected(it.value, keyboardFocus.trigger) }
         },
     ) {
-        val state = rememberLazyListState()
+        // Start near the current choice, counting section headings as lazy items.
+        // The end of even a short sheet must settle above the gesture handle.
+        val selectedIndex = options.indexOfFirst { it.value == selected }
+        val headings = (0..selectedIndex).count { i ->
+            options[i].section != null && (i == 0 || options[i - 1].section != options[i].section)
+        }
+        val state = rememberLazyListState(initialFirstVisibleItemIndex = (selectedIndex + headings - 2).coerceAtLeast(0))
+        val bottom = when (AppUiTheme.policy.controls) {
+            AppControlFamily.Material3, AppControlFamily.Material2, AppControlFamily.Miuix ->
+                maxOf(hostBottom, WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding())
+            else -> 0.dp
+        }
         val firstChoice = initialChoiceFocusKey(state, visible && keyboardFocus.openedWithKeyboard)
         LazyColumn(
             state = state,
@@ -126,7 +142,7 @@ fun <T : Any> FuyaoChoicePreference(
                 .lazyScrollEdge(0.dp, state)
                 .verticalFeedback()
                 .heightIn(max = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() * .7f }),
-            contentPadding = PaddingValues(vertical = AppSpacing.sm),
+            contentPadding = PaddingValues(top = AppSpacing.sm, bottom = bottom + AppSpacing.sm),
             overscrollEffect = pageOverscrollEffect(),
         ) {
             options.forEachIndexed { index, option ->

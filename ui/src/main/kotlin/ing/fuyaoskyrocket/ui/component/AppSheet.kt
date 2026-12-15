@@ -4,6 +4,10 @@ import ing.fuyaoskyrocket.ui.lollipop.*
 import ing.fuyaoskyrocket.ui.eclair.*
 import ing.fuyaoskyrocket.ui.AppControlFamily
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -67,12 +71,20 @@ fun FuyaoBottomSheet(
     title: String? = null,
     onDismissFinished: () -> Unit = {},
     content: @Composable () -> Unit,
+) = SheetWindow(visible, onDismiss, modifier, title, onDismissFinished, scrollable = false, content)
+
+/** A scrolling body owns its trailing safe area. Keep fixed buttons inside the native insets. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun SheetWindow(
+    visible: Boolean, onDismiss: () -> Unit, modifier: Modifier = Modifier, title: String? = null,
+    onDismissFinished: () -> Unit, scrollable: Boolean, content: @Composable () -> Unit,
 ) {
     val latestVisible by rememberUpdatedState(visible)
     val latestOnDismissFinished by rememberUpdatedState(onDismissFinished)
     if (AppUiTheme.policy.controls == AppControlFamily.Material2) {
         ing.fuyaoskyrocket.ui.material2.RoundedModalSheet(
-            visible, onDismiss, modifier, title, onDismissFinished, content,
+            visible, onDismiss, modifier, title, onDismissFinished, scrollable, content,
         )
         return
     }
@@ -211,6 +223,10 @@ fun FuyaoBottomSheet(
                 onDismissRequest = onDismiss,
                 modifier = modifier,
                 sheetState = sheetState,
+                contentWindowInsets = {
+                    if (scrollable) WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
+                    else androidx.compose.material3.BottomSheetDefaults.modalWindowInsets
+                },
             ) {
                 // The sheet lives in its own window, where the wallpaper backdrop recorded
                 // in the main window would refract with the wrong coordinates. Clearing the

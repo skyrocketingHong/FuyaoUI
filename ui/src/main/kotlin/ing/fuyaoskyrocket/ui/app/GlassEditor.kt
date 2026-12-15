@@ -25,8 +25,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
@@ -208,6 +206,16 @@ private fun GlassPreview(height: Dp, comparing: Boolean, available: Boolean) {
     var grid by rememberSaveable { mutableStateOf(false) }
     val palette = AppUiTheme.palette
     val density = LocalDensity.current
+    val inset = AppUiTheme.spacing.paneOuterInset
+    val material = AppUiTheme.policy.controls == AppControlFamily.Material3
+    val textInset = inset + if (material) 16.dp else AppUiTheme.spacing.contentInset
+    val patternHeight = if (available) {
+        val style = LocalGlassStyle.current ?: GlassStyle.Default
+        // The real bar ends Bottom dp above navigation. Give its preview the
+        // same breathing room above at the default, without masking edits below.
+        val navigation = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+        style[Height].dp + style[Bottom].dp + GlassStyle.Default[Bottom].dp + navigation
+    } else height
     val compact = with(density) { LocalWindowInfo.current.containerSize.height.toDp() } <
         480.dp * density.fontScale.coerceAtLeast(1f)
     if (!compact && available) {
@@ -215,24 +223,26 @@ private fun GlassPreview(height: Dp, comparing: Boolean, available: Boolean) {
             .padding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal).asPaddingValues()),
             contentAlignment = Alignment.Center) {
             Row(Modifier.widthIn(max = AppLayout.readableContentMaxWidth).fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 6.dp).heightIn(min = 48.dp),
+                .padding(start = inset, end = textInset, top = 4.dp, bottom = 4.dp).heightIn(min = 48.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                FuyaoText(stringResource(if (comparing) R.string.fuyao_preview_default else R.string.fuyao_live_preview),
-                    Modifier.weight(1f).semantics { heading() }, style = AppUiTheme.textStyles.itemTitle,
-                    color = palette.surfaceContent)
+                // Match the native heading's start, type and baseline. Its usual
+                // extra gap below belongs to a list, so balance it in this row.
+                FuyaoSectionHeading(stringResource(if (comparing) R.string.fuyao_preview_default else R.string.fuyao_live_preview),
+                    Modifier.weight(1f).padding(top = if (material) 8.dp else 0.dp))
                 FuyaoFilterChip(!grid, { grid = false }, stringResource(R.string.fuyao_preview_colors))
                 FuyaoFilterChip(grid, { grid = true }, stringResource(R.string.fuyao_preview_grid))
             }
         }
     }
-    FuyaoNavigationBackdrop(Modifier.fillMaxWidth().height(height)) {
+    FuyaoNavigationBackdrop(Modifier.fillMaxWidth().height(patternHeight)) {
         // The enclosing scaffold has consumed these insets. The dock measurement
         // includes the system gesture area, which must stay clear of the pattern.
         Box(Modifier.fillMaxSize().background(palette.surface)
-            .padding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal).asPaddingValues())
-            .padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
+            .padding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal).asPaddingValues()),
+            contentAlignment = Alignment.Center) {
             Spacer(Modifier.widthIn(max = AppLayout.readableContentMaxWidth).fillMaxSize()
-                .clip(RoundedCornerShape(16.dp)).drawWithCache {
+                .padding(horizontal = inset)
+                .clip(RoundedCornerShape(AppUiTheme.shapes.card.radius)).drawWithCache {
                     val tile = 12.dp.toPx()
                     val line = palette.surfaceContent.copy(alpha = .26f)
                     val spectrum = listOf(
