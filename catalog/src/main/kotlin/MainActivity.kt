@@ -1,8 +1,6 @@
 package ing.fuyaoskyrocket.ui.catalog
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.twotone.*
 import androidx.compose.material.icons.automirrored.twotone.FactCheck
 import androidx.compose.runtime.*
@@ -103,9 +101,9 @@ class MainActivity : FuyaoGlassActivity() {
         val manual = label("Acceptance criteria", "验收条件")
         return AppSpec(
             pages = listOf(
-                AppPage("library", label("Components", "组件"), library, Icons.AutoMirrored.Filled.List,
+                AppPage("library", label("Components", "组件"), library, Icons.TwoTone.Widgets,
                     UiR.drawable.eclair_ic_menu_manage),
-                AppPage("preview", label("Preview", "预览"), previewControls(), Icons.Filled.PlayArrow,
+                AppPage("preview", label("Preview", "预览"), previewControls(), Icons.TwoTone.Preview,
                     UiR.drawable.eclair_ic_menu_view),
             ),
             about = About(label("Explore Android components across eleven design styles.",

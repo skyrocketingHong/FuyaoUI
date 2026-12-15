@@ -12,7 +12,7 @@ import androidx.compose.foundation.pager.PagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.twotone.Settings
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
@@ -87,7 +87,7 @@ private fun AppGraph(
         Destination(page.route(), page.title,
             page.icon ?: if (index == 0) Icons.Default.Home else Icons.AutoMirrored.Filled.List,
             classicIcon = page.classicIcon)
-    } + if (multiple) listOf(Destination(SettingsRoute, settingsTitle, Icons.Filled.Settings,
+    } + if (multiple) listOf(Destination(SettingsRoute, settingsTitle, Icons.TwoTone.Settings,
         classicIcon = R.drawable.eclair_ic_menu_preferences)) else emptyList()
     val roots = spec.pages.associateBy { it.route() }
 

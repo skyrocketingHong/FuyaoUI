@@ -76,14 +76,14 @@ fun FuyaoLiquidGlassBar(state: NavigationItems, background: DockBackground) {
                 ) {
                     state.items.forEach { item ->
                         val visible = !LocalLiquidBottomTabVisualCopy.current
-                        val ink = if (item.enabled) palette.surfaceContent else palette.muted
+                        val ink = if (item.enabled) palette.surfaceContent.copy(alpha = if (visible) .86f else 1f) else palette.muted
                         LiquidBottomTab(
                             onClick = { state.request(item.id) },
                             selected = item.id == state.selected,
                             enabled = state.active && item.enabled,
                             modifier = if (visible) state.itemModifier(item) else Modifier,
                         ) {
-                            FuyaoIcon(item.icon, null, Modifier.size(24.dp), tint = ink)
+                            FuyaoIcon(item.icon, null, Modifier.size(26.dp), tint = ink)
                             FuyaoText(item.label, style = state.glassLabelStyle, color = ink,
                                 textAlign = TextAlign.Center, maxLines = 1)
                         }

@@ -101,7 +101,9 @@ fun FuyaoNavigationHost(
     val motion = LocalAppMotionEnabled.current
     val colors = AppUiTheme.palette
     val glass = LocalGlassStyle.current ?: GlassStyle.Default
-    val labelStyle = AppUiTheme.textStyles.label.copy(fontSize = 11.sp, lineHeight = 14.sp)
+    val labelStyle = AppUiTheme.textStyles.label.copy(
+        fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.Medium, letterSpacing = .05.sp,
+    )
     val measure = rememberTextMeasurer()
     val density = LocalDensity.current
     val horizontal = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
@@ -123,7 +125,7 @@ fun FuyaoNavigationHost(
             val minimum = maxOf(if (sides == 0) 76.dp.roundToPx() else 48.dp.roundToPx(),
                 (labels.maxOfOrNull { it.width } ?: 0) + 12.dp.roundToPx())
             val required = minimum * destinations.size + inset
-            val maxLabel = (glass.contentHeight - 25).dp.roundToPx()
+            val maxLabel = (glass.contentHeight - 28).dp.roundToPx()
             val barWidth = if (sides == 0) minOf(required, available) else available
             barWidth.toDp() to (required <= available && labels.all { it.height <= maxLabel })
         }
