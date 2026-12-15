@@ -5,7 +5,6 @@
 package ing.fuyaoskyrocket.ui.app
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -22,7 +21,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -38,7 +36,6 @@ import androidx.core.content.pm.PackageInfoCompat
 import androidx.core.graphics.drawable.toBitmap
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
-import ing.fuyaoskyrocket.ui.material.MaterialBackButton
 import ing.fuyaoskyrocket.ui.component.*
 import top.yukonga.miuix.kmp.basic.SmallTopAppBar
 import top.yukonga.miuix.kmp.preference.ArrowPreference
@@ -107,26 +104,14 @@ private fun AboutContent(app: Identity) {
     AboutRows(app)
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun MaterialAbout(app: Identity, title: String, back: () -> Unit) {
-    val scroll = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
-    val colors = MaterialTheme.colorScheme
-    FuyaoScaffold(modifier = Modifier.nestedScroll(scroll.nestedScrollConnection), topBar = {
-        LargeFlexibleTopAppBar(
-            title = { Text(title) },
-            windowInsets = WindowInsets(0),
-            scrollBehavior = scroll,
-            navigationIcon = { MaterialBackButton(back) },
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = Color.Transparent, scrolledContainerColor = Color.Transparent),
-        )
-    }) { padding ->
-        Box(Modifier.fillMaxSize().background(colors.surfaceContainer)) {
-            Centered { FuyaoLazyPage(padding = padding) {
+    SettingsScaffold(title, back) { padding ->
+        Centered {
+            FuyaoLazyPage(padding = padding) {
                 item { FluidStatusCard(app) }
                 item { AboutRows(app) }
-            } }
+            }
         }
     }
 }

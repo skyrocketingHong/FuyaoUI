@@ -1,6 +1,10 @@
 package ing.fuyaoskyrocket.ui.component
 
 import android.os.Build
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
@@ -16,6 +20,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
+import ing.fuyaoskyrocket.ui.LocalAppMotionEnabled
 import ing.fuyaoskyrocket.ui.LocalAppearance
 import ing.fuyaoskyrocket.ui.edgeStrength
 import kotlin.math.ceil
@@ -25,8 +31,14 @@ import kotlin.math.ceil
 fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean = true): Modifier {
     val appearance = LocalAppearance.current
     if (!safe || Build.VERSION.SDK_INT < 31 || !LocalView.current.isHardwareAccelerated ||
-        !appearance.style.effects || !appearance.blur || height <= 0.dp) return this
+        !appearance.style.effects || !height.isSpecified || height < 0.dp) return this
 
+    // LibChecker animates the preference change, not the scroll distance. A
+    // viewport below a fixed preview has zero overlap but still owns its 32 dp fade.
+    val opacity = animateFloatAsState(if (appearance.blur) 1f else 0f,
+        if (LocalAppMotionEnabled.current) tween(500, easing = FastOutSlowInEasing) else snap(),
+        label = "ScrollEdgeVisibility")
+    if (!appearance.blur && opacity.value == 0f) return this
     val radiusPx = with(LocalDensity.current) { appearance.edgeRadius.coerceIn(2, 32).dp.toPx() }
     if (Build.VERSION.SDK_INT >= 33) {
         val native = remember(radiusPx) {
@@ -42,7 +54,7 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
             val input = rememberGraphicsLayer()
             val band = rememberGraphicsLayer()
             return drawWithContent {
-                val progress = edgeStrength(distancePx(), 24.dp.toPx(), 0f)
+                val progress = opacity.value * edgeStrength(distancePx(), 24.dp.toPx(), 0f)
                 if (progress <= 0f || size.isEmpty()) {
                     drawContent()
                     return@drawWithContent
@@ -81,9 +93,15 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
     val strongMask = rememberGraphicsLayer()
     val masks = remember(lightMask, mediumMask, strongMask) { listOf(lightMask, mediumMask, strongMask) }
     val levels = remember(light, medium, strong) { listOf(light, medium, strong) }
+    val blurs = remember(radiusPx) {
+        List(3) { i ->
+            val radius = radiusPx * (0.2f + 0.4f * i)
+            radius to BlurEffect(radius, radius, TileMode.Clamp)
+        }
+    }
 
     return drawWithContent {
-        val progress = edgeStrength(distancePx(), 24.dp.toPx(), 0f)
+        val progress = opacity.value * edgeStrength(distancePx(), 24.dp.toPx(), 0f)
         if (progress <= 0f || size.isEmpty()) {
             drawContent()
             return@drawWithContent
@@ -99,10 +117,10 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
             drawContext.canvas.withSaveLayer(bounds, Paint()) {
                 drawLayer(source)
                 levels.forEachIndexed { i, layer ->
-                    val radius = radiusPx * (0.2f + 0.4f * i)
+                    val (radius, effect) = blurs[i]
                     val extent = edge * (1f - i * .19f)
                     val pixels = ceil(extent + 3f * radius).coerceAtMost(size.height).toInt()
-                    layer.renderEffect = BlurEffect(radius, radius, TileMode.Clamp)
+                    layer.renderEffect = effect
                     layer.record(size = IntSize(size.width.toInt(), pixels)) { drawLayer(source) }
                     val fadeStart = (extent - 40.dp.toPx()).coerceAtLeast(0f)
                     val mask = Brush.verticalGradient(

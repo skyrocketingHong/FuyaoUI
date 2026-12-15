@@ -130,11 +130,9 @@ internal fun GlassEditor(
     ) {
         FuyaoNavigationHost(destinations, preview, { previewId = it }, glassBar = glassBar, useRail = false) { capability ->
             FuyaoNavigationBackdrop(Modifier.fillMaxSize()) {
-                FuyaoScaffold(topBar = {
-                    FuyaoTopAppBar(title, back = close, actions = {
-                        FuyaoTextButton(stringResource(R.string.fuyao_glass_save),
-                            { save(draft); back() }, enabled = capability.glassAvailable && !comparing)
-                    })
+                SettingsScaffold(title, close, actions = {
+                    FuyaoTextButton(stringResource(R.string.fuyao_glass_save),
+                        { save(draft); back() }, enabled = capability.glassAvailable && !comparing)
                 }) { padding ->
                     Centered {
                         FuyaoPage(padding = padding) {

@@ -3,12 +3,20 @@ package ing.fuyaoskyrocket.ui.component
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.SubcomposeLayout
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -207,9 +215,41 @@ fun FuyaoPage(
         .pageVerticalScroll(state).padding(padding), content = content)
 }
 
+/** InstallerX settings and About share the same two-row top bar. The scaffold
+ * measures its current height, so the blur follows collapse without moving the title layer. */
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun SettingsScaffold(
+    title: String, back: (() -> Unit)?, tabs: Boolean = false,
+    actions: (@Composable RowScope.() -> Unit)? = null,
+    content: @Composable (PaddingValues) -> Unit,
+) {
+    val density = LocalDensity.current
+    val room = with(density) { LocalWindowInfo.current.containerSize.height.toDp() }
+    val flexible = !tabs && AppUiTheme.policy.controls == AppControlFamily.Material3 &&
+        LocalAppMotionEnabled.current && room >= 480.dp * density.fontScale.coerceAtLeast(1f)
+    val scroll = if (flexible) TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState()) else null
+    FuyaoScaffold(
+        modifier = if (scroll == null) Modifier else Modifier.nestedScroll(scroll.nestedScrollConnection),
+        topBar = {
+            if (scroll != null) {
+                LargeFlexibleTopAppBar(
+                    title = { Text(title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                    windowInsets = WindowInsets(0), scrollBehavior = scroll,
+                    navigationIcon = { if (back != null) MaterialBackButton(back) },
+                    actions = actions ?: {},
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = Color.Transparent, scrolledContainerColor = Color.Transparent),
+                )
+            } else if (!tabs) FuyaoTopAppBar(title, back = back, actions = actions)
+        },
+        content = content,
+    )
+}
+
 @Composable
 fun FuyaoSettingsPage(title: String, back: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
-    FuyaoScaffold(topBar = { FuyaoTopAppBar(title, back = back) }) { padding ->
+    SettingsScaffold(title, back) { padding ->
         FuyaoPage(padding = padding, content = content)
     }
 }

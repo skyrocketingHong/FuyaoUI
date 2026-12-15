@@ -100,3 +100,8 @@ SearchFeedback.kt and the disclosure animations in SettingsMotion.kt adapt
 LibChecker 7fac009f (Apache-2.0), ListSearchDelegate.kt and
 ui/preference/view/PreferenceItemView.kt. They use Compose focus, lifecycle,
 semantics and motion settings. Only the focused search glyph moves.
+
+The shared settings app bar adapts the Material 3 PreferredPage.kt and
+ThemeSettingsPage.kt from the InstallerX-Revived revision above. Blur toggle
+timing follows LibChecker view/app/BlurCoordinatorLayout.kt. FuyaoUI limits
+the effect to approved scroll viewports and leaves fixed content outside it.

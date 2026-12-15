@@ -27,10 +27,10 @@ private fun SettingsPage(
     safe: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    FuyaoScaffold(topBar = { if (!tabs) FuyaoTopAppBar(title, back = back) }) { padding ->
+    SettingsScaffold(title, back, tabs) { padding ->
         Centered {
             FuyaoPage(padding = padding, safe = safe) {
-                Spacer(Modifier.height(8.dp))
+                if (AppUiTheme.policy.controls != AppControlFamily.Material3) Spacer(Modifier.height(8.dp))
                 content()
                 Spacer(Modifier.height(AppUiTheme.spacing.bodyVerticalPadding))
             }
