@@ -5,10 +5,6 @@ import ing.fuyaoskyrocket.ui.eclair.*
 import ing.fuyaoskyrocket.ui.AppControlFamily
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -17,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.AppComponentDefaults
 import ing.fuyaoskyrocket.ui.AppUiTheme
 import ing.fuyaoskyrocket.ui.holo.HoloSettingsRow
+import ing.fuyaoskyrocket.ui.material.MaterialPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /**
@@ -120,40 +117,7 @@ fun FuyaoPreference(
             }
         }
     } else {
-        ListItem(
-            headlineContent = {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = if (titleColor == Color.Unspecified) {
-                        MaterialTheme.colorScheme.onSurface
-                    } else {
-                        titleColor
-                    },
-                    maxLines = titleMaxLines,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            },
-            supportingContent = summary?.let {
-                {
-                    Text(
-                        text = it,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = if (summaryColor == Color.Unspecified) {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        } else {
-                            summaryColor
-                        },
-                        maxLines = summaryMaxLines,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            },
-            leadingContent = leading,
-            trailingContent = trailing,
-            modifier = (if (onClick != null) modifier.clickable(onClick = onClick) else modifier)
-                .padding(horizontal = (AppUiTheme.spacing.contentInset - 16.dp).coerceAtLeast(0.dp)),
-            colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-        )
+        MaterialPreference(title, modifier, summary, titleMaxLines, summaryMaxLines, titleColor, summaryColor,
+            onClick, leading, trailing)
     }
 }

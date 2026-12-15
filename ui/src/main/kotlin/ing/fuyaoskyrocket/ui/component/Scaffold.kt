@@ -26,6 +26,8 @@ import ing.fuyaoskyrocket.ui.holo.*
 import ing.fuyaoskyrocket.ui.kitkat.KitKatChrome
 import ing.fuyaoskyrocket.ui.legacy.rememberLegacyDrawable
 import ing.fuyaoskyrocket.ui.lollipop.*
+import ing.fuyaoskyrocket.ui.material.MaterialBackButton
+import ing.fuyaoskyrocket.ui.material.LocalMaterialGroup
 import top.yukonga.miuix.kmp.utils.overScrollVertical
 import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 
@@ -36,6 +38,7 @@ internal val LocalAppContentPadding = staticCompositionLocalOf { PaddingValues()
 internal fun OverlayContent(content: @Composable () -> Unit) {
     CompositionLocalProvider(
         LocalGlassBackdrop provides null,
+        LocalMaterialGroup provides false,
         LocalAppContentPadding provides PaddingValues(),
         LocalDockHeight provides 0.dp,
         content = content,
@@ -50,7 +53,10 @@ fun FuyaoTopAppBar(
     actions: (@Composable RowScope.() -> Unit)? = null,
 ) {
     val navigation: @Composable () -> Unit = {
-        if (back != null) FuyaoToolbarAction(AppSymbol.Back, stringResource(R.string.fuyao_back), back)
+        if (back != null) {
+            if (AppUiTheme.policy.controls == AppControlFamily.Material3) MaterialBackButton(back)
+            else FuyaoToolbarAction(AppSymbol.Back, stringResource(R.string.fuyao_back), back)
+        }
     }
     when (AppUiTheme.policy.controls) {
         AppControlFamily.Eclair -> EclairTitleBar(title, modifier, navigation, actions)

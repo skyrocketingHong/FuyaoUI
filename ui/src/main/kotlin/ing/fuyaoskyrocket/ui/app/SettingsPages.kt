@@ -3,6 +3,8 @@ package ing.fuyaoskyrocket.ui.app
 import android.content.SharedPreferences
 import android.os.Build
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.twotone.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
@@ -48,13 +50,15 @@ internal fun AppSettings(
             Sections(spec.settings, open)
             FuyaoSettingsGroup(stringResource(R.string.fuyao_general)) {
                 FuyaoNavigationPreference(stringResource(R.string.fuyao_appearance),
-                    { navigate(AppearanceRoute) }, appearance.style.label)
+                    { navigate(AppearanceRoute) }, appearance.style.label, materialIcon = Icons.TwoTone.ColorLens)
                 if (glass && appearance.style.effects) FuyaoNavigationPreference(
-                    stringResource(R.string.fuyao_glass_editor), { navigate(GlassRoute) })
+                    stringResource(R.string.fuyao_glass_editor), { navigate(GlassRoute) },
+                    materialIcon = Icons.TwoTone.WaterDrop)
                 FuyaoLaunchChoice(store)
             }
             FuyaoSettingsGroup("") {
-                FuyaoNavigationPreference(stringResource(R.string.fuyao_about), { navigate(AboutRoute) })
+                FuyaoNavigationPreference(stringResource(R.string.fuyao_about), { navigate(AboutRoute) },
+                    materialIcon = Icons.TwoTone.Info)
             }
         }
     }
@@ -66,7 +70,7 @@ fun FuyaoLaunchChoice(store: SharedPreferences) {
     val choices = (listOf(0, 300, 500, 800, 1000, 1500, 2000, LaunchDuration.Maximum) + duration).distinct().sorted()
     FuyaoChoicePreference(stringResource(R.string.fuyao_launch), duration,
         choices.map { AppPreferenceOption(it, if (it == 0) stringResource(R.string.fuyao_no_delay) else "$it ms") },
-        { millis, _ -> LaunchDuration.save(store, millis); duration = millis })
+        { millis, _ -> LaunchDuration.save(store, millis); duration = millis }, materialIcon = Icons.TwoTone.Timer)
 }
 
 @Composable
@@ -80,7 +84,7 @@ internal fun AppearanceSettings(
             ColorControls(appearance, change)
             if (appearance.blur && Build.VERSION.SDK_INT >= 31) {
                 FuyaoSettingsGroup("") {
-                    ParameterSlider(stringResource(R.string.fuyao_edge_radius), appearance.edgeRadius, 2..32, "dp") {
+                    ParameterSlider(stringResource(R.string.fuyao_edge_radius), appearance.edgeRadius, 2..32, "dp", materialIcon = Icons.TwoTone.BlurLinear) {
                         change(appearance.copy(edgeRadius = it))
                     }
                 }
@@ -102,10 +106,11 @@ private fun ColorControls(value: Appearance, change: (Appearance) -> Unit) {
         if (value.accent in available && value.accent != Accent.Default) {
             FuyaoChoicePreference(stringResource(R.string.fuyao_palette), value.palette,
                 Palette.entries.map { AppPreferenceOption(it, palettes[it.ordinal]) },
-                { next, _ -> change(value.copy(palette = next)) })
+                { next, _ -> change(value.copy(palette = next)) }, materialIcon = Icons.TwoTone.Style)
         }
         FuyaoSwitchPreference(stringResource(R.string.fuyao_black), value.pureBlack,
-            { change(value.copy(pureBlack = it)) })
+            { change(value.copy(pureBlack = it)) }, materialIcon = Icons.TwoTone.Contrast,
+            summary = stringResource(R.string.fuyao_black_hint))
     }
 }
 
@@ -124,12 +129,13 @@ private fun NavigationControls(value: Appearance, glass: Boolean, change: (Appea
     }
     FuyaoSettingsGroup(stringResource(R.string.fuyao_navigation)) {
         FuyaoChoicePreference(stringResource(R.string.fuyao_bar), selected, options,
-            { next, _ -> change(value.copy(glass = next == 2, transparentBar = next == 1)) })
+            { next, _ -> change(value.copy(glass = next == 2, transparentBar = next == 1)) },
+            materialIcon = Icons.TwoTone.Dock)
         if (selected == 1) {
-            ParameterSlider(stringResource(R.string.fuyao_glass_blur), value.navigationBlur, 0..36, "dp") {
+            ParameterSlider(stringResource(R.string.fuyao_glass_blur), value.navigationBlur, 0..36, "dp", materialIcon = Icons.TwoTone.BlurOn) {
                 change(value.copy(navigationBlur = it))
             }
-            ParameterSlider(stringResource(R.string.fuyao_glass_opacity), value.barOpacity, 10..100, "%") {
+            ParameterSlider(stringResource(R.string.fuyao_glass_opacity), value.barOpacity, 10..100, "%", materialIcon = Icons.TwoTone.Opacity) {
                 change(value.copy(barOpacity = it))
             }
         }
@@ -157,7 +163,8 @@ internal fun Licenses(extra: List<License>, back: () -> Unit) {
         SettingsPage(item?.name ?: stringResource(R.string.fuyao_licenses), close) {
             if (item == null) {
                 FuyaoSettingsGroup("") {
-                    items.forEach { file -> FuyaoNavigationPreference(file.name, { selected = file.asset }, file.source) }
+                    items.forEach { file -> FuyaoNavigationPreference(file.name, { selected = file.asset }, file.source,
+                        materialIcon = Icons.TwoTone.Copyright) }
                 }
             } else {
                 val context = LocalContext.current

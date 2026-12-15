@@ -8,6 +8,9 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.selection.toggleable
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.twotone.ColorLens
+import androidx.compose.material.icons.twotone.Info
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -18,6 +21,7 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
+import ing.fuyaoskyrocket.ui.material.materialLeading
 import ing.fuyaoskyrocket.ui.component.*
 
 @Composable
@@ -58,6 +62,7 @@ internal fun Sections(sections: List<AppSection>, open: (String) -> Unit) {
                 FuyaoSettingsGroup("") {
                     val status = stringResource(if (expanded) R.string.fuyao_collapse else R.string.fuyao_expand)
                     FuyaoPreference(section.title, Modifier.semantics { stateDescription = status },
+                        leading = materialLeading(Icons.TwoTone.Info),
                         onClick = { expanded = !expanded }, trailing = {
                             AppSymbolIcon(AppSymbol.Forward, null, Modifier.rotate(if (expanded) 90f else 0f))
                         })
@@ -150,7 +155,8 @@ internal fun Centered(content: @Composable () -> Unit) {
 internal fun StyleChoice(style: FuyaoStyle, catalog: ThemeCatalog, choose: (FuyaoStyle) -> Unit) {
     FuyaoSettingsGroup("") {
         FuyaoChoicePreference(stringResource(R.string.fuyao_style), style,
-            catalog.styles.map { AppPreferenceOption(it, it.label) }, { next, _ -> choose(next) })
+            catalog.styles.map { AppPreferenceOption(it, it.label) }, { next, _ -> choose(next) },
+            materialIcon = Icons.TwoTone.ColorLens)
     }
 }
 

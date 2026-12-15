@@ -17,6 +17,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.twotone.ColorLens
 import ing.fuyaoskyrocket.ui.component.AppPreferenceOption
 import ing.fuyaoskyrocket.ui.component.FuyaoChoicePreference
 import androidx.core.view.WindowCompat
@@ -89,7 +91,8 @@ fun FuyaoStyleHost(
 fun FuyaoStylePreference() {
     val (catalog, choose) = checkNotNull(LocalStyleSelection.current) { "Wrap this host in FuyaoStyleHost" }
     FuyaoChoicePreference(stringResource(R.string.fuyao_style), LocalAppearance.current.style,
-        catalog.styles.map { AppPreferenceOption(it, it.label) }, { style, _ -> choose(style) })
+        catalog.styles.map { AppPreferenceOption(it, it.label) }, { style, _ -> choose(style) },
+        materialIcon = Icons.TwoTone.ColorLens)
 }
 
 private data class SystemBarColors(val status: Color, val navigation: Color)

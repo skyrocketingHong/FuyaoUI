@@ -18,6 +18,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import ing.fuyaoskyrocket.ui.AppControlFamily
+import ing.fuyaoskyrocket.ui.material.MaterialRadioRow
+import ing.fuyaoskyrocket.ui.material.materialLeading
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.InputMode
@@ -49,10 +53,17 @@ fun <T : Any> FuyaoChoicePreference(
     options: List<AppPreferenceOption<T>>,
     onSelected: (T, FocusRequester) -> Unit,
     modifier: Modifier = Modifier,
+) = FuyaoChoicePreference(title, selected, options, onSelected, null, modifier)
+
+@Composable
+fun <T : Any> FuyaoChoicePreference(
+    title: String, selected: T, options: List<AppPreferenceOption<T>>,
+    onSelected: (T, FocusRequester) -> Unit, materialIcon: ImageVector?,
+    modifier: Modifier = Modifier,
 ) {
     require(options.isNotEmpty() && options.map { it.value }.distinct().size == options.size)
     require(options.any { it.value == selected })
-    if (AppUiTheme.policy.controls == ing.fuyaoskyrocket.ui.AppControlFamily.Miuix && options.all { it.summary == null && it.section == null }) {
+    if (AppUiTheme.policy.controls == AppControlFamily.Miuix && options.all { it.summary == null && it.section == null }) {
         val trigger = remember { FocusRequester() }
         // Our scaffold owns insets and navigation, but it is not a miuix popup host.
         // WindowDropdownPreference also works inside sheets and embedded pages.
@@ -81,7 +92,8 @@ fun <T : Any> FuyaoChoicePreference(
             keyboardFocus.open(inputMode.inputMode)
             visible = true
         },
-        trailing = if (continuousRows) null else {
+        leading = materialLeading(materialIcon),
+        trailing = if (continuousRows || AppUiTheme.policy.controls == AppControlFamily.Material3) null else {
             {
                 FuyaoIcon(
                     imageVector = AppSymbolVector(AppSymbol.Forward),
@@ -133,20 +145,20 @@ fun <T : Any> FuyaoChoicePreference(
                     }
                 }
                 item(key = option.value, contentType = ChoiceSheetOptionContentType) {
-                    FuyaoChoiceRow(
-                        title = option.title,
-                        subtitle = option.summary,
-                        selected = option.value == selected,
-                        onSelect = {
-                            if (visible) {
-                                pending = option
-                                visible = false
-                            }
-                        },
-                        titleMaxLines = Int.MAX_VALUE,
-                        subtitleMaxLines = Int.MAX_VALUE,
-                        modifier = Modifier.focusChoiceOnOpen(firstChoice == option.value),
-                    )
+                    val choose = {
+                        if (visible) {
+                            pending = option
+                            visible = false
+                        }
+                    }
+                    val focus = Modifier.focusChoiceOnOpen(firstChoice == option.value)
+                    if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
+                        MaterialRadioRow(option.title, option.value == selected, choose,
+                            focus.padding(horizontal = 12.dp), summary = option.summary)
+                    } else {
+                        FuyaoChoiceRow(option.title, option.summary, option.value == selected, choose,
+                            modifier = focus, titleMaxLines = Int.MAX_VALUE, subtitleMaxLines = Int.MAX_VALUE)
+                    }
                 }
             }
         }

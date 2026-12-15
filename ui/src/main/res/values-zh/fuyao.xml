@@ -18,4 +18,7 @@
     <string name="fuyao_font_fallback">年代字体预览。原字体缺少的中文字形由系统补齐。</string>
     <string name="fuyao_font_sample">%1$s  扶摇 Aa Gg Qq 0123456789</string>
     <string name="fuyao_close_selection">退出选择</string>
+    <string name="fuyao_blur_hint">内容滚进顶栏下方时逐渐模糊。</string>
+    <string name="fuyao_blur_unsupported">需要 Android 12 或更高版本。</string>
+    <string name="fuyao_black_hint">深色模式下将页面背景设为纯黑色。</string>
 </resources>

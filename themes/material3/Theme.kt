@@ -1,6 +1,7 @@
 package ing.fuyaoskyrocket.ui.material
 
 import android.os.Build
+import androidx.compose.animation.core.snap
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -29,6 +30,16 @@ import ing.fuyaoskyrocket.ui.FuyaoStyle
 import ing.fuyaoskyrocket.ui.AppUiMetrics
 import ing.fuyaoskyrocket.ui.AppUiThemeValues
 import ing.fuyaoskyrocket.ui.LocalAppUiTheme
+
+// Honor the in-app motion switch as well as the system animation preference.
+private object StillMotion : MotionScheme {
+    override fun <T> defaultSpatialSpec() = snap<T>()
+    override fun <T> fastSpatialSpec() = snap<T>()
+    override fun <T> slowSpatialSpec() = snap<T>()
+    override fun <T> defaultEffectsSpec() = snap<T>()
+    override fun <T> fastEffectsSpec() = snap<T>()
+    override fun <T> slowEffectsSpec() = snap<T>()
+}
 
 /** The modern presentation contract shared by the Material You backend. */
 internal val ModernPresentationPolicy = AppPresentationPolicy(
@@ -65,7 +76,8 @@ internal fun MaterialAppTheme(
         else -> androidx.compose.material3.lightColorScheme()
     }
     val target = if (darkTheme && appearance.pureBlack && colors == null) {
-        base.copy(background = Color.Black, surface = Color.Black, surfaceDim = Color.Black, surfaceContainerLowest = Color.Black)
+        base.copy(background = Color.Black, surface = Color.Black, surfaceDim = Color.Black,
+            surfaceContainer = Color.Black, surfaceContainerLowest = Color.Black)
     } else base
     val colorScheme = if (LocalAppMotionEnabled.current && colors == null) target.animateAsState() else target
     val providedContent: @Composable () -> Unit = {
@@ -85,12 +97,13 @@ internal fun MaterialAppTheme(
         MaterialExpressiveTheme(
             colorScheme = colorScheme,
             typography = ExpressiveAppTypography,
+            motionScheme = if (LocalAppMotionEnabled.current) MotionScheme.expressive() else StillMotion,
             content = providedContent,
         )
     } else {
         MaterialTheme(
             colorScheme = colorScheme,
-            motionScheme = MotionScheme.standard(),
+            motionScheme = if (LocalAppMotionEnabled.current) MotionScheme.standard() else StillMotion,
             content = providedContent,
         )
     }
@@ -105,8 +118,8 @@ private val ExpressiveAppTypography = Typography(
 
 /** Material source of the neutral roles, per plans/round-4/012-native-miuix.md. */
 internal fun ColorScheme.toAppPalette(): AppPalette = AppPalette(
-    background = background,
-    foreground = onBackground,
+    background = surfaceContainer,
+    foreground = onSurface,
     surface = surface,
     surfaceContent = onSurface,
     secondarySurface = surfaceContainerLow,

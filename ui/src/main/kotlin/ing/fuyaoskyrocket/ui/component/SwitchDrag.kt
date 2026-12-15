@@ -7,6 +7,7 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
+import ing.fuyaoskyrocket.ui.LocalAppMotionEnabled
 import kotlinx.coroutines.launch
 
 internal fun switchDragFraction(start: Float, delta: Float, travel: Float, rtl: Boolean): Float =
@@ -17,6 +18,9 @@ internal fun switchDragFraction(start: Float, delta: Float, travel: Float, rtl: 
 internal class SwitchDragState(initialChecked: Boolean) {
     val position = Animatable(if (initialChecked) 1f else 0f)
     var dragging by mutableStateOf(false)
+    // Keep the finger-driven preview through release or cancellation, until the
+    // controlled value is reached. A plain tap stays on the native component.
+    var showingDrag by mutableStateOf(false)
     var draggedFraction by mutableFloatStateOf(position.value)
     val fraction: Float get() = if (dragging) draggedFraction else position.value
 }
@@ -24,8 +28,13 @@ internal class SwitchDragState(initialChecked: Boolean) {
 @Composable
 internal fun rememberSwitchDragState(checked: Boolean, animationSpec: FiniteAnimationSpec<Float> = tween(180)): SwitchDragState {
     val state = remember { SwitchDragState(checked) }
-    LaunchedEffect(checked, state.dragging) {
-        if (!state.dragging) state.position.animateTo(if (checked) 1f else 0f, animationSpec)
+    val motion = LocalAppMotionEnabled.current
+    LaunchedEffect(checked, state.dragging, motion) {
+        if (!state.dragging) {
+            val target = if (checked) 1f else 0f
+            if (motion) state.position.animateTo(target, animationSpec) else state.position.snapTo(target)
+            state.showingDrag = false
+        }
     }
     return state
 }
@@ -51,6 +60,7 @@ internal fun Modifier.switchDrag(
         detectHorizontalDragGestures(
             onDragStart = {
                 state.draggedFraction = state.position.value
+                state.showingDrag = true
                 state.dragging = true
             },
             onHorizontalDrag = { change, delta ->

@@ -18,4 +18,7 @@
     <string name="fuyao_font_fallback">Prévia da tipografia clássica. Glifos ausentes usam fontes do sistema.</string>
     <string name="fuyao_font_sample">%1$s  Ação Aa Gg Qq 0123456789</string>
     <string name="fuyao_close_selection">Sair da seleção</string>
+    <string name="fuyao_blur_hint">Desfoque o conteúdo ao rolar sob a barra superior.</string>
+    <string name="fuyao_blur_unsupported">Requer Android 12 ou mais recente.</string>
+    <string name="fuyao_black_hint">Use um fundo preto nas páginas no modo escuro.</string>
 </resources>

@@ -18,4 +18,7 @@
     <string name="fuyao_font_fallback">Preview of vintage typography. Missing glyphs use system fonts.</string>
     <string name="fuyao_font_sample">%1$s  Aa Gg Qq 0123456789</string>
     <string name="fuyao_close_selection">Exit selection</string>
+    <string name="fuyao_blur_hint">Blur content as it scrolls behind the top bar.</string>
+    <string name="fuyao_blur_unsupported">Requires Android 12 or later.</string>
+    <string name="fuyao_black_hint">Use a black page background in dark mode.</string>
 </resources>

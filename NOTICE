@@ -65,3 +65,15 @@ AboutMiuixBackground.kt adapts miuix/effect/BgEffectBackground.kt,
 BgEffectConfig.kt, BgEffectModifier.kt, BgEffectPainter.kt and OS3BgFrag.kt
 from ui-miuix (Apache-2.0, Copyright 2026 compose-miuix-ui contributors).
 These adaptations use the host's package, content, actions and motion policy.
+
+The Material 3 settings rows, grouping, switch icons and toolbar back button
+adapt InstallerX-Revived at f1750a1cc1381dfa7b94af03fd746a097564227b
+(GPL-3.0-only, Copyright (C) 2023-2026 iamr0s, InstallerX Revived contributors).
+Paths below are relative to each module's src/main/java/com/rosan/installer/ui:
+  ui-md3: md3/widgets/setting/BaseWidget.kt, SwitchWidget.kt, RadioButtonWidget.kt,
+          ListItemMotion.kt, NavigationIcon.kt, NavigationItemWidget.kt, SegmentedColumn.kt
+  ui-core: core/theme/Shape.kt, core/icons/AppIcons.kt
+  app: family/md3/settings/preferred/theme/ThemeSettingsPage.kt
+FuyaoUI supplies the shared page and row contracts, native controls, gesture
+preview, reduced motion and localized content. Icons use the AndroidX Material
+Icons library. Scroll-end haptics call the miuix modifier directly.

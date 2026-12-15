@@ -3,18 +3,26 @@ package ing.fuyaoskyrocket.ui.app
 import android.content.ClipData
 import android.content.ClipboardManager
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.twotone.*
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.GlassParameter.*
 import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.component.*
+import ing.fuyaoskyrocket.ui.material.materialLeading
+import ing.fuyaoskyrocket.ui.material.settingSurface
 import kotlin.math.roundToInt
 
 private val styleSaver = Saver<GlassStyle, IntArray>(save = { it.snapshot() }, restore = GlassStyle::restore)
@@ -49,14 +57,41 @@ private fun GlassParameter.title() = stringResource(when (this) {
     Dispersion -> R.string.fuyao_glass_dispersion
 })
 
+private fun GlassParameter.icon(): ImageVector = when (this) {
+    Height -> Icons.TwoTone.Height
+    Inset -> Icons.TwoTone.Padding
+    Sides -> Icons.TwoTone.HorizontalDistribute
+    Bottom -> Icons.TwoTone.VerticalAlignBottom
+    Opacity -> Icons.TwoTone.Opacity
+    Blur -> Icons.TwoTone.BlurOn
+    LensHeight -> Icons.TwoTone.WidthWide
+    LensAmount -> Icons.TwoTone.LensBlur
+    SelectionOpacity -> Icons.TwoTone.Tonality
+    SelectionHeight -> Icons.TwoTone.WidthNormal
+    SelectionAmount -> Icons.TwoTone.TouchApp
+    Highlight -> Icons.TwoTone.Flare
+    Shadow -> Icons.TwoTone.Layers
+    InnerShadow -> Icons.TwoTone.Vignette
+    Stretch -> Icons.TwoTone.Swipe
+    Vibrancy -> Icons.TwoTone.ColorLens
+    Dispersion -> Icons.TwoTone.Gradient
+}
+
 @Composable
 internal fun ParameterSlider(label: String, value: Int, range: IntRange, unit: String,
-                             display: String = "$value $unit", change: (Int) -> Unit) {
+                             display: String = "$value $unit", materialIcon: ImageVector, change: (Int) -> Unit) {
     val width = range.last - range.first
-    Column(Modifier.fillMaxWidth().padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 8.dp)) {
+    val material = AppUiTheme.policy.controls == AppControlFamily.Material3
+    Column(Modifier.fillMaxWidth().settingSurface().padding(horizontal = if (material) 16.dp else AppUiTheme.spacing.contentInset,
+        vertical = if (material) 12.dp else 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            if (material) {
+                Icon(materialIcon, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.width(12.dp))
+            }
             FuyaoText(label, Modifier.weight(1f), style = AppUiTheme.textStyles.itemTitle)
-            FuyaoText(display, Modifier.padding(start = 12.dp), color = AppUiTheme.palette.accent)
+            FuyaoText(display, Modifier.padding(start = 12.dp), color = AppUiTheme.palette.accent,
+                style = AppUiTheme.textStyles.body.copy(fontFamily = FontFamily.Monospace))
         }
         FuyaoSlider((value - range.first).toFloat() / width, {
             val next = (range.first + it * width).roundToInt().coerceIn(range)
@@ -105,34 +140,41 @@ internal fun GlassEditor(
                         FuyaoPage(padding = padding) {
                             FuyaoSettingsGroup("") {
                                 FuyaoPreference(stringResource(if (capability.glassAvailable)
-                                    R.string.fuyao_glass_test else R.string.fuyao_glass_unavailable))
+                                    R.string.fuyao_glass_test else R.string.fuyao_glass_unavailable),
+                                    leading = materialLeading(Icons.TwoTone.Info))
                                 FuyaoChoicePreference(stringResource(R.string.fuyao_glass_preset),
                                     if (selected < 0) presets.size else selected,
                                     options.mapIndexed { i, res ->
                                         AppPreferenceOption(i, stringResource(res))
-                                    }, { i, _ -> presets.getOrNull(i)?.let { draft = it; comparing = false } })
+                                    }, { i, _ -> presets.getOrNull(i)?.let { draft = it; comparing = false } },
+                                    materialIcon = Icons.TwoTone.Tune)
                                 FuyaoSwitchPreference(stringResource(R.string.fuyao_glass_compare), comparing,
-                                    { comparing = it }, enabled = draft != GlassStyle.Default)
+                                    { comparing = it }, materialIcon = Icons.TwoTone.Compare,
+                                    enabled = draft != GlassStyle.Default)
                                 var copied by remember(draft) { mutableStateOf(false) }
-                                FuyaoTextButton(stringResource(if (copied) R.string.fuyao_glass_copied
-                                    else R.string.fuyao_glass_copy), {
-                                    val parameters = GlassParameter.entries.joinToString("\n") { "${it.key}=${draft[it]}" }
-                                    context.getSystemService(ClipboardManager::class.java)
-                                        .setPrimaryClip(ClipData.newPlainText(title, parameters))
-                                    copied = true
-                                }, Modifier.padding(horizontal = 8.dp))
+                                FuyaoPreference(stringResource(if (copied) R.string.fuyao_glass_copied
+                                    else R.string.fuyao_glass_copy), leading = materialLeading(
+                                        if (copied) Icons.TwoTone.Check else Icons.TwoTone.ContentCopy),
+                                    onClick = {
+                                        val parameters = GlassParameter.entries.joinToString("\n") { "${it.key}=${draft[it]}" }
+                                        context.getSystemService(ClipboardManager::class.java)
+                                            .setPrimaryClip(ClipData.newPlainText(title, parameters))
+                                        copied = true
+                                    })
                             }
                             controls.forEach { (heading, params) ->
                                 FuyaoSettingsGroup(stringResource(heading)) {
                                     params.forEach { param ->
                                         val change: (Int) -> Unit = { draft = draft.with(param, it); comparing = false }
                                         if (param.range.last == 1) {
-                                            FuyaoSwitchPreference(param.title(), draft[param] == 1, { change(if (it) 1 else 0) })
+                                            FuyaoSwitchPreference(param.title(), draft[param] == 1,
+                                                { change(if (it) 1 else 0) }, materialIcon = param.icon())
                                         } else {
                                             val unit = if (param in listOf(Opacity, SelectionOpacity, Highlight, Shadow, Stretch)) "%" else "dp"
                                             val display = if (param == Sides && draft[param] == 0)
                                                 stringResource(R.string.fuyao_glass_fit_labels) else "${draft[param]} $unit"
-                                            ParameterSlider(param.title(), draft[param], param.range, unit, display, change)
+                                            ParameterSlider(param.title(), draft[param], param.range, unit,
+                                                display, param.icon(), change)
                                         }
                                     }
                                 }

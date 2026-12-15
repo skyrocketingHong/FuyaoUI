@@ -8,9 +8,14 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.twotone.*
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import ing.fuyaoskyrocket.ui.R
@@ -27,6 +32,7 @@ import ing.fuyaoskyrocket.ui.eclair.EclairFont
 import ing.fuyaoskyrocket.ui.holo.HoloTextField
 import ing.fuyaoskyrocket.ui.lollipop.LocalLollipopContentColor
 import ing.fuyaoskyrocket.ui.lollipop.LollipopSearchField
+import ing.fuyaoskyrocket.ui.material.*
 import ing.fuyaoskyrocket.ui.material2.roundedColors
 import top.yukonga.miuix.kmp.preference.SwitchPreference
 
@@ -34,11 +40,15 @@ import top.yukonga.miuix.kmp.preference.SwitchPreference
 fun FuyaoSettingsGroup(title: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val spacing = AppUiTheme.spacing
     val family = AppUiTheme.policy.controls
+    if (family == AppControlFamily.Material3) {
+        MaterialSettingsGroup(title, modifier, content)
+        return
+    }
     Column(modifier.fillMaxWidth().padding(horizontal = spacing.paneOuterInset)
         .padding(bottom = if (spacing.paneOuterInset > 0.dp) 8.dp else 0.dp)) {
         if (title.isNotBlank()) FuyaoSectionHeading(title)
         when (family) {
-            AppControlFamily.Material3, AppControlFamily.Miuix ->
+            AppControlFamily.Miuix ->
                 FuyaoCard(Modifier.fillMaxWidth(), content = content)
             else -> content()
         }
@@ -53,7 +63,17 @@ fun FuyaoSwitchPreference(
     modifier: Modifier = Modifier,
     summary: String? = null,
     enabled: Boolean = true,
+) = FuyaoSwitchPreference(title, checked, onChange, null, modifier, summary, enabled)
+
+@Composable
+fun FuyaoSwitchPreference(
+    title: String, checked: Boolean, onChange: (Boolean) -> Unit, materialIcon: ImageVector?,
+    modifier: Modifier = Modifier, summary: String? = null, enabled: Boolean = true,
 ) {
+    if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
+        MaterialSwitchRow(title, checked, onChange, modifier, summary, enabled, materialIcon)
+        return
+    }
     val submit: (Boolean) -> Unit = { if (enabled && it != checked) onChange(it) }
     if (AppUiTheme.policy.controls == AppControlFamily.Miuix) {
         SwitchPreference(title = title, summary = summary, checked = checked, enabled = enabled,
@@ -73,8 +93,15 @@ fun FuyaoSwitchPreference(
 }
 
 @Composable
-fun FuyaoNavigationPreference(title: String, onOpen: () -> Unit, summary: String? = null) {
-    if (AppUiTheme.policy.controls == AppControlFamily.Miuix) {
+fun FuyaoNavigationPreference(title: String, onOpen: () -> Unit, summary: String? = null) =
+    FuyaoNavigationPreference(title, onOpen, summary, materialIcon = null)
+
+@Composable
+fun FuyaoNavigationPreference(title: String, onOpen: () -> Unit, summary: String? = null, materialIcon: ImageVector?) {
+    if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
+        MaterialPreference(title, summary = summary, onClick = onOpen, leading = materialLeading(materialIcon),
+            trailing = { MaterialForwardIcon() })
+    } else if (AppUiTheme.policy.controls == AppControlFamily.Miuix) {
         top.yukonga.miuix.kmp.preference.ArrowPreference(title = title, summary = summary, onClick = onOpen)
     } else {
         FuyaoPreference(title, summary = summary, onClick = onOpen,
@@ -114,7 +141,7 @@ fun FuyaoSlider(value: Float, onChange: (Float) -> Unit, label: String, modifier
 
 @Composable
 fun FuyaoSliderPreference(title: String, value: Float, onChange: (Float) -> Unit) {
-    Column(Modifier.padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 8.dp)) {
+    Column(Modifier.fillMaxWidth().settingSurface().padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 8.dp)) {
         FuyaoText("$title  ${(value * 100).toInt()}%")
         FuyaoSlider(value, onChange, title)
     }
@@ -122,12 +149,13 @@ fun FuyaoSliderPreference(title: String, value: Float, onChange: (Float) -> Unit
 
 @Composable
 fun FuyaoTextPreference(title: String, value: String, onChange: (String) -> Unit) {
-    FuyaoTextField(value, onChange, title, Modifier.fillMaxWidth().padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 12.dp))
+    FuyaoTextField(value, onChange, title, Modifier.fillMaxWidth().settingSurface()
+        .padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 12.dp))
 }
 
 @Composable
 fun FuyaoInfoRow(title: String, value: String) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 12.dp),
+    Column(Modifier.fillMaxWidth().settingSurface().padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp)) {
         FuyaoText(title, style = AppUiTheme.textStyles.itemTitle)
         SelectionContainer {
@@ -152,8 +180,12 @@ fun FuyaoAppearancePage(
 internal fun StyleOptions(value: Appearance, catalog: ThemeCatalog, onStyle: (FuyaoStyle) -> Unit) {
     FuyaoSettingsGroup(stringResource(R.string.fuyao_style), Modifier.selectableGroup()) {
         catalog.styles.forEach { style ->
-            FuyaoChoiceRow(style.label, null, value.style == style, { onStyle(style) },
-                titleMaxLines = Int.MAX_VALUE)
+            if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
+                MaterialRadioRow(style.label, value.style == style, { onStyle(style) })
+            } else {
+                FuyaoChoiceRow(style.label, null, value.style == style, { onStyle(style) },
+                    titleMaxLines = Int.MAX_VALUE)
+            }
         }
     }
 }
@@ -164,7 +196,7 @@ internal fun DisplayOptions(value: Appearance, onChange: (Appearance) -> Unit, g
         val names = listOf(R.string.fuyao_system, R.string.fuyao_light, R.string.fuyao_dark)
         FuyaoChoicePreference(stringResource(R.string.fuyao_mode), value.mode,
             DisplayMode.entries.map { AppPreferenceOption(it, stringResource(names[it.ordinal])) },
-            { mode, _ -> onChange(value.copy(mode = mode)) })
+            { mode, _ -> onChange(value.copy(mode = mode)) }, materialIcon = Icons.Default.DarkMode)
         val vintage = AppUiTheme.policy.continuousLists
         val sampleFamily = when {
             value.systemFont -> FontFamily.Default
@@ -176,20 +208,32 @@ internal fun DisplayOptions(value: Appearance, onChange: (Appearance) -> Unit, g
             value.style in setOf(FuyaoStyle.HOLO_ICS, FuyaoStyle.HOLO_KITKAT, FuyaoStyle.MATERIAL_LOLLIPOP) -> "Roboto"
             else -> "Droid Sans"
         }
-        FuyaoSwitchPreference(stringResource(R.string.fuyao_font), value.systemFont,
-            { onChange(value.copy(systemFont = it)) },
-            summary = stringResource(R.string.fuyao_font_fallback))
-        FuyaoText(stringResource(R.string.fuyao_font_sample, fontLabel), Modifier.fillMaxWidth()
-            .padding(horizontal = AppUiTheme.spacing.contentInset).padding(bottom = 12.dp),
-            style = AppUiTheme.textStyles.body.copy(fontFamily = sampleFamily),
-            color = AppUiTheme.palette.muted)
+        val title = stringResource(R.string.fuyao_font)
+        val hint = stringResource(R.string.fuyao_font_fallback)
+        val sample = stringResource(R.string.fuyao_font_sample, fontLabel)
+        val sampleStyle = AppUiTheme.textStyles.body.copy(fontFamily = sampleFamily)
+        val fontChange: (Boolean) -> Unit = { onChange(value.copy(systemFont = it)) }
+        if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
+            MaterialSwitchRow(title, value.systemFont, fontChange, Modifier, hint, true, Icons.TwoTone.FontDownload) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(hint, style = AppUiTheme.textStyles.body)
+                    Text(sample, style = sampleStyle)
+                }
+            }
+        } else {
+            FuyaoSwitchPreference(title, value.systemFont, fontChange, summary = hint)
+            FuyaoText(sample, Modifier.fillMaxWidth().padding(horizontal = AppUiTheme.spacing.contentInset)
+                .padding(bottom = 12.dp), style = sampleStyle, color = AppUiTheme.palette.muted)
+        }
         FuyaoSwitchPreference(stringResource(R.string.fuyao_motion), value.motion,
-            { onChange(value.copy(motion = it)) })
+            { onChange(value.copy(motion = it)) }, materialIcon = Icons.TwoTone.Animation)
         if (value.style.effects) {
             FuyaoSwitchPreference(stringResource(R.string.fuyao_blur), value.blur,
-                { onChange(value.copy(blur = it)) }, enabled = Build.VERSION.SDK_INT >= 31)
+                { onChange(value.copy(blur = it)) }, materialIcon = Icons.TwoTone.BlurOn,
+                summary = stringResource(if (Build.VERSION.SDK_INT >= 31) R.string.fuyao_blur_hint else R.string.fuyao_blur_unsupported),
+                enabled = Build.VERSION.SDK_INT >= 31)
             if (glassAvailable != null) FuyaoSwitchPreference(stringResource(R.string.fuyao_glass), value.glass,
-                { onChange(value.copy(glass = it)) }, enabled = glassAvailable)
+                { onChange(value.copy(glass = it)) }, materialIcon = Icons.TwoTone.WaterDrop, enabled = glassAvailable)
         }
     }
     if (value.style == FuyaoStyle.MATERIAL_LOLLIPOP || value.style == FuyaoStyle.MATERIAL_ROUNDED) {
@@ -207,9 +251,10 @@ internal fun AccentOptions(current: Accent, available: List<Accent>, choose: (Ac
     val selected = current.takeIf { it in available } ?: Accent.Default
     val family = AppUiTheme.policy.controls
     val shape = if (family == AppControlFamily.Lollipop) AppUiTheme.shapes.card.roundedShape() else CircleShape
-    FuyaoPreference(stringResource(R.string.fuyao_accent), summary = names[selected.ordinal])
+    FuyaoPreference(stringResource(R.string.fuyao_accent), summary = names[selected.ordinal],
+        leading = materialLeading(Icons.TwoTone.Palette))
     // Wrap instead of hiding colors off-screen. The 34dp swatch is centered in a 48dp touch target.
-    FlowRow(Modifier.fillMaxWidth().selectableGroup()
+    FlowRow(Modifier.fillMaxWidth().settingSurface().selectableGroup()
         .padding(horizontal = (AppUiTheme.spacing.contentInset - 7.dp).coerceAtLeast(0.dp))
         .padding(bottom = 8.dp)) {
         available.forEach { accent ->

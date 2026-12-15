@@ -1,0 +1,203 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2023-2026 iamr0s, InstallerX Revived contributors
+// Adapted from InstallerX-Revived f1750a1c BaseWidget, SegmentedColumn,
+// ListItemMotion, SwitchWidget and RadioButtonWidget. See NOTICE.
+package ing.fuyaoskyrocket.ui.material
+
+import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import ing.fuyaoskyrocket.ui.AppControlFamily
+import ing.fuyaoskyrocket.ui.AppUiTheme
+import ing.fuyaoskyrocket.ui.LocalAppMotionEnabled
+import ing.fuyaoskyrocket.ui.R
+import ing.fuyaoskyrocket.ui.component.FuyaoSectionHeading
+
+private val GroupShape = RoundedCornerShape(16.dp)
+private val ConnectionShape = RoundedCornerShape(5.dp)
+internal val LocalMaterialGroup = staticCompositionLocalOf { false }
+
+// Keep ListItem's interpolated corners within the valid range on rapid press/release.
+private class ListItemMotion(delegate: MotionScheme) : MotionScheme by delegate {
+    override fun <T> fastSpatialSpec(): FiniteAnimationSpec<T> = tween(180)
+}
+
+@Composable
+internal fun MaterialSettingsGroup(
+    title: String, modifier: Modifier, content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+        if (title.isNotBlank()) FuyaoSectionHeading(title)
+        // A single outside clip also covers arbitrary ColumnScope content. The
+        // first and last visible rows keep their outer corners as children change.
+        val scheme = MaterialTheme.motionScheme
+        val bounded = remember(scheme) { ListItemMotion(scheme) }
+        MaterialTheme(motionScheme = if (LocalAppMotionEnabled.current) bounded else scheme) {
+            CompositionLocalProvider(LocalMaterialGroup provides true) {
+                Column(Modifier.fillMaxWidth().clip(GroupShape),
+                    verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+                    content = content)
+            }
+        }
+    }
+}
+
+@Composable
+internal fun materialLeading(icon: ImageVector?): (@Composable () -> Unit)? =
+    if (icon == null || AppUiTheme.policy.controls != AppControlFamily.Material3) null
+    else ({ Icon(icon, null, Modifier.size(24.dp)) })
+
+/** Use the same connected surface for compound rows such as a slider or font sample. */
+@Composable
+internal fun Modifier.settingSurface(): Modifier =
+    if (AppUiTheme.policy.controls == AppControlFamily.Material3 && LocalMaterialGroup.current)
+        clip(ConnectionShape).background(MaterialTheme.colorScheme.surfaceBright)
+    else this
+
+@Composable
+internal fun MaterialBackButton(onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    IconButton(
+        onClick = onClick, modifier = Modifier.padding(start = 12.dp, end = 16.dp),
+        shapes = IconButtonDefaults.shapes(shape = CircleShape),
+        colors = IconButtonDefaults.iconButtonColors(
+            containerColor = colors.surfaceContainerHighest.copy(alpha = .6f),
+            contentColor = colors.onSurfaceVariant,
+        ),
+    ) {
+        Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.fuyao_back))
+    }
+}
+
+@Composable
+internal fun MaterialForwardIcon() {
+    Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null)
+}
+
+@Composable
+internal fun MaterialPreference(
+    title: String,
+    modifier: Modifier = Modifier,
+    summary: String? = null,
+    titleMaxLines: Int = Int.MAX_VALUE,
+    summaryMaxLines: Int = Int.MAX_VALUE,
+    titleColor: Color = Color.Unspecified,
+    summaryColor: Color = Color.Unspecified,
+    onClick: (() -> Unit)? = null,
+    leading: (@Composable () -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null,
+    enabled: Boolean = true,
+    selected: Boolean? = null,
+    interaction: MutableInteractionSource? = null,
+    clickHaptic: HapticFeedbackType? = HapticFeedbackType.VirtualKey,
+    supporting: (@Composable () -> Unit)? = null,
+) {
+    val scheme = MaterialTheme.colorScheme
+    val grouped = LocalMaterialGroup.current
+    val background = if (grouped) scheme.surfaceBright else Color.Transparent
+    val shape = if (grouped) ConnectionShape else GroupShape
+    val colors = ListItemDefaults.colors(
+        containerColor = background,
+        disabledContainerColor = background,
+        contentColor = scheme.onSurface,
+        leadingContentColor = scheme.onSurfaceVariant,
+        trailingContentColor = scheme.onSurfaceVariant,
+        supportingContentColor = scheme.onSurface.copy(alpha = .7f),
+        selectedContainerColor = scheme.primaryContainer,
+        selectedContentColor = scheme.onPrimaryContainer,
+        selectedSupportingContentColor = scheme.onPrimaryContainer.copy(alpha = .7f),
+        selectedLeadingContentColor = scheme.onPrimaryContainer,
+        selectedTrailingContentColor = scheme.onPrimaryContainer,
+    )
+    val shapes = ListItemDefaults.shapes(
+        shape = shape, selectedShape = shape, focusedShape = shape, hoveredShape = shape,
+        pressedShape = if (LocalAppMotionEnabled.current) GroupShape else shape,
+    )
+    val minimum = if (summary == null && supporting == null) 56.dp else 72.dp
+    val row = modifier.fillMaxWidth().heightIn(min = (minimum * LocalDensity.current.fontScale).coerceAtLeast(48.dp))
+    val label: @Composable () -> Unit = {
+        Text(title, style = MaterialTheme.typography.titleMedium, color = titleColor,
+            maxLines = titleMaxLines, overflow = TextOverflow.Ellipsis)
+    }
+    val description: (@Composable () -> Unit)? = supporting ?: summary?.let { text -> {
+        Text(text, style = MaterialTheme.typography.bodyMedium, color = summaryColor,
+            maxLines = summaryMaxLines, overflow = TextOverflow.Ellipsis)
+    } }
+    if (onClick == null) {
+        ListItem(modifier = row, enabled = enabled, colors = colors, shapes = shapes,
+            verticalAlignment = Alignment.CenterVertically, leadingContent = leading,
+            supportingContent = description, trailingContent = trailing, content = label)
+    } else {
+        val feedback = LocalHapticFeedback.current
+        val click = {
+            if (enabled) {
+                clickHaptic?.let { feedback.performHapticFeedback(it) }
+                onClick()
+            }
+        }
+        if (selected != null) {
+            ListItem(selected = selected, onClick = click, modifier = row, enabled = enabled,
+                colors = colors, shapes = shapes, verticalAlignment = Alignment.CenterVertically,
+                leadingContent = leading, supportingContent = description, trailingContent = trailing,
+                interactionSource = interaction, content = label)
+        } else {
+            ListItem(onClick = click, modifier = row, enabled = enabled,
+                colors = colors, shapes = shapes, verticalAlignment = Alignment.CenterVertically,
+                leadingContent = leading, supportingContent = description, trailingContent = trailing,
+                interactionSource = interaction, content = label)
+        }
+    }
+}
+
+@Composable
+internal fun MaterialSwitchRow(
+    title: String, checked: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier,
+    summary: String?, enabled: Boolean, icon: ImageVector?, supporting: (@Composable () -> Unit)? = null,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val submit = switchChange(checked, enabled, onChange)
+    MaterialPreference(title, modifier.semantics(mergeDescendants = true) {
+        role = Role.Switch
+        toggleableState = ToggleableState(checked)
+    }, summary, onClick = { submit(!checked) }, enabled = enabled,
+        leading = materialLeading(icon), interaction = interaction, clickHaptic = null, supporting = supporting,
+        trailing = {
+            DraggableMaterialSwitch(checked, submit, Modifier.clearAndSetSemantics {}, enabled, interaction)
+        })
+}
+
+@Composable
+internal fun MaterialRadioRow(
+    title: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier,
+    summary: String? = null, leading: (@Composable () -> Unit)? = null,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    MaterialPreference(title, modifier, summary, onClick = onClick, selected = selected,
+        leading = leading, interaction = interaction, trailing = {
+            RadioButton(selected, onClick = null, modifier = Modifier.clearAndSetSemantics {},
+                colors = RadioButtonDefaults.colors(selectedColor = LocalContentColor.current),
+                interactionSource = interaction)
+        })
+}

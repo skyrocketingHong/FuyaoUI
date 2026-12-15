@@ -38,6 +38,7 @@ import androidx.core.content.pm.PackageInfoCompat
 import androidx.core.graphics.drawable.toBitmap
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
+import ing.fuyaoskyrocket.ui.material.MaterialBackButton
 import ing.fuyaoskyrocket.ui.component.*
 import top.yukonga.miuix.kmp.basic.SmallTopAppBar
 import top.yukonga.miuix.kmp.preference.ArrowPreference
@@ -116,14 +117,7 @@ private fun MaterialAbout(app: Identity, title: String, back: () -> Unit) {
             title = { Text(title) },
             windowInsets = WindowInsets(0),
             scrollBehavior = scroll,
-            navigationIcon = {
-                FilledTonalIconButton(
-                    onClick = back, modifier = Modifier.padding(start = 12.dp, end = 16.dp),
-                    colors = IconButtonDefaults.filledTonalIconButtonColors(
-                        containerColor = colors.surfaceContainerHighest.copy(alpha = .6f),
-                        contentColor = colors.onSurfaceVariant),
-                ) { AppSymbolIcon(AppSymbol.Back, stringResource(R.string.fuyao_back)) }
-            },
+            navigationIcon = { MaterialBackButton(back) },
             colors = TopAppBarDefaults.topAppBarColors(
                 containerColor = Color.Transparent, scrolledContainerColor = Color.Transparent),
         )
