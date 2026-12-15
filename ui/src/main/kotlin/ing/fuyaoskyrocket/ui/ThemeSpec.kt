@@ -146,7 +146,11 @@ internal fun makeThemeSpec(
             if (continuous) 0.dp else 20.dp, if (continuous) 8.dp else 20.dp,
             if (continuous) 8.dp else 20.dp, if (continuous) 0.dp else 8.dp,
             if (continuous) 0.dp else AppLayout.localeRowOuterMargin,
-            if (continuous) 0.dp else 8.dp, if (continuous) 0.dp else AppLayout.contentFrameMargin,
+            if (continuous) 0.dp else 8.dp, when (policy.controls) {
+                AppControlFamily.Miuix -> 12.dp
+                AppControlFamily.Material3 -> 16.dp
+                else -> 0.dp
+            },
             if (continuous) 1.dp else AppSpacing.paneGap),
         themeElevation(variant), themeMotion(variant, policy.picker),
         AppIconTokens(source, 24.dp, if (source == IconSource.Classic) 36.dp else 24.dp, if (continuous) 48.dp else AppLayout.appHeroIconSize),

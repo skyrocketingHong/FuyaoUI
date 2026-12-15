@@ -20,12 +20,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.InputMode
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import ing.fuyaoskyrocket.ui.AppLayout
 import ing.fuyaoskyrocket.ui.AppSpacing
 import ing.fuyaoskyrocket.ui.AppUiTheme
 import kotlinx.coroutines.CoroutineScope
@@ -106,7 +106,7 @@ fun <T : Any> FuyaoChoicePreference(
             state = state,
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(max = LocalConfiguration.current.screenHeightDp.dp * 0.7f),
+                .heightIn(max = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() * .7f }),
             contentPadding = PaddingValues(vertical = AppSpacing.sm),
         ) {
             options.forEachIndexed { index, option ->
@@ -139,9 +139,7 @@ fun <T : Any> FuyaoChoicePreference(
                         },
                         titleMaxLines = Int.MAX_VALUE,
                         subtitleMaxLines = Int.MAX_VALUE,
-                        modifier = Modifier
-                            .focusChoiceOnOpen(firstChoice == option.value)
-                            .padding(horizontal = if (continuousRows) 0.dp else AppLayout.localeRowOuterMargin),
+                        modifier = Modifier.focusChoiceOnOpen(firstChoice == option.value),
                     )
                 }
             }

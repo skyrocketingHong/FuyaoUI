@@ -52,7 +52,7 @@ internal fun RoundedMaterialTheme(darkTheme: Boolean, content: @Composable () ->
         CompositionLocalProvider(LocalAppUiTheme provides AppUiThemeValues(
             palette, AppTextStyles(type.h6, type.subtitle1, type.body2, type.caption, type.caption),
             ThemeVariant.MATERIAL_ROUNDED,
-            AppUiMetrics.Modern.copy(toolbarHeight = 56.dp, tabHeight = 48.dp),
+            AppUiMetrics.Modern.copy(listPreferredItemPaddingHorizontal = 16.dp, toolbarHeight = 56.dp, tabHeight = 48.dp),
             AppPresentationPolicy(AppControlFamily.Material2, AppNavigationPresentation.AdaptiveBottomOrRail,
                 AppPickerPresentation.NativeBottomSheet, false, true, false),
         ), content = content)

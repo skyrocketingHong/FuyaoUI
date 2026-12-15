@@ -29,7 +29,6 @@ import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.AppSpacing
 import ing.fuyaoskyrocket.ui.AppPickerPresentation
 import ing.fuyaoskyrocket.ui.AppUiTheme
-import ing.fuyaoskyrocket.ui.LocalGlassBackdrop
 import ing.fuyaoskyrocket.ui.animateLayoutSize
 import ing.fuyaoskyrocket.ui.holo.HoloDialog
 import ing.fuyaoskyrocket.ui.holo.HoloText
@@ -74,7 +73,7 @@ fun FuyaoBottomSheet(
         return
     }
     if (AppUiTheme.motion.picker == ing.fuyaoskyrocket.ui.AppPickerPresentation.Material2014Dialog) {
-        CompositionLocalProvider(LocalGlassBackdrop provides null) {
+        OverlayContent {
             LollipopDialog(visible, onDismiss, { if (!latestVisible) latestOnDismissFinished() }) {
                 LollipopChoiceContent(title) { content() }
             }
@@ -82,7 +81,7 @@ fun FuyaoBottomSheet(
         return
     }
     if (AppUiTheme.motion.picker == ing.fuyaoskyrocket.ui.AppPickerPresentation.ClassicDialog) {
-        CompositionLocalProvider(LocalGlassBackdrop provides null) {
+        OverlayContent {
             EclairDialog(visible, onDismiss, { if (!latestVisible) latestOnDismissFinished() }) {
                 EclairChoiceContent(title) { content() }
             }
@@ -90,7 +89,7 @@ fun FuyaoBottomSheet(
         return
     }
     if (AppUiTheme.motion.picker == ing.fuyaoskyrocket.ui.AppPickerPresentation.HoneycombDialog) {
-        CompositionLocalProvider(LocalGlassBackdrop provides null) {
+        OverlayContent {
             HoloDialog(visible, onDismiss, { if (!latestVisible) latestOnDismissFinished() }) {
                 ing.fuyaoskyrocket.ui.honeycomb.HoneycombChoiceContent(title) { content() }
             }
@@ -102,7 +101,7 @@ fun FuyaoBottomSheet(
         // floating list dialog — no drag handle, no rounded bottom sheet. The
         // public contract (visible/onDismiss/onDismissFinished) is unchanged;
         // content lists scroll inside the capped window.
-        CompositionLocalProvider(LocalGlassBackdrop provides null) {
+        OverlayContent {
             HoloDialog(
                 visible = visible,
                 onDismiss = onDismiss,
@@ -136,7 +135,7 @@ fun FuyaoBottomSheet(
             insideMargin = DpSize(0.dp, BottomSheetDefaults.insideMargin.height),
             content = {
                 // The sheet lives in its own window; see the Material branch below.
-                CompositionLocalProvider(LocalGlassBackdrop provides null) {
+                OverlayContent {
                     content()
                 }
             },
@@ -212,7 +211,7 @@ fun FuyaoBottomSheet(
                 // The sheet lives in its own window, where the wallpaper backdrop recorded
                 // in the main window would refract with the wrong coordinates. Clearing the
                 // backdrop makes the glass widgets fall back to their Material rendering.
-                CompositionLocalProvider(LocalGlassBackdrop provides null) {
+                OverlayContent {
                     if (title != null) {
                         Text(
                             text = title,
@@ -221,8 +220,8 @@ fun FuyaoBottomSheet(
                                 .fillMaxWidth()
                                 // Match the horizontal inset of the sheet's row content.
                                 .padding(
-                                    start = AppSpacing.lg,
-                                    end = AppSpacing.lg,
+                                    start = AppUiTheme.spacing.contentInset,
+                                    end = AppUiTheme.spacing.contentInset,
                                     bottom = AppSpacing.lg,
                                 ),
                         )

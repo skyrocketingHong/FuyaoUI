@@ -43,7 +43,7 @@ internal fun MiuixAppTheme(
                 palette = MiuixTheme.colorScheme.toAppPalette(),
                 textStyles = miuixAppTextStyles(),
                 style = FuyaoStyle.MIUIX,
-                metrics = AppUiMetrics.Modern.copy(toolbarHeight = 50.dp, iconButtonSize = 40.dp),
+                metrics = AppUiMetrics.Modern.copy(listPreferredItemPaddingHorizontal = 16.dp, toolbarHeight = 50.dp, iconButtonSize = 40.dp),
                 policy = ModernPresentationPolicy.copy(controls = AppControlFamily.Miuix),
             ),
         ) {

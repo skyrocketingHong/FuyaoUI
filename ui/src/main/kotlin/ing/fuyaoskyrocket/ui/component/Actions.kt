@@ -64,9 +64,31 @@ fun FuyaoRowAffordance(visible: Boolean) {
 }
 
 @Composable
-fun FuyaoListRow(title: String, value: String?, onClick: () -> Unit, enabled: Boolean = true) {
-    FuyaoPreference(title, if (enabled) Modifier else Modifier.semantics { disabled() },
-        value, onClick = if (enabled) onClick else null, trailing = { FuyaoRowAffordance(enabled) })
+fun FuyaoListRow(
+    title: String,
+    value: String?,
+    onClick: () -> Unit,
+    enabled: Boolean = true,
+    groupIndex: Int = 0,
+    groupSize: Int = 1,
+) {
+    if (AppUiTheme.style == FuyaoStyle.MATERIAL3_EXPRESSIVE) {
+        SegmentedListItem(
+            onClick = onClick, enabled = enabled,
+            shapes = ListItemDefaults.segmentedShapes(groupIndex, groupSize),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = AppUiTheme.spacing.paneOuterInset)
+                .padding(bottom = ListItemDefaults.SegmentedGap),
+            supportingContent = value?.let { { Text(it) } },
+            trailingContent = { FuyaoRowAffordance(enabled) },
+        ) { Text(title) }
+    } else if (enabled && AppUiTheme.policy.controls == AppControlFamily.Miuix) {
+        FuyaoNavigationPreference(title, onClick, value)
+    } else {
+        val chevron = enabled && AppUiTheme.policy.controls == AppControlFamily.Material3
+        FuyaoPreference(title, if (enabled) Modifier else Modifier.semantics { disabled() },
+            value, onClick = if (enabled) onClick else null,
+            trailing = if (chevron) ({ FuyaoRowAffordance(true) }) else null)
+    }
 }
 
 /** Only the handle owns drag. The caller decides if and where to move the stable row. */

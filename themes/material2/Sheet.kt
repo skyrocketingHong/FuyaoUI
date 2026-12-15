@@ -10,7 +10,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import ing.fuyaoskyrocket.ui.AppUiTheme
-import ing.fuyaoskyrocket.ui.LocalGlassBackdrop
+import ing.fuyaoskyrocket.ui.component.OverlayContent
 
 /** Native M2 sheet in a full-window dialog, retaining the shared controlled-close contract. */
 @OptIn(ExperimentalMaterialApi::class)
@@ -55,7 +55,7 @@ internal fun RoundedModalSheet(
     }
     if (mounted) Dialog(onDismissRequest = { if (wanted) dismiss() },
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-        CompositionLocalProvider(LocalGlassBackdrop provides null) {
+        OverlayContent {
             val height = LocalConfiguration.current.screenHeightDp.dp * .9f
             ModalBottomSheetLayout(
                 sheetState = state,

@@ -65,9 +65,9 @@ fun FuyaoChoiceRow(
     leading: (@Composable () -> Unit)? = null,
     trailingAction: (@Composable () -> Unit)? = null,
     contentPadding: PaddingValues = PaddingValues(
-        start = AppUiTheme.spacing.contentInset - AppUiTheme.spacing.rowOuterInset,
+        start = AppUiTheme.spacing.contentInset,
         top = AppSpacing.md,
-        end = 0.dp,
+        end = (AppUiTheme.spacing.contentInset - 12.dp).coerceAtLeast(0.dp),
         bottom = AppSpacing.md,
     ),
     titleMaxLines: Int = 2,

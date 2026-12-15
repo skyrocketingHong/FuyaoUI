@@ -17,21 +17,19 @@ import ing.fuyaoskyrocket.ui.eclair.EclairSearchField
 import ing.fuyaoskyrocket.ui.eclair.EclairFont
 import ing.fuyaoskyrocket.ui.holo.HoloTextField
 import ing.fuyaoskyrocket.ui.lollipop.LollipopSearchField
-import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.preference.SwitchPreference
 
 @Composable
 fun FuyaoSettingsGroup(title: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    val continuous = AppUiTheme.policy.continuousLists
-    val miuix = AppUiTheme.policy.controls == AppControlFamily.Miuix
-    val margin = when {
-        continuous -> 0.dp
-        miuix -> 12.dp
-        else -> 16.dp
-    }
-    Column(modifier.fillMaxWidth().padding(horizontal = margin)) {
-        if (miuix) SmallTitle(title, Modifier.semantics { heading() }) else FuyaoSectionHeading(title)
-        if (continuous) content() else FuyaoCard(Modifier.fillMaxWidth(), content = content)
+    val spacing = AppUiTheme.spacing
+    val family = AppUiTheme.policy.controls
+    Column(modifier.fillMaxWidth().padding(horizontal = spacing.paneOuterInset)) {
+        FuyaoSectionHeading(title)
+        when (family) {
+            AppControlFamily.Material3, AppControlFamily.Miuix ->
+                FuyaoCard(Modifier.fillMaxWidth(), content = content)
+            else -> content()
+        }
     }
 }
 
@@ -104,7 +102,7 @@ fun FuyaoSlider(value: Float, onChange: (Float) -> Unit, label: String, modifier
 
 @Composable
 fun FuyaoSliderPreference(title: String, value: Float, onChange: (Float) -> Unit) {
-    Column(Modifier.padding(horizontal = 16.dp)) {
+    Column(Modifier.padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 8.dp)) {
         FuyaoText("$title  ${(value * 100).toInt()}%")
         FuyaoSlider(value, onChange, title)
     }
@@ -112,12 +110,13 @@ fun FuyaoSliderPreference(title: String, value: Float, onChange: (Float) -> Unit
 
 @Composable
 fun FuyaoTextPreference(title: String, value: String, onChange: (String) -> Unit) {
-    FuyaoTextField(value, onChange, title, Modifier.fillMaxWidth().padding(16.dp))
+    FuyaoTextField(value, onChange, title, Modifier.fillMaxWidth().padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 12.dp))
 }
 
 @Composable
 fun FuyaoInfoRow(title: String, value: String) {
-    Column(Modifier.fillMaxWidth().padding(16.dp)) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)) {
         FuyaoText(title, style = AppUiTheme.textStyles.itemTitle)
         SelectionContainer {
             FuyaoText(value, style = AppUiTheme.textStyles.body.copy(fontFamily = FontFamily.Monospace))

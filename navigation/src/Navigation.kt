@@ -24,14 +24,24 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.annotation.DrawableRes
 import androidx.compose.ui.unit.offset
 import ing.fuyaoskyrocket.ui.component.*
 import ing.fuyaoskyrocket.ui.eclair.*
 import ing.fuyaoskyrocket.ui.holo.*
+import ing.fuyaoskyrocket.ui.kitkat.KitKatChrome
 import ing.fuyaoskyrocket.ui.legacy.*
 import ing.fuyaoskyrocket.ui.lollipop.*
 
-data class Destination(val id: String, val label: String, val icon: ImageVector, val enabled: Boolean = true)
+data class Destination(
+    val id: String,
+    val label: String,
+    val icon: ImageVector,
+    val enabled: Boolean = true,
+    @param:DrawableRes val classicIcon: Int? = null,
+)
 
 class NavigationItems internal constructor(
     val items: List<Destination>,
@@ -68,6 +78,7 @@ fun FuyaoNavigationHost(
     glassBar: GlassBar? = null,
     useRail: Boolean? = null,
     onRailWidth: (Int) -> Unit = {},
+    tabHeader: (@Composable () -> Unit)? = null,
     content: @Composable (NavigationCapabilities) -> Unit,
 ) {
     require(destinations.all { it.id.isNotBlank() } && destinations.distinctBy { it.id }.size == destinations.size)
@@ -147,7 +158,13 @@ fun FuyaoNavigationHost(
             }.singleOrNull()?.measure(loose)
             val railWidth = rail?.width ?: 0
             val tabs = subcompose("tabs") {
-                if (form == NavigationForm.Tabs) FuyaoTabs(state)
+                if (form == NavigationForm.Tabs) {
+                    Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(
+                        WindowInsetsSides.Top + WindowInsetsSides.Horizontal))) {
+                        tabHeader?.invoke()
+                        KitKatChrome { FuyaoTabs(state) }
+                    }
+                }
             }.singleOrNull()?.measure(loose)
             val tabsHeight = tabs?.height ?: 0
             val bottom = subcompose("dock") {
@@ -195,36 +212,57 @@ fun FuyaoTabs(state: NavigationItems) {
         AppControlFamily.Lollipop -> Modifier.background(LocalLollipopColors.current.primary)
         else -> Modifier.background(AppUiTheme.palette.background)
     }
-    Row(Modifier.fillMaxWidth().then(stacked).windowInsetsPadding(WindowInsets.safeDrawing.only(
-        WindowInsetsSides.Top + WindowInsetsSides.Horizontal)).horizontalScroll(rememberScrollState()).selectableGroup()) {
-        state.items.forEach { item ->
-            key(item.id) {
-                val selected = state.selected == item.id
-                val input = remember { MutableInteractionSource() }
-                val enabled = state.active && item.enabled
-                val control = legacyControlState(input, enabled, selected = selected)
-                val face = when (family) {
-                    AppControlFamily.Holo -> Modifier.holoBackground(rememberHoloDrawable(HoloAsset.TabIndicator), control)
-                    AppControlFamily.Lollipop -> Modifier.legacyBackground(
-                        rememberLollipopDrawable(R.drawable.lollipop_tab_indicator_material, control), control)
-                    else -> Modifier.legacyBackground(rememberClassicDrawable(R.drawable.eclair_tab_indicator),
-                        control.copy(focused = selected || control.focused))
-                }
-                val indication = if (family == AppControlFamily.Lollipop) LocalIndication.current else null
-                Column(
-                    Modifier.widthIn(min = 80.dp).heightIn(min = maxOf(48.dp, AppUiTheme.metrics.tabHeight))
-                        .then(face).selectable(selected, input, indication, enabled, Role.Tab) { state.request(item.id) }
-                        .then(state.itemModifier(item)).revealSelectedTab(selected)
-                        .padding(horizontal = 16.dp, vertical = 6.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
-                ) {
-                    if (family == AppControlFamily.Eclair) FuyaoIcon(item.icon, null)
-                    val color = when (family) {
-                        AppControlFamily.Holo -> LocalHoloTextColors.current.primary
-                        AppControlFamily.Lollipop -> Color.White
-                        else -> eclairColor(R.color.eclair_tab_indicator_text, control)
+    val classic = family == AppControlFamily.Eclair
+    val holo = family == AppControlFamily.Holo
+    val inset = when {
+        classic -> 6.dp
+        holo -> LocalHoloMetrics.current.actionBarTabPaddingHorizontal
+        else -> 16.dp
+    }
+    BoxWithConstraints(Modifier.fillMaxWidth().then(stacked)) {
+        val minimum = maxOf(if (classic) 80.dp else 88.dp, maxWidth / state.items.size.coerceAtLeast(1))
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup()) {
+            state.items.forEach { item ->
+                key(item.id) {
+                    val selected = state.selected == item.id
+                    val input = remember { MutableInteractionSource() }
+                    val enabled = state.active && item.enabled
+                    val control = legacyControlState(input, enabled, selected = selected)
+                    val face = when (family) {
+                        AppControlFamily.Holo -> Modifier.holoBackground(rememberHoloDrawable(HoloAsset.TabIndicator), control)
+                        AppControlFamily.Lollipop -> Modifier.legacyBackground(
+                            rememberLollipopDrawable(R.drawable.lollipop_tab_indicator_material, control), control)
+                        else -> Modifier.legacyBackground(rememberClassicDrawable(R.drawable.eclair_tab_indicator),
+                            control.copy(focused = selected || control.focused))
                     }
-                    FuyaoText(item.label, style = AppUiTheme.textStyles.label, color = color, softWrap = false)
+                    val indication = if (family == AppControlFamily.Lollipop) LocalIndication.current else null
+                    Column(
+                        Modifier.widthIn(min = minimum).heightIn(min = maxOf(48.dp, AppUiTheme.metrics.tabHeight))
+                            .then(face).selectable(selected, input, indication, enabled, Role.Tab) { state.request(item.id) }
+                            .then(state.itemModifier(item)).revealSelectedTab(selected)
+                            .padding(horizontal = inset, vertical = if (classic) 3.dp else 6.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+                    ) {
+                        when {
+                            classic -> {
+                                val icon = item.classicIcon
+                                if (icon == null) FuyaoIcon(item.icon, null)
+                                else Box(Modifier.size(AppUiTheme.icons.tabSize).legacyDrawable(rememberClassicDrawable(icon),
+                                    boundsMode = LegacyDrawableBounds.Fit, alignment = Alignment.Center))
+                                FuyaoText(item.label, style = eclairTextStyle(14), softWrap = false,
+                                    color = eclairColor(R.color.eclair_tab_indicator_text, control))
+                            }
+                            holo -> {
+                                val metrics = LocalHoloMetrics.current
+                                HoloText(item.label, style = TextStyle(
+                                    fontFamily = LocalHoloFontFamily.current, fontSize = metrics.actionBarTabTextSize),
+                                    fontWeight = if (metrics.actionBarTabBold) FontWeight.Bold else FontWeight.Normal,
+                                    color = LocalHoloTextColors.current.primary, softWrap = false)
+                            }
+                            else -> FuyaoText(item.label.uppercase(LocalConfiguration.current.locales[0]),
+                                style = lollipopTextStyle(12, FontWeight.Bold), color = Color.White, softWrap = false)
+                        }
+                    }
                 }
             }
         }

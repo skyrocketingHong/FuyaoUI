@@ -14,7 +14,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,7 +30,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.AppSpacing
 import ing.fuyaoskyrocket.ui.AppUiTheme
-import ing.fuyaoskyrocket.ui.LocalGlassBackdrop
 import ing.fuyaoskyrocket.ui.holo.HoloDialog
 import ing.fuyaoskyrocket.ui.holo.HoloMenu
 import ing.fuyaoskyrocket.ui.holo.HoloMenuItem
@@ -69,7 +67,7 @@ fun FuyaoDialog(
     val guardedConfirm: () -> Unit = { if (latestVisible) onConfirm() }
     val guardedDismiss: () -> Unit = { if (latestVisible) onDismiss() }
     if (AppUiTheme.policy.controls == AppControlFamily.Lollipop) {
-        CompositionLocalProvider(LocalGlassBackdrop provides null) {
+        OverlayContent {
             LollipopDialog(visible, guardedDismiss, { if (!latestVisible) latestOnDismissFinished() }) {
                 LollipopAlertContent(title, message, confirmText, guardedConfirm, dismissText, guardedDismiss)
             }
@@ -77,7 +75,7 @@ fun FuyaoDialog(
         return
     }
     if (AppUiTheme.policy.controls == AppControlFamily.Eclair) {
-        CompositionLocalProvider(LocalGlassBackdrop provides null) {
+        OverlayContent {
             EclairDialog(visible, guardedDismiss, { if (!latestVisible) latestOnDismissFinished() }) {
                 EclairAlertContent(title, message, confirmText, guardedConfirm, dismissText, guardedDismiss)
             }
@@ -85,7 +83,7 @@ fun FuyaoDialog(
         return
     }
     if (AppUiTheme.policy.picker == ing.fuyaoskyrocket.ui.AppPickerPresentation.HoneycombDialog) {
-        CompositionLocalProvider(LocalGlassBackdrop provides null) {
+        OverlayContent {
             HoloDialog(visible, guardedDismiss, { if (!latestVisible) latestOnDismissFinished() }) {
                 ing.fuyaoskyrocket.ui.honeycomb.HoneycombAlertContent(
                     title, message, confirmText, guardedConfirm, dismissText, guardedDismiss,
@@ -98,7 +96,7 @@ fun FuyaoDialog(
         // The era alert: floating dialog frame, 2dp title divider, divided
         // button bar (negative left / positive right); outside/back only
         // request dismissal, the finished callback fires once after the exit.
-        CompositionLocalProvider(LocalGlassBackdrop provides null) {
+        OverlayContent {
             HoloDialog(
                 visible = visible,
                 onDismiss = guardedDismiss,
@@ -133,7 +131,7 @@ fun FuyaoDialog(
         ) {
             // The dialog lives in its own window; see FuyaoBottomSheet for why
             // the glass backdrop is cleared here.
-            CompositionLocalProvider(LocalGlassBackdrop provides null) {
+            OverlayContent {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -172,7 +170,7 @@ fun FuyaoDialog(
         if (visible) {
             // Dialogs render in their own window; see FuyaoBottomSheet for why the glass
             // backdrop is cleared here.
-            CompositionLocalProvider(LocalGlassBackdrop provides null) {
+            OverlayContent {
                 if (AppUiTheme.policy.controls == AppControlFamily.Material2) {
                     androidx.compose.material.AlertDialog(
                         onDismissRequest = guardedDismiss,
@@ -306,7 +304,7 @@ fun FuyaoDropdownMenu(
     items: List<AppDropdownItem>,
 ) {
     if (AppUiTheme.policy.controls == AppControlFamily.Material2) {
-        CompositionLocalProvider(LocalGlassBackdrop provides null) {
+        OverlayContent {
             androidx.compose.material.DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
                 items.forEach { item ->
                     androidx.compose.material.DropdownMenuItem(onClick = item.onClick, enabled = item.enabled) {
@@ -319,15 +317,15 @@ fun FuyaoDropdownMenu(
         return
     }
     if (AppUiTheme.policy.controls == AppControlFamily.Lollipop) {
-        CompositionLocalProvider(LocalGlassBackdrop provides null) { LollipopMenu(expanded, onDismiss, items) }
+        OverlayContent { LollipopMenu(expanded, onDismiss, items) }
         return
     }
     if (AppUiTheme.policy.controls == AppControlFamily.Eclair) {
-        CompositionLocalProvider(LocalGlassBackdrop provides null) { EclairMenu(expanded, onDismiss, items) }
+        OverlayContent { EclairMenu(expanded, onDismiss, items) }
         return
     }
     if (AppUiTheme.policy.controls == AppControlFamily.Holo) {
-        CompositionLocalProvider(LocalGlassBackdrop provides null) {
+        OverlayContent {
             HoloMenu(
                 expanded = expanded,
                 onDismiss = onDismiss,
@@ -350,7 +348,7 @@ fun FuyaoDropdownMenu(
         ) {
             // The popup lives in its own window; see FuyaoBottomSheet for why
             // the glass backdrop is cleared here.
-            CompositionLocalProvider(LocalGlassBackdrop provides null) {
+            OverlayContent {
                 top.yukonga.miuix.kmp.basic.ListPopupColumn {
                     items.forEachIndexed { index, item ->
                         androidx.compose.runtime.key(index) {
@@ -374,7 +372,7 @@ fun FuyaoDropdownMenu(
             }
         }
     } else {
-        CompositionLocalProvider(LocalGlassBackdrop provides null) {
+        OverlayContent {
             androidx.compose.material3.DropdownMenu(
                 expanded = expanded,
                 onDismissRequest = onDismiss,

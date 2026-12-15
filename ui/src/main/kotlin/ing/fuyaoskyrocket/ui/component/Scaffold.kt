@@ -1,6 +1,5 @@
 package ing.fuyaoskyrocket.ui.component
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
@@ -19,12 +18,28 @@ import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.eclair.EclairTitleBar
+import ing.fuyaoskyrocket.ui.eclair.EclairButton
+import ing.fuyaoskyrocket.ui.eclair.eclairTextStyle
+import ing.fuyaoskyrocket.ui.eclair.rememberClassicDrawable
+import ing.fuyaoskyrocket.ui.legacy.legacyBackground
 import ing.fuyaoskyrocket.ui.holo.*
+import ing.fuyaoskyrocket.ui.kitkat.KitKatChrome
 import ing.fuyaoskyrocket.ui.legacy.rememberLegacyDrawable
 import ing.fuyaoskyrocket.ui.lollipop.*
 import top.yukonga.miuix.kmp.utils.overScrollVertical
 
 internal val LocalAppContentPadding = staticCompositionLocalOf { PaddingValues() }
+
+/** A dialog, popup or sheet has its own viewport and no access to the page recording. */
+@Composable
+internal fun OverlayContent(content: @Composable () -> Unit) {
+    CompositionLocalProvider(
+        LocalGlassBackdrop provides null,
+        LocalAppContentPadding provides PaddingValues(),
+        LocalDockHeight provides 0.dp,
+        content = content,
+    )
+}
 
 @Composable
 fun FuyaoTopAppBar(
@@ -38,11 +53,12 @@ fun FuyaoTopAppBar(
     }
     when (AppUiTheme.policy.controls) {
         AppControlFamily.Eclair -> EclairTitleBar(title, modifier, navigation, actions)
-        AppControlFamily.Holo -> HoloActionBar(modifier, navigation, actions, { HoloActionBarTitle(title) })
+        AppControlFamily.Holo -> KitKatChrome {
+            HoloActionBar(modifier, navigation, actions) { HoloActionBarTitle(title) }
+        }
         AppControlFamily.Lollipop -> LollipopToolbar(modifier, { LollipopToolbarTitle(title) }, navigation, actions ?: {})
         AppControlFamily.Material2 -> androidx.compose.material.TopAppBar(
             title = { androidx.compose.material.Text(title, maxLines = 2) }, modifier = modifier,
-            backgroundColor = AppUiTheme.palette.surface, contentColor = AppUiTheme.palette.foreground,
             navigationIcon = if (back != null) navigation else null, actions = actions ?: {}, elevation = 0.dp)
         AppControlFamily.Material3 -> androidx.compose.material3.TopAppBar(
             title = { androidx.compose.material3.Text(title, maxLines = 2) }, modifier = modifier,
@@ -56,7 +72,6 @@ fun FuyaoTopAppBar(
 
 @Composable
 fun FuyaoSearchTopBar(query: String, onChange: (String) -> Unit, hint: String, onClose: () -> Unit) {
-    BackHandler(onBack = onClose)
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         FuyaoToolbarAction(AppSymbol.Back, stringResource(R.string.fuyao_back), onClose)
         FuyaoSearchField(query, onChange, hint, Modifier.weight(1f))
@@ -65,8 +80,32 @@ fun FuyaoSearchTopBar(query: String, onChange: (String) -> Unit, hint: String, o
 
 @Composable
 fun FuyaoSelectionBar(title: String, onClose: () -> Unit, actions: @Composable RowScope.() -> Unit) {
-    BackHandler(onBack = onClose)
-    FuyaoTopAppBar(title, back = onClose, actions = actions)
+    val exit = stringResource(R.string.fuyao_close_selection)
+    when (AppUiTheme.policy.controls) {
+        AppControlFamily.Eclair -> Column(Modifier.fillMaxWidth()
+            .legacyBackground(rememberClassicDrawable(R.drawable.eclair_menu_background)).padding(4.dp)) {
+            FuyaoText(title, Modifier.padding(horizontal = 6.dp), style = eclairTextStyle(14), color = Color.Black)
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                EclairButton(exit, onClose)
+                actions()
+            }
+        }
+        AppControlFamily.Holo -> KitKatChrome {
+            Row(Modifier.fillMaxWidth()
+                .heightIn(min = maxOf(48.dp, LocalHoloMetrics.current.actionBarHeight))
+                .holoBackground(rememberHoloDrawable(HoloAsset.CabBackground)),
+                verticalAlignment = Alignment.CenterVertically) {
+                HoloActionButton(onClose) { HoloAssetIcon(HoloAsset.CabClose, exit) }
+                HoloText(title, Modifier.weight(1f).padding(start = 4.dp),
+                    style = AppUiTheme.textStyles.pageTitle, color = LocalHoloTextColors.current.primary)
+                actions()
+            }
+        }
+        AppControlFamily.Lollipop -> LollipopToolbar(
+            title = { LollipopToolbarTitle(title) },
+            navigation = { FuyaoToolbarAction(AppSymbol.Close, exit, onClose) }, actions = actions)
+        else -> FuyaoTopAppBar(title, back = onClose, actions = actions)
+    }
 }
 
 /** Pass the padding into the scrollable, keeping the viewport full height. */
@@ -75,6 +114,7 @@ fun FuyaoScaffold(
     modifier: Modifier = Modifier,
     topBar: @Composable () -> Unit = {},
     insets: WindowInsets = WindowInsets.safeDrawing,
+    bottomBar: (@Composable () -> Unit)? = null,
     content: @Composable (PaddingValues) -> Unit,
 ) {
     val dock = LocalDockHeight.current
@@ -91,8 +131,13 @@ fun FuyaoScaffold(
             Box(Modifier.fillMaxWidth().consumeWindowInsets(insets)) { topBar() }
         }.single().measure(constraints.copy(minWidth = 0, minHeight = 0,
             maxWidth = (constraints.maxWidth - left - right).coerceAtLeast(0)))
+        val bottom = remaining.getBottom(this)
+        val panel = subcompose("panel") {
+            if (bottomBar != null) Box(Modifier.fillMaxWidth().consumeWindowInsets(insets)) { bottomBar() }
+        }.singleOrNull()?.measure(constraints.copy(minWidth = 0, minHeight = 0,
+            maxWidth = (constraints.maxWidth - left - right).coerceAtLeast(0)))
         val padding = PaddingValues.Absolute(left.toDp(), (top + bar.height).toDp(), right.toDp(),
-            maxOf(remaining.getBottom(this).toDp(), dock))
+            maxOf((bottom + (panel?.height ?: 0)).toDp(), dock))
         val body = subcompose("body") {
             CompositionLocalProvider(LocalAppContentPadding provides padding) {
                 Box(Modifier.fillMaxSize().consumeWindowInsets(insets)) { content(padding) }
@@ -101,6 +146,7 @@ fun FuyaoScaffold(
         layout(body.width, body.height) {
             body.place(0, 0)
             bar.place(left, top)
+            panel?.place(left, body.height - bottom - panel.height)
         }
     }
 }
@@ -173,10 +219,13 @@ fun FuyaoAdaptiveLayout(
 
 @Composable
 fun FuyaoFixedPreview(preview: @Composable () -> Unit, content: @Composable () -> Unit) {
-    Column(Modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxWidth().fillMaxHeight(.36f)) { preview() }
-        Box(Modifier.weight(1f).consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))) {
-            content()
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val limit = maxHeight * .45f
+        Column(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxWidth().heightIn(max = limit)) { preview() }
+            Box(Modifier.weight(1f).consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))) {
+                content()
+            }
         }
     }
 }

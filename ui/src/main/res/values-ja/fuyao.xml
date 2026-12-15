@@ -17,4 +17,5 @@
     <string name="fuyao_font_system">システムフォント</string>
     <string name="fuyao_font_fallback">旧バージョンの書体のプレビューです。未収録の文字はシステムフォントで表示します。</string>
     <string name="fuyao_font_sample">%1$s  あア Aa Gg Qq 0123456789</string>
+    <string name="fuyao_close_selection">選択を終了</string>
 </resources>
