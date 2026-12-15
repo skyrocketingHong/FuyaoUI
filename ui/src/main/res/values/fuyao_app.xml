@@ -179,4 +179,7 @@
         <item>Fades between pages without sliding.</item>
         <item>Lowers the current page to reveal the one underneath.</item>
     </string-array>
+    <string name="fuyao_glass_growth">Lens height increase</string>
+    <string name="fuyao_glass_magnification">Icon and label magnification</string>
+    <string name="fuyao_glass_lighting">Lighting and shadows</string>
 </resources>

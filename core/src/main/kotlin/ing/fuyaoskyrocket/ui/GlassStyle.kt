@@ -21,6 +21,9 @@ enum class GlassParameter(val key: String, val range: IntRange, val original: In
     Stretch("stretch", 0..100, 100),
     Vibrancy("vibrancy", 0..1, 1),
     Dispersion("dispersion", 0..1, 1),
+    // Append only. Older drafts store values by ordinal.
+    PressGrowth("press_growth", 0..32, 22),
+    Magnification("magnification", 0..30, 20),
 }
 
 class GlassStyle private constructor(private val values: Map<GlassParameter, Int>) {

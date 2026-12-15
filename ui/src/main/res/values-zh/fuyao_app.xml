@@ -179,4 +179,7 @@
         <item>页面交替淡入淡出，不产生横向位移。</item>
         <item>当前页面向下退场，露出下方页面。</item>
     </string-array>
+    <string name="fuyao_glass_growth">按压镜片增高</string>
+    <string name="fuyao_glass_magnification">图标与文字放大</string>
+    <string name="fuyao_glass_lighting">光影</string>
 </resources>

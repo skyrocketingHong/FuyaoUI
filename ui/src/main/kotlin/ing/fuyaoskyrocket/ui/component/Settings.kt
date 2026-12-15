@@ -1,6 +1,7 @@
 package ing.fuyaoskyrocket.ui.component
 
 import android.os.Build
+import kotlin.math.roundToInt
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
@@ -156,6 +157,18 @@ internal fun SliderPreference(title: String, value: Float, onChange: (Float) -> 
     }
 }
 
+@Composable
+internal fun ParameterSlider(label: String, value: Int, range: IntRange, unit: String,
+                             display: String = "$value $unit", materialIcon: ImageVector, change: (Int) -> Unit) {
+    val width = range.last - range.first
+    SliderSetting(label, display, materialIcon) {
+        FuyaoSlider((value - range.first).toFloat() / width, {
+            val next = (range.first + it * width).roundToInt().coerceIn(range)
+            if (next != value) change(next)
+        }, label, Modifier.fillMaxWidth())
+    }
+}
+
 /** Align the label and value on their baselines and center the native track in
  * its own touch slot. In miuix the painted track is only 28 dp high. */
 @Composable
@@ -271,7 +284,7 @@ internal fun DisplayOptions(value: Appearance, onChange: (Appearance) -> Unit) {
             BlurChoice(value, onChange)
             val showBlur = value.blur && Build.VERSION.SDK_INT >= 31
             DisclosureContent(showBlur) {
-                ing.fuyaoskyrocket.ui.app.ParameterSlider(
+                ParameterSlider(
                     stringResource(R.string.fuyao_edge_radius), value.edgeRadius, 2..32, "dp",
                     materialIcon = Icons.TwoTone.BlurLinear,
                 ) { if (showBlur) onChange(value.copy(edgeRadius = it)) }

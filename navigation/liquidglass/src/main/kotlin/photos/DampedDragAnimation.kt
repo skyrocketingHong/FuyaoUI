@@ -39,6 +39,7 @@ internal class DampedDragAnimation(
     private val onCrossTab: () -> Unit,
     private val onSelect: (Int) -> Unit,
     private val onPreview: ((Float?) -> Unit)? = null,
+    private val pressedScale: Float = 78f / 56f,
 ) {
     private val effectProgress = Animatable(0f)
     private val horizontalScale = Animatable(1f)
@@ -222,7 +223,7 @@ internal class DampedDragAnimation(
         effectJob?.cancel()
         effectJob = scope.launch {
             // InstallerX-Revived dev, FloatingBottomBar and DampedDragAnimation.
-            val scale = if (down) 78f / 56f else 1f
+            val scale = if (down) pressedScale else 1f
             launch { effectProgress.animateTo(if (down) 1f else 0f, spring(1f, 1000f, .001f)) }
             launch { horizontalScale.animateTo(scale, spring(.6f, 250f, .001f)) }
             launch { verticalScale.animateTo(scale, spring(.7f, 250f, .001f)) }

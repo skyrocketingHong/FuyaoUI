@@ -179,4 +179,7 @@
         <item>Alterna a opacidade das páginas sem deslizamento.</item>
         <item>A página atual desce e revela a anterior.</item>
     </string-array>
+    <string name="fuyao_glass_growth">Aumento da altura da lente</string>
+    <string name="fuyao_glass_magnification">Ampliação de ícones e texto</string>
+    <string name="fuyao_glass_lighting">Luz e sombra</string>
 </resources>

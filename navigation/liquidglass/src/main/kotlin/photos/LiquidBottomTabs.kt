@@ -91,6 +91,8 @@ fun LiquidBottomTabs(
     val tuning = LocalGlassStyle.current ?: GlassStyle.Default
     val inset = tuning[Inset].dp
     val stretch = tuning[Stretch] / 100f
+    val pressedScale = 1f + tuning[PressGrowth].toFloat() / tuning.contentHeight
+    val magnification = tuning[Magnification] / 100f
     val blurRadius = tuning[Blur].dp
     val lensHeight = tuning[LensHeight].dp
     val lensAmount = tuning[LensAmount].dp
@@ -120,7 +122,8 @@ fun LiquidBottomTabs(
         val animationScope = rememberCoroutineScope()
         val host = LocalView.current
         val preview = LocalDockDrag.current
-        val dampedDragAnimation = remember(animationScope, host, motion, horizontalInset, isLtr, tabWidth, tabsCount, preview) {
+        val dampedDragAnimation = remember(animationScope, host, motion, horizontalInset, isLtr, tabWidth, tabsCount,
+            preview, pressedScale) {
             DampedDragAnimation(
                 scope = animationScope,
                 initialIndex = selectedTabIndex,
@@ -134,6 +137,7 @@ fun LiquidBottomTabs(
                 onCrossTab = { host.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK) },
                 onSelect = { onSelected(it) },
                 onPreview = preview,
+                pressedScale = pressedScale,
             )
         }
         LaunchedEffect(selectedTabIndex, dampedDragAnimation) {
@@ -204,7 +208,7 @@ fun LiquidBottomTabs(
             CompositionLocalProvider(
                 LocalLiquidBottomTabVisualCopy provides true,
                 LocalLiquidBottomTabScale provides {
-                    lerp(1f, 1f + .2f * stretch, dampedDragAnimation.pressProgress)
+                    lerp(1f, 1f + magnification * stretch, dampedDragAnimation.pressProgress)
                 }
             ) {
                 Row(

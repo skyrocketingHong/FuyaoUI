@@ -179,4 +179,7 @@
         <item>横移動せずにページがフェードします。</item>
         <item>現在のページが下に移動し、前のページが現れます。</item>
     </string-array>
+    <string name="fuyao_glass_growth">押したときのレンズの高さ増加</string>
+    <string name="fuyao_glass_magnification">アイコンと文字の拡大</string>
+    <string name="fuyao_glass_lighting">光と影</string>
 </resources>

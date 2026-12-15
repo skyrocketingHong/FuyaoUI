@@ -32,7 +32,6 @@ import ing.fuyaoskyrocket.ui.GlassParameter.*
 import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.component.*
 import ing.fuyaoskyrocket.ui.material.materialLeading
-import kotlin.math.roundToInt
 
 private val styleSaver = Saver<GlassStyle, IntArray>(save = { it.snapshot() }, restore = GlassStyle::restore)
 private val clear = GlassStyle.Default.with(Opacity, 32).with(Blur, 4).with(LensAmount, 30)
@@ -41,8 +40,9 @@ private val soft = GlassStyle.Default.with(Opacity, 76).with(Blur, 22).with(Lens
 private val controls = listOf(
     R.string.fuyao_glass_geometry to listOf(Height, Inset, Sides, Bottom),
     R.string.fuyao_glass_material to listOf(Opacity, Blur, LensHeight, LensAmount, Vibrancy),
-    R.string.fuyao_glass_indicator to listOf(SelectionOpacity, SelectionHeight, SelectionAmount,
-        Highlight, Shadow, InnerShadow, Stretch, Dispersion),
+    R.string.fuyao_glass_indicator to listOf(SelectionOpacity, PressGrowth, Magnification, Stretch,
+        SelectionHeight, SelectionAmount, Dispersion),
+    R.string.fuyao_glass_lighting to listOf(Highlight, Shadow, InnerShadow),
 )
 
 @Composable
@@ -64,6 +64,8 @@ private fun GlassParameter.title() = stringResource(when (this) {
     Stretch -> R.string.fuyao_glass_stretch
     Vibrancy -> R.string.fuyao_glass_vibrancy
     Dispersion -> R.string.fuyao_glass_dispersion
+    PressGrowth -> R.string.fuyao_glass_growth
+    Magnification -> R.string.fuyao_glass_magnification
 })
 
 private fun GlassParameter.icon(): ImageVector = when (this) {
@@ -84,18 +86,8 @@ private fun GlassParameter.icon(): ImageVector = when (this) {
     Stretch -> Icons.TwoTone.Swipe
     Vibrancy -> Icons.TwoTone.ColorLens
     Dispersion -> Icons.TwoTone.Gradient
-}
-
-@Composable
-internal fun ParameterSlider(label: String, value: Int, range: IntRange, unit: String,
-                             display: String = "$value $unit", materialIcon: ImageVector, change: (Int) -> Unit) {
-    val width = range.last - range.first
-    SliderSetting(label, display, materialIcon) {
-        FuyaoSlider((value - range.first).toFloat() / width, {
-            val next = (range.first + it * width).roundToInt().coerceIn(range)
-            if (next != value) change(next)
-        }, label, Modifier.fillMaxWidth())
-    }
+    PressGrowth -> Icons.TwoTone.ZoomOutMap
+    Magnification -> Icons.TwoTone.ZoomIn
 }
 
 /** The preview exercises the actual bar, with a private selection and an unsaved parameter draft. */
@@ -173,7 +165,10 @@ internal fun GlassEditor(
                                                 FuyaoSwitchPreference(param.title(), draft[param] == 1,
                                                     { change(if (it) 1 else 0) }, materialIcon = param.icon())
                                             } else {
-                                                val unit = if (param in listOf(Opacity, SelectionOpacity, Highlight, Shadow, Stretch)) "%" else "dp"
+                                                val unit = when (param) {
+                                                    Opacity, SelectionOpacity, Highlight, Shadow, Stretch, Magnification -> "%"
+                                                    else -> "dp"
+                                                }
                                                 val display = if (param == Sides && draft[param] == 0)
                                                     stringResource(R.string.fuyao_glass_fit_labels) else "${draft[param]} $unit"
                                                 ParameterSlider(param.title(), draft[param], param.range, unit,
