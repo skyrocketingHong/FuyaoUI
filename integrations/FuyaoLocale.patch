@@ -7527,3 +7527,188 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/AppT
      }
 
      fun setStyle(context: Context, newStyle: AppThemeStyle) {
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/data/repository/ConfigurationEditCoordinator.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/data/repository/ConfigurationEditCoordinator.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/applocale/data/repository/ConfigurationEditCoordinator.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/applocale/data/repository/ConfigurationEditCoordinator.kt
+@@ -258,7 +258,13 @@
+     private var activeSnapshot: SavedLocaleConfiguration? = null
+
+     init {
+-        recoverPending()
++        // Snapshot the cached record before the first submit can create a new one.
++        // Validation, Binder reads and persistence remain on the IO dispatcher.
++        environment.readPendingEdit()?.let { record ->
++            gate.set(true)
++            publishRunning(record.asCommand(), ConfigurationEditPhase.Preparing)
++            recoverPending(record)
++        }
+     }
+
+     fun submit(
+@@ -290,6 +296,7 @@
+         val command = state.command
+         val snapshot = activeSnapshot
+         if (snapshot == null || snapshot.id != command.operationId) return
++        if (!_state.compareAndSet(state, ConfigurationEditState.Running(command, ConfigurationEditPhase.Saving))) return
+         scope.launch {
+             saveDerived(command, snapshot, appliedLocaleChange = true)
+         }
+@@ -297,35 +304,31 @@
+
+     /** Re-runs the pending-record reconciliation against the real device state. */
+     fun recheckPendingOutcome() {
++        val pending = environment.readPendingEdit() ?: return
++        claimPending(pending.operationId) ?: return
++        recoverPending(pending)
++    }
++
++    private fun claimPending(operationId: String? = null): ConfigurationEditCommand? {
+         val state = _state.value
+-        if (state !is ConfigurationEditState.OutcomeUnknown &&
+-            state !is ConfigurationEditState.AppliedPendingSave
+-        ) {
+-            return
+-        }
+-        recoverPending()
+-    }
+-
+-    /**
+-     * Explicitly releases an unresolved pending record (OutcomeUnknown or
+-     * AppliedPendingSave). The app language is NOT rolled back — the user may
+-     * have changed it elsewhere; only the local record is dropped.
+-     */
++        val command = when (state) {
++            is ConfigurationEditState.OutcomeUnknown -> state.command
++            is ConfigurationEditState.AppliedPendingSave -> state.command
++            else -> return null
++        }
++        if (operationId != null && command.operationId != operationId) return null
++        val running = ConfigurationEditState.Running(command, ConfigurationEditPhase.Preparing)
++        return command.takeIf { _state.compareAndSet(state, running) }
++    }
++
++    /** Keep the gate held until the old record is cleared. A late clear must never
++     * remove the next submission's record. Do not roll back the device language. */
+     fun discardPendingEdit() {
+-        val state = _state.value
+-        if (state !is ConfigurationEditState.OutcomeUnknown &&
+-            state !is ConfigurationEditState.AppliedPendingSave
+-        ) {
+-            return
+-        }
+-        if (!gate.compareAndSet(true, false)) {
+-            // A command is mid-flight (state raced); leave it alone.
+-            return
+-        }
+-        activeCommand = null
+-        activeSnapshot = null
+-        _state.value = ConfigurationEditState.Idle
+-        scope.launch { environment.clearPendingEdit() }
++        claimPending() ?: return
++        scope.launch {
++            environment.clearPendingEdit()
++            finishFinal(ConfigurationEditState.Idle)
++        }
+     }
+
+     /** UI marks a terminal outcome as handled; the state returns to Idle. */
+@@ -506,20 +509,18 @@
+      * completed; anything else surfaces for a human decision — nothing is
+      * auto-applied or rolled back.
+      */
+-    private fun recoverPending() {
++    private fun recoverPending(pending: PendingConfigurationEdit) {
+         scope.launch {
+-            val pending = environment.readPendingEdit() ?: return@launch
+             val existing = environment.findSourceConfiguration(pending.newConfiguration.id)
+             if (existing != null && existing == pending.newConfiguration) {
+                 environment.clearPendingEdit()
+-                _state.value = ConfigurationEditState.Idle
++                finishFinal(ConfigurationEditState.Idle)
+                 return@launch
+             }
+             // Hold the gate on the record while it is being resolved so no new
+             // edit can overwrite it; a successful save releases it again.
+             activeCommand = pending.asCommand()
+             activeSnapshot = pending.newConfiguration
+-            gate.set(true)
+             val current = environment.readCurrentTag(pending.packageName)
+             if (current is ConfigurationEditEnvironment.TagRead.Known &&
+                 current.tag == pending.targetLocaleTag
+diff --git a/app/src/test/java/ing/fuyaoskyrocket/applocale/data/repository/ConfigurationEditCoordinatorTest.kt b/app/src/test/java/ing/fuyaoskyrocket/applocale/data/repository/ConfigurationEditCoordinatorTest.kt
+--- a/app/src/test/java/ing/fuyaoskyrocket/applocale/data/repository/ConfigurationEditCoordinatorTest.kt
++++ b/app/src/test/java/ing/fuyaoskyrocket/applocale/data/repository/ConfigurationEditCoordinatorTest.kt
+@@ -5,6 +5,7 @@
+ import ing.fuyaoskyrocket.applocale.model.ConfigurationEditRejection
+ import ing.fuyaoskyrocket.applocale.model.SavedLocaleConfiguration
+ import ing.fuyaoskyrocket.applocale.model.SavedLocaleEntry
++import kotlinx.coroutines.CompletableDeferred
+ import kotlinx.coroutines.flow.first
+ import kotlinx.coroutines.runBlocking
+ import kotlinx.coroutines.withTimeout
+@@ -326,6 +327,65 @@
+     }
+
+     @Test
++    fun startupRecoveryClaimsTheRecordBeforeLookingUpItsSnapshot() {
++        val snapshot = sourceConfig().copy(id = "recover")
++        val fake = FakeEnvironment().apply {
++            sources["source-1"] = sourceConfig()
++            currentTag = ConfigurationEditEnvironment.TagRead.Known("en")
++            pendingRecord = PendingConfigurationEdit(
++                operationId = snapshot.id, sourceConfigurationId = "source-1",
++                packageName = "target.app", previousLocaleTag = "ja",
++                targetLocaleTag = "en", newConfiguration = snapshot,
++            )
++        }
++        val lookingUp = CompletableDeferred<Unit>()
++        val release = CompletableDeferred<Unit>()
++        val env = object : ConfigurationEditEnvironment by fake {
++            override suspend fun findSourceConfiguration(id: String): SavedLocaleConfiguration? {
++                if (id == snapshot.id) {
++                    lookingUp.complete(Unit)
++                    release.await()
++                }
++                return fake.findSourceConfiguration(id)
++            }
++        }
++        val coordinator = ConfigurationEditCoordinator(env)
++        try {
++            runBlocking { withTimeout(5_000) { lookingUp.await() } }
++            assertTrue(coordinator.state.value is ConfigurationEditState.Running)
++            coordinator.submit("source-1", "another.app", "pt")
++        } finally {
++            release.complete(Unit)
++        }
++        val result = awaitTerminal(coordinator) as ConfigurationEditState.Completed
++        assertEquals(snapshot.id, result.newConfigurationId)
++        assertEquals(1, fake.saveCount)
++        assertEquals(0, fake.applyCount)
++        assertEquals(0, fake.pendingWriteCount)
++    }
++
++    @Test
++    fun completedRecoveryReleasesTheGateForTheFirstEdit() {
++        val snapshot = sourceConfig().copy(id = "recover")
++        val fake = FakeEnvironment().apply {
++            sources["recover"] = snapshot
++            sources["source-1"] = sourceConfig()
++            pendingRecord = PendingConfigurationEdit(
++                operationId = snapshot.id, sourceConfigurationId = "source-1",
++                packageName = "target.app", previousLocaleTag = "ja",
++                targetLocaleTag = "en", newConfiguration = snapshot,
++            )
++        }
++        val coordinator = ConfigurationEditCoordinator(fake)
++        await(coordinator) { it == ConfigurationEditState.Idle }
++        assertEquals(1, fake.clearPendingCount)
++        coordinator.submit("source-1", "target.app", "en")
++        assertTrue(awaitTerminal(coordinator) is ConfigurationEditState.Completed)
++        assertEquals(1, fake.applyCount)
++        assertEquals(1, fake.saveCount)
++    }
++
++    @Test
+     fun pendingRecoveryCompletesTheSaveWhenTheLanguageStillMatches() {
+         val snapshot = SavedLocaleConfiguration(
+             id = "op-recover",
