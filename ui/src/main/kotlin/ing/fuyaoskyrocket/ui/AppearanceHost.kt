@@ -19,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.ColorLens
+import ing.fuyaoskyrocket.ui.app.*
 import ing.fuyaoskyrocket.ui.component.styleChoices
 import ing.fuyaoskyrocket.ui.component.FuyaoChoicePreference
 import androidx.core.view.WindowCompat
@@ -51,14 +52,23 @@ private fun StoredAppearance(
     content: @Composable (Appearance, (Appearance) -> Unit) -> Unit,
 ) {
     var current by remember(store, catalog, defaults) { mutableStateOf(catalog.read(store, defaults)) }
+    val effects = remember(store) { StoredEffects(store) }
     DisposableEffect(store, catalog, defaults) {
-        val listener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, _ -> current = catalog.read(prefs, defaults) }
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
+            if (!effects.refresh(key)) current = catalog.read(prefs, defaults)
+        }
         store.registerOnSharedPreferenceChangeListener(listener)
         onDispose { store.unregisterOnSharedPreferenceChangeListener(listener) }
     }
-    content(current) { next ->
-        catalog.save(store, current, next, explicitStyle = next == current)
-        current = next
+    CompositionLocalProvider(
+        LocalGlassStyle provides effects.glass,
+        LocalTabAnimation provides effects.tabs,
+        LocalExitDirection provides effects.direction,
+    ) {
+        content(current) { next ->
+            catalog.save(store, current, next, explicitStyle = next == current)
+            current = next
+        }
     }
 }
 

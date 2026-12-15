@@ -94,7 +94,7 @@ private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
     val selecting = root?.body is PageBody.Directory && directoryStates[selected]?.selecting == true
     val scope = key(entry, pager) { rememberCoroutineScope() }
     val motion = LocalAppMotionEnabled.current
-    val effect = if (appearance.style.effects) binding.tabAnimation else TabAnimation.Slide
+    val effect = if (appearance.style.effects) LocalTabAnimation.current else TabAnimation.Slide
     val drag = remember(scope, pager, motion, effect) { DockDrag(pager, scope, motion, effect) }
     val activity = LocalActivity.current
     val feedback = LocalHapticFeedback.current
@@ -135,13 +135,13 @@ private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
         if (id != arguments?.getString("id")) request("detail/" + Uri.encode(id))
     }
     fun NavBackStackEntry.close() = request(Back)
-    SettingsNavHost(controller, MainRoute, binding) {
-        page(MainRoute) { screen ->
+    FuyaoNavHost(controller, MainRoute) {
+        fuyaoPage(MainRoute) { screen ->
             val active = screen === entries.value
             if (!multiple) {
                 Screen(spec.pages.first(), directoryStates.getValue(selected), lists.getValue(selected),
                     false, active, { screen.request(SettingsRoute) }, null, screen::open, appearance, catalog)
-                return@page
+                return@fuyaoPage
             }
             // Keep the whole previous surface (including its chrome) in the predictive back preview.
             FuyaoNavigationHost(
@@ -187,7 +187,7 @@ private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
                 }
             }
         }
-        page(DetailRoute) { screen ->
+        fuyaoPage(DetailRoute) { screen ->
             val id = screen.arguments?.getString("id").orEmpty()
             val page = spec.detail(id)
             if (page == null) {
@@ -198,7 +198,7 @@ private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
                     appearance, catalog)
             }
         }
-        page(SettingsRoute) { screen ->
+        fuyaoPage(SettingsRoute) { screen ->
             AppSettings(spec, binding, false, screen::close, screen::open, screen::request)
         }
         settingsDestinations(binding, destinations, spec.about) { screen, target -> screen.request(target) }

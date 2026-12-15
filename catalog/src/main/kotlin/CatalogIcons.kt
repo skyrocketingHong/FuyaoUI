@@ -46,7 +46,7 @@ internal fun componentIcon(id: String): ImageVector = when (id.removePrefix("Fuy
     "ScrollBar" -> Icons.TwoTone.SwipeVertical
     "Refresh" -> Icons.TwoTone.Refresh
     "ScrollEdge" -> Icons.TwoTone.BlurOn
-    "NavigationHost" -> Icons.TwoTone.Explore
+    "NavHost", "NavigationHost" -> Icons.TwoTone.Explore
     "SelectionBar" -> Icons.TwoTone.SelectAll
     "NavigationBar" -> Icons.TwoTone.Dock
     "NavigationRail" -> Icons.AutoMirrored.TwoTone.ViewSidebar

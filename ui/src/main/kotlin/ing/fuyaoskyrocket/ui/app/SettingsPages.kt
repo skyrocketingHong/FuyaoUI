@@ -2,6 +2,7 @@ package ing.fuyaoskyrocket.ui.app
 
 import android.content.SharedPreferences
 import android.os.Build
+import androidx.core.content.edit
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
@@ -123,15 +124,19 @@ internal fun MotionSettings(binding: SettingsBinding, destinations: List<Destina
                 }
                 if (value.backAnimation == BackAnimation.Scale) {
                     val labels = stringArrayResource(R.array.fuyao_exit_directions)
-                    FuyaoChoicePreference(stringResource(R.string.fuyao_exit_direction), binding.exitDirection,
+                    FuyaoChoicePreference(stringResource(R.string.fuyao_exit_direction), LocalExitDirection.current,
                         ExitDirection.entries.map { AppPreferenceOption(it, labels[it.ordinal]) },
-                        { next, _ -> binding.setDirection(next) }, materialIcon = Icons.TwoTone.SwapHoriz)
+                        { next, _ -> binding.store.edit { putString(BackExitKey, next.name) } }, materialIcon = Icons.TwoTone.SwapHoriz)
                 }
             }
         }
         if (multiple) {
             NavigationControls(value, destinations, binding.glassBar, change)
-            SettingsReveal(value.motion) { TabAnimationChoices(binding.tabAnimation, binding.setTabAnimation) }
+            SettingsReveal(value.motion) {
+                TabAnimationChoices(LocalTabAnimation.current) {
+                    binding.store.edit { putString(TabAnimationKey, it.name) }
+                }
+            }
         }
     }
 }

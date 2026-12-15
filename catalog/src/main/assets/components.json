@@ -1515,6 +1515,37 @@
     "check": "正文滚入时增强，停在中间保持，回顶归零。检查列表、表单、弹层和固定预览下方。标题清晰，关闭或不允许采样时也不叠字。"
   },
   {
+    "id": "FuyaoNavHost",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/NavigationEffects.kt",
+    "coords": [
+      "androidx.activity:activity-compose:1.13.0",
+      "androidx.navigation:navigation-compose:2.9.8"
+    ],
+    "group": "导航",
+    "title": "页面导航与返回",
+    "source": "FuyaoNavHost",
+    "hosts": {
+      "Color": "·",
+      "Locale": "·",
+      "Photos": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "AndroidX 导航与主题转场",
+      "FROYO": "AndroidX 导航与主题转场",
+      "GINGERBREAD": "AndroidX 导航与主题转场",
+      "HOLO_HONEYCOMB": "AndroidX 导航与主题转场",
+      "HOLO_ICS": "AndroidX 导航与主题转场",
+      "HOLO_KITKAT": "AndroidX 导航与主题转场",
+      "MATERIAL_LOLLIPOP": "AndroidX 导航与主题转场",
+      "MATERIAL_ROUNDED": "AndroidX 导航与主题转场",
+      "MATERIAL_YOU": "AndroidX 导航与主题转场",
+      "MATERIAL3_EXPRESSIVE": "AndroidX 导航与主题转场",
+      "MIUIX": "AndroidX 导航与主题转场"
+    },
+    "check": "保留宿主导航控制器与路由。缩放手势围绕触点收圆并压暗前页，确认后按所选方向离开。减弱动效时直接切换。"
+  },
+  {
     "id": "FuyaoNavigationHost",
     "path": "navigation/src/Navigation.kt",
     "coords": [
@@ -1859,7 +1890,7 @@
       "MATERIAL3_EXPRESSIVE": "临时状态优先，页面由 NavHost 处理预测性返回",
       "MIUIX": "临时状态优先，页面由 NavHost 处理预测性返回"
     },
-    "check": "七种返回转场使用同一 NavHost。取消保留草稿和位置，完成只退一层。外观返回后能继续打开其他设置。"
+    "check": "七种返回转场共用实际返回栈，缩放提供三个退出方向。取消保留草稿和位置，完成只退一层。外观返回后能继续打开其他设置。"
   },
   {
     "id": "FuyaoLiquidGlassBar",

@@ -47,6 +47,7 @@
 | [FuyaoScrollBar](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppScrollBar.kt) | `FuyaoScrollBar` | foundation, material, material3, miuix, icons, extended, miuixIcons |
 | [FuyaoRefresh](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppInput.kt) | `FuyaoRefresh` | foundation, material, material3, miuix |
 | [FuyaoScrollEdge](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/ScrollEdge.kt) | `FuyaoScrollEdge` | foundation |
+| [FuyaoNavHost](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/NavigationEffects.kt) | `FuyaoNavHost` | activity, navigation |
 | [FuyaoNavigationHost](../navigation/src/Navigation.kt) | `FuyaoNavigationHost` | foundation, material, material3, miuix, icons, extended, miuixIcons |
 | [FuyaoTopAppBar](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Scaffold.kt) | `FuyaoTopAppBar` | foundation, material, material3, miuix, icons, extended, miuixIcons |
 | [FuyaoSearchTopBar](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Scaffold.kt) | `FuyaoSearchTopBar` | foundation, material, material3, miuix, icons, extended, miuixIcons |

@@ -15,6 +15,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.component.*
+import androidx.navigation.compose.rememberNavController
+import ing.fuyaoskyrocket.ui.app.FuyaoNavHost
+import ing.fuyaoskyrocket.ui.app.fuyaoPage
 import ing.fuyaoskyrocket.ui.app.FuyaoSettings
 import ing.fuyaoskyrocket.ui.app.SettingsItem
 import kotlinx.coroutines.launch
@@ -172,6 +175,23 @@ private fun SampleContent(id: String, state: DemoState) {
             "ChoicePreference" -> FuyaoChoicePreference(title, checked,
                 listOf(AppPreferenceOption(true, save), AppPreferenceOption(false, cancel)), { value, _ -> onChange(value) }, materialIcon = componentIcon(id))
             "StyleHost", "StylePreference" -> FuyaoInfoRow(title, "FuyaoStyleHost · FuyaoStylePreference")
+            "NavHost" -> {
+                val controller = rememberNavController()
+                val next = label("Open details", "打开详情")
+                val detail = label("Details", "详情")
+                FuyaoNavHost(controller, "list", Modifier.height(360.dp).consumeWindowInsets(WindowInsets.safeDrawing)) {
+                    fuyaoPage("list") {
+                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            FuyaoButton(next, { controller.navigate("detail") { launchSingleTop = true } })
+                        }
+                    }
+                    fuyaoPage("detail") {
+                        FuyaoSettingsPage(detail, { controller.popBackStack() }) {
+                            FuyaoInfoRow(title, "FuyaoNavHost")
+                        }
+                    }
+                }
+            }
             "Settings" -> {
                 val context = LocalContext.current
                 val host = LocalAppearance.current

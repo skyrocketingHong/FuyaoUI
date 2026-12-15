@@ -24,7 +24,7 @@ import ing.fuyaoskyrocket.ui.component.MiniControls
 import ing.fuyaoskyrocket.ui.component.PreviewChoice
 import kotlin.math.abs
 
-internal enum class TabAnimation(val spec: TweenSpec<Float>) {
+enum class TabAnimation(val spec: TweenSpec<Float>) {
     Slide(AppMotion.TabScroll),
     // Prism motion.dart: fadeTabDuration and Flutter Curves.easeInOut.
     Fade(tween(220, easing = CubicBezierEasing(.42f, 0f, .58f, 1f))),

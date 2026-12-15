@@ -119,8 +119,10 @@ predictiveback/{AospNavTransition,ScaleNavTransition,ClassicNavTransition,
 NavTransitionEasing,NavTransitionGeometry}.kt and ui/navigation/InstallerNavContainer.kt
 (GPL-3.0-only, Copyright (C) 2026 InstallerX Revived contributors). Scale uses
 the platform corner radius where available, clips all four corners, darkens
-the previous page and observes gesture coordinates without taking ownership
-of Back. AndroidX Navigation Compose drives progress and cancellation.
+the previous page and reserves the second half of Navigation Compose's
+seekable transition for release. A scoped NavigationEventInput forwards the
+scale gesture to NavHost. Content handlers keep their original dispatcher.
+AndroidX Navigation Compose owns the back stack and cancellation.
 themes/miuix/NavSettleEasing.kt and the miuix slide geometry are adapted from
 miuix-nav 0.9.5-rc06, NavSettleEasing.kt and NavTransitions.kt
 (Apache-2.0, Copyright 2026 compose-miuix-ui contributors).

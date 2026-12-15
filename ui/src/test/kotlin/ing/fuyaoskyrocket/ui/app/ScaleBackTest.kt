@@ -23,6 +23,23 @@ class ScaleBackTest {
         }
     }
 
+    @Test fun aFullLengthGestureStillReservesTheEntireSlideOut() {
+        for (release in listOf(.04f, .4f, .75f, .99f, 1f)) {
+            val gesture = ScaleGesture(release, false, 1200f)
+            val start = release * ScaleSeekLimit
+            assertEquals(release, scaleProgress(start, release, false), .0001f)
+            val positions = (0..20).map { frame ->
+                val phase = start + (1f - ScaleSeekLimit) * frame / 20f
+                val progress = scaleProgress(phase, release, true)
+                scalePose(1200f, 2608f, progress, gesture, true, ExitDirection.Follow)
+            }
+            assertEquals(0f, positions.first().x, .51f)
+            assertEquals(-1200f, positions.last().x, .51f)
+            assertTrue(positions.zipWithNext().all { (a, b) -> b.x <= a.x + 1f && b.shade <= a.shade })
+            assertTrue(positions.map { it.x }.distinct().size > 12)
+        }
+    }
+
     @Test fun handoffKeepsTheReleasePoseAndExitsOnlyInTheChosenDirection() {
         for (left in listOf(true, false)) for (direction in ExitDirection.entries) {
             val gesture = ScaleGesture(.37f, left, if (left) -10f else 3000f)

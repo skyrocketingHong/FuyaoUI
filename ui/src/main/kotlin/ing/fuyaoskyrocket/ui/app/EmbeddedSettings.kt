@@ -8,15 +8,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavGraphBuilder
-import androidx.navigation.NavHostController
 import androidx.navigation.compose.*
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
@@ -99,8 +94,8 @@ class SettingsScope internal constructor(
 @Composable
 fun FuyaoSettings(
     store: SharedPreferences,
-    onBack: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
     catalog: ThemeCatalog = remember { ThemeCatalog() },
     defaults: Appearance = Appearance(blur = true, systemFont = false),
     about: About = About(),
@@ -117,14 +112,14 @@ fun FuyaoSettings(
             val currentRoot by rememberUpdatedState(root)
             val latestBack by rememberUpdatedState(onBack)
             val hasNavigation = destinations.size > 1
-            SettingsNavHost(controller, SettingsRoute, binding) {
+            FuyaoNavHost(controller, SettingsRoute) {
                 fun NavBackStackEntry.request(target: String) {
                     if (controller.currentBackStackEntry !== this) return
                     if (target == Back) {
                         if (controller.previousBackStackEntry != null) controller.popBackStack() else latestBack?.invoke()
                     } else controller.navigate(target) { launchSingleTop = true }
                 }
-                page(SettingsRoute) { entry ->
+                fuyaoPage(SettingsRoute) { entry ->
                     val scope = SettingsScope(latest, hasNavigation, entry::request)
                     val custom = currentRoot
                     if (custom == null) {
@@ -141,8 +136,6 @@ fun FuyaoSettings(
 internal class SettingsBinding(
     val store: SharedPreferences, val catalog: ThemeCatalog, val value: Appearance,
     val change: (Appearance) -> Unit, val glassBar: GlassBar?, val saveGlass: (GlassStyle) -> Unit,
-    val tabAnimation: TabAnimation, val setTabAnimation: (TabAnimation) -> Unit,
-    val exitDirection: ExitDirection, val setDirection: (ExitDirection) -> Unit,
 )
 
 @Composable
@@ -151,59 +144,16 @@ internal fun SettingsEnvironment(
     glassBar: GlassBar?, modifier: Modifier = Modifier, content: @Composable (SettingsBinding) -> Unit,
 ) {
     FuyaoAppearanceHost(store, catalog, defaults) { value, change ->
-        var glassStyle by remember(store) { mutableStateOf(GlassStyle.read(store)) }
-        var tabAnimation by remember(store) {
-            val saved = store.getString("tab_animation", null)
-            mutableStateOf(TabAnimation.entries.firstOrNull { it.name == saved } ?: TabAnimation.Slide)
-        }
-        var direction by remember(store) {
-            val saved = store.getString("back_exit_direction", null)
-            mutableStateOf(ExitDirection.entries.firstOrNull { it.name == saved } ?: ExitDirection.Follow)
-        }
-        CompositionLocalProvider(LocalGlassStyle provides glassStyle) {
+        CompositionLocalProvider(LocalGlassStyle provides (LocalGlassStyle.current ?: GlassStyle.Default)) {
             FuyaoThemeReveal {
                 Box(modifier.fillMaxSize().background(AppUiTheme.palette.background)) {
                     content(SettingsBinding(store, catalog, value, change, glassBar, { style ->
                         style.save(store)
-                        glassStyle = style
                         change(value.copy(glass = true, transparentBar = false))
-                    }, tabAnimation, { animation ->
-                        store.edit().putString("tab_animation", animation.name).apply()
-                        tabAnimation = animation
-                    }, direction, { next ->
-                        store.edit().putString("back_exit_direction", next.name).apply()
-                        direction = next
                     }))
                 }
             }
         }
-    }
-}
-
-@Composable
-internal fun rememberPageTransitions(value: Appearance): PageTransitions {
-    val motion = LocalAppMotionEnabled.current
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val drift = with(LocalDensity.current) { 96.dp.roundToPx() }
-    return remember(value.style, value.backAnimation, motion, rtl, drift) {
-        pageTransitions(value.style, value.backAnimation, motion, rtl, drift)
-    }
-}
-
-@Composable
-internal fun SettingsNavHost(
-    controller: NavHostController, start: String, binding: SettingsBinding,
-    graph: NavGraphBuilder.() -> Unit,
-) {
-    val value = binding.value
-    val transitions = rememberPageTransitions(value)
-    val scale = if (value.style.effects && value.backAnimation == BackAnimation.Scale && LocalAppMotionEnabled.current)
-        remember(controller, binding.exitDirection) { ScaleHost(controller, binding.exitDirection) } else null
-    CompositionLocalProvider(LocalScaleHost provides scale) {
-        NavHost(controller, startDestination = start, modifier = Modifier.fillMaxSize(),
-            enterTransition = { transitions.enter }, exitTransition = { transitions.exit },
-            popEnterTransition = { transitions.restore }, popExitTransition = { transitions.dismiss },
-            builder = graph)
     }
 }
 
@@ -213,21 +163,21 @@ internal fun NavGraphBuilder.settingsDestinations(
     request: (NavBackStackEntry, String) -> Unit,
 ) {
     val value = binding.value
-    page(AppearanceRoute) { entry -> AppearanceSettings(value, binding.change) { request(entry, Back) } }
-    page(StylesRoute) { entry -> StyleSettings(value, binding.catalog, binding.change) { request(entry, Back) } }
-    page(ColorsRoute) { entry ->
+    fuyaoPage(AppearanceRoute) { entry -> AppearanceSettings(value, binding.change) { request(entry, Back) } }
+    fuyaoPage(StylesRoute) { entry -> StyleSettings(value, binding.catalog, binding.change) { request(entry, Back) } }
+    fuyaoPage(ColorsRoute) { entry ->
         ColorSettings(value, binding.catalog, binding.store, binding.change) { request(entry, Back) }
     }
-    page(MotionRoute) { entry ->
+    fuyaoPage(MotionRoute) { entry ->
         MotionSettings(binding, destinations) { request(entry, Back) }
     }
-    page(GlassRoute) { entry ->
+    fuyaoPage(GlassRoute) { entry ->
         if (destinations.size > 1 && binding.glassBar != null && value.style.effects) {
             GlassEditor(value, binding.glassBar, destinations, binding.saveGlass) { request(entry, Back) }
         } else MissingPage { request(entry, Back) }
     }
-    page(AboutRoute) { entry ->
+    fuyaoPage(AboutRoute) { entry ->
         AboutScreen(about, { request(entry, Back) }) { request(entry, LicenseRoute) }
     }
-    page(LicenseRoute) { entry -> Licenses(about.licenses) { request(entry, Back) } }
+    fuyaoPage(LicenseRoute) { entry -> Licenses(about.licenses) { request(entry, Back) } }
 }

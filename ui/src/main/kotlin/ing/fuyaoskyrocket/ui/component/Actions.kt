@@ -23,6 +23,9 @@ import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.app.InlineAbout
+import ing.fuyaoskyrocket.ui.app.LocalTabAnimation
+import ing.fuyaoskyrocket.ui.app.TabAnimation
+import ing.fuyaoskyrocket.ui.app.pageFrame
 import ing.fuyaoskyrocket.ui.material.MaterialDirectoryRow
 import kotlinx.coroutines.flow.distinctUntilChanged
 
@@ -131,7 +134,10 @@ fun FuyaoPager(state: PagerState, onSettled: (Int) -> Unit, content: @Composable
             }
         }
     }
-    HorizontalPager(state) { content(it) }
+    val fade = AppUiTheme.style.effects && LocalAppMotionEnabled.current && LocalTabAnimation.current == TabAnimation.Fade
+    HorizontalPager(state) { index ->
+        Box(Modifier.pageFrame(state, index, fade, record = false), propagateMinConstraints = true) { content(index) }
+    }
 }
 
 @Composable

@@ -6,6 +6,7 @@ package ing.fuyaoskyrocket.ui.app
 
 import android.os.Build
 import android.view.RoundedCorner
+import androidx.activity.BackEventCompat
 import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.core.CubicBezierEasing
@@ -13,8 +14,6 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -26,13 +25,13 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavBackStackEntry
-import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigationevent.NavigationEvent
-import androidx.navigationevent.NavigationEventTransitionState
-import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
+import androidx.navigationevent.NavigationEventDispatcher
+import androidx.navigationevent.NavigationEventDispatcherOwner
+import androidx.navigationevent.NavigationEventInput
+import kotlinx.coroutines.flow.Flow
 import ing.fuyaoskyrocket.ui.AppMotion
 import kotlin.math.roundToInt
 
@@ -74,27 +73,96 @@ internal fun scalePose(
         .5f * (1f - post))
 }
 
-internal class ScaleHost(val controller: NavHostController, val direction: ExitDirection)
+// SeekableTransitionState gives animateTo only (1 - fraction) of the duration.
+// Reserve the second half for the full 200 ms commit, even at 100% finger travel.
+internal const val ScaleCommitMillis = 200
+internal const val ScaleSeekLimit = .5f
+
+internal fun scaleProgress(phase: Float, release: Float, committed: Boolean): Float {
+    if (!committed) return (phase / ScaleSeekLimit).coerceIn(0f, 1f)
+    val start = release.coerceIn(0f, .99f)
+    val post = ((phase - release * ScaleSeekLimit) / (1f - ScaleSeekLimit)).coerceIn(0f, 1f)
+    return start + (1f - start) * post
+}
+
+/** Local input for NavHost alone. Content handlers remain on the original dispatcher,
+ * preserving the priority of dialogs, search, selection and dirty editors. */
+internal class ScaleHost(
+    val controller: NavHostController, val direction: ExitDirection, val parent: NavigationEventDispatcherOwner,
+) : NavigationEventInput(), NavigationEventDispatcherOwner {
+    override val navigationEventDispatcher = NavigationEventDispatcher()
+    private var attached = true
+    private var forwarding = false
+    var source: NavBackStackEntry? = null
+        private set
+    var gesture by mutableStateOf<ScaleGesture?>(null)
+        private set
+    init { navigationEventDispatcher.addInput(this) }
+
+    suspend fun forward(events: Flow<BackEventCompat>) {
+        val entry = controller.currentBackStackEntry
+        var started = false
+        var completed = false
+        forwarding = true
+        try {
+            events.collect { event ->
+                if (attached && entry != null && controller.currentBackStackEntry === entry) {
+                    val progress = event.progress.coerceIn(0f, 1f)
+                    val next = NavigationEvent(swipeEdge = event.swipeEdge, touchX = event.touchX,
+                        touchY = event.touchY, progress = progress * ScaleSeekLimit)
+                    if (!started) {
+                        source = entry
+                        dispatchOnBackStarted(next)
+                        started = true
+                    }
+                    gesture = ScaleGesture(progress, event.swipeEdge == NavigationEvent.EDGE_LEFT, event.touchY)
+                    dispatchOnBackProgressed(next)
+                }
+            }
+            if (attached && entry != null && controller.currentBackStackEntry === entry) {
+                if (!started) {
+                    source = null
+                    gesture = null
+                }
+                dispatchOnBackCompleted()
+                completed = true
+            }
+        } finally {
+            forwarding = false
+            if (started && !completed && attached) dispatchOnBackCancelled()
+        }
+    }
+
+    fun clearIfResting(entry: NavBackStackEntry) {
+        if (!forwarding && source === entry) {
+            source = null
+            gesture = null
+        }
+    }
+
+    fun dispose() {
+        attached = false
+        navigationEventDispatcher.dispose()
+    }
+}
+
 internal val LocalScaleHost = staticCompositionLocalOf<ScaleHost?> { null }
 
 @Composable
-private fun AnimatedContentScope.scaleModifier(entry: NavBackStackEntry, host: ScaleHost): Modifier {
+internal fun Modifier.scaleMotion(
+    scope: AnimatedContentScope, entry: NavBackStackEntry, host: ScaleHost,
+): Modifier {
     val current by host.controller.currentBackStackEntryAsState()
-    val progress by transition.animateFloat(transitionSpec = { tween(200, easing = LinearEasing) },
-        label = "Scale back") { if (it == EnterExitState.PostExit) 1f else 0f }
-    // The previous entry also exits when pushing a new destination. Preserve
-    // the ordinary forward animation in that case.
-    if (transition.targetState != EnterExitState.PostExit || host.controller.previousBackStackEntry === entry) return Modifier
-    val dispatcher = LocalNavigationEventDispatcherOwner.current?.navigationEventDispatcher
-    var gesture by remember(entry) { mutableStateOf<ScaleGesture?>(null) }
-    LaunchedEffect(dispatcher, entry) {
-        // Observe the dispatcher that NavHost uses, without consuming a second callback.
-        dispatcher?.transitionState?.collect { state ->
-            val event = (state as? NavigationEventTransitionState.InProgress)?.latestEvent
-            if (event != null && host.controller.currentBackStackEntry === entry) {
-                gesture = ScaleGesture(event.progress, event.swipeEdge == NavigationEvent.EDGE_LEFT, event.touchY)
-            }
-        }
+    val touch = host.source === entry && host.gesture != null
+    val phase by scope.transition.animateFloat(transitionSpec = {
+        tween(if (touch) ScaleCommitMillis * 2 else ScaleCommitMillis, easing = LinearEasing)
+    }, label = "Scale back") { if (it == EnterExitState.PostExit) 1f else 0f }
+    val exiting = scope.transition.targetState == EnterExitState.PostExit &&
+        host.controller.previousBackStackEntry !== entry
+    DisposableEffect(entry, host) { onDispose { host.clearIfResting(entry) } }
+    if (!exiting) {
+        SideEffect { host.clearIfResting(entry) }
+        return this
     }
     val committed = current !== entry
     val density = LocalDensity.current
@@ -104,7 +172,9 @@ private fun AnimatedContentScope.scaleModifier(entry: NavBackStackEntry, host: S
         val px = if (Build.VERSION.SDK_INT >= 31) insets?.getRoundedCorner(RoundedCorner.POSITION_TOP_LEFT)?.radius else null
         if (px != null && px > 0) with(density) { px.toDp() } else 32.dp
     }
-    return Modifier.scaleSurface(RoundedCornerShape(radius)) { w, h ->
+    return scaleSurface(RoundedCornerShape(radius)) { w, h ->
+        val gesture = host.gesture?.takeIf { host.source === entry }
+        val progress = if (gesture != null) scaleProgress(phase, gesture.progress, committed) else phase
         scalePose(w, h, progress, gesture, committed, host.direction)
     }
 }
@@ -122,12 +192,4 @@ internal fun Modifier.scaleSurface(
     translationY = frame.y
     shape = corners
     clip = true
-}
-
-internal fun NavGraphBuilder.page(route: String, content: @Composable (NavBackStackEntry) -> Unit) {
-    composable(route) { entry ->
-        val host = LocalScaleHost.current
-        val effect = if (host == null) Modifier else scaleModifier(entry, host)
-        Box(Modifier.fillMaxSize().then(effect)) { content(entry) }
-    }
 }

@@ -63,13 +63,13 @@ fun <T : Any> FuyaoChoicePreference(
     title: String, selected: T, options: List<AppPreferenceOption<T>>,
     onSelected: (T, FocusRequester) -> Unit, materialIcon: ImageVector?,
     modifier: Modifier = Modifier,
-) = ChoicePreference(title, selected, options, onSelected, materialIcon, modifier)
+) = ChoicePreference(title, selected, options, onSelected, modifier, materialIcon)
 
 @Composable
 internal fun <T : Any> ChoicePreference(
     title: String, selected: T, options: List<AppPreferenceOption<T>>,
-    onSelected: (T, FocusRequester) -> Unit, materialIcon: ImageVector? = null,
-    modifier: Modifier = Modifier, preview: (@Composable (T) -> Unit)? = null,
+    onSelected: (T, FocusRequester) -> Unit, modifier: Modifier = Modifier,
+    materialIcon: ImageVector? = null, preview: (@Composable (T) -> Unit)? = null,
 ) {
     require(options.isNotEmpty() && options.map { it.value }.distinct().size == options.size)
     require(options.any { it.value == selected })

@@ -14,7 +14,7 @@ dependencies {
     api(platform(libs.bom))
     api(libs.foundation)
     api(libs.activity)
-    implementation(libs.navigation)
+    api(libs.navigation)
     implementation(libs.materialKolor)
     api(libs.material3)
     implementation(libs.material)
