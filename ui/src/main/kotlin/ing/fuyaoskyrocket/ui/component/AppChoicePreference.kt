@@ -53,7 +53,9 @@ fun <T : Any> FuyaoChoicePreference(
     require(options.any { it.value == selected })
     if (AppUiTheme.policy.controls == ing.fuyaoskyrocket.ui.AppControlFamily.Miuix && options.all { it.summary == null && it.section == null }) {
         val trigger = remember { FocusRequester() }
-        top.yukonga.miuix.kmp.preference.OverlayDropdownPreference(
+        // Our scaffold owns insets and navigation, but it is not a miuix popup host.
+        // WindowDropdownPreference also works inside sheets and embedded pages.
+        top.yukonga.miuix.kmp.preference.WindowDropdownPreference(
             title = title, items = options.map { it.title }, selectedIndex = options.indexOfFirst { it.value == selected },
             modifier = modifier.focusRequester(trigger),
             onSelectedIndexChange = { index ->

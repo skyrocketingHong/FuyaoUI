@@ -54,8 +54,9 @@ internal fun MiuixAppTheme(
 
 /** Miuix source of the neutral roles, per plans/round-4/012 and round-5/020. */
 internal fun MiuixColors.toAppPalette(): AppPalette = AppPalette(
-    background = background,
-    foreground = onBackground,
+    // Match miuix Scaffold and Card: surface is the page, surfaceContainer the group.
+    background = surface,
+    foreground = onSurface,
     surface = surface,
     surfaceContent = onSurface,
     secondarySurface = surfaceContainer,

@@ -58,6 +58,7 @@ fun FuyaoSearchField(
     when (AppUiTheme.policy.controls) {
         AppControlFamily.Material2 -> ing.fuyaoskyrocket.ui.material2.RoundedSearchField(query, onQueryChange, placeholder, modifier)
         AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.SearchBar(
+            insideMargin = androidx.compose.ui.unit.DpSize.Zero,
             inputField = {
                 top.yukonga.miuix.kmp.basic.InputField(
                     query = query,

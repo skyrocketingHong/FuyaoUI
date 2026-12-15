@@ -45,7 +45,11 @@ fun FuyaoSectionHeading(title: String, modifier: Modifier = Modifier) {
         AppControlFamily.Lollipop -> LollipopCategory(title, modifier)
         AppControlFamily.Holo -> HoloPreferenceCategory(title, modifier)
         AppControlFamily.Eclair -> EclairCategory(title, modifier)
-        AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.SmallTitle(title, modifier.semantics { heading() })
+        AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.SmallTitle(
+            title, modifier.semantics { heading() },
+            insideMargin = androidx.compose.foundation.layout.PaddingValues(
+                horizontal = AppUiTheme.spacing.contentInset, vertical = 8.dp),
+        )
         AppControlFamily.Material2, AppControlFamily.Material3 -> FuyaoText(title,
             modifier.padding(horizontal = AppUiTheme.spacing.contentInset, vertical = AppSpacing.sm).semantics { heading() },
             style = AppUiTheme.textStyles.label, color = AppUiTheme.palette.muted)

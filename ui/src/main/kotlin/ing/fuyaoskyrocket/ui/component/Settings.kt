@@ -23,8 +23,9 @@ import top.yukonga.miuix.kmp.preference.SwitchPreference
 fun FuyaoSettingsGroup(title: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val spacing = AppUiTheme.spacing
     val family = AppUiTheme.policy.controls
-    Column(modifier.fillMaxWidth().padding(horizontal = spacing.paneOuterInset)) {
-        FuyaoSectionHeading(title)
+    Column(modifier.fillMaxWidth().padding(horizontal = spacing.paneOuterInset)
+        .padding(bottom = if (spacing.paneOuterInset > 0.dp) 8.dp else 0.dp)) {
+        if (title.isNotBlank()) FuyaoSectionHeading(title)
         when (family) {
             AppControlFamily.Material3, AppControlFamily.Miuix ->
                 FuyaoCard(Modifier.fillMaxWidth(), content = content)
@@ -158,8 +159,9 @@ fun FuyaoAppearancePage(
             { onChange(value.copy(systemFont = it)) },
             summary = stringResource(R.string.fuyao_font_fallback))
         FuyaoText(stringResource(R.string.fuyao_font_sample, fontLabel), Modifier.fillMaxWidth()
-            .padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 8.dp),
-            style = AppUiTheme.textStyles.itemTitle.copy(fontFamily = sampleFamily))
+            .padding(horizontal = AppUiTheme.spacing.contentInset).padding(bottom = 12.dp),
+            style = AppUiTheme.textStyles.body.copy(fontFamily = sampleFamily),
+            color = AppUiTheme.palette.muted)
         FuyaoSwitchPreference(stringResource(R.string.fuyao_motion), value.motion,
             { onChange(value.copy(motion = it)) })
         FuyaoSwitchPreference(stringResource(R.string.fuyao_blur), value.blur,

@@ -133,7 +133,7 @@ fun FuyaoChoiceRow(
             top.yukonga.miuix.kmp.basic.BasicComponent(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = AppLayout.localeChoiceRowMinHeight),
+                    .heightIn(min = if (subtitle == null) 52.dp else AppLayout.localeChoiceRowMinHeight),
                 startAction = if (leading != null) {
                     // BasicComponent spaces its leading slot 8dp from the text;
                     // the extra 4dp here matches the Material branch's 12dp gap.
@@ -171,7 +171,7 @@ fun FuyaoChoiceRow(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = AppLayout.localeChoiceRowMinHeight)
+                    .heightIn(min = if (subtitle == null) 52.dp else AppLayout.localeChoiceRowMinHeight)
                     .padding(contentPadding),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
