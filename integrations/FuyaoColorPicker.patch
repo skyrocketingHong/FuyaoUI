@@ -28,7 +28,7 @@ diff --git a/app/build.gradle.kts b/app/build.gradle.kts
  }
 
  dependencies {
-+    implementation("ing.fuyaoskyrocket.ui:ui:27.0.0")
++    implementation("ing.fuyaoskyrocket.ui:liquidglass:27.0.0")
      implementation("androidx.core:core-ktx:1.16.0")
      implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
      implementation("androidx.activity:activity-compose:1.11.0")
@@ -88,7 +88,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/MainActivity.kt b/
 +import ing.fuyaoskyrocket.ui.FuyaoStyle
 +import ing.fuyaoskyrocket.ui.ThemeCatalog
 +import ing.fuyaoskyrocket.ui.app.AppSpec
-+import ing.fuyaoskyrocket.ui.app.FuyaoActivity
++import ing.fuyaoskyrocket.ui.glass.FuyaoGlassActivity
 
 -/**
 - * Application entry point. Delegates all UI to [ColorPickerScreen] and state
@@ -107,7 +107,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/MainActivity.kt b/
 -                }
 -            }
 -        }
-+class MainActivity : FuyaoActivity() {
++class MainActivity : FuyaoGlassActivity() {
 +    override val themes = ThemeCatalog(listOf(FuyaoStyle.MATERIAL_YOU, FuyaoStyle.MATERIAL3_EXPRESSIVE, FuyaoStyle.MIUIX))
 +
 +    @Composable
