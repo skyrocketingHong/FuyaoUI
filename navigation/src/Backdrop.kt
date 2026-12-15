@@ -70,7 +70,7 @@ fun Modifier.FuyaoNavigationBackdrop(priority: Int = 0): Modifier {
 class DockBackground internal constructor(
     private val owner: BackdropRegistry,
     private val surface: Color,
-    private val opacity: Float,
+    private val opacity: () -> Float,
 ) {
     /** Draw only registered layers, in root coordinates, for the active dock renderer. */
     fun drawSources(scope: DrawScope, origin: Offset) = with(scope) {
@@ -95,7 +95,7 @@ class DockBackground internal constructor(
                 layer.renderEffect = refraction
                 layer.record { drawSources(this, origin) }
                 drawLayer(layer)
-                drawRect(surface.copy(alpha = opacity))
+                drawRect(surface.copy(alpha = opacity()))
             } else drawRect(surface)
             drawContent()
         }

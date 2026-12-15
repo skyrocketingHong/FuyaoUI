@@ -25,7 +25,7 @@ private fun NavigationItems.forItems(render: @Composable (Destination, Boolean, 
 fun FuyaoNavigationBar(state: NavigationItems, background: DockBackground? = null) {
     val appearance = LocalAppearance.current
     val radius = with(LocalDensity.current) {
-        if (appearance.transparentBar) appearance.navigationBlur.coerceIn(0, 36).dp.toPx() else 18.dp.toPx()
+        if (background != null) appearance.navigationBlur.coerceIn(0, 36).dp.toPx() else 0f
     }
     val effect = remember(radius) { if (radius > 0f) BlurEffect(radius, radius, TileMode.Clamp) else null }
     val modifier = background?.modifier(effect) ?: Modifier

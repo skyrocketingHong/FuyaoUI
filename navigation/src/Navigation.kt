@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.*
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
@@ -120,15 +121,21 @@ fun FuyaoNavigationHost(
         val eligible = visible && destinations.isNotEmpty()
         val wide = useRail ?: (width >= with(density) { 600.dp.roundToPx() })
         val supported = Build.VERSION.SDK_INT >= 31 && view.isHardwareAccelerated
-        val capabilities = navigationCapabilities(appearance, eligible, wide, fits,
-            registry.sources.any { it.position.isSpecified }, supported, Build.VERSION.SDK_INT >= 33 && glassBar != null)
+        val shader = Build.VERSION.SDK_INT >= 33 && glassBar != null
+        val ready = registry.sources.any { it.position.isSpecified }
+        val capabilities = navigationCapabilities(appearance, eligible, wide, fits, ready, supported, shader)
+        // A source's position is only known after layout. Measure an inert fallback on that
+        // first pass. Commit the real dock immediately once the host and its sources are placed.
+        var placed by remember(registry, eligible, wide) { mutableStateOf(false) }
         val form = capabilities.form
+        val measuring = !placed && !ready && form == NavigationForm.Bar && appearance.glass &&
+            appearance.style.effects && supported && shader && fits
         val target = form.takeIf { it == NavigationForm.Bar || it == NavigationForm.Glass }
         // A restored content tree may move directly from a Material dock to
         // a classic TabWidget. Never call a departing renderer in the new family.
         val supportsDock = appearance.style.effects || appearance.style == FuyaoStyle.MATERIAL_ROUNDED
-        var shown by remember(supportsDock) { mutableStateOf(target) }
-        val progress = remember(supportsDock) { Animatable(if (target == null) 0f else 1f) }
+        var shown by remember(supportsDock, measuring) { mutableStateOf(target) }
+        val progress = remember(supportsDock, measuring) { Animatable(if (target == null) 0f else 1f) }
         LaunchedEffect(target, motion, progress) {
             if (!motion) {
                 shown = target
@@ -139,10 +146,13 @@ fun FuyaoNavigationHost(
                 if (shown != null) progress.animateTo(1f, tween(220))
             }
         }
-        val active = shown == target && eligible
+        val active = shown == target && eligible && !measuring
         val dock = shown
+        val blur = rememberBlurProgress(appearance.transparentBar)
+        val blending by remember(blur) { derivedStateOf { blur.value > 0f } }
         val recording = supported && (dock == NavigationForm.Glass ||
-            dock == NavigationForm.Bar && appearance.transparentBar && capabilities.blurAvailable)
+            dock == NavigationForm.Bar && capabilities.blurAvailable && appearance.barOpacity < 100 &&
+                (appearance.transparentBar || blending))
         SideEffect { registry.recording = recording }
         val state = NavigationItems(destinations, selected, page, active, { id ->
             val index = destinations.indexOfFirst { it.id == id && it.enabled }
@@ -157,11 +167,12 @@ fun FuyaoNavigationHost(
                 lastTap = id to now
             }
         }, onReselect, labelStyle, glassWidth)
-        val opacity = if (appearance.transparentBar) appearance.barOpacity.coerceIn(10, 100) / 100f else .48f
-        val background = remember(registry, colors.surface, opacity) {
-            DockBackground(registry, colors.surface, opacity)
+        val opacity = appearance.barOpacity.coerceIn(10, 100) / 100f
+        val background = remember(registry, colors.surface, opacity, blur) {
+            DockBackground(registry, colors.surface) { 1f - (1f - opacity) * blur.value }
         }
-        SubcomposeLayout(Modifier.fillMaxSize()) { bounds ->
+        val placement = if (measuring) Modifier.onGloballyPositioned { placed = true } else Modifier
+        SubcomposeLayout(Modifier.fillMaxSize().then(placement)) { bounds ->
             val loose = bounds.copy(minWidth = 0, minHeight = 0)
             val rail = subcompose("rail") {
                 if (form == NavigationForm.Rail) Box(Modifier.onSizeChanged { onRailWidth(it.width) }) { FuyaoNavigationRail(state) }
@@ -181,7 +192,7 @@ fun FuyaoNavigationHost(
                 if (dock != null && destinations.any { it.id == selected }) {
                     Box(Modifier.fillMaxWidth().graphicsLayer {
                         translationY = size.height * (1 - progress.value)
-                        alpha = progress.value
+                        alpha = if (measuring) 0f else progress.value
                     }.activeWhile(active).windowInsetsPadding(horizontal)) {
                         if (dock == NavigationForm.Glass && glassBar != null) glassBar(state, background)
                         else FuyaoNavigationBar(state, if (recording) background else null)

@@ -9,7 +9,11 @@ import android.os.Looper
 import android.provider.Settings
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -28,6 +32,13 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 
 val LocalAppMotionEnabled = staticCompositionLocalOf { true }
+
+// LibChecker BlurCoordinatorLayout: fade a preference change, never delay the user's scroll.
+@Composable
+internal fun rememberBlurProgress(enabled: Boolean): State<Float> =
+    animateFloatAsState(if (enabled) 1f else 0f,
+        if (LocalAppMotionEnabled.current) tween(500, easing = FastOutSlowInEasing) else snap(),
+        label = "BlurVisibility")
 
 @Composable
 internal fun Modifier.animateLayoutSize(alignment: Alignment = Alignment.TopStart): Modifier =

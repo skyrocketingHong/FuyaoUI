@@ -1,10 +1,6 @@
 package ing.fuyaoskyrocket.ui.component
 
 import android.os.Build
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.snap
-import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
@@ -21,7 +17,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
-import ing.fuyaoskyrocket.ui.LocalAppMotionEnabled
+import ing.fuyaoskyrocket.ui.rememberBlurProgress
 import ing.fuyaoskyrocket.ui.LocalAppearance
 import ing.fuyaoskyrocket.ui.edgeStrength
 import kotlin.math.ceil
@@ -35,9 +31,7 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
 
     // LibChecker animates the preference change, not the scroll distance. A
     // viewport below a fixed preview has zero overlap but still owns its 32 dp fade.
-    val opacity = animateFloatAsState(if (appearance.blur) 1f else 0f,
-        if (LocalAppMotionEnabled.current) tween(500, easing = FastOutSlowInEasing) else snap(),
-        label = "ScrollEdgeVisibility")
+    val opacity = rememberBlurProgress(appearance.blur)
     if (!appearance.blur && opacity.value == 0f) return this
     val radiusPx = with(LocalDensity.current) { appearance.edgeRadius.coerceIn(2, 32).dp.toPx() }
     if (Build.VERSION.SDK_INT >= 33) {
