@@ -51,7 +51,7 @@ fun RowScope.LiquidBottomTab(
     }
     Column(
         modifier
-            .clip(Capsule())
+            .then(if (LocalLiquidBottomTabVisualCopy.current) Modifier else Modifier.clip(Capsule()))
             .then(inputModifier)
             .fillMaxHeight()
             .weight(1f)

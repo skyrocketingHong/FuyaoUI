@@ -3,6 +3,7 @@
 package ing.fuyaoskyrocket.ui.glass.photos
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.EaseOut
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -23,6 +24,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlin.math.sign
 
 internal class DampedDragAnimation(
     private val scope: CoroutineScope,
@@ -39,6 +41,9 @@ internal class DampedDragAnimation(
     private val onPreview: ((Float?) -> Unit)? = null,
 ) {
     private val effectProgress = Animatable(0f)
+    private val horizontalScale = Animatable(1f)
+    private val verticalScale = Animatable(1f)
+    private var panelTravel by mutableFloatStateOf(0f)
     private var settleJob: Job? = null
     private var effectJob: Job? = null
     private var targetIndex = initialIndex
@@ -59,20 +64,35 @@ internal class DampedDragAnimation(
     var velocity by mutableFloatStateOf(0f)
         private set
     val pressProgress: Float get() = effectProgress.value.coerceIn(0f, 1f)
+    val scaleX: Float get() = horizontalScale.value
+    val scaleY: Float get() = verticalScale.value
+    val panelOffset: Float get() {
+        val width = (lastIndex + 1) * tabWidth + 2 * inset
+        if (width <= 0f || !animationsEnabled) return 0f
+        val fraction = (panelTravel / width).coerceIn(-1f, 1f)
+        return fraction.sign * EaseOut.transform(abs(fraction))
+    }
 
     val modifier: Modifier = Modifier.pointerInput(this) {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false)
             val logicalX = if (isLtr) down.position.x else size.width - down.position.x
-            val capsuleStart = inset + value * tabWidth
-            if (tabWidth <= 0f || logicalX !in capsuleStart..(capsuleStart + tabWidth) ||
-                down.position.y !in inset..(size.height - inset)
-            ) {
-                return@awaitEachGesture
-            }
+            if (tabWidth <= 0f || logicalX !in inset..(size.width - inset)) return@awaitEachGesture
+            val touched = ((logicalX - inset) / tabWidth).toInt().coerceIn(0, lastIndex)
 
             // Lift on contact. Only a horizontal drag takes the tap away from the tab.
             press(true)
+            if (animationsEnabled && touched != value.roundToInt()) {
+                // Travel to the pressed cell even before slop. Selectable still owns
+                // a plain tap, including a keyboard or accessibility activation.
+                beginDrag()
+                val origin = value
+                settleJob = scope.launch {
+                    animate(origin, touched.toFloat(), animationSpec = spring(1f, 1000f)) { frame, _ ->
+                        animatedValue = frame
+                    }
+                }
+            }
             try {
                 val tracker = VelocityTracker()
                 tracker.addPosition(down.uptimeMillis, down.position)
@@ -82,7 +102,7 @@ internal class DampedDragAnimation(
                     change.consume()
                 } ?: return@awaitEachGesture
                 tracker.addPosition(start.uptimeMillis, start.position)
-                beginDrag()
+                beginDrag(touched)
                 dragBy(overSlop)
                 var pointer = start.id
                 while (dragging) {
@@ -94,6 +114,8 @@ internal class DampedDragAnimation(
                         finishDrag(tracker.calculateVelocity().x * direction / tabWidth)
                         break
                     }
+                    val speed = tracker.calculateVelocity().x * direction / tabWidth
+                    velocity = if (speed.isFinite()) speed / lastIndex.coerceAtLeast(1) else 0f
                     dragBy(change.positionChange().x)
                     change.consume()
                     pointer = change.id
@@ -121,31 +143,23 @@ internal class DampedDragAnimation(
         if (dragging) settleTo(selection(), 0f)
     }
 
-    fun beginDrag() {
+    fun beginDrag(touched: Int? = null) {
         settleJob?.cancel()
         animatedValue = value
         pagerOffset = 0f
         dragging = true
         velocity = 0f
-        val edge = value.coerceIn(0f, lastPosition)
-        val resisted = value - edge
-        // Recover the uncompressed position so a grab during rebound stays at the current frame.
-        dragPosition = edge + resisted / (1f - abs(resisted) / EdgeTravel)
+        dragPosition = if (touched != null && touched != value.roundToInt()) touched.toFloat()
+            else value.coerceIn(0f, lastPosition)
     }
 
     fun dragBy(delta: Float) {
         val previous = dragPosition.roundToInt().coerceIn(0, lastIndex)
-        dragPosition += delta * direction / tabWidth
+        dragPosition = (dragPosition + delta * direction / tabWidth).coerceIn(0f, lastPosition)
         if (dragPosition.roundToInt().coerceIn(0, lastIndex) != previous) onCrossTab()
-        if (animationsEnabled) {
-            val edge = dragPosition.coerceIn(0f, lastPosition)
-            val overshoot = dragPosition - edge
-            animatedValue = (edge + overshoot / (1f + abs(overshoot) / EdgeTravel))
-                .coerceIn(-MaxDisplayedOvershoot, lastPosition + MaxDisplayedOvershoot)
-        } else {
-            animatedValue = dragPosition.coerceIn(0f, lastPosition)
-        }
-        onPreview?.invoke(animatedValue.coerceIn(0f, lastPosition))
+        if (animationsEnabled) panelTravel += delta
+        animatedValue = dragPosition
+        onPreview?.invoke(animatedValue)
     }
 
     fun finishDrag(releaseVelocity: Float) {
@@ -172,6 +186,7 @@ internal class DampedDragAnimation(
             return
         }
         if (currentPage != null) {
+            velocity = 0f
             pagerOffset = origin - currentPage
             if (abs(pagerOffset) < .001f) {
                 pagerOffset = 0f
@@ -206,14 +221,19 @@ internal class DampedDragAnimation(
         if (!animationsEnabled) return
         effectJob?.cancel()
         effectJob = scope.launch {
-            // FlClash's Prism dock uses one spring for both axes of the lens.
-            effectProgress.animateTo(if (down) 1f else 0f, spring(.593f, 311f))
+            // InstallerX-Revived dev, FloatingBottomBar and DampedDragAnimation.
+            val scale = if (down) 78f / 56f else 1f
+            launch { effectProgress.animateTo(if (down) 1f else 0f, spring(1f, 1000f, .001f)) }
+            launch { horizontalScale.animateTo(scale, spring(.6f, 250f, .001f)) }
+            launch { verticalScale.animateTo(scale, spring(.7f, 250f, .001f)) }
+            if (!down && panelTravel != 0f) {
+                animate(panelTravel, 0f, animationSpec = spring(1f, 300f, .5f)) { x, _ -> panelTravel = x }
+            }
         }
     }
 
     private companion object {
-        const val EdgeTravel = .24f
-        const val MaxDisplayedOvershoot = EdgeTravel * .95f
+        const val MaxDisplayedOvershoot = .1f
         const val MaxSettleVelocity = 12f
         const val ProjectionSeconds = .10f
     }
