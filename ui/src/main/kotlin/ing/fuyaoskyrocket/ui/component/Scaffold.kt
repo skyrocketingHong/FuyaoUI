@@ -97,6 +97,7 @@ fun FuyaoTopAppBar(
         AppControlFamily.Material3 -> androidx.compose.material3.TopAppBar(
             title = { androidx.compose.material3.Text(title, modifier = titleModifier, maxLines = 2) }, modifier = modifier,
             navigationIcon = navigation, actions = actions ?: {}, windowInsets = WindowInsets(0),
+            expandedHeight = if (back == null) 48.dp else 56.dp,
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent))
         AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.SmallTopAppBar(
             title = title, modifier = modifier, navigationIcon = navigation, actions = actions ?: {},

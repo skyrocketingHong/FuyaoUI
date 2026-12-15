@@ -54,7 +54,7 @@ private fun AppPage.route() = "root/" + Uri.encode(id)
 fun FuyaoApp(
     store: SharedPreferences,
     catalog: ThemeCatalog = remember { ThemeCatalog() },
-    defaults: Appearance = Appearance(blur = true, systemFont = false),
+    defaults: Appearance = DefaultAppAppearance,
     glassBar: GlassBar? = null,
     app: @Composable () -> AppSpec,
 ) {

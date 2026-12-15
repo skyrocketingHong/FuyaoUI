@@ -25,12 +25,14 @@ import ing.fuyaoskyrocket.ui.component.FuyaoChoicePreference
 import androidx.core.view.WindowCompat
 import ing.fuyaoskyrocket.ui.lollipop.LocalLollipopColors
 
+internal val DefaultAppAppearance = Appearance(blur = true, systemFont = false)
+
 @Composable
 fun FuyaoAppearanceHost(
     store: SharedPreferences,
     catalog: ThemeCatalog,
     content: @Composable (Appearance, (Appearance) -> Unit) -> Unit,
-) = FuyaoAppearanceHost(store, catalog, Appearance(), content)
+) = FuyaoAppearanceHost(store, catalog, DefaultAppAppearance, content)
 
 @Composable
 fun FuyaoAppearanceHost(

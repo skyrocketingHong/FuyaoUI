@@ -771,7 +771,7 @@
       "MATERIAL3_EXPRESSIVE": "TextField",
       "MIUIX": "TextField"
     },
-    "check": "保留组合文本、选区、校验与撤销"
+    "check": "切换主题、布局和输入法后保留组合文本、选区、校验及只读状态。敏感编辑区禁止采样。"
   },
   {
     "id": "FuyaoSearchField",
@@ -1494,10 +1494,10 @@
     "title": "顶部渐进式模糊",
     "source": "FuyaoScrollEdge",
     "hosts": {
-      "Color": "·",
-      "Locale": "·",
-      "Photos": "FuyaoScrollEdge、scrollEdgeProgress",
-      "Keyboard": "GlassTopAppBar、progressiveTextureBlur"
+      "Color": "ColorValuePanel",
+      "Locale": "AppResultsList、SettingsPageList",
+      "Photos": "FuyaoPageColumn、FuyaoPageList",
+      "Keyboard": "settingsScroll、KeyboardSettingsFragment"
     },
     "themes": {
       "ECLAIR": "原生栏位，不加分割线",
@@ -1512,7 +1512,7 @@
       "MATERIAL3_EXPRESSIVE": "滚入正文分层渐进模糊，避免与原生效果重复",
       "MIUIX": "滚入正文分层渐进模糊，避免与原生效果重复"
     },
-    "check": "正文滚入时增强，停在中间保持，回顶归零。检查列表、表单、弹层和固定预览下方。标题清晰，关闭或不允许采样时也不叠字。"
+    "check": "滚入后从状态栏最上沿保持强模糊，向正文减弱至零。中段停住不消失，回顶归零。标题、操作与固定预览清晰，关闭采样后不叠字。"
   },
   {
     "id": "FuyaoNavHost",
@@ -1525,10 +1525,10 @@
     "title": "页面导航与返回",
     "source": "FuyaoNavHost",
     "hosts": {
-      "Color": "·",
-      "Locale": "·",
-      "Photos": "·",
-      "Keyboard": "·"
+      "Color": "FuyaoApp",
+      "Locale": "LocaleGraph",
+      "Photos": "EditorScreen",
+      "Keyboard": "KeyboardPreferences"
     },
     "themes": {
       "ECLAIR": "AndroidX 导航与主题转场",
@@ -1543,7 +1543,7 @@
       "MATERIAL3_EXPRESSIVE": "AndroidX 导航与主题转场",
       "MIUIX": "AndroidX 导航与主题转场"
     },
-    "check": "保留宿主导航控制器与路由。缩放手势围绕触点收圆并压暗前页，确认后按所选方向离开。减弱动效时直接切换。"
+    "check": "缩放围绕触点收圆，前页压暗 50%。取消后草稿与焦点不丢，确认后保留 200 ms 滑出。共享元素可单独接管匹配路由。"
   },
   {
     "id": "FuyaoNavigationHost",
@@ -1562,8 +1562,8 @@
     "source": "FuyaoNavigationHost",
     "hosts": {
       "Color": "·",
-      "Locale": "AppChromeHost、AppNavigationDestination",
-      "Photos": "PhotoPageNavigation",
+      "Locale": "TopLevelPagerHost",
+      "Photos": "EditorScreen",
       "Keyboard": "·"
     },
     "themes": {
@@ -1597,10 +1597,10 @@
     "title": "标题栏",
     "source": "FuyaoTopAppBar",
     "hosts": {
-      "Color": "TopAppBar",
-      "Locale": "AppTopAppBar、TopAppBar",
-      "Photos": "TopAppBar",
-      "Keyboard": "GlassTopAppBar"
+      "Color": "固定工作区、设置",
+      "Locale": "AppHomeTopAppBar、AppDetailTopBar",
+      "Photos": "FuyaoScaffold",
+      "Keyboard": "SettingsScaffold、Guide"
     },
     "themes": {
       "ECLAIR": "EclairTitleBar",
@@ -1615,7 +1615,7 @@
       "MATERIAL3_EXPRESSIVE": "适配：Expressive 标题栏",
       "MIUIX": "GlassTopAppBar 或普通标题栏"
     },
-    "check": "真实行高和窗口安全区分开计算。MD3 返回图标随 RTL 镜像，固定标题清晰。"
+    "check": "主页面标题与操作同排，子页保留返回。单标题连续缩放且字重一致。安全区只计一次，首组无空栏，固定工作区不随结果滚动。"
   },
   {
     "id": "FuyaoSearchTopBar",
@@ -1907,7 +1907,7 @@
     "source": "FuyaoLiquidGlassBar",
     "hosts": {
       "Color": "·",
-      "Locale": "LiquidGlassNavigationBar",
+      "Locale": "FuyaoGlassNavigation",
       "Photos": "LiquidBottomTabs、LiquidBottomTab",
       "Keyboard": "·"
     },
@@ -1924,7 +1924,7 @@
       "MATERIAL3_EXPRESSIVE": "可选：Photos LiquidBottomTabs",
       "MIUIX": "可选：Photos LiquidBottomTabs"
     },
-    "check": "直接调用 LiquidBottomTabs。均衡、对照和复位共用默认光效。19 项参数可预览、取消和保存，旧值优先。"
+    "check": "直接调用 LiquidBottomTabs。均衡、对照和复位共用默认光效。四种预设、19 项参数，可预览、取消、保存和恢复旧值。"
   },
   {
     "id": "FuyaoNavigationBackdrop",
@@ -2283,8 +2283,8 @@
     "hosts": {
       "Color": "·",
       "Locale": "·",
-      "Photos": "CardStyleSlider",
-      "Keyboard": "SliderPreference"
+      "Photos": "ExportOptionsControls",
+      "Keyboard": "NumberSetting"
     },
     "themes": {
       "ECLAIR": "适配：SeekBar 行",
@@ -2299,7 +2299,7 @@
       "MATERIAL3_EXPRESSIVE": "Slider + 行",
       "MIUIX": "SliderPreference"
     },
-    "check": "标题与数值基线对齐。滑轨独占至少 48 dp 触控高度，单位、范围和复位一致。"
+    "check": "标题与数值按基线对齐，滑轨单独保留 48 dp 触控高度。校验深色对比度、数值编辑、拖动预览、释放写入与复位。"
   },
   {
     "id": "FuyaoTextPreference",
@@ -2455,10 +2455,10 @@
     "title": "外观页",
     "source": "FuyaoAppearancePage",
     "hosts": {
-      "Color": "·",
-      "Locale": "AppThemePreference、AppColorModePreference",
-      "Photos": "ThemeSettingsContent、ThemeSeedPicker",
-      "Keyboard": "·"
+      "Color": "FuyaoApp",
+      "Locale": "SettingsPages",
+      "Photos": "SettingsPages",
+      "Keyboard": "KeyboardPreferences"
     },
     "themes": {
       "ECLAIR": "共享：平级单选",
@@ -2473,7 +2473,7 @@
       "MATERIAL3_EXPRESSIVE": "图标偏好、分段单选和色板预览",
       "MIUIX": "共享：平级单选"
     },
-    "check": "显示模式、配色图标和色块使用真实颜色。检查 18 种手动色、10 种色板和规范说明、年代字体及受限偏好的恢复。"
+    "check": "缩略图展示当前配色。检查 18 种预设色、10 种色板、规范说明、MD3 六位自定义色和三档对比度。切换壁纸后可恢复手选色。"
   },
   {
     "id": "FuyaoDialog",
@@ -2489,9 +2489,9 @@
     "source": "FuyaoDialog",
     "hosts": {
       "Color": "·",
-      "Locale": "Dialog、WindowDialog",
+      "Locale": "AppAlertDialog",
       "Photos": "·",
-      "Keyboard": "WindowDialog、OverlayDialog、hostedDialog"
+      "Keyboard": "NumericEditor、FirstInstallScreen"
     },
     "themes": {
       "ECLAIR": "EclairDialog",
@@ -2506,7 +2506,7 @@
       "MATERIAL3_EXPRESSIVE": "BasicAlertDialog",
       "MIUIX": "OverlayDialog 或 WindowDialog"
     },
-    "check": "窗口挂载覆盖退出时段，恢复焦点"
+    "check": "窗口独立于页面采样。检查输入框、键盘焦点、重复确认、取消与关闭完成的单次回调。"
   },
   {
     "id": "FuyaoConfirmDialog",
@@ -2998,10 +2998,10 @@
     "title": "嵌入应用设置",
     "source": "FuyaoSettings",
     "hosts": {
-      "Color": "·",
-      "Locale": "·",
-      "Photos": "·",
-      "Keyboard": "·"
+      "Color": "FuyaoGlassActivity",
+      "Locale": "SettingsPages、SettingsScreen",
+      "Photos": "SettingsPages、SettingsScreen",
+      "Keyboard": "KeyboardPreferences、FirstInstallScreen"
     },
     "themes": {
       "ECLAIR": "整页、分组或单行接入，使用宿主偏好",
@@ -3016,7 +3016,7 @@
       "MATERIAL3_EXPRESSIVE": "整页、分组或单行接入，使用宿主偏好",
       "MIUIX": "整页、分组或单行接入，使用宿主偏好"
     },
-    "check": "宿主可嵌入全部设置、分组或单行。核对返回与偏好持久化。组件示例只写演示存储。"
+    "check": "检查整页、分组、单行和既有导航图接入。外观、风格、主题色、动效和关于连续往返，无重复栈或过期点击。演示存储隔离。"
   },
   {
     "id": "FuyaoLaunchChoice",

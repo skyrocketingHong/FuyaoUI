@@ -14,7 +14,7 @@ import ing.fuyaoskyrocket.ui.*
 abstract class FuyaoActivity : ComponentActivity() {
     protected open val appearanceStore: SharedPreferences by lazy { getSharedPreferences("app_theme", MODE_PRIVATE) }
     protected open val themes = ThemeCatalog()
-    protected open val initialAppearance = Appearance(blur = true, systemFont = false)
+    protected open val initialAppearance = DefaultAppAppearance
     @Composable protected open fun glassBar(): GlassBar? = null
     protected open val glassButtons: GlassButtonFactory? = null
     @Composable protected abstract fun app(): AppSpec
