@@ -52,12 +52,25 @@ internal fun Sample(id: String, state: DemoState) {
     val checked = state.enabled
     val onChange: (Boolean) -> Unit = { state.enabled = it }
     val icon: @Composable () -> Unit = { AppSymbolIcon(if (checked) AppSymbol.Check else AppSymbol.Add, title) }
-    Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        when (id.removePrefix("Fuyao")) {
+    val component = id.removePrefix("Fuyao")
+    val spacing = AppUiTheme.spacing
+    // Full rows, windows, groups and page samples already own their content edges.
+    val standalone = component in setOf(
+        "Text", "Icon", "Badge", "StatusLabel", "Button", "TonalButton", "OutlinedButton", "TextButton",
+        "IconButton", "TonalIconButton", "OutlinedIconButton", "IconToggle", "ToolbarAction", "Switch",
+        "Checkbox", "RadioButton", "FilterChip", "AssistChip", "DropdownMenu", "DropdownButton",
+        "Dialog", "ConfirmDialog", "BackHandler", "BottomSheet", "Tooltip", "Snackbar", "Haptics",
+        "CircularProgress", "LinearProgress", "AdaptiveLayout", "Refresh",
+    )
+    val frame = if (standalone) Modifier.padding(horizontal = spacing.contentInset, vertical = 12.dp) else Modifier
+    Column(Modifier.fillMaxWidth().then(frame), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        when (component) {
             "Text" -> FuyaoText(title)
             "Icon" -> FuyaoIcon(Icons.Default.Settings, title)
-            "Surface" -> FuyaoSurface { FuyaoText(title) }
-            "Card" -> FuyaoCard { FuyaoText(title, Modifier.padding(16.dp)) }
+            "Surface" -> FuyaoSurface(Modifier.fillMaxWidth()) { FuyaoText(title, Modifier.padding(spacing.contentInset)) }
+            "Card" -> FuyaoCard(Modifier.fillMaxWidth().padding(horizontal = spacing.paneOuterInset)) {
+                FuyaoText(title, Modifier.padding(spacing.contentInset))
+            }
             "Divider" -> FuyaoDivider()
             "StatusLabel" -> FuyaoStatusLabel(title, checked)
             "Badge" -> FuyaoBadge(128)
@@ -73,8 +86,10 @@ internal fun Sample(id: String, state: DemoState) {
             "FloatingAction" -> FuyaoFloatingAction(title, toggle)
             "TextField", "TextPreference" -> {
                 FuyaoTextPreference(title, state.draft) { state.draft = it }
-                FuyaoButton(save, { state.saved = state.draft }, enabled = state.draft != state.saved)
-                if (state.saved.isNotBlank()) FuyaoText(state.saved)
+                Column(Modifier.padding(horizontal = spacing.contentInset)) {
+                    FuyaoButton(save, { state.saved = state.draft }, enabled = state.draft != state.saved)
+                    if (state.saved.isNotBlank()) FuyaoText(state.saved)
+                }
             }
             "SearchField", "SearchClear", "SearchTopBar" -> FuyaoSearchTopBar(
                 state.draft, { state.draft = it }, title, { state.draft = "" })
@@ -134,7 +149,11 @@ internal fun Sample(id: String, state: DemoState) {
             "ErrorState" -> FuyaoErrorState(label("Sample error", "示例错误"), label("Retry", "重试"), toggle)
             "Haptics" -> FuyaoButton(title, haptics)
             "Refresh" -> FuyaoRefresh(false, toggle) { FuyaoButton(label("Refresh", "刷新"), toggle) }
-            "SwitchPreference", "SettingsGroup" -> FuyaoSwitchPreference(title, checked, onChange)
+            "SwitchPreference" -> FuyaoSwitchPreference(title, checked, onChange)
+            "SettingsGroup" -> FuyaoSettingsGroup(title) {
+                FuyaoSwitchPreference(title, checked, onChange)
+                FuyaoTextPreference(save, state.draft) { state.draft = it }
+            }
             "ChoicePreference" -> FuyaoChoicePreference(title, checked,
                 listOf(AppPreferenceOption(true, save), AppPreferenceOption(false, cancel)), { value, _ -> onChange(value) })
             "SplashScreen" -> FuyaoInfoRow("MainActivity", "Theme.FuyaoCatalog.Starting")
@@ -150,15 +169,23 @@ internal fun Sample(id: String, state: DemoState) {
                 { FuyaoButton(title, toggle) }, { FuyaoOutlinedButton(cancel, toggle) })
             "Scaffold", "FixedPreview", "ScrollBar", "ScrollEdge", "Page", "LazyPage", "SettingsPage" -> {
                 val scroll = rememberLazyListState()
-                Box(Modifier.height(320.dp)) {
-                    FuyaoFixedPreview({ FuyaoPageHeading(title) }) {
-                        FuyaoScaffold(topBar = { FuyaoTopAppBar(id.removePrefix("Fuyao")) }, insets = WindowInsets(0)) {
-                            FuyaoLazyPage(state = scroll, padding = it) {
-                                items(30) { i -> FuyaoListRow("$title ${i+1}", null, toggle) }
+                Box(Modifier.height(360.dp).fillMaxWidth().consumeWindowInsets(WindowInsets.safeDrawing)) {
+                    val body: @Composable () -> Unit = {
+                        FuyaoScaffold(topBar = { FuyaoTopAppBar(title) }, insets = WindowInsets(0)) { padding ->
+                            if (component == "Page" || component == "SettingsPage") {
+                                FuyaoPage(padding = padding) {
+                                    repeat(12) { i -> FuyaoSwitchPreference("$title ${i+1}", checked, onChange) }
+                                }
+                            } else {
+                                FuyaoLazyPage(state = scroll, padding = padding) {
+                                    items(30) { i -> FuyaoListRow("$title ${i+1}", null, toggle) }
+                                }
+                                FuyaoScrollBar(scroll, Modifier.align(Alignment.CenterEnd))
                             }
-                            FuyaoScrollBar(scroll, Modifier.align(Alignment.CenterEnd))
                         }
                     }
+                    if (component == "FixedPreview") FuyaoFixedPreview({ FuyaoPageHeading(title) }, body)
+                    else body()
                 }
             }
             "NavigationHost", "NavigationBar", "NavigationRail", "Tabs", "Pager", "NavigationIndicator",
