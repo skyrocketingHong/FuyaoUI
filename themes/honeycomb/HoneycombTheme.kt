@@ -2,6 +2,7 @@ package ing.fuyaoskyrocket.ui.honeycomb
 
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.colorResource
@@ -35,10 +36,12 @@ internal fun HoneycombWidgetTheme(darkTheme: Boolean, content: @Composable (AppP
     )
     val background = colorResource(if (darkTheme) R.color.honeycomb_background_holo_dark else R.color.honeycomb_background_holo_light)
     val link = colorResource(if (darkTheme) R.color.honeycomb_link_text_holo_dark else R.color.honeycomb_link_text_holo_light)
+    // Lift the original indigo for small labels over the dark API 11 window texture.
+    val accent = if (darkTheme) Color.White.copy(alpha = .3f).compositeOver(link) else link
     val selection = colorResource(if (darkTheme) R.color.honeycomb_highlighted_text_holo_dark else R.color.honeycomb_highlighted_text_holo_light)
     val palette = AppPalette(
         background, textColors.primary, background, textColors.primary, background, textColors.secondary,
-        textColors.secondary, link, background, selection, textColors.primary,
+        textColors.secondary, accent, background, selection, textColors.primary,
         background, textColors.secondary,
         if (darkTheme) Color(0xffff8080) else Color(0xffb00000), background,
         if (darkTheme) Color(0x26ffffff) else Color(0x33000000),

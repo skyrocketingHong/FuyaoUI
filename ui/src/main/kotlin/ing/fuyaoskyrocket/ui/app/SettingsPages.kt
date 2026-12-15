@@ -3,26 +3,16 @@ package ing.fuyaoskyrocket.ui.app
 import android.content.SharedPreferences
 import android.os.Build
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import ing.fuyaoskyrocket.ui.*
@@ -108,29 +98,12 @@ internal fun AppearanceSettings(
 
 @Composable
 private fun ColorControls(value: Appearance, change: (Appearance) -> Unit) {
-    val accents = stringArrayResource(R.array.fuyao_accent_names)
     val palettes = stringArrayResource(R.array.fuyao_palette_names)
     val available = Accent.entries.filter {
         it != Accent.Wallpaper || Build.VERSION.SDK_INT >= 31
     }
     FuyaoSettingsGroup(stringResource(R.string.fuyao_colors)) {
-        val selected = value.accent.takeIf { it in available } ?: Accent.Default
-        FuyaoPreference(stringResource(R.string.fuyao_accent), summary = accents[selected.ordinal])
-        Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
-            available.forEach { accent ->
-                val color = accent.seed() ?: AppUiTheme.palette.accent
-                Box(Modifier.size(48.dp).selectable(selected == accent, role = Role.RadioButton) {
-                    change(value.copy(accent = accent))
-                }.semantics { contentDescription = accents[accent.ordinal] }, contentAlignment = Alignment.Center) {
-                    Box(Modifier.size(34.dp).background(color, CircleShape), contentAlignment = Alignment.Center) {
-                        if (selected == accent) AppSymbolIcon(AppSymbol.Check, null,
-                            tint = if (color.luminance() > .18f) Color.Black else Color.White)
-                        else if (accent == Accent.Default) AppSymbolIcon(AppSymbol.Refresh, null,
-                            tint = if (color.luminance() > .18f) Color.Black else Color.White)
-                    }
-                }
-            }
-        }
+        AccentOptions(value.accent, available) { change(value.copy(accent = it)) }
         if (value.accent in available && value.accent != Accent.Default) {
             FuyaoChoicePreference(stringResource(R.string.fuyao_palette), value.palette,
                 Palette.entries.map { AppPreferenceOption(it, palettes[it.ordinal]) },

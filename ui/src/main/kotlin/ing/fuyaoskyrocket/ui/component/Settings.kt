@@ -1,12 +1,21 @@
 package ing.fuyaoskyrocket.ui.component
 
 import android.os.Build
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import ing.fuyaoskyrocket.ui.R
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontFamily
@@ -16,7 +25,9 @@ import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.eclair.EclairSearchField
 import ing.fuyaoskyrocket.ui.eclair.EclairFont
 import ing.fuyaoskyrocket.ui.holo.HoloTextField
+import ing.fuyaoskyrocket.ui.lollipop.LocalLollipopContentColor
 import ing.fuyaoskyrocket.ui.lollipop.LollipopSearchField
+import ing.fuyaoskyrocket.ui.material2.roundedColors
 import top.yukonga.miuix.kmp.preference.SwitchPreference
 
 @Composable
@@ -139,7 +150,7 @@ fun FuyaoAppearancePage(
 
 @Composable
 internal fun StyleOptions(value: Appearance, catalog: ThemeCatalog, onStyle: (FuyaoStyle) -> Unit) {
-    FuyaoSettingsGroup(stringResource(R.string.fuyao_style)) {
+    FuyaoSettingsGroup(stringResource(R.string.fuyao_style), Modifier.selectableGroup()) {
         catalog.styles.forEach { style ->
             FuyaoChoiceRow(style.label, null, value.style == style, { onStyle(style) },
                 titleMaxLines = Int.MAX_VALUE)
@@ -174,9 +185,55 @@ internal fun DisplayOptions(value: Appearance, onChange: (Appearance) -> Unit, g
             color = AppUiTheme.palette.muted)
         FuyaoSwitchPreference(stringResource(R.string.fuyao_motion), value.motion,
             { onChange(value.copy(motion = it)) })
-        FuyaoSwitchPreference(stringResource(R.string.fuyao_blur), value.blur,
-            { onChange(value.copy(blur = it)) }, enabled = value.style.effects && Build.VERSION.SDK_INT >= 31)
-        if (glassAvailable != null) FuyaoSwitchPreference(stringResource(R.string.fuyao_glass), value.glass,
-            { onChange(value.copy(glass = it)) }, enabled = value.style.effects && glassAvailable)
+        if (value.style.effects) {
+            FuyaoSwitchPreference(stringResource(R.string.fuyao_blur), value.blur,
+                { onChange(value.copy(blur = it)) }, enabled = Build.VERSION.SDK_INT >= 31)
+            if (glassAvailable != null) FuyaoSwitchPreference(stringResource(R.string.fuyao_glass), value.glass,
+                { onChange(value.copy(glass = it)) }, enabled = glassAvailable)
+        }
+    }
+    if (value.style == FuyaoStyle.MATERIAL_LOLLIPOP || value.style == FuyaoStyle.MATERIAL_ROUNDED) {
+        FuyaoSettingsGroup(stringResource(R.string.fuyao_colors)) {
+            AccentOptions(value.accent, Accent.entries - Accent.Wallpaper) {
+                onChange(value.copy(accent = it))
+            }
+        }
+    }
+}
+
+@Composable
+internal fun AccentOptions(current: Accent, available: List<Accent>, choose: (Accent) -> Unit) {
+    val names = stringArrayResource(R.array.fuyao_accent_names)
+    val selected = current.takeIf { it in available } ?: Accent.Default
+    val family = AppUiTheme.policy.controls
+    val shape = if (family == AppControlFamily.Lollipop) AppUiTheme.shapes.card.roundedShape() else CircleShape
+    FuyaoPreference(stringResource(R.string.fuyao_accent), summary = names[selected.ordinal])
+    // Wrap instead of hiding colors off-screen. The 34dp swatch is centered in a 48dp touch target.
+    FlowRow(Modifier.fillMaxWidth().selectableGroup()
+        .padding(horizontal = (AppUiTheme.spacing.contentInset - 7.dp).coerceAtLeast(0.dp))
+        .padding(bottom = 8.dp)) {
+        available.forEach { accent ->
+            val color = when (family) {
+                AppControlFamily.Lollipop -> accent.materialTones()?.primary ?: colorResource(R.color.material_classic_primary)
+                AppControlFamily.Material2 -> {
+                    val dark = !androidx.compose.material.MaterialTheme.colors.isLight
+                    remember(accent, dark) { accent.roundedColors(dark).primary }
+                }
+                else -> accent.seed() ?: if (selected == Accent.Default) AppUiTheme.palette.accent
+                    else AppUiTheme.palette.quietContainer
+            }
+            Box(Modifier.size(48.dp).selectable(selected == accent, role = Role.RadioButton) {
+                if (current != accent) choose(accent)
+            }.semantics { contentDescription = names[accent.ordinal] }, contentAlignment = Alignment.Center) {
+                Box(Modifier.size(34.dp).background(color, shape), contentAlignment = Alignment.Center) {
+                    if (accent == selected || accent == Accent.Default) {
+                        val ink = if (color.luminance() > .18f) Color.Black else Color.White
+                        CompositionLocalProvider(LocalLollipopContentColor provides ink) {
+                            AppSymbolIcon(if (accent == selected) AppSymbol.Check else AppSymbol.Refresh, null, tint = ink)
+                        }
+                    }
+                }
+            }
+        }
     }
 }

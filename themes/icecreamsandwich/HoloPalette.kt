@@ -72,7 +72,7 @@ class HoloTextColors internal constructor(
  * The Holo contribution to the neutral [AppPalette]:
  * - surface/secondary surfaces are the Theme.Holo black background; Holo
  *   containers are flat, their chrome draws the ab 9-patches instead;
- * - accent = holo_blue_light with black foreground (the ICS switch/check blue);
+ * - text accents use a deeper blue on the light surface. AOSP control highlights stay unchanged;
  * - selected = holo_blue_dark (colorActivatedHighlight) for the rare role use;
  * - quiet info rows are plain text on black (no modern quiet container);
  * - divider = the white-38 line of list_divider_holo_dark.
@@ -88,10 +88,10 @@ internal fun holoAppPalette(darkTheme: Boolean = true): AppPalette {
     secondarySurface = background,
     secondaryContent = text.secondary,
     muted = text.secondary,
-    accent = Color(0xff33b5e5),
-    onAccent = Color(0xff000000),
-    selected = Color(0xff0099cc),
-    onSelected = Color(0xfff3f3f3),
+    accent = if (darkTheme) HoloControlColors.Default.pressedHighlight else Color(0xff007099),
+    onAccent = if (darkTheme) Color.Black else Color.White,
+    selected = HoloControlColors.Default.activatedHighlight,
+    onSelected = Color.Black,
     quietContainer = background,
     quietContent = text.secondary,
     error = Color(0xffff4444),

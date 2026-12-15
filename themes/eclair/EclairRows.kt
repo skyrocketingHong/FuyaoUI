@@ -41,7 +41,15 @@ internal fun EclairCategory(title: String, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().heightIn(min = 25.dp)
         .legacyBackground(rememberClassicDrawable(if (colors.dark) R.drawable.eclair_dark_header_dither else R.drawable.eclair_light_header_dither))
         .padding(horizontal = AppUiTheme.spacing.contentInset).semantics { heading() }, contentAlignment = Alignment.CenterStart,
-    ) { BasicText(title, style = eclairTextStyle(14, true).copy(color = if (colors.dark) colors.secondary else Color.White)) }
+    ) { BasicText(title, style = eclairTextStyle(14, true).copy(color = colors.secondary)) }
+}
+
+// The original ListView selected its keyboard-focused child. Propagate that
+// selection to the text selectors independently of the radio's checked state.
+@Composable
+private fun rowState(interaction: MutableInteractionSource, checked: Boolean = false): LegacyControlState {
+    val state = legacyControlState(interaction, checked = checked)
+    return state.copy(selected = state.focused)
 }
 
 @Composable
@@ -53,7 +61,7 @@ internal fun EclairSettingsRow(
     trailing: (@Composable () -> Unit)? = null,
 ) {
     val interaction = remember { MutableInteractionSource() }
-    val state = legacyControlState(interaction)
+    val state = rowState(interaction)
     val colors = LocalEclairColors.current
     val primary = eclairColor(if (colors.dark) R.color.eclair_primary_text_dark else R.color.eclair_primary_text_light, state)
     val secondary = eclairColor(if (colors.dark) R.color.eclair_secondary_text_dark else R.color.eclair_secondary_text_light, state)
@@ -81,7 +89,7 @@ internal fun EclairChoiceRow(
     trailingAction: (@Composable () -> Unit)? = null, titleMaxLines: Int = 2, subtitleMaxLines: Int = 2,
 ) {
     val interaction = remember { MutableInteractionSource() }
-    val state = legacyControlState(interaction, checked = selected)
+    val state = rowState(interaction, checked = selected)
     val colors = LocalEclairColors.current
     val primary = eclairColor(if (colors.dark) R.color.eclair_primary_text_dark else R.color.eclair_primary_text_light, state)
     val secondary = eclairColor(if (colors.dark) R.color.eclair_secondary_text_dark else R.color.eclair_secondary_text_light, state)
@@ -96,6 +104,6 @@ internal fun EclairChoiceRow(
             if (subtitle != null) BasicText(subtitle, style = eclairTextStyle(14).copy(color = secondary), maxLines = subtitleMaxLines, overflow = TextOverflow.Ellipsis)
         }
         trailingAction?.invoke()
-        EclairRadioButton(selected, null)
+        EclairRadioButton(selected, null, interactionSource = interaction)
     }
 }

@@ -33,6 +33,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import ing.fuyaoskyrocket.ui.AppUiTheme
+import ing.fuyaoskyrocket.ui.FuyaoStyle
 import ing.fuyaoskyrocket.ui.legacy.LegacyDialogSurface
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
@@ -54,7 +56,32 @@ internal fun HoloDialog(
     modifier = modifier, usePlatformDefaultWidth = usePlatformDefaultWidth, content = content,
 )
 
-/** The era alert content: title, 2dp blue title divider, scrollable body, divided button bar. */
+/** Share the 18sp title and 2dp rule across alerts and choosers. KitKat uses its neutral accent. */
+@Composable
+internal fun HoloDialogTitle(title: String) {
+    Box(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+            .heightIn(min = LocalHoloMetrics.current.alertDialogTitleHeight),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        HoloText(
+            text = title,
+            style = androidx.compose.ui.text.TextStyle(
+                fontFamily = LocalHoloFontFamily.current,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+            ),
+            color = LocalHoloTextColors.current.primary,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+    val rule = if (AppUiTheme.style == FuyaoStyle.HOLO_KITKAT) AppUiTheme.palette.accent
+        else LocalHoloControlColors.current.pressedHighlight
+    Box(Modifier.fillMaxWidth().height(2.dp).background(rule))
+}
+
+/** The era alert content: title, scrollable body, divided button bar. */
 @Composable
 internal fun HoloAlertScaffold(
     title: String,
@@ -79,34 +106,7 @@ internal fun HoloAlertScaffold(
             .width(maxDialogWidth)
             .heightIn(max = configuration.screenHeightDp.dp * .85f),
     ) {
-        // Title template: icon (unused here) + single-line 18sp title,
-        // minHeight 64dp, margins 16dp.
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = 16.dp, end = 16.dp)
-                .heightIn(min = metrics.alertDialogTitleHeight),
-            contentAlignment = Alignment.CenterStart,
-        ) {
-            HoloText(
-                text = title,
-                style = androidx.compose.ui.text.TextStyle(
-                    fontFamily = LocalHoloFontFamily.current,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                ),
-                color = textColors.primary,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-        // titleDivider: 2dp holo_blue_light, gone without a title area.
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(2.dp)
-                .background(Color(0xff33b5e5)),
-        )
+        HoloDialogTitle(title)
         if (message != null) {
             Box(
                 modifier = Modifier
@@ -140,7 +140,7 @@ internal fun HoloAlertScaffold(
                     modifier = Modifier
                         .width(1.dp)
                         .height(48.dp)
-                        .background(ing.fuyaoskyrocket.ui.AppUiTheme.palette.divider),
+                        .background(AppUiTheme.palette.divider),
                 )
             }
             HoloBorderlessButton(
@@ -157,9 +157,9 @@ internal fun HoloAlertScaffold(
 @Composable
 internal fun holoDialogSurfaceColor(): Color {
     val dark = LocalHoloDarkTheme.current
-    return when (ing.fuyaoskyrocket.ui.AppUiTheme.style) {
-        ing.fuyaoskyrocket.ui.FuyaoStyle.HOLO_HONEYCOMB -> if (dark) Color.Black else Color(0xffefefef)
-        ing.fuyaoskyrocket.ui.FuyaoStyle.HOLO_KITKAT -> if (dark) Color(0xff282828) else Color(0xfff5f5f5)
+    return when (AppUiTheme.style) {
+        FuyaoStyle.HOLO_HONEYCOMB -> if (dark) Color.Black else Color(0xffefefef)
+        FuyaoStyle.HOLO_KITKAT -> if (dark) Color(0xff282828) else Color(0xfff5f5f5)
         else -> if (dark) Color(0xff282828) else Color(0xfff3f3f3)
     }
 }

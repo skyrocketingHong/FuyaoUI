@@ -67,11 +67,13 @@ internal fun LollipopChoiceRow(title: String, subtitle: String?, selected: Boole
     trailingAction: (@Composable () -> Unit)? = null, titleMaxLines: Int = 2, subtitleMaxLines: Int = 2) {
     val colors = LocalLollipopColors.current
     val interaction = remember { MutableInteractionSource() }
-    Row(modifier.fillMaxWidth().heightIn(min = 48.dp)
+    val metrics = AppUiTheme.metrics
+    Row(modifier.fillMaxWidth().heightIn(min = if (subtitle == null) metrics.listPreferredItemHeightSmall else metrics.listPreferredItemHeight)
+        .lollipopListDivider()
         .selectable(selected, interaction, LollipopRipple(colors.ripple), role = Role.RadioButton, onClick = onSelect)
-        .padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        .padding(horizontal = metrics.listPreferredItemPaddingHorizontal), verticalAlignment = Alignment.CenterVertically) {
         if (leading != null) { leading(); Spacer(Modifier.width(16.dp)) }
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
             BasicText(title, style = lollipopTextStyle(16).copy(color = colors.foreground), maxLines = titleMaxLines, overflow = TextOverflow.Ellipsis)
             if (subtitle != null) BasicText(subtitle, style = lollipopTextStyle(14).copy(color = colors.secondary), maxLines = subtitleMaxLines, overflow = TextOverflow.Ellipsis)
         }

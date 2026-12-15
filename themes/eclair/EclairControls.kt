@@ -84,11 +84,11 @@ internal fun EclairCheckbox(
 @Composable
 internal fun EclairRadioButton(
     selected: Boolean, onClick: (() -> Unit)?, modifier: Modifier = Modifier, enabled: Boolean = true,
+    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
 ) {
-    val interaction = remember { MutableInteractionSource() }
-    val state = legacyControlState(interaction, enabled, checked = selected)
+    val state = legacyControlState(interactionSource, enabled, checked = selected)
     val target = if (onClick == null) modifier else modifier.selectable(
-        selected, interaction, null, enabled, Role.RadioButton, onClick,
+        selected, interactionSource, null, enabled, Role.RadioButton, onClick,
     )
     EclairCompoundGlyph(R.drawable.eclair_btn_radio, state, target)
 }

@@ -31,18 +31,11 @@ import ing.fuyaoskyrocket.ui.AppPickerPresentation
 import ing.fuyaoskyrocket.ui.AppUiTheme
 import ing.fuyaoskyrocket.ui.animateLayoutSize
 import ing.fuyaoskyrocket.ui.holo.HoloDialog
-import ing.fuyaoskyrocket.ui.holo.HoloText
-import ing.fuyaoskyrocket.ui.holo.LocalHoloMetrics
-import ing.fuyaoskyrocket.ui.holo.LocalHoloTextColors
-import ing.fuyaoskyrocket.ui.holo.LocalHoloFontFamily
+import ing.fuyaoskyrocket.ui.holo.HoloDialogTitle
 import ing.fuyaoskyrocket.ui.holo.rememberHoloDrawable
 import ing.fuyaoskyrocket.ui.holo.HoloAsset
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.layout.BottomSheetDefaults
 
@@ -259,7 +252,7 @@ internal fun AppPickerWindowContent(isLoading: Boolean, content: @Composable (Mo
 
 /**
  * The catalog dialog's shared frame: title (era dialog title style), the 2dp
- * blue divider, and the content constrained to a share of the screen so long
+ * theme divider, and the content constrained to a share of the screen so long
  * catalogs scroll inside the window with the title staying put.
  */
 @Composable
@@ -267,8 +260,6 @@ private fun HoloChoiceDialogContent(
     title: String?,
     content: @Composable () -> Unit,
 ) {
-    val metrics = LocalHoloMetrics.current
-    val textColors = LocalHoloTextColors.current
     val frame = rememberHoloDrawable(HoloAsset.DialogFrame)
     val configuration = androidx.compose.ui.platform.LocalConfiguration.current
     val maxDialogWidth = minOf(configuration.screenWidthDp.dp - 16.dp, 560.dp)
@@ -280,31 +271,7 @@ private fun HoloChoiceDialogContent(
             .width(maxDialogWidth)
             .heightIn(max = configuration.screenHeightDp.dp * .85f),
     ) {
-        if (title != null) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 16.dp, end = 16.dp)
-                    .heightIn(min = metrics.alertDialogTitleHeight),
-                contentAlignment = androidx.compose.ui.Alignment.CenterStart,
-            ) {
-                HoloText(
-                    text = title,
-                    style = androidx.compose.ui.text.TextStyle(
-                        fontFamily = LocalHoloFontFamily.current,
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                    ),
-                    color = textColors.primary,
-                )
-            }
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(2.dp)
-                    .background(androidx.compose.ui.graphics.Color(0xff33b5e5)),
-            )
-        }
+        if (title != null) HoloDialogTitle(title)
         Box(
             modifier = Modifier
                 .weight(1f, fill = false)

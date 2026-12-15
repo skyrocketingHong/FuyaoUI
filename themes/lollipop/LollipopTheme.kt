@@ -53,11 +53,13 @@ internal fun LollipopAppTheme(darkTheme: Boolean, content: @Composable () -> Uni
     val background = colorResource(if (darkTheme) R.color.lollipop_background_material_dark else R.color.lollipop_background_material_light)
     val foreground = colorResource(if (darkTheme) R.color.lollipop_primary_text_material_dark else R.color.lollipop_primary_text_material_light)
     val secondary = colorResource(if (darkTheme) R.color.lollipop_secondary_text_material_dark else R.color.lollipop_secondary_text_material_light)
-    val accent = colorResource(if (darkTheme) R.color.lollipop_accent_material_dark else R.color.lollipop_accent_material_light)
+    // Keep AOSP teal 500 on checkables. Teal 700 keeps small text readable on the light grey page.
+    val accent = if (darkTheme) colorResource(R.color.lollipop_accent_material_dark) else Color(0xff00796b)
+    val tones = LocalAppearance.current.accent.materialTones()
     val ripple = colorResource(if (darkTheme) R.color.lollipop_ripple_material_dark else R.color.lollipop_ripple_material_light)
     val colors = LollipopColors(darkTheme,
-        colorResource(R.color.material_classic_primary),
-        colorResource(R.color.material_classic_primary_dark),
+        tones?.primary ?: colorResource(R.color.material_classic_primary),
+        tones?.deep ?: colorResource(R.color.material_classic_primary_dark),
         foreground, secondary, accent, ripple,
         colorResource(if (darkTheme) R.color.lollipop_background_floating_material_dark else R.color.lollipop_background_floating_material_light))
     val palette = AppPalette(background, foreground, colors.floating, foreground, colors.floating, foreground,

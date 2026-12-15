@@ -66,13 +66,30 @@ fun FuyaoChoiceRow(
     trailingAction: (@Composable () -> Unit)? = null,
     contentPadding: PaddingValues = PaddingValues(
         start = AppUiTheme.spacing.contentInset,
-        top = AppSpacing.md,
+        top = if (subtitle == null) AppSpacing.xs else AppSpacing.md,
         end = (AppUiTheme.spacing.contentInset - 12.dp).coerceAtLeast(0.dp),
-        bottom = AppSpacing.md,
+        bottom = if (subtitle == null) AppSpacing.xs else AppSpacing.md,
     ),
     titleMaxLines: Int = 2,
     subtitleMaxLines: Int = 2,
 ) {
+    if (AppUiTheme.policy.controls == AppControlFamily.Material2) {
+        FuyaoPreference(
+            title = title,
+            modifier = modifier.selectable(selected, role = Role.RadioButton, onClick = onSelect),
+            summary = subtitle,
+            titleMaxLines = titleMaxLines,
+            summaryMaxLines = subtitleMaxLines,
+            leading = leading,
+            trailing = {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    trailingAction?.invoke()
+                    FuyaoRadioButton(selected, onClick = null)
+                }
+            },
+        )
+        return
+    }
     if (AppUiTheme.policy.controls == AppControlFamily.Lollipop) {
         LollipopChoiceRow(title, subtitle, selected, onSelect, modifier, leading, trailingAction, titleMaxLines, subtitleMaxLines)
         return
@@ -90,7 +107,7 @@ fun FuyaoChoiceRow(
             modifier = modifier,
             leading = leading,
             trailingAction = trailingAction,
-            contentPadding = PaddingValues(horizontal = LocalHoloListPadding.current, vertical = 6.dp),
+            contentPadding = PaddingValues(horizontal = LocalHoloListPadding.current),
             titleMaxLines = titleMaxLines,
             subtitleMaxLines = subtitleMaxLines,
         )
@@ -256,7 +273,7 @@ private fun ChoiceCheckSlot(visible: Boolean) {
 
 /**
  * The Holo single-choice row: a full-width list-selector row with the era
- * radio indicator on the leading edge (the radio is the state decoration;
+ * radio indicator on the trailing edge (the radio is the state decoration;
  * the whole row stays the single selectable target), caller-supplied badge
  * and text, and an independent trailing action slot. No modern rounded
  * selected container, no trailing check glyph — selection is the radio.
@@ -285,7 +302,7 @@ private fun HoloChoiceRow(
     androidx.compose.foundation.layout.Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = metrics.listPreferredItemHeight)
+            .heightIn(min = if (subtitle == null) metrics.listPreferredItemHeightSmall else metrics.listPreferredItemHeight)
             .holoBackground(drawable, controlState)
             .holoListDivider()
             .selectable(
@@ -308,7 +325,7 @@ private fun HoloChoiceRow(
             Spacer(Modifier.width(AppSpacing.sm))
         }
         Column(
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).padding(vertical = 6.dp),
             verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
         ) {
             HoloText(
@@ -340,6 +357,7 @@ private fun HoloChoiceRow(
             selected = selected,
             onClick = null,
             modifier = Modifier.size(48.dp),
+            interactionSource = interaction,
         )
     }
 }
