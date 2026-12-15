@@ -4,6 +4,7 @@ import ing.fuyaoskyrocket.ui.lollipop.*
 import ing.fuyaoskyrocket.ui.eclair.*
 import ing.fuyaoskyrocket.ui.AppControlFamily
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,6 +39,61 @@ import ing.fuyaoskyrocket.ui.holo.HoloToastQueue
 import ing.fuyaoskyrocket.ui.holo.HoloAlertScaffold
 import ing.fuyaoskyrocket.ui.glassNavigationBarClearance
 import ing.fuyaoskyrocket.ui.isGlassNavigationBarVisible
+
+/** Dialog with app-owned fields or actions. All controls stay in the dialog window,
+ * and the finish callback only fires after dismissal. */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+fun FuyaoDialog(
+    show: Boolean, onDismissRequest: () -> Unit, title: String? = null, summary: String? = null,
+    onDismissFinished: () -> Unit = {}, content: @Composable () -> Unit,
+) {
+    val current by rememberUpdatedState(show)
+    val finish by rememberUpdatedState(onDismissFinished)
+    val dismiss = { if (current) onDismissRequest() }
+    when (AppUiTheme.policy.controls) {
+        AppControlFamily.Miuix -> top.yukonga.miuix.kmp.window.WindowDialog(
+            show = show, title = title, summary = summary, onDismissRequest = dismiss,
+            onDismissFinished = { if (!current) finish() },
+        ) { OverlayContent(content) }
+        AppControlFamily.Material3 -> {
+            AfterDismiss(show, onDismissFinished)
+            if (show) androidx.compose.material3.BasicAlertDialog(onDismissRequest = dismiss) {
+                OverlayContent {
+                    androidx.compose.material3.Surface(
+                        shape = androidx.compose.material3.MaterialTheme.shapes.extraLarge,
+                        color = androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainerHigh,
+                    ) {
+                        Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                            if (title != null) FuyaoText(title, style = androidx.compose.material3.MaterialTheme.typography.headlineSmall)
+                            if (summary != null) FuyaoText(summary, color = AppUiTheme.palette.muted)
+                            content()
+                        }
+                    }
+                }
+            }
+        }
+        else -> FuyaoBottomSheet(show, dismiss, title = title, onDismissFinished = onDismissFinished) {
+            Column(Modifier.fillMaxWidth().padding(AppUiTheme.spacing.contentInset)) {
+                if (summary != null) FuyaoText(summary, color = AppUiTheme.palette.muted)
+                content()
+            }
+        }
+    }
+}
+
+@Composable
+private fun AfterDismiss(visible: Boolean, onDismissFinished: () -> Unit) {
+    val finish by rememberUpdatedState(onDismissFinished)
+    var shown by remember { mutableStateOf(false) }
+    LaunchedEffect(visible) {
+        if (visible) shown = true
+        else if (shown) {
+            shown = false
+            finish()
+        }
+    }
+}
 
 /**
  * Theme-aware alert dialog. The Miuix style shows the native miuix window dialog
@@ -158,15 +214,7 @@ fun FuyaoDialog(
         // is removed the moment visible turns false, so notify once from an effect
         // after the recomposition that dropped it. The gate keeps a dialog that
         // was never shown silent.
-        var wasShown by remember { mutableStateOf(false) }
-        LaunchedEffect(visible) {
-            if (visible) {
-                wasShown = true
-            } else if (wasShown) {
-                wasShown = false
-                latestOnDismissFinished()
-            }
-        }
+        AfterDismiss(visible, onDismissFinished)
         if (visible) {
             // Dialogs render in their own window; see FuyaoBottomSheet for why the glass
             // backdrop is cleared here.

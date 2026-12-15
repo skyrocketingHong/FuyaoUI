@@ -48,6 +48,22 @@ data class AppPreferenceOption<T : Any>(
     val section: String? = null,
 )
 
+/** Indexed settings from existing apps keep their labels and the final selection callback. */
+@Composable
+fun FuyaoChoicePreference(
+    title: String, items: List<String>, selectedIndex: Int, onSelectedIndexChange: (Int) -> Unit,
+    modifier: Modifier = Modifier, summary: String? = null, enabled: Boolean = true,
+) {
+    if (!enabled || items.isEmpty()) {
+        FuyaoPreference(title, modifier, listOfNotNull(items.getOrNull(selectedIndex), summary).joinToString("\n"))
+        return
+    }
+    val options = items.mapIndexed { index, label -> AppPreferenceOption(index, label, summary) }
+    FuyaoChoicePreference(title, selectedIndex.coerceIn(items.indices), options, { index, _ ->
+        if (index in items.indices) onSelectedIndexChange(index)
+    }, modifier)
+}
+
 /** A setting with a current value and a theme-native single-choice window. */
 @Composable
 fun <T : Any> FuyaoChoicePreference(

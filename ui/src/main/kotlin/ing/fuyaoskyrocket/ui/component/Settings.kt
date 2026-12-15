@@ -146,22 +146,23 @@ fun FuyaoTextField(
     lineLimits: TextFieldLineLimits = TextFieldLineLimits.SingleLine,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default, onKeyboardAction: KeyboardActionHandler? = null,
     textStyle: TextStyle = AppUiTheme.textStyles.body, useLabelAsPlaceholder: Boolean = false,
+    readOnly: Boolean = false,
 ) {
     val ink = textStyle.copy(color = AppUiTheme.palette.foreground)
     when (AppUiTheme.policy.controls) {
         AppControlFamily.Material3 -> androidx.compose.material3.OutlinedTextField(
-            state = state, modifier = modifier, enabled = enabled, textStyle = ink,
+            state = state, modifier = modifier, enabled = enabled, readOnly = readOnly, textStyle = ink,
             label = if (label.isEmpty()) null else ({ Text(label) }),
             keyboardOptions = keyboardOptions, onKeyboardAction = onKeyboardAction, lineLimits = lineLimits,
         )
         AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.TextField(
-            state = state, modifier = modifier, label = label, enabled = enabled, textStyle = ink,
+            state = state, modifier = modifier, label = label, enabled = enabled, readOnly = readOnly, textStyle = ink,
             keyboardOptions = keyboardOptions, onKeyboardAction = onKeyboardAction, lineLimits = lineLimits,
             useLabelAsPlaceholder = useLabelAsPlaceholder,
         )
         else -> androidx.compose.foundation.text.BasicTextField(
             state = state, modifier = modifier.semantics { contentDescription = label },
-            enabled = enabled, textStyle = ink, lineLimits = lineLimits, keyboardOptions = keyboardOptions,
+            enabled = enabled, readOnly = readOnly, textStyle = ink, lineLimits = lineLimits, keyboardOptions = keyboardOptions,
             onKeyboardAction = onKeyboardAction, decorator = { inner ->
                 Column(Modifier.fillMaxWidth().padding(8.dp)) {
                     if (label.isNotEmpty()) FuyaoText(label, style = AppUiTheme.textStyles.metadata)
