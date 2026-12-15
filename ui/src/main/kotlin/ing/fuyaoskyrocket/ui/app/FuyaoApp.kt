@@ -14,12 +14,18 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.twotone.Settings
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.compose.*
 import ing.fuyaoskyrocket.ui.*
@@ -241,7 +247,20 @@ private fun PageTitle(page: AppPage, state: DirectoryState, settings: (() -> Uni
                 { state.selecting = true }, enabled = body.entries.any { it.enabled })
             if (settings != null) FuyaoToolbarAction(AppSymbol.Settings, stringResource(R.string.fuyao_settings), settings)
         })
-    FuyaoTopAppBar(page.title, back = back, actions = actions)
+    if (body is PageBody.Workspace && body.compactTitle && AppUiTheme.style.effects) {
+        // Fixed tools have no collapsing title or outer vertical scroll. Results
+        // can scroll without changing the image bounds under the user's finger.
+        Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 4.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            if (back != null) FuyaoToolbarAction(AppSymbol.Back, stringResource(R.string.fuyao_back), back)
+            else if (page.icon != null) FuyaoIcon(page.icon, null, Modifier.padding(horizontal = 8.dp).size(28.dp),
+                tint = AppUiTheme.palette.accent)
+            FuyaoText(page.title, Modifier.weight(1f).semantics { heading() },
+                style = AppUiTheme.textStyles.pageTitle.copy(fontSize = 22.sp, lineHeight = 28.sp),
+                fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            actions?.invoke(this)
+        }
+    } else FuyaoTopAppBar(page.title, back = back, actions = actions)
 }
 
 /** Use inside the existing FuyaoTheme when navigation and appearance already belong to the app. */

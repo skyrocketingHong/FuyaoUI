@@ -120,7 +120,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/MainActivity.kt b/
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/screen/ColorPickerScreen.kt b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/screen/ColorPickerScreen.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/screen/ColorPickerScreen.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/screen/ColorPickerScreen.kt
-@@ -1,81 +1,59 @@
+@@ -1,81 +1,60 @@
  package ing.fuyaoskyrocket.colorpicker.ui.screen
 
 -import androidx.compose.foundation.layout.WindowInsets
@@ -205,11 +205,12 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/screen/ColorPic
 +    val picker = AppPage(
 +        id = "picker",
 +        title = LocalContext.current.applicationLabel(),
++        icon = ImageVector.vectorResource(R.drawable.ic_colorize),
 +        actions = listOf(
 +            AppAction(stringResource(R.string.gallery), image = ImageVector.vectorResource(R.drawable.ic_photo_library), run = input.openGallery),
 +            AppAction(stringResource(R.string.camera), image = ImageVector.vectorResource(R.drawable.ic_add_a_photo), run = input.openCamera),
 +        ),
-+        body = PageBody.Workspace { padding ->
++        body = PageBody.Workspace(compactTitle = true) { padding ->
 +            FuyaoColorTheme(darkTheme = AppUiTheme.palette.background.luminance() < .5f) {
 +                PickerWorkspace(vm, padding)
 +            }
@@ -232,7 +233,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/screen/ColorPic
 
      // Restore dynamic HDR / wide-gamut window color mode whenever relevant state changes.
      LaunchedEffect(vm.photoColorInfo, vm.hdrDisplayEnabled) {
-@@ -102,78 +80,20 @@
+@@ -102,78 +81,20 @@
          foldingFeature = foldingFeature,
      )
 
@@ -324,7 +325,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/screen/ColorPic
      val photoInfo = vm.photoColorInfo
      if (showPhotoInfo && photoInfo != null) {
          PhotoInfoSheet(
-@@ -182,32 +102,4 @@
+@@ -182,32 +103,4 @@
              onDismiss = { showPhotoInfo = false },
          )
      }
@@ -470,3 +471,58 @@ diff --git a/build.gradle.kts b/build.gradle.kts
 +    id("com.android.application") version "9.5.3" apply false
 +    id("org.jetbrains.kotlin.plugin.compose") version "2.4.21" apply false
  }
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorValueGrid.kt b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorValueGrid.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorValueGrid.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorValueGrid.kt
+@@ -12,6 +12,7 @@
+ import androidx.compose.foundation.layout.fillMaxWidth
+ import androidx.compose.foundation.layout.heightIn
+ import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.layout.widthIn
+ import androidx.compose.foundation.lazy.LazyColumn
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Surface
+@@ -22,6 +23,7 @@
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.clip
+ import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.platform.LocalDensity
+ import androidx.compose.ui.res.stringResource
+ import androidx.compose.ui.text.font.FontWeight
+ import androidx.compose.ui.text.style.TextOverflow
+@@ -46,7 +48,7 @@
+     header: (@Composable () -> Unit)? = null,
+ ) {
+     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+-        val useTwoColumns = maxWidth >= 272.dp
++        val useTwoColumns = maxWidth >= 300.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
+         val rows = buildList<List<ColorValueItem>> {
+             var index = 0
+             while (index < items.size) {
+@@ -90,7 +92,7 @@
+     }
+ }
+
+-/** A stable-height 1:4 label/value row with long-press copy. */
++/** A label/value row with space for an unbroken CMYK label with long-press copy. */
+ @OptIn(ExperimentalFoundationApi::class)
+ @Composable
+ internal fun ColorValueCell(
+@@ -139,7 +141,7 @@
+         ) {
+             Text(
+                 text = item.label,
+-                modifier = Modifier.weight(1f),
++                modifier = Modifier.widthIn(min = 44.dp).padding(end = 6.dp),
+                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                 style = MaterialTheme.typography.labelSmall,
+                 maxLines = 2,
+@@ -147,7 +149,7 @@
+             )
+             Text(
+                 text = item.value.orEmpty(),
+-                modifier = Modifier.weight(4f),
++                modifier = Modifier.weight(1f),
+                 style = MaterialTheme.typography.labelMedium,
+                 fontWeight = FontWeight.SemiBold,
+                 maxLines = item.valueMaxLines,

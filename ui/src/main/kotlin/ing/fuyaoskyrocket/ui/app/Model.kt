@@ -84,8 +84,11 @@ sealed interface PageBody {
     data class Empty(val message: String, val action: AppAction) : PageBody
     data class Error(val message: String, val retry: AppAction) : PageBody
 
-    /** Unrecorded extension point for media, native surfaces and application-only tools. */
-    class Workspace(val content: @Composable (PaddingValues) -> Unit) : PageBody
+    /** Unrecorded media or application work area. A compact title keeps fixed sampling
+     * geometry when a nested results list scrolls. Retain the original constructor. */
+    class Workspace(val compactTitle: Boolean, val content: @Composable (PaddingValues) -> Unit) : PageBody {
+        constructor(content: @Composable (PaddingValues) -> Unit) : this(false, content)
+    }
 }
 
 data class AppEntry(
