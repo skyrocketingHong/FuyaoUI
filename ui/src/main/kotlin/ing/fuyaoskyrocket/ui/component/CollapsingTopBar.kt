@@ -102,6 +102,7 @@ internal fun CollapsingTopBar(
             } else {
                 TopAppBar(
                     title = {}, windowInsets = WindowInsets(0),
+                    expandedHeight = if (back == null) 48.dp else 56.dp,
                     navigationIcon = { if (back != null) Box(backModifier) { MaterialBackButton(back) } }, actions = trailing,
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
                 )
@@ -122,12 +123,15 @@ internal fun CollapsingTopBar(
         val allowed = minOf(expandedSpace, (compactSpace / endScale).toInt()).coerceAtLeast(0)
         val text = children[1].measure(constraints.copy(minWidth = 0, minHeight = 0, maxWidth = allowed))
         val barHeight = maxOf(toolbar.height, (text.height * endScale).roundToInt() + 8.dp.roundToPx())
-        // The first native settings group already contributes 16 dp before its
-        // heading. Balance that against the space below the 44 dp back button.
+        // The first settings group owns its label insets. Do not reserve a second
+        // group margin between the heading and the measured content.
         val compactTop = (barHeight - text.height) / 2
-        val expandedTop = if (back == null) maxOf(24.dp.roundToPx(), compactTop + 26.dp.roundToPx())
-            else barHeight + 17.dp.roundToPx()
-        val travel = (expandedTop + text.height + 7.dp.roundToPx() - barHeight).coerceAtLeast(24.dp.roundToPx())
+        // A root has no separate back row. Center its title and actions together,
+        // retaining at least 16 dp of travel and enough height for a wrapped label.
+        val travel = if (back == null) maxOf(16.dp.roundToPx(), text.height + 24.dp.roundToPx() - barHeight)
+            else text.height + 12.dp.roundToPx()
+        val expandedTop = if (back == null) (barHeight + travel - text.height) / 2
+            else barHeight + 8.dp.roundToPx()
         state.heightOffsetLimit = -travel.toFloat()
         val fraction = state.collapsedFraction.coerceIn(0f, 1f)
         val height = barHeight + (travel * (1f - fraction)).roundToInt()
@@ -136,7 +140,7 @@ internal fun CollapsingTopBar(
         val scale = lerp(1f, endScale, fraction)
         val pivot = if (layoutDirection == LayoutDirection.Rtl) 1f else 0f
         layout(width, height.coerceIn(constraints.minHeight, constraints.maxHeight)) {
-            toolbar.placeRelative(0, (barHeight - toolbar.height) / 2)
+            toolbar.placeRelative(0, ((if (back == null) height else barHeight) - toolbar.height) / 2)
             text.placeRelativeWithLayer(start, top) {
                 transformOrigin = TransformOrigin(pivot, .5f)
                 scaleX = scale

@@ -69,8 +69,9 @@ fun FuyaoTopAppBar(
     actions: (@Composable RowScope.() -> Unit)? = null,
     titleModifier: Modifier,
     backModifier: Modifier = Modifier,
+    fixed: Boolean = false,
 ) {
-    val behavior = LocalTitleScroll.current
+    val behavior = if (fixed) null else LocalTitleScroll.current
     if (behavior != null && AppUiTheme.style.effects) {
         CollapsingTopBar(title, back, actions, behavior, modifier, titleModifier, backModifier)
         return
@@ -276,9 +277,8 @@ fun FuyaoPage(
     safe: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val source = if (safe) LocalGlassButton.current?.source ?: Modifier else Modifier
-    val viewport = modifier.fillMaxSize().FuyaoScrollEdge(padding.calculateTopPadding(), { state.value.toFloat() }, safe)
-        .then(source).pageVerticalScroll(state).padding(padding)
+    val viewport = modifier.fillMaxSize().FuyaoScrollEdge(padding.calculateTopPadding(), state, safe)
+        .verticalScroll(state, overscrollEffect = pageOverscrollEffect()).padding(padding)
     CompositionLocalProvider(LocalGlassButton provides null) { Column(viewport, content = content) }
 }
 
@@ -297,9 +297,7 @@ internal fun SettingsScaffold(
 
 @Composable
 fun FuyaoSettingsPage(title: String, back: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
-    SettingsScaffold(title, back) { padding ->
-        FuyaoPage(padding = padding, content = content)
-    }
+    ing.fuyaoskyrocket.ui.app.SettingsPage(title, back, content = content)
 }
 
 @Composable

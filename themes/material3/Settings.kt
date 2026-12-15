@@ -54,7 +54,7 @@ private class ListItemMotion(delegate: MotionScheme) : MotionScheme by delegate 
 internal fun MaterialSettingsGroup(
     title: String, modifier: Modifier, content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+    Column(modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 4.dp, bottom = 8.dp)) {
         if (title.isNotBlank()) FuyaoSectionHeading(title)
         // A single outside clip also covers arbitrary ColumnScope content. The
         // first and last visible rows keep their outer corners as children change.

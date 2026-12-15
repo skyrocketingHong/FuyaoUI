@@ -14,9 +14,9 @@ internal const val PROGRESSIVE_BLUR_RADIUS_DP = 10f
 internal const val PROGRESSIVE_CURVE = 2.4f
 internal const val PROGRESSIVE_SURFACE_TINT_ALPHA = 0.3f
 
-/** The app bar draws these three blurred layers over its backdrop. For a scroll viewport
- * the same transitions include the sharp input and reveal the dialog surface at the edge.
- */
+/** Crossfade LibChecker's three blur levels with the sharp input. A toolbar keeps
+ * the strongest sample through y=0, including the status bar. Only the blur radius
+ * falls toward the content edge. Never fade the entire backdrop away like a dialog. */
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 internal class ProgressiveBlurEffect(radius: Float) {
   private val layers = floatArrayOf(1f, 0.4f, 0.13f).map { fraction ->
@@ -79,7 +79,7 @@ half4 main(float2 p) {
   float weight = smoothstep(0.0, 1.0, level - 3.0 * ramp);
   if (surfaceBlend > 0.0) {
     weight -= smoothstep(0.0, 1.0, level - 1.0 - 3.0 * ramp);
-    weight *= (1.0 - $PROGRESSIVE_SURFACE_TINT_ALPHA * (1.0 - ramp)) * smoothstep(0.0, 0.85, t);
+    weight *= 1.0 - $PROGRESSIVE_SURFACE_TINT_ALPHA * (1.0 - ramp);
   }
   return child.eval(p) * half(weight);
 }

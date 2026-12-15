@@ -51,7 +51,7 @@ fun FuyaoSectionHeading(title: String, modifier: Modifier = Modifier) {
                 horizontal = AppUiTheme.spacing.contentInset, vertical = 8.dp),
         )
         AppControlFamily.Material3 -> androidx.compose.material3.Text(title,
-            modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp).semantics { heading() },
+            modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 10.dp).semantics { heading() },
             style = androidx.compose.material3.MaterialTheme.typography.titleSmall,
             color = androidx.compose.material3.MaterialTheme.colorScheme.primary)
         AppControlFamily.Material2 -> FuyaoText(title,

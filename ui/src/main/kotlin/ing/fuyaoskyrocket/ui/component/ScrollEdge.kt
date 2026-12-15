@@ -1,6 +1,7 @@
 package ing.fuyaoskyrocket.ui.component
 
 import android.os.Build
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.lazy.LazyListState
 import ing.fuyaoskyrocket.ui.LocalGlassButton
 import androidx.compose.runtime.Composable
@@ -146,8 +147,10 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
                     drawRect(mask, blendMode = BlendMode.DstOut)
                     drawLayer(blend)
                 }
+                // Match the shader's non-zero upper bound on Android 12. This is
+                // an alpha mask on the sampled content, never a painted background.
                 val fade = Brush.verticalGradient(
-                    listOf(Color.Transparent, Color.Black),
+                    listOf(Color.Black.copy(alpha = 1f - PROGRESSIVE_SURFACE_TINT_ALPHA), Color.Black),
                     startY = (bar - 48.dp.toPx()).coerceAtLeast(0f),
                     endY = edge,
                 )
@@ -163,4 +166,10 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
 fun Modifier.FuyaoScrollEdge(height: Dp, state: LazyListState, safe: Boolean = true): Modifier {
     val source = if (safe) LocalGlassButton.current?.source ?: Modifier else Modifier
     return lazyScrollEdge(height, state, safe).then(source).verticalFeedback()
+}
+
+@Composable
+fun Modifier.FuyaoScrollEdge(height: Dp, state: ScrollState, safe: Boolean = true): Modifier {
+    val source = if (safe) LocalGlassButton.current?.source ?: Modifier else Modifier
+    return FuyaoScrollEdge(height, { state.value.toFloat() }, safe).then(source).verticalFeedback()
 }

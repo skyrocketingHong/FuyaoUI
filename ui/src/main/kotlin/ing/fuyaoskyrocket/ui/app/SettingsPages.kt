@@ -32,7 +32,7 @@ internal fun SettingsPage(
     SettingsScaffold(title, back, tabs, safe) { padding ->
         Centered {
             FuyaoPage(padding = padding, safe = safe) {
-                if (AppUiTheme.policy.controls != AppControlFamily.Material3) Spacer(Modifier.height(8.dp))
+                if (!AppUiTheme.style.effects) Spacer(Modifier.height(8.dp))
                 content()
                 Spacer(Modifier.height(AppUiTheme.spacing.bodyVerticalPadding))
             }
