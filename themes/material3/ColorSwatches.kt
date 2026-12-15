@@ -50,7 +50,7 @@ internal fun MaterialSwatches(value: Appearance, enabled: Boolean, choose: (Acce
                         key(accent) {
                             val seed = accent.seed()
                             val scheme = previewScheme(seed, value, dark)
-                            val active = selected == accent
+                            val active = value.customSeed == null && selected == accent
                             Column(Modifier.weight(1f).clip(RoundedCornerShape(20.dp))
                                 .selectable(active, enabled, Role.RadioButton) {
                                     if (!active) {
@@ -77,14 +77,15 @@ internal fun MaterialSwatches(value: Appearance, enabled: Boolean, choose: (Acce
 private fun previewScheme(seed: Color?, value: Appearance, dark: Boolean): ColorScheme? {
     val palette = value.palette
     val spec = palette.effectiveSpec(value.colorSpec)
-    if (seed == null && palette == Palette.Tonal && spec == ColorSpecVersion.V2021) {
+    if (seed == null && palette == Palette.Tonal && spec == ColorSpecVersion.V2021 && value.contrast == ColorContrast.Standard) {
         return remember(dark) { if (dark) darkColorScheme() else lightColorScheme() }
     }
     val argb = (seed ?: DefaultMaterialSeed).toArgb()
     // Keep the last swatch while a new palette is computed. Changing selection
     // doesn't rebuild all of the previews, and cancelled work can't publish a stale result.
-    val scheme by produceState<ColorScheme?>(null, argb, dark, palette, spec) {
-        this.value = withContext(Dispatchers.Default) { seededColors(argb, dark, palette, spec) }
+    val contrast = value.contrast
+    val scheme by produceState<ColorScheme?>(null, argb, dark, palette, spec, contrast) {
+        this.value = withContext(Dispatchers.Default) { seededColors(argb, dark, palette, spec, contrast) }
     }
     return scheme
 }

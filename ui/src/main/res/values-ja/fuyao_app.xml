@@ -155,6 +155,11 @@
         <item>Expressive で背景と操作部のコントラストを調整します。</item>
         <item>CMF の色を背景とアクセントに割り当てます。</item>
     </string-array>
+    <string name="fuyao_custom_seed">カスタム色 (#RRGGBB)</string>
+    <string name="fuyao_contrast">コントラスト</string>
+    <string-array name="fuyao_contrasts">
+        <item>標準</item><item>中</item><item>高</item>
+    </string-array>
     <string name="fuyao_color_source">色のソース</string>
     <string name="fuyao_color_roles">配色プレビュー</string>
     <string name="fuyao_spec_info">パレットによって選べる仕様が変わります。以前の設定は保持されます。</string>

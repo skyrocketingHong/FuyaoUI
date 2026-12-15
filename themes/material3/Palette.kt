@@ -9,6 +9,7 @@ import com.materialkolor.dynamiccolor.ColorSpec
 import com.materialkolor.dynamiccolor.DynamicScheme
 import com.materialkolor.hct.Hct
 import com.materialkolor.scheme.*
+import ing.fuyaoskyrocket.ui.ColorContrast
 import ing.fuyaoskyrocket.ui.Palette
 import ing.fuyaoskyrocket.ui.ColorSpecVersion
 
@@ -16,6 +17,7 @@ internal val DefaultMaterialSeed = Color(0xff6750a4)
 
 internal fun seededColors(
     seed: Int, dark: Boolean, palette: Palette, preferred: ColorSpecVersion,
+    contrast: ColorContrast = ColorContrast.Standard,
 ): ColorScheme {
     val hct = Hct.fromInt(seed)
     val spec = when (palette.effectiveSpec(preferred)) {
@@ -24,16 +26,16 @@ internal fun seededColors(
         ColorSpecVersion.V2026 -> ColorSpec.SpecVersion.SPEC_2026
     }
     val scheme = when (palette) {
-        Palette.Tonal -> SchemeTonalSpot(hct, dark, 0.0, spec)
-        Palette.Neutral -> SchemeNeutral(hct, dark, 0.0, spec)
-        Palette.Vibrant -> SchemeVibrant(hct, dark, 0.0, spec)
-        Palette.Expressive -> SchemeExpressive(hct, dark, 0.0, spec)
-        Palette.Monochrome -> SchemeMonochrome(hct, dark, 0.0, spec)
-        Palette.Rainbow -> SchemeRainbow(hct, dark, 0.0, spec)
-        Palette.FruitSalad -> SchemeFruitSalad(hct, dark, 0.0, spec)
-        Palette.Fidelity -> SchemeFidelity(hct, dark, 0.0, spec)
-        Palette.Content -> SchemeContent(hct, dark, 0.0, spec)
-        Palette.Cmf -> SchemeCmf(hct, dark, 0.0, spec)
+        Palette.Tonal -> SchemeTonalSpot(hct, dark, contrast.level, spec)
+        Palette.Neutral -> SchemeNeutral(hct, dark, contrast.level, spec)
+        Palette.Vibrant -> SchemeVibrant(hct, dark, contrast.level, spec)
+        Palette.Expressive -> SchemeExpressive(hct, dark, contrast.level, spec)
+        Palette.Monochrome -> SchemeMonochrome(hct, dark, contrast.level, spec)
+        Palette.Rainbow -> SchemeRainbow(hct, dark, contrast.level, spec)
+        Palette.FruitSalad -> SchemeFruitSalad(hct, dark, contrast.level, spec)
+        Palette.Fidelity -> SchemeFidelity(hct, dark, contrast.level, spec)
+        Palette.Content -> SchemeContent(hct, dark, contrast.level, spec)
+        Palette.Cmf -> SchemeCmf(hct, dark, contrast.level, spec)
     }
     return scheme.composeColors()
 }

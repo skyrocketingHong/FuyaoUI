@@ -155,6 +155,11 @@
         <item>Ajusta o contraste entre superfícies e controles no estilo Expressive.</item>
         <item>Mapeia as cores CMF para superfícies e destaques.</item>
     </string-array>
+    <string name="fuyao_custom_seed">Cor personalizada (#RRGGBB)</string>
+    <string name="fuyao_contrast">Contraste</string>
+    <string-array name="fuyao_contrasts">
+        <item>Padrão</item><item>Médio</item><item>Alto</item>
+    </string-array>
     <string name="fuyao_color_source">Origem das cores</string>
     <string name="fuyao_color_roles">Prévia das cores</string>
     <string name="fuyao_spec_info">A paleta determina as versões disponíveis. Sua preferência é mantida ao trocar de paleta.</string>

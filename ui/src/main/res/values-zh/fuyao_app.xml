@@ -155,6 +155,11 @@
         <item>按 Expressive 规范调整表面和控件的明暗对比。</item>
         <item>将 CMF 配色映射到界面表面和强调色。</item>
     </string-array>
+    <string name="fuyao_custom_seed">自定义颜色 (#RRGGBB)</string>
+    <string name="fuyao_contrast">对比度</string>
+    <string-array name="fuyao_contrasts">
+        <item>标准</item><item>中等</item><item>高</item>
+    </string-array>
     <string name="fuyao_color_source">配色来源</string>
     <string name="fuyao_color_roles">配色预览</string>
     <string name="fuyao_spec_info">可选规范由色板决定。切换色板时会保留你偏好的版本。</string>

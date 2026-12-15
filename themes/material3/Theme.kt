@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import ing.fuyaoskyrocket.ui.Accent
 import ing.fuyaoskyrocket.ui.ColorSpecVersion
+import ing.fuyaoskyrocket.ui.ColorContrast
 import ing.fuyaoskyrocket.ui.Palette
 import ing.fuyaoskyrocket.ui.LocalAppearance
 import ing.fuyaoskyrocket.ui.LocalAppMotionEnabled
@@ -69,10 +70,12 @@ internal fun MaterialAppTheme(
     val context = LocalContext.current
     val appearance = LocalAppearance.current
     val customPalette = appearance.palette != Palette.Tonal || appearance.colorSpec != ColorSpecVersion.V2021
-    val seed = appearance.accent.seed() ?: if (customPalette) Accent.Wallpaper.seed() ?: DefaultMaterialSeed else null
+    val manual = appearance.customSeed?.takeIf { appearance.accent != Accent.Wallpaper }
+    val seed = manual?.let { Color(it) } ?: appearance.accent.seed()
+        ?: if (customPalette || appearance.contrast != ColorContrast.Standard) Accent.Wallpaper.seed() ?: DefaultMaterialSeed else null
     val base = colors ?: when {
-        seed != null -> remember(seed, appearance.palette, darkTheme, appearance.colorSpec) {
-            seededColors(seed.toArgb(), darkTheme, appearance.palette, appearance.colorSpec)
+        seed != null -> remember(seed, appearance.palette, darkTheme, appearance.colorSpec, appearance.contrast) {
+            seededColors(seed.toArgb(), darkTheme, appearance.palette, appearance.colorSpec, appearance.contrast)
         }
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)

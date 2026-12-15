@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.twotone.*
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -300,7 +301,7 @@ internal val FuyaoStyle.hasAccent: Boolean
 internal fun ColorOptions(value: Appearance, onChange: (Appearance) -> Unit, previousAccent: () -> Accent) {
     if (!value.style.hasAccent) return
     val material = AppUiTheme.policy.controls == AppControlFamily.Material3
-    val dynamic = Build.VERSION.SDK_INT >= 31 && (value.accent == Accent.Wallpaper || value.accent == Accent.Default)
+    val dynamic = Build.VERSION.SDK_INT >= 31 && (value.accent == Accent.Wallpaper || value.accent == Accent.Default && value.customSeed == null)
     if (value.style.effects) {
         FuyaoSettingsGroup(stringResource(R.string.fuyao_color_roles)) { ColorRoles() }
     }
@@ -312,7 +313,15 @@ internal fun ColorOptions(value: Appearance, onChange: (Appearance) -> Unit, pre
         }
     }
     if (value.style.effects && (material || value.accent != Accent.Default)) {
-        FuyaoSettingsGroup(stringResource(R.string.fuyao_colors)) { PaletteChoices(value, onChange) }
+        FuyaoSettingsGroup(stringResource(R.string.fuyao_colors)) {
+            PaletteChoices(value, onChange)
+            if (material) {
+                val labels = stringArrayResource(R.array.fuyao_contrasts)
+                FuyaoChoicePreference(stringResource(R.string.fuyao_contrast), value.contrast,
+                    ColorContrast.entries.map { AppPreferenceOption(it, labels[it.ordinal]) },
+                    { next, _ -> onChange(value.copy(contrast = next)) }, materialIcon = Icons.TwoTone.Contrast)
+            }
+        }
         FuyaoText(stringResource(R.string.fuyao_spec_info),
             Modifier.fillMaxWidth().padding(horizontal = AppUiTheme.spacing.paneOuterInset + 16.dp).padding(bottom = 12.dp),
             color = AppUiTheme.palette.muted, style = AppUiTheme.textStyles.metadata)
@@ -321,14 +330,32 @@ internal fun ColorOptions(value: Appearance, onChange: (Appearance) -> Unit, pre
         SettingsReveal(!dynamic) {
             FuyaoSettingsGroup(stringResource(R.string.fuyao_accent)) {
                 val preview = if (dynamic) value.copy(accent = previousAccent()) else value
-                MaterialSwatches(preview, enabled = !dynamic) { onChange(value.copy(accent = it)) }
+                MaterialSwatches(preview, enabled = !dynamic) { onChange(value.copy(accent = it, customSeed = null)) }
+                CustomSeed(value.customSeed, enabled = !dynamic) { seed ->
+                    onChange(value.copy(accent = Accent.Default, customSeed = seed))
+                }
             }
         }
     } else {
         val accents = Accent.entries.filter { it != Accent.Wallpaper || value.style.effects && Build.VERSION.SDK_INT >= 31 }
         FuyaoSettingsGroup(stringResource(R.string.fuyao_color_source)) {
-            AccentOptions(value.accent, accents) { onChange(value.copy(accent = it)) }
+            AccentOptions(value.accent, accents) { onChange(value.copy(accent = it, customSeed = null)) }
         }
+    }
+}
+
+@Composable
+private fun CustomSeed(seed: Int?, enabled: Boolean, apply: (Int) -> Unit) {
+    val initial = seed?.let { "%06X".format(it and 0xffffff) }.orEmpty()
+    var draft by rememberSaveable(initial) { mutableStateOf(initial) }
+    val hex = draft.trim().removePrefix("#")
+    val rgb = if (hex.length == 6 && hex.all { it in "0123456789abcdefABCDEF" }) hex.toInt(16) else null
+    Row(Modifier.fillMaxWidth().settingSurface().padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        FuyaoTextField(draft, { if (it.length <= 7) draft = it }, stringResource(R.string.fuyao_custom_seed),
+            Modifier.weight(1f))
+        FuyaoTextButton(stringResource(R.string.fuyao_glass_save),
+            { rgb?.let { apply(0xff000000.toInt() or it) } }, enabled = enabled && rgb != null && !hex.equals(initial, true))
     }
 }
 

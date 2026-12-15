@@ -60,7 +60,9 @@ internal fun accentSummary(value: Appearance): String {
         value.accent == Accent.Default && wallpaper && value.style != FuyaoStyle.MIUIX -> Accent.Wallpaper
         else -> value.accent
     }
-    val name = names[accent.ordinal]
+    val seed = value.customSeed?.takeIf { AppUiTheme.policy.controls == AppControlFamily.Material3 &&
+        value.accent != Accent.Wallpaper }
+    val name = if (seed == null) names[accent.ordinal] else "#%06X".format(seed and 0xffffff)
     if (!value.style.effects || value.style == FuyaoStyle.MIUIX && accent == Accent.Default) return name
     return name + " · " + stringArrayResource(R.array.fuyao_palette_names)[value.palette.ordinal]
 }

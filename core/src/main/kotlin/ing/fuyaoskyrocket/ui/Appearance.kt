@@ -11,6 +11,7 @@ enum class Accent {
     Default, Wallpaper, Indigo, Sky, Jade, Rose, Amber, Violet,
     Pink, Red, Orange, Yellow, Lime, Green, Cyan, Teal, DeepPurple, BlueGrey, Brown, Grey,
 }
+enum class ColorContrast(val level: Double) { Standard(0.0), Medium(0.5), High(1.0) }
 enum class ColorSpecVersion(val year: Int) { V2021(2021), V2025(2025), V2026(2026) }
 
 // InstallerX-Revived dev: a temporary restriction never changes the preferred spec.
@@ -64,6 +65,8 @@ data class Appearance(
     val barOpacity: Int = 32,
     @param:IntroducedAt("27.0.0") val colorSpec: ColorSpecVersion = ColorSpecVersion.V2021,
     @param:IntroducedAt("27.0.0") val backAnimation: BackAnimation = BackAnimation.Miuix,
+    @param:IntroducedAt("27.0.0") val customSeed: Int? = null,
+    @param:IntroducedAt("27.0.0") val contrast: ColorContrast = ColorContrast.Standard,
 )
 
 class ThemeCatalog(
@@ -105,6 +108,10 @@ class ThemeCatalog(
         barOpacity = store.getInt("bar_opacity", defaults.barOpacity).coerceIn(10, 100),
         colorSpec = ColorSpecVersion.entries.firstOrNull { it.name == store.getString("color_spec", null) }
             ?: defaults.colorSpec,
+        // Zero remembers an explicit return to a preset even if the app supplied a custom default.
+        customSeed = store.getInt("material_seed", defaults.customSeed ?: 0).takeIf { it ushr 24 == 255 },
+        contrast = ColorContrast.entries.firstOrNull { it.name == store.getString("material_contrast", null) }
+            ?: defaults.contrast,
         backAnimation = BackAnimation.entries.firstOrNull { it.name == store.getString("back_animation", null) }
             ?: defaults.backAnimation,
     )
@@ -135,6 +142,10 @@ class ThemeCatalog(
             }
             editor.putString("accent", after.accent.name)
         }
+        if (before.customSeed != after.customSeed) {
+            editor.putInt("material_seed", after.customSeed?.or(0xff000000.toInt()) ?: 0)
+        }
+        if (before.contrast != after.contrast) editor.putString("material_contrast", after.contrast.name)
         if (before.backAnimation != after.backAnimation) editor.putString("back_animation", after.backAnimation.name)
         if (before.colorSpec != after.colorSpec) editor.putString("color_spec", after.colorSpec.name)
         if (before.palette != after.palette) editor.putString("palette", after.palette.name)

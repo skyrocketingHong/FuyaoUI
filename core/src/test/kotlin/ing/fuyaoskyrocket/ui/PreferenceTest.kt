@@ -80,6 +80,21 @@ class PreferenceTest {
         assertEquals("FUTURE", values["color_spec"])
     }
 
+    @Test fun customSeedSurvivesWallpaperAndExplicitPresetOverridesHostDefaults() {
+        val catalog = ThemeCatalog()
+        val initial = Appearance(customSeed = 0xff123456.toInt(), contrast = ColorContrast.High)
+        assertEquals(initial, catalog.read(store, initial))
+        val wallpaper = initial.copy(accent = Accent.Wallpaper)
+        catalog.save(store, initial, wallpaper)
+        assertEquals(wallpaper, catalog.read(store, initial))
+        val preset = wallpaper.copy(accent = Accent.Teal, customSeed = null, contrast = ColorContrast.Medium)
+        catalog.save(store, wallpaper, preset)
+        assertEquals(preset, catalog.read(store, initial))
+        val custom = preset.copy(accent = Accent.Default, customSeed = 0xff000000.toInt())
+        catalog.save(store, preset, custom)
+        assertEquals(custom, catalog.read(store))
+    }
+
     @Test fun advancedAppearancePersistsWithoutChangingOtherKeys() {
         val catalog = ThemeCatalog()
         val before = catalog.read(store)

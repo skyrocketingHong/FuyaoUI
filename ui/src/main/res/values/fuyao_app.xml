@@ -155,6 +155,11 @@
         <item>Expressive tones adjust the contrast of surfaces and controls.</item>
         <item>Maps CMF colors to surface and accent roles.</item>
     </string-array>
+    <string name="fuyao_custom_seed">Custom color (#RRGGBB)</string>
+    <string name="fuyao_contrast">Contrast</string>
+    <string-array name="fuyao_contrasts">
+        <item>Standard</item><item>Medium</item><item>High</item>
+    </string-array>
     <string name="fuyao_color_source">Color source</string>
     <string name="fuyao_color_roles">Color preview</string>
     <string name="fuyao_spec_info">The palette determines which specifications are available. Your preferred version is kept when you switch palettes.</string>
