@@ -103,79 +103,26 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainActivity.
                          val title = stringResource(R.string.rime_setup_title)
                          CompositionLocalProvider(LocalPageHeader provides PageHeader(title, null)) {
                              FirstInstallScreen(installer)
-diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/InterfaceStyle.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/InterfaceStyle.kt
-new file mode 100644
---- /dev/null
-+++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/InterfaceStyle.kt
-@@ -0,0 +1,49 @@
-+package ing.fuyaoskyrocket.keyboard
-+
-+import androidx.compose.material3.MaterialTheme
-+import androidx.compose.runtime.*
-+import androidx.compose.ui.platform.LocalContext
-+import androidx.compose.ui.res.stringResource
-+import ing.fuyaoskyrocket.ui.*
-+import ing.fuyaoskyrocket.ui.component.AppPreferenceOption
-+import ing.fuyaoskyrocket.ui.component.FuyaoChoicePreference
-+
-+private val styles = ThemeCatalog(listOf(FuyaoStyle.MATERIAL_YOU, FuyaoStyle.MIUIX), FuyaoStyle.MIUIX)
-+private val LocalSelect = staticCompositionLocalOf<(FuyaoStyle) -> Unit> { error("Missing interface host") }
-+
-+@Composable
-+internal fun InterfaceHost(
-+    mode: DisplayMode = DisplayMode.SYSTEM,
-+    blur: Boolean = false,
-+    glass: Boolean = false,
-+    content: @Composable () -> Unit,
-+) {
-+    val context = LocalContext.current
-+    val store = remember(context) { context.getSharedPreferences("app_theme", 0) }
-+    var current by remember(store) { mutableStateOf(styles.read(store)) }
-+    DisposableEffect(store) {
-+        val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-+            current = styles.read(store)
-+        }
-+        store.registerOnSharedPreferenceChangeListener(listener)
-+        onDispose { store.unregisterOnSharedPreferenceChangeListener(listener) }
-+    }
-+    CompositionLocalProvider(LocalSelect provides { style ->
-+        val next = current.copy(style = style)
-+        styles.save(store, current, next, explicitStyle = true)
-+        current = next
-+    }) {
-+        FuyaoTheme(current.copy(mode = mode, blur = blur, glass = glass),
-+            materialColors = MaterialTheme.colorScheme, content = content)
-+    }
-+}
-+
-+@Composable
-+internal fun InterfaceChoice() {
-+    val select = LocalSelect.current
-+    FuyaoChoicePreference(
-+        stringResource(ing.fuyaoskyrocket.ui.R.string.fuyao_style), LocalAppearance.current.style,
-+        styles.styles.map { AppPreferenceOption(it, it.label) },
-+        { style, _ -> select(style) },
-+    )
-+}
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/FuyaoKeyboardTheme.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/FuyaoKeyboardTheme.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/FuyaoKeyboardTheme.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/FuyaoKeyboardTheme.kt
-@@ -5,6 +5,7 @@
+@@ -5,6 +5,8 @@
 
  package ing.fuyaoskyrocket.keyboard.ui.compose
 
-+import ing.fuyaoskyrocket.keyboard.InterfaceHost
++import ing.fuyaoskyrocket.ui.FuyaoStyleHost
++import ing.fuyaoskyrocket.ui.FuyaoStyle
  import androidx.compose.foundation.isSystemInDarkTheme
  import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
  import androidx.compose.material3.MaterialTheme
-@@ -60,6 +61,13 @@
+@@ -60,6 +62,13 @@
      }
  }
 
 +@Composable
 +fun SettingsTheme(content: @Composable () -> Unit) {
 +    FuyaoKeyboardTheme {
-+        InterfaceHost(blur = true, content = content)
++        FuyaoStyleHost(defaultStyle = FuyaoStyle.MIUIX, content = content)
 +    }
 +}
 +
@@ -340,7 +287,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.
   */
  package ing.fuyaoskyrocket.keyboard.ui.main
 
-+import ing.fuyaoskyrocket.keyboard.InterfaceChoice
++import ing.fuyaoskyrocket.ui.FuyaoStylePreference
 +import ing.fuyaoskyrocket.ui.component.FuyaoPreference
  import androidx.compose.foundation.layout.size
  import androidx.compose.ui.Modifier
@@ -349,7 +296,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.
              }
              SectionHeader(stringResource(R.string.settings_group_app))
              SettingsGroup {
-+                InterfaceChoice()
++                FuyaoStylePreference()
                  Destination(R.string.settings_app_language, R.drawable.gb_key_globe) {
                      openLanguageSettings()
                  }
