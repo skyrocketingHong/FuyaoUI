@@ -173,7 +173,7 @@
     <string-array name="fuyao_transition_hints">
         <item>前页以四分之一的速度滑回，形成层次。</item>
         <item>当前页面缩小并淡出，前页逐渐显现。</item>
-        <item>当前页面向边缘移动，同时缩小。</item>
+        <item>围绕手指位置缩小页面，松手后再向侧边退出。</item>
         <item>前页从侧边完整滑回。</item>
         <item>两页沿水平方向小幅错开。</item>
         <item>页面交替淡入淡出，不产生横向位移。</item>
@@ -186,4 +186,10 @@
     <string name="fuyao_tab_animation">标签切换动画</string>
     <string name="fuyao_tab_slide">滑动</string>
     <string name="fuyao_tab_fade">淡化</string>
+    <string name="fuyao_exit_direction">退出方向</string>
+    <string-array name="fuyao_exit_directions">
+        <item>跟随手势</item>
+        <item>始终向右</item>
+        <item>始终向左</item>
+    </string-array>
 </resources>

@@ -173,7 +173,7 @@
     <string-array name="fuyao_transition_hints">
         <item>Slides the previous page in at a quarter of the foreground speed.</item>
         <item>Shrinks and fades the current page as the previous one returns.</item>
-        <item>Moves the current page toward the edge while scaling it down.</item>
+        <item>Shrink around your finger. Release to slide the page away.</item>
         <item>Brings the previous page back from the side.</item>
         <item>Moves both pages with a short horizontal offset.</item>
         <item>Fades between pages without sliding.</item>
@@ -186,4 +186,10 @@
     <string name="fuyao_tab_animation">Tab animation</string>
     <string name="fuyao_tab_slide">Slide</string>
     <string name="fuyao_tab_fade">Fade</string>
+    <string name="fuyao_exit_direction">Exit direction</string>
+    <string-array name="fuyao_exit_directions">
+        <item>Follow gesture</item>
+        <item>Always right</item>
+        <item>Always left</item>
+    </string-array>
 </resources>

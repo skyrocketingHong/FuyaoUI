@@ -103,10 +103,9 @@ internal fun ColorSettings(
 }
 
 @Composable
-internal fun MotionSettings(
-    value: Appearance, change: (Appearance) -> Unit, destinations: List<Destination>, glass: GlassBar?,
-    tabAnimation: TabAnimation, setTabAnimation: (TabAnimation) -> Unit, back: () -> Unit,
-) {
+internal fun MotionSettings(binding: SettingsBinding, destinations: List<Destination>, back: () -> Unit) {
+    val value = binding.value
+    val change = binding.change
     val multiple = destinations.size > 1
     val heading = if (multiple) R.string.fuyao_navigation_motion else R.string.fuyao_motion_only
     SettingsPage(stringResource(heading), back) {
@@ -122,11 +121,17 @@ internal fun MotionSettings(
                 }, { option, _ -> change(value.copy(backAnimation = option)) }) { animation ->
                     BackPreview(value.style, animation)
                 }
+                if (value.backAnimation == BackAnimation.Scale) {
+                    val labels = stringArrayResource(R.array.fuyao_exit_directions)
+                    FuyaoChoicePreference(stringResource(R.string.fuyao_exit_direction), binding.exitDirection,
+                        ExitDirection.entries.map { AppPreferenceOption(it, labels[it.ordinal]) },
+                        { next, _ -> binding.setDirection(next) }, materialIcon = Icons.TwoTone.SwapHoriz)
+                }
             }
         }
         if (multiple) {
-            NavigationControls(value, destinations, glass, change)
-            SettingsReveal(value.motion) { TabAnimationChoices(tabAnimation, setTabAnimation) }
+            NavigationControls(value, destinations, binding.glassBar, change)
+            SettingsReveal(value.motion) { TabAnimationChoices(binding.tabAnimation, binding.setTabAnimation) }
         }
     }
 }

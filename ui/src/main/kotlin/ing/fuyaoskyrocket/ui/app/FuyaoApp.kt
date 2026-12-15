@@ -96,7 +96,6 @@ private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
     val motion = LocalAppMotionEnabled.current
     val effect = if (appearance.style.effects) binding.tabAnimation else TabAnimation.Slide
     val drag = remember(scope, pager, motion, effect) { DockDrag(pager, scope, motion, effect) }
-    val transitions = rememberPageTransitions(appearance)
     val activity = LocalActivity.current
     val feedback = LocalHapticFeedback.current
     val activeDetail = entry?.arguments?.getString("id")
@@ -136,18 +135,13 @@ private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
         if (id != arguments?.getString("id")) request("detail/" + Uri.encode(id))
     }
     fun NavBackStackEntry.close() = request(Back)
-    NavHost(controller, startDestination = MainRoute, modifier = Modifier.fillMaxSize(),
-        enterTransition = { transitions.enter },
-        exitTransition = { transitions.exit },
-        popEnterTransition = { transitions.restore },
-        popExitTransition = { transitions.dismiss },
-    ) {
-        composable(MainRoute) { screen ->
+    SettingsNavHost(controller, MainRoute, binding) {
+        page(MainRoute) { screen ->
             val active = screen === entries.value
             if (!multiple) {
                 Screen(spec.pages.first(), directoryStates.getValue(selected), lists.getValue(selected),
                     false, active, { screen.request(SettingsRoute) }, null, screen::open, appearance, catalog)
-                return@composable
+                return@page
             }
             // Keep the whole previous surface (including its chrome) in the predictive back preview.
             FuyaoNavigationHost(
@@ -193,7 +187,7 @@ private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
                 }
             }
         }
-        composable(DetailRoute) { screen ->
+        page(DetailRoute) { screen ->
             val id = screen.arguments?.getString("id").orEmpty()
             val page = spec.detail(id)
             if (page == null) {
@@ -204,7 +198,7 @@ private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
                     appearance, catalog)
             }
         }
-        composable(SettingsRoute) { screen ->
+        page(SettingsRoute) { screen ->
             AppSettings(spec, binding, false, screen::close, screen::open, screen::request)
         }
         settingsDestinations(binding, destinations, spec.about) { screen, target -> screen.request(target) }

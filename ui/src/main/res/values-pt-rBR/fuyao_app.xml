@@ -173,7 +173,7 @@
     <string-array name="fuyao_transition_hints">
         <item>A página anterior volta a um quarto da velocidade da página da frente.</item>
         <item>A página atual encolhe e desaparece para revelar a anterior.</item>
-        <item>A página atual diminui ao se mover para a borda.</item>
+        <item>Encolhe a página em torno do toque. Solte para sair pela lateral.</item>
         <item>A página anterior volta pela lateral.</item>
         <item>Desloca levemente as duas páginas na horizontal.</item>
         <item>Alterna a opacidade das páginas sem deslizamento.</item>
@@ -186,4 +186,10 @@
     <string name="fuyao_tab_animation">Animação de abas</string>
     <string name="fuyao_tab_slide">Deslizar</string>
     <string name="fuyao_tab_fade">Dissolver</string>
+    <string name="fuyao_exit_direction">Direção de saída</string>
+    <string-array name="fuyao_exit_directions">
+        <item>Seguir o gesto</item>
+        <item>Sempre à direita</item>
+        <item>Sempre à esquerda</item>
+    </string-array>
 </resources>

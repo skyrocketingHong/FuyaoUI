@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.*
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
@@ -112,22 +113,18 @@ fun FuyaoSettings(
     CompositionLocalProvider(LocalGlassButtonFactory provides glassButtons) {
         SettingsEnvironment(store, catalog, defaults, glassBar, modifier) { binding ->
             val controller = rememberNavController()
-            val transitions = rememberPageTransitions(binding.value)
             val latest by rememberUpdatedState(binding)
             val currentRoot by rememberUpdatedState(root)
             val latestBack by rememberUpdatedState(onBack)
             val hasNavigation = destinations.size > 1
-            NavHost(controller, startDestination = SettingsRoute, modifier = Modifier.fillMaxSize(),
-                enterTransition = { transitions.enter }, exitTransition = { transitions.exit },
-                popEnterTransition = { transitions.restore }, popExitTransition = { transitions.dismiss },
-            ) {
+            SettingsNavHost(controller, SettingsRoute, binding) {
                 fun NavBackStackEntry.request(target: String) {
                     if (controller.currentBackStackEntry !== this) return
                     if (target == Back) {
                         if (controller.previousBackStackEntry != null) controller.popBackStack() else latestBack?.invoke()
                     } else controller.navigate(target) { launchSingleTop = true }
                 }
-                composable(SettingsRoute) { entry ->
+                page(SettingsRoute) { entry ->
                     val scope = SettingsScope(latest, hasNavigation, entry::request)
                     val custom = currentRoot
                     if (custom == null) {
@@ -145,6 +142,7 @@ internal class SettingsBinding(
     val store: SharedPreferences, val catalog: ThemeCatalog, val value: Appearance,
     val change: (Appearance) -> Unit, val glassBar: GlassBar?, val saveGlass: (GlassStyle) -> Unit,
     val tabAnimation: TabAnimation, val setTabAnimation: (TabAnimation) -> Unit,
+    val exitDirection: ExitDirection, val setDirection: (ExitDirection) -> Unit,
 )
 
 @Composable
@@ -158,6 +156,10 @@ internal fun SettingsEnvironment(
             val saved = store.getString("tab_animation", null)
             mutableStateOf(TabAnimation.entries.firstOrNull { it.name == saved } ?: TabAnimation.Slide)
         }
+        var direction by remember(store) {
+            val saved = store.getString("back_exit_direction", null)
+            mutableStateOf(ExitDirection.entries.firstOrNull { it.name == saved } ?: ExitDirection.Follow)
+        }
         CompositionLocalProvider(LocalGlassStyle provides glassStyle) {
             FuyaoThemeReveal {
                 Box(modifier.fillMaxSize().background(AppUiTheme.palette.background)) {
@@ -168,6 +170,9 @@ internal fun SettingsEnvironment(
                     }, tabAnimation, { animation ->
                         store.edit().putString("tab_animation", animation.name).apply()
                         tabAnimation = animation
+                    }, direction, { next ->
+                        store.edit().putString("back_exit_direction", next.name).apply()
+                        direction = next
                     }))
                 }
             }
@@ -185,28 +190,44 @@ internal fun rememberPageTransitions(value: Appearance): PageTransitions {
     }
 }
 
+@Composable
+internal fun SettingsNavHost(
+    controller: NavHostController, start: String, binding: SettingsBinding,
+    graph: NavGraphBuilder.() -> Unit,
+) {
+    val value = binding.value
+    val transitions = rememberPageTransitions(value)
+    val scale = if (value.style.effects && value.backAnimation == BackAnimation.Scale && LocalAppMotionEnabled.current)
+        remember(controller, binding.exitDirection) { ScaleHost(controller, binding.exitDirection) } else null
+    CompositionLocalProvider(LocalScaleHost provides scale) {
+        NavHost(controller, startDestination = start, modifier = Modifier.fillMaxSize(),
+            enterTransition = { transitions.enter }, exitTransition = { transitions.exit },
+            popEnterTransition = { transitions.restore }, popExitTransition = { transitions.dismiss },
+            builder = graph)
+    }
+}
+
 /** Both entry points use the same graph, including predictive back and the editor's draft. */
 internal fun NavGraphBuilder.settingsDestinations(
     binding: SettingsBinding, destinations: List<Destination>, about: About,
     request: (NavBackStackEntry, String) -> Unit,
 ) {
     val value = binding.value
-    composable(AppearanceRoute) { entry -> AppearanceSettings(value, binding.change) { request(entry, Back) } }
-    composable(StylesRoute) { entry -> StyleSettings(value, binding.catalog, binding.change) { request(entry, Back) } }
-    composable(ColorsRoute) { entry ->
+    page(AppearanceRoute) { entry -> AppearanceSettings(value, binding.change) { request(entry, Back) } }
+    page(StylesRoute) { entry -> StyleSettings(value, binding.catalog, binding.change) { request(entry, Back) } }
+    page(ColorsRoute) { entry ->
         ColorSettings(value, binding.catalog, binding.store, binding.change) { request(entry, Back) }
     }
-    composable(MotionRoute) { entry ->
-        MotionSettings(value, binding.change, destinations, binding.glassBar,
-            binding.tabAnimation, binding.setTabAnimation) { request(entry, Back) }
+    page(MotionRoute) { entry ->
+        MotionSettings(binding, destinations) { request(entry, Back) }
     }
-    composable(GlassRoute) { entry ->
+    page(GlassRoute) { entry ->
         if (destinations.size > 1 && binding.glassBar != null && value.style.effects) {
             GlassEditor(value, binding.glassBar, destinations, binding.saveGlass) { request(entry, Back) }
         } else MissingPage { request(entry, Back) }
     }
-    composable(AboutRoute) { entry ->
+    page(AboutRoute) { entry ->
         AboutScreen(about, { request(entry, Back) }) { request(entry, LicenseRoute) }
     }
-    composable(LicenseRoute) { entry -> Licenses(about.licenses) { request(entry, Back) } }
+    page(LicenseRoute) { entry -> Licenses(about.licenses) { request(entry, Back) } }
 }

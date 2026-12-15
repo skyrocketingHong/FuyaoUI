@@ -9,7 +9,6 @@ import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.unit.IntOffset
 import ing.fuyaoskyrocket.ui.AppMotion
 import ing.fuyaoskyrocket.ui.BackAnimation
@@ -71,10 +70,10 @@ internal fun pageTransitions(
     val settle = tween<Float>(200, easing = AppMotion.ExpressiveEasing)
     val slide = tween<IntOffset>(200, easing = AppMotion.ExpressiveEasing)
     return when (animation) {
+        // The page layer seeks the scale, pivot, scrim and four corners. Hold
+        // both native entries opaque through the same 200 ms transition.
         BackAnimation.Scale -> PageTransitions(
-            enter, exit, fadeIn(settle, initialAlpha = .9f),
-            slideOutHorizontally(slide) { sign * it } + scaleOut(settle, targetScale = .85f,
-                transformOrigin = TransformOrigin(if (rtl) .2f else .8f, .5f)),
+            enter, exit, fadeIn(settle, initialAlpha = 1f), fadeOut(settle, targetAlpha = 1f),
         )
         BackAnimation.Classic -> PageTransitions(
             enter, exit, slideInHorizontally(slide) { -sign * it },

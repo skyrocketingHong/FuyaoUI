@@ -173,7 +173,7 @@
     <string-array name="fuyao_transition_hints">
         <item>前のページが手前の 4 分の 1 の速さで戻ります。</item>
         <item>現在のページが縮小して消え、前のページに戻ります。</item>
-        <item>現在のページが端へ移動しながら縮小します。</item>
+        <item>指の位置を軸に縮小し、離すと横へ移動します。</item>
         <item>前のページが横からスライドして戻ります。</item>
         <item>両ページを横方向に少しずらします。</item>
         <item>横移動せずにページがフェードします。</item>
@@ -186,4 +186,10 @@
     <string name="fuyao_tab_animation">タブの切り替え</string>
     <string name="fuyao_tab_slide">スライド</string>
     <string name="fuyao_tab_fade">フェード</string>
+    <string name="fuyao_exit_direction">終了方向</string>
+    <string-array name="fuyao_exit_directions">
+        <item>ジェスチャーに合わせる</item>
+        <item>常に右</item>
+        <item>常に左</item>
+    </string-array>
 </resources>
