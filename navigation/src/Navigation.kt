@@ -147,10 +147,14 @@ fun FuyaoNavigationHost(
             dock == NavigationForm.Bar && appearance.transparentBar && capabilities.blurAvailable)
         SideEffect { registry.recording = recording }
         val state = NavigationItems(destinations, selected, page, active, { id ->
-            if (active && destinations.any { it.id == id && it.enabled }) {
+            val index = destinations.indexOfFirst { it.id == id && it.enabled }
+            if (active && index >= 0) {
                 val now = SystemClock.uptimeMillis()
                 val prior = lastTap
-                if (id != selected) latestRequest(id)
+                // During a swipe the committed tab can still be the origin. Tapping it
+                // reverses the motion instead of treating the gesture as a double tap.
+                val returning = page?.invoke()?.let { it.isFinite() && it != index.toFloat() } == true
+                if (id != selected || returning) latestRequest(id)
                 else if (prior?.first == id && now - prior.second <= tapTimeout) latestReselect?.invoke(id)
                 lastTap = id to now
             }

@@ -104,9 +104,11 @@ private fun AppGraph(
     val motion = LocalAppMotionEnabled.current
     val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
     val activity = LocalActivity.current
-    var pending by remember(entry, selected) { mutableStateOf<String?>(null) }
     val activeDetail = entry?.arguments?.getString("id")
     val current = if (route == MainRoute) root else activeDetail?.let(spec.detail)
+    // A pending discard belongs to one draft and one set of possible destinations.
+    val discard = current?.discard
+    var pending by remember(entry, selected, ids, discard != null) { mutableStateOf<String?>(null) }
     fun go(target: String) {
         if (target == Back) {
             if (controller.previousBackStackEntry != null) controller.popBackStack() else activity?.finish()
@@ -121,7 +123,7 @@ private fun AppGraph(
     }
     fun request(target: String) {
         if (controller.currentBackStackEntry != entry) return
-        if (current?.discard != null) pending = target else go(target)
+        if (discard != null) pending = target else go(target)
     }
     val open: (String) -> Unit = { id ->
         if (id != activeDetail) request("detail/" + Uri.encode(id))
@@ -208,7 +210,6 @@ private fun AppGraph(
         composable(AboutRoute) { AboutScreen(spec.about, directBack) { request(LicenseRoute) } }
         composable(LicenseRoute) { Licenses(spec.about.licenses, directBack) }
     }
-    val discard = current?.discard
     val localMode = route == MainRoute && (selecting || !directoryStates[selected]?.query.isNullOrEmpty())
     FuyaoBackHandler(discard != null && !localMode, back)
     if (discard != null) {
@@ -244,7 +245,7 @@ private fun PageTitle(page: AppPage, state: DirectoryState, settings: (() -> Uni
             extra?.invoke()
             page.actions.forEach { ActionEntry(it, toolbar = true) }
             if (canSelect) FuyaoToolbarAction(AppSymbol.SelectAll, stringResource(R.string.fuyao_select),
-                { state.selecting = true }, enabled = (body as PageBody.Directory).entries.any { it.enabled })
+                { state.selecting = true }, enabled = body.entries.any { it.enabled })
             if (settings != null) FuyaoToolbarAction(AppSymbol.Settings, stringResource(R.string.fuyao_settings), settings)
         })
     FuyaoTopAppBar(page.title, back = back, actions = actions)
@@ -301,7 +302,6 @@ private fun Screen(
                             is PageBody.Loading -> FuyaoLoading(body.message)
                             is PageBody.Empty -> { FuyaoText(body.message, Modifier.padding(16.dp)); ActionEntry(body.action) }
                             is PageBody.Error -> { FuyaoText(body.message, Modifier.padding(16.dp)); ActionEntry(body.retry) }
-                            else -> Unit
                         }
                     }
                 }

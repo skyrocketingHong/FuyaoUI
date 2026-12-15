@@ -10,7 +10,7 @@ package ing.fuyaoskyrocket.ui.glass.installerx
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -57,7 +57,7 @@ private const val GRAVITY_ANGLE_STEP_RAD = (3.0 * PI / 180.0).toFloat()
 /** Keeps sensor updates in the draw phase and filters out changes smaller than 3°. */
 @Composable
 internal fun rememberQuantizedGravityAngle(motion: Boolean): State<Float> {
-    if (!motion) return remember { mutableStateOf((-PI / 2).toFloat()) }
+    if (!motion) return remember { mutableFloatStateOf((-PI / 2).toFloat()) }
     val tiltState = rememberDeviceTilt()
     return remember(tiltState) {
         derivedStateOf {
