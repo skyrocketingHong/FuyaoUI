@@ -81,3 +81,8 @@ Preview colors use the same MaterialKolor computation as the active theme.
 FuyaoUI supplies the shared page and row contracts, native controls, gesture
 preview, reduced motion and localized content. Icons use the AndroidX Material
 Icons library. Scroll-end haptics call the miuix modifier directly.
+
+Navigation drag feedback and theme entry timing adapt LibChecker/LibChecker
+7fac009f96677b9e91588f7fbfad583ccbce3f21 (Apache-2.0), FloatingNavigationBar.kt
+and ThemeTransitionController.kt. The pager confirms a destination only after
+selection. Theme entry animates the existing UI without capturing the window.

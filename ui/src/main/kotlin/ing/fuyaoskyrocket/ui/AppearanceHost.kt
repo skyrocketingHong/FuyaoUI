@@ -155,7 +155,8 @@ fun FuyaoThemeReveal(content: @Composable () -> Unit) {
         if (previous != style && motion) {
             previous = style
             if (alpha.value == 1f) alpha.snapTo(.72f)
-            alpha.animateTo(1f, tween(180))
+            // LibChecker's enter timing on the live tree. Never snapshot media or duplicate the graph.
+            alpha.animateTo(1f, tween(260, easing = AppMotion.ExpressiveEasing))
         } else {
             previous = style
             alpha.snapTo(1f)

@@ -18,6 +18,8 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
@@ -74,7 +76,7 @@ private fun AppGraph(
     store: SharedPreferences, glassBar: GlassBar?, saveGlass: (GlassStyle) -> Unit,
 ) {
     val controller = rememberNavController()
-    val entry by controller.currentBackStackEntryAsState()
+    val entry = controller.currentBackStackEntryAsState().value
     val route = entry?.destination?.route ?: MainRoute
     val multiple = spec.hasPrimaryNavigation
     val settingsTitle = stringResource(R.string.fuyao_settings)
@@ -100,10 +102,11 @@ private fun AppGraph(
     }
     val lists = roots.keys.associateWith { id -> key(id) { rememberLazyListState() } }
     val selecting = root?.body is PageBody.Directory && directoryStates[selected]?.selecting == true
-    val scope = rememberCoroutineScope()
+    val scope = key(entry, pager) { rememberCoroutineScope() }
     val motion = LocalAppMotionEnabled.current
     val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
     val activity = LocalActivity.current
+    val feedback = LocalHapticFeedback.current
     val activeDetail = entry?.arguments?.getString("id")
     val current = if (route == MainRoute) root else activeDetail?.let(spec.detail)
     // A pending discard belongs to one draft and one set of possible destinations.
@@ -114,8 +117,14 @@ private fun AppGraph(
             if (controller.previousBackStackEntry != null) controller.popBackStack() else activity?.finish()
         } else if (target in ids) {
             val index = ids.indexOf(target)
+            val previous = pager.settledPage
             scope.launch {
-                if (motion) pager.animateScrollToPage(index) else pager.scrollToPage(index)
+                if (motion) pager.animateScrollToPage(index, animationSpec = AppMotion.TabScroll)
+                else pager.scrollToPage(index)
+                // A preempted, refused or cancelled request never confirms an uncommitted tab.
+                if (index != previous && pager.settledPage == index && controller.currentBackStackEntry == entry) {
+                    feedback.performHapticFeedback(HapticFeedbackType.Confirm)
+                }
             }
         } else if (target != route) {
             controller.navigate(target) { launchSingleTop = !target.startsWith("detail/") }

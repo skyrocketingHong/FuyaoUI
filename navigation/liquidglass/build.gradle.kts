@@ -11,4 +11,5 @@ dependencies {
     implementation(libs.backdrop)
     implementation(libs.shapes)
     implementation(libs.miuixMaterial)
+    testImplementation(libs.junit)
 }

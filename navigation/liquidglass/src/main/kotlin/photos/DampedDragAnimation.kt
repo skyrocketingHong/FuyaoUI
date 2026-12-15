@@ -17,6 +17,7 @@ import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.input.pointer.util.VelocityTracker
+import ing.fuyaoskyrocket.ui.AppMotion
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -33,6 +34,7 @@ internal class DampedDragAnimation(
     private val animationsEnabled: Boolean,
     private val selection: () -> Int,
     private val page: () -> Float?,
+    private val onCrossTab: () -> Unit,
     private val onSelect: (Int) -> Unit,
 ) {
     private val effectProgress = Animatable(0f)
@@ -47,11 +49,14 @@ internal class DampedDragAnimation(
     private val lastPosition = lastIndex.toFloat()
 
     private var animatedValue by mutableFloatStateOf(initialIndex.toFloat())
-    // Page offsets drive only the preview. Dragging takes ownership until release.
-    var value: Float
-        get() = if (dragging) animatedValue else
-            page()?.takeIf { it.isFinite() }?.coerceIn(0f, lastPosition) ?: animatedValue
-        private set(position) { animatedValue = position }
+    private var pagerOffset by mutableFloatStateOf(0f)
+    private fun pageValue() = page()?.takeIf { it.isFinite() }?.coerceIn(0f, lastPosition)
+    // During release the finger and the page have different coordinates. Decay
+    // only that difference. The page remains authoritative, including rejection.
+    val value: Float
+        get() = if (dragging) animatedValue else pageValue()?.let {
+            (it + pagerOffset).coerceIn(-MaxDisplayedOvershoot, lastPosition + MaxDisplayedOvershoot)
+        } ?: animatedValue
     var velocity by mutableFloatStateOf(0f)
         private set
     val pressProgress: Float get() = effectProgress.value
@@ -96,18 +101,14 @@ internal class DampedDragAnimation(
                     pointer = change.id
                 }
             } finally {
-                if (dragging) {
-                    dragging = false
-                    settleTo(selection(), 0f)
-                }
+                cancelDrag()
             }
         }
     }
 
     fun select(index: Int) {
         if (index == targetIndex) return
-        dragging = false
-        settleTo(index, velocity, pressOnStart = true)
+        settleTo(index, velocity, pressOnStart = pageValue() == null)
     }
 
     fun dispose() {
@@ -116,9 +117,14 @@ internal class DampedDragAnimation(
         effectJob?.cancel()
     }
 
-    private fun beginDrag() {
+    fun cancelDrag() {
+        if (dragging) settleTo(selection(), 0f)
+    }
+
+    fun beginDrag() {
         settleJob?.cancel()
         animatedValue = value
+        pagerOffset = 0f
         dragging = true
         velocity = 0f
         val edge = value.coerceIn(0f, lastPosition)
@@ -128,17 +134,21 @@ internal class DampedDragAnimation(
         animateEffects(1f, .82f)
     }
 
-    private fun dragBy(delta: Float) {
+    fun dragBy(delta: Float) {
+        val previous = dragPosition.roundToInt().coerceIn(0, lastIndex)
         dragPosition += delta * direction / tabWidth
+        if (dragPosition.roundToInt().coerceIn(0, lastIndex) != previous) onCrossTab()
         if (animationsEnabled) {
             val edge = dragPosition.coerceIn(0f, lastPosition)
             val overshoot = dragPosition - edge
-            value = edge + overshoot / (1f + abs(overshoot) / EdgeTravel)
+            animatedValue = (edge + overshoot / (1f + abs(overshoot) / EdgeTravel))
+                .coerceIn(-MaxDisplayedOvershoot, lastPosition + MaxDisplayedOvershoot)
+        } else {
+            animatedValue = dragPosition.coerceIn(0f, lastPosition)
         }
     }
 
-    private fun finishDrag(releaseVelocity: Float) {
-        dragging = false
+    fun finishDrag(releaseVelocity: Float) {
         val limitedVelocity = if (releaseVelocity.isFinite()) {
             releaseVelocity.coerceIn(-MaxSettleVelocity, MaxSettleVelocity)
         } else 0f
@@ -150,24 +160,43 @@ internal class DampedDragAnimation(
     }
 
     private fun settleTo(index: Int, releaseVelocity: Float, pressOnStart: Boolean = false) {
+        val origin = value
+        val currentPage = pageValue()
+        dragging = false
         targetIndex = index
         settleJob?.cancel()
         if (!animationsEnabled) {
-            value = index.toFloat()
+            pagerOffset = 0f
+            animatedValue = index.toFloat()
             return
         }
+        if (currentPage != null) {
+            animateEffects(0f, 1f)
+            pagerOffset = origin - currentPage
+            if (abs(pagerOffset) < .001f) {
+                pagerOffset = 0f
+                return
+            }
+            settleJob = scope.launch {
+                animate(pagerOffset, 0f, animationSpec = AppMotion.TabScroll) { delta, _ ->
+                    pagerOffset = delta
+                }
+            }
+            return
+        }
+        pagerOffset = 0f
         if (pressOnStart) animateEffects(1f, 78f / 56f) else animateEffects(0f, 1f)
         settleJob = scope.launch {
             animate(
-                initialValue = value,
+                initialValue = origin,
                 targetValue = index.toFloat(),
                 initialVelocity = releaseVelocity,
                 animationSpec = spring(dampingRatio = 1f, stiffness = 1000f, visibilityThreshold = .001f),
             ) { frame, speed ->
-                value = frame.coerceIn(-MaxDisplayedOvershoot, lastPosition + MaxDisplayedOvershoot)
+                animatedValue = frame.coerceIn(-MaxDisplayedOvershoot, lastPosition + MaxDisplayedOvershoot)
                 velocity = speed
             }
-            value = index.toFloat()
+            animatedValue = index.toFloat()
             velocity = 0f
             if (pressOnStart) animateEffects(0f, 1f)
         }

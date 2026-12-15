@@ -1,6 +1,7 @@
 package ing.fuyaoskyrocket.ui
 
 import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.ui.unit.dp
 
 /**
@@ -11,6 +12,10 @@ import androidx.compose.ui.unit.dp
  * frame timing; this object holds no coroutines, Activity or settings access.
  */
 object AppMotion {
+    // LibChecker uses 280 ms for the floating tab and this curve for direct presses.
+    // The pager and release offset must share the same clock to avoid a jump on release.
+    val ExpressiveEasing = CubicBezierEasing(.2f, 0f, 0f, 1f)
+    val TabScroll = tween<Float>(280, easing = ExpressiveEasing)
     val StateEasing = CubicBezierEasing(0.23f, 1f, 0.32f, 1f)
     const val StateColorMillis = 160
     const val BarVisibilityMillis = 200

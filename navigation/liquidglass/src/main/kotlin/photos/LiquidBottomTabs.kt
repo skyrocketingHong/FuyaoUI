@@ -3,6 +3,7 @@
 // cancellable selection and reduced-motion support. See assets/licenses.
 package ing.fuyaoskyrocket.ui.glass.photos
 
+import android.view.HapticFeedbackConstants
 import androidx.compose.material3.MaterialTheme
 import ing.fuyaoskyrocket.ui.LocalGlassStyle
 import ing.fuyaoskyrocket.ui.GlassStyle
@@ -35,6 +36,7 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.DpOffset
@@ -115,7 +117,8 @@ fun LiquidBottomTabs(
 
         val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
         val animationScope = rememberCoroutineScope()
-        val dampedDragAnimation = remember(animationScope, motion, horizontalInset, isLtr, tabWidth, tabsCount) {
+        val host = LocalView.current
+        val dampedDragAnimation = remember(animationScope, host, motion, horizontalInset, isLtr, tabWidth, tabsCount) {
             DampedDragAnimation(
                 scope = animationScope,
                 initialIndex = selectedTabIndex,
@@ -126,6 +129,7 @@ fun LiquidBottomTabs(
                 animationsEnabled = motion,
                 selection = { selection },
                 page = { page?.invoke() },
+                onCrossTab = { host.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK) },
                 onSelect = { onSelected(it) },
             )
         }
