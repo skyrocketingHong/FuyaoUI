@@ -1,7 +1,7 @@
 <p align="center"><a href="README.md">English</a> · 简体中文</p>
 <h1 align="center">FuyaoUI</h1>
 
-FuyaoUI 是基于 Kotlin 和 Jetpack Compose 的 Android 公共组件库，最低支持 Android 8。Catalog 提供从 Eclair 到 Material 3 Expressive 和 miuix 的 11 套平级主题。[组件索引](docs/Components_ZH.md)可定位 90 类组件和行为的实现入口。[映射表](docs/组件映射.csv)记录各主题的设计目标、共享行为、回退方式和验收条件。
+FuyaoUI 是基于 Kotlin 和 Jetpack Compose 的 Android 公共组件库，最低支持 Android 8。Catalog 提供从 Eclair 到 Material 3 Expressive 和 miuix 的 11 套平级主题。[组件索引](docs/Components_ZH.md)可定位 93 类组件和行为的实现入口。[映射表](docs/组件映射.csv)记录各主题的设计目标、共享行为、回退方式和验收条件。
 
 ## 构建与体验
 
@@ -15,19 +15,19 @@ python3 tools/test_upstream.py
 
 构建成功后，三个库的 AAR 位于各模块的 `build/outputs/aar` 目录，Catalog 生成本地安装包 `catalog/build/outputs/apk/release/catalog-release.apk`。缺少私有签名配置时，本地 Release 使用 Android 调试证书。需要私有签名时，将[配置样例](signing.properties.example)复制为已忽略的 `signing.properties`，填写全部四项。未签名变体使用独立包名。覆盖安装本地版本时须保持证书一致。
 
-Catalog 支持组件搜索、编辑样例、外观选择、长列表、固定预览、双栏对照以及分页和非分页导航。组件、预览和设置是平级主页面，点按或左右滑动即可切换。详情页通过 Navigation Compose 预览真实返回目标，优先退出选择和搜索。对照栏的主题只在预览中生效。Catalog 默认使用年代原版字体，并在支持的环境中开启顶部渐进式模糊，已有偏好优先。年代字体可切换为系统字体，预览中原字体缺少的字形由系统补齐。设置页可调系统启动屏时长。玻璃调节页使用 InstallerX-Revived 的默认光效，支持实时预览、对照和复制参数。
+Catalog 支持组件搜索、编辑样例、外观选择、长列表、固定预览、双栏对照以及分页和非分页导航。组件、预览和设置是平级主页面，点按或左右滑动即可切换。详情页通过 Navigation Compose 预览真实返回目标，优先退出选择和搜索。预览页用活动提醒示例展示真实控件。组件详情可单独换风格，实现信息直接展开，不写入应用偏好。Catalog 默认使用年代原版字体，并在支持的环境中开启顶部渐进式模糊，已有偏好优先。年代字体可切换为系统字体，预览中原字体缺少的字形由系统补齐。设置页可调系统启动屏时长。玻璃调节页使用 InstallerX-Revived 的默认光效，支持实时预览、对照和复制参数。
 
-MD3 设置页使用分段列表、语义图标和带勾叉的开关。设置中的外观页提供十种色板、适配色板的颜色规范及四种页面转场。快速滚动到列表首尾时，公共页面沿用系统触觉设置。可在[页面规范](docs/AppDesign_ZH.md)查看接入与适用范围。
+MD3 设置页使用分段列表、语义图标和带勾叉的开关。设置按个性化、交互与启动分组。可直接预览显示模式，选择 18 种手动色、10 种色板、适用的颜色规范和 7 种返回转场。MD3 还可输入十六进制颜色并调节对比度。快速滚动到列表首尾时，公共页面沿用系统触觉设置。可在[页面规范](docs/AppDesign_ZH.md)查看接入与适用范围。
 
 ## 接入
 
-新应用引用 `ing.fuyaoskyrocket.ui:ui:27.0.0`，继承 `FuyaoActivity`。需要液态玻璃底栏时改用 `ing.fuyaoskyrocket.ui:liquidglass:27.0.0` 和 `FuyaoGlassActivity`，无需重复声明基础依赖。两种入口都由应用返回 `AppSpec`。库生成导航、设置、外观、关于和许可页面，负责安全区、标题、分组、返回和显示状态。业务数据、权限和操作由应用管理。仅在公共组件无法表达业务时使用专用内容槽。
+新应用引用 `ing.fuyaoskyrocket.ui:ui:27.0.0`，继承 `FuyaoActivity`。需要顶部玻璃按钮或液态玻璃底栏时改用 `ing.fuyaoskyrocket.ui:liquidglass:27.0.0` 和 `FuyaoGlassActivity`，无需重复声明基础依赖。两种入口都由应用返回 `AppSpec`。库生成导航、设置、外观、关于和许可页面，负责安全区、标题、分组、返回和显示状态。业务数据、权限和操作由应用管理。仅在公共组件无法表达业务时使用专用内容槽。
 
-[整应用示例与页面规范](docs/AppDesign_ZH.md)包含可编译的单工作区示例和入口清单。多入口可参考 [Catalog](catalog/src/main/kotlin/MainActivity.kt)。已有导航栈可在 `FuyaoTheme` 内使用 `FuyaoScreen`，也可只用 `FuyaoStyleHost` 和 `FuyaoStylePreference` 管理风格。
+[整应用示例与页面规范](docs/AppDesign_ZH.md)提供单工作区、嵌入设置和既有导航栈示例。多入口可参考 [Catalog](catalog/src/main/kotlin/MainActivity.kt)。保留宿主导航时，用 `SettingsPages` 注册公共页面，或用 `FuyaoSettings` 嵌入整页、分组或单行。业务界面使用 `FuyaoScreen` 或 `FuyaoScaffold`。主页面与子页面各保留一个连续收起的标题，顶部只避让一次。取色首页等固定工作区使用 `PageBody.Workspace(compactTitle = true)`。
 
 - [core](core) 管理稳定主题标识、偏好、导航能力、启动屏和玻璃参数。
 - [ui](ui) 编译[应用入口](ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app)、[主题](themes)、[绘制代码](rendering)和[基础导航](navigation/src)。Android 13 及以上复用 LibChecker 渐进模糊，Android 12 使用分层回退。
-- [liquidglass](navigation/liquidglass) 调用 Photos 的 `LiquidBottomTabs` 和 `LiquidBottomTab` 及 Kyant Backdrop、Shapes。玻璃效果从 API 33 起按能力启用。只登记安全的 SDR 界面。HDR 视口、相机、视频、导出画布、独立窗口和底栏自身不得参与采样。
+- [liquidglass](navigation/liquidglass) 调用 Photos 的 `LiquidBottomTabs` 和 `LiquidBottomTab` 及 Kyant Backdrop、Shapes。已有应用可在导航图外放置 `FuyaoGlassNavigation`，同时接入顶部按钮和底栏。玻璃效果从 API 33 起按能力启用。只登记安全的 SDR 界面。HDR 视口、相机、视频、导出画布、独立窗口和底栏自身不得参与采样。
 
 本地 Maven 制品生成、四端联调与回退见[接入与验收](docs/Integration_ZH.md)。当前未配置公开 Maven 仓库。
 

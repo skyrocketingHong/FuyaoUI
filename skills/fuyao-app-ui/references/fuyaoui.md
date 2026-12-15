@@ -9,10 +9,11 @@
 <a id="app-shell"></a>
 ## 整应用接入与页面位置
 
-- 新应用继承 `FuyaoActivity` 或可选的 `FuyaoGlassActivity`，返回 `AppSpec`。已有 Activity 可调用 `FuyaoApp`，已有导航栈内优先用 `FuyaoScreen`。局部接入用 `FuyaoStyleHost` 与 `FuyaoStylePreference`，保留原业务栈和配色。不要让应用重复写样式监听、导航宿主、设置列表或关于页。
+- 新应用继承 `FuyaoActivity` 或可选的 `FuyaoGlassActivity`，返回 `AppSpec`。已有 Activity 可调用 `FuyaoApp`，已有导航栈内优先用 `FuyaoScreen`，通过 `SettingsPages.install` 注册公共设置，按当前条目调用 `rows(entry)`。局部接入用 `FuyaoStyleHost` 与 `FuyaoStylePreference`，保留原业务栈和配色。不要让应用重复写样式监听、导航宿主、设置列表或关于页。
+- 独立设置用 `FuyaoSettings`。自定义根布局时调用 `Content()`、`Personalization()`、`Interaction()`、`Group()` 或 `Item()`。保持宿主的控制器、应用外观存储和提交事务。组件演示、对照和提醒预览不进入业务设置。把受多应用影响的修复落实到公共层和真实调用处。
 - 业务页声明 `AppPage`、`PageBody`、`AppSection`、`AppRow`、`AppAction`。目录、分页、表单、空态、加载、错误和确认由库绘制。宿主负责合法值、权限、草稿和结果。专用视口用 `PageBody.Workspace`，局部缺少的控件用 `AppRow.Custom`，默认不参与采样。
-- 单工作区使用顶栏设置入口，多个工作区把设置放在主导航末项。设置顺序为业务分组、通用、关于。通用包括外观、适用时的玻璃调节和启动屏时长。关于读取真实应用图标、名称、版本、构建号和包名，按宿主提供的资料补充开发者、介绍、操作和开源许可。详情技术资料可折叠。
-- 主页面使用同一个 `HorizontalPager`，以稳定 ID 恢复落定页，导航点击、正文横滑和玻璃指示器共享页坐标。详情才进入返回栈，返回原 Tab 和滚动位置。多选、草稿确认及专用手势优先。嵌套筛选通过点按切换，不抢主页面横滑。检查快速反向、取消、RTL 和重建。
+- 单工作区使用顶栏设置入口，多个工作区把设置放在主导航末项。业务分组之后是个性化、交互与启动，最后是关于。个性化分设外观、设计风格、主题色。交互与启动提供动效、适用时的导航与玻璃调节、启动屏时长。关于读取真实应用图标、名称、版本、构建号和包名，按宿主提供的资料补充开发者、介绍、操作和开源许可。组件详情用 `PageBody.Form(compareStyles = true, details = …)`。样例按面板独立切换，选择器和实现信息沿用宿主风格。实现信息常显，设计目标跟随预览。演示启动时长用值和回调，不能写正式偏好。
+- 主页面使用同一个 `HorizontalPager`，以稳定 ID 恢复落定页，导航点击、正文横滑和玻璃拖动共享页坐标。点按使用 `LocalTabAnimation`，滑动 540 ms、淡化 220 ms，拖动逐帧跟随，落定后才确认选中。详情才进入返回栈，返回原 Tab 和滚动位置。多选、草稿确认及专用手势优先。嵌套筛选通过点按切换，不抢主页面横滑。检查快速反向、取消、RTL 和重建。
 - 关于页采用 InstallerX-Revived dev 的 MD3 流动卡片、分段列表或 miuix 动态背景、滚动淡出与原生偏好组。经典到初代 Material 使用对应的图标行和连续列表，Material 2 使用居中标识和原生列表。保留宿主真实资料，检查减少动效和低版本回退。
 - 显示模式、主题色、色板、纯黑、动画、模糊、导航和风格遵循实际能力。普通、透明与玻璃使用一个选择入口。miuix 使用页面 surface 和分组 surfaceContainer，外距 12 dp，分组标题和正文内距 16 dp。自有 Scaffold 缺少 miuix 的弹层宿主时，用 `WindowDropdownPreference`，复核显示模式、筛选和风格均能打开并保存。
 - 以 FuyaoUI 仓库的 `docs/AppDesign_ZH.md` 和 `catalog/src/main/kotlin/MainActivity.kt` 为接入样例。核对实际依赖提供的 API，避免把 Catalog 的组件演示、测试数据或预览操作放入普通应用。
@@ -20,20 +21,21 @@
 <a id="material-settings"></a>
 ## Material 3 设置
 
-- MD3 和 Expressive 设置使用 `surfaceContainer` 页面与 `surfaceBright` 分段行。外距和外角 16 dp，连接角 5 dp。分组标题沿图标起点对齐，前置图标 24 dp，装饰图标不重复朗读。可折叠顶栏按实际高度避让，短窗和减弱动效用紧凑栏。返回与箭头随 RTL 镜像。
+- MD3 和 Expressive 设置使用 `surfaceContainer` 页面与 `surfaceBright` 分段行。外距和外角 16 dp，连接角 5 dp。分组标题沿图标起点对齐，前置图标 24 dp，装饰图标不重复朗读。主页面标题与操作同排，正文只消费一次实测内距。子页面标题随滚动平滑移动，同一文本保持字重与对齐。短窗、大字空间不足和减弱动效用紧凑栏。返回与箭头随 RTL 镜像。
 - 库提供内建图标。业务目录和设置行按稳定标识传 `materialIcon`。保留图标、正文、右侧控件的对齐，单选组允许无前置图标。开关拇指显示勾或叉，整行与滑块只提交一次。切勿给 miuix 和年代控件强加 MD3 图标。
-- 十种色板按支持范围切换 2021、2025、2026 规范。受限时显示原因并保留原选择。动态配色关闭后恢复上次手选色。检查预览和生效的颜色一致，正文和说明对比度达标，深浅色切换与重启后再验。
+- 显示模式用真实亮暗色缩略图，自动模式同时展示两者。主题色提供 18 种手动色与实时图标。MD3 支持六位自定义颜色和三档对比度。十种色板按支持范围切换 2021、2025、2026 规范，逐项解释效果。受限时显示原因并保留原选择。动态配色关闭后恢复上次手选色。检查预览和生效的颜色一致，正文和说明对比度达标，深浅色切换与重启后再验。
 
 ## 工程入口与核验
 
 - `core` 提供 `FuyaoStyle`、`ThemeCatalog`、`Appearance`、`navigationCapabilities` 和 `Activity.FuyaoSplashScreen()`。`ui` 将 `themes/`、`rendering/` 与 `navigation/src/` 编到同一个 AAR，组件入口位于 `ing.fuyaoskyrocket.ui.component`。可选折射独立编到 `liquidglass`。
 - 核对 `ThemeCatalog.styles`、`FuyaoTheme` 分发和 `FuyaoAppearancePage` 的实际调用。`FuyaoAppearanceHost` 接收宿主存储，自行管理偏好的应用直接传 `Appearance`。保留原有业务配色时传 `materialColors`。对照预览独立持有外观，不写正式偏好。
+- 检查编译和运行时解析的 miuix 版本，保持 UI、图标、弹窗和偏好接口匹配。用真实页面切至 miuix，复核冷启动、开关、弹层返回和再次切换。保留已安装应用，核对签名、版本码和 ABI 后再考虑覆盖。
 - 新增主题或组件后核对 `registry/components.json`、`tools/registry.py` 和 Catalog 样例。版本取自 `gradle/libs.versions.toml` 与各模块锁文件。只有主动检查升级才运行 `checkUpstream`。先预览 `updateUpstream` 的选版差异。变更后复核清单、依赖图、Release 缩减资源和独立消费结果。
 - `tools/consumers.py` 在隔离目录将接入补丁应用到固定提交，使用本地 Maven 制品。该结果只证明试构建所覆盖的代码，正式工程的接入状态仍需从各仓库核对。
 
 ## 平级主题与存储
 
-源码在 `themes/` 下直接放置 11 个同级实现。注册和用户可见的选择器采用同一份已装配目录，按下表排序。禁止新增按年代高低划分的父级或二次选择。共享绘制机制可以独立复用。下列标识来自 FuyaoLocale，目录名为设计约定。
+源码在 `themes/` 下直接放置 11 个同级实现。注册和用户可见的选择器采用同一份已装配目录，按下表排序。完整选择器按经典 Android、Holo、Material Design、Material 3 和小米风格加分组标题。所有选项同层直达，分组不进入标识或存储。共享绘制机制可以独立复用。下列标识来自 FuyaoLocale，目录名为设计约定。
 
 | 目录 | 稳定标识 | 选型与复核 |
 |---|---|---|
@@ -54,7 +56,7 @@
 <a id="era-layout"></a>
 ## 年代页面验收
 
-按年代核对操作位置、原版图标、列表组织、菜单和状态反馈。Android 5 和 9 按默认色与六组固定色阶核对栏位、深浅色对比及色块选中标记，保留其他主题的壁纸与色板偏好。Android 2.x 在标题下显示图文标签，批量操作置底。Honeycomb 使用复选框，ICS 与 KitKat 使用文字开关和上下文栏，KitKat 浅色正文保持暗色操作栏。Lollipop 使用 Toolbar 和水波纹列表。Material 2 保留连续设置行，Material You 使用分组卡片，Expressive 使用原生分段列表，miuix 采用 SmallTitle、Card 和 ArrowPreference。
+按年代核对操作位置、原版图标、列表组织、菜单和状态反馈。Android 5 和 9 按默认色与 18 组固定色阶核对栏位、深浅色对比及色块选中标记，保留其他主题的壁纸与色板偏好。Android 2.x 在标题下显示图文标签，批量操作置底。Honeycomb 使用复选框，ICS 与 KitKat 使用文字开关和上下文栏，KitKat 浅色正文保持暗色操作栏。Lollipop 使用 Toolbar 和水波纹列表。Material 2 保留连续设置行，Material You 使用分组卡片，Expressive 使用原生分段列表，miuix 采用 SmallTitle、Card 和 ArrowPreference。
 
 <a id="system-font"></a>
 ## 系统字体切换
