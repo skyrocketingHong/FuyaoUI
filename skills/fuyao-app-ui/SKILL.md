@@ -1,6 +1,6 @@
 ---
 name: fuyao-app-ui
-description: 设计、实现、迁移或审查 Fuyao 系列 Android 和 Apple 应用界面，以及任何应用的 FuyaoUI 接入。涵盖整应用接入、统一设置与关于、主题、系统字体、原版液态玻璃底栏、顶部渐进式模糊、预测性返回、页面与弹层内距。营销网页和照片导出卡片排版另行处理。
+description: 设计、实现、迁移或审查 Fuyao 系列 Android 和 Apple 应用界面，以及任何应用的 FuyaoUI 接入。涵盖整应用接入、统一设置与关于、主题、MD3 图标、系统字体、触边反馈、液态玻璃底栏、顶部渐进式模糊、预测性返回、页面与弹层内距。营销网页和照片导出卡片排版另行处理。
 ---
 
 # Fuyao App UI
@@ -20,6 +20,8 @@ Fuyao Android 应用、Catalog 和所有 FuyaoUI 消费端共用本节。新页�
 4. **[预测性返回](references/android.md#predictive-back)**　接入宿主真实返回栈，手势跟随进度预览上一页。先处理临时模式和未保存编辑。中途取消保留当前页及草稿，完成只退一层，恢复列表位置。
 5. **[页面与弹层内距](references/android.md#content-insets)**　核算主题控件自带内距、安全区、输入法和实测底栏高度，每项只消费一次。逐个打开详情、子页、弹窗和底部面板，检查文字对齐、末项可达及双栏边界。
 6. **[系统字体开关](references/fuyaoui.md#system-font)**　提供年代主题时，让开关实际切换系统字族和原版字体，预览与使用该偏好的控件同步更新。检查标题、列表、输入框和弹窗，切换主题及重启后复核。原字体缺字由系统补齐。
+7. **[触边与交互动效](references/motion.md#android-feedback)**　沿用 InstallerX-Revived dev 的调用，复用 miuix `scrollEndHaptic()`，挂在实际纵向滚动容器，每个视口一次。遵循系统触觉设置。核对首尾惯性触边、取消、反向和关闭动画。
+8. **[MD3 设置](references/fuyaoui.md#material-settings)**　按语义补齐前置图标，使用分段行、勾叉开关与统一返回键。对照 InstallerX-Revived dev 和 LibChecker 的实际调用，公共层统一实现。
 
 后续明确适用于多个应用的要求，按主题并入本节和对应参考，修订时替换旧约定。只属于单个应用的偏好保留在该项目。公共行为变更同步组件验收条件。
 

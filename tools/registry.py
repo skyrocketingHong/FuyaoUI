@@ -31,11 +31,13 @@ def versions():
 
 def aliases(key):
     if key == 'FuyaoApp':
-        return ['activity', 'navigation', 'foundation', 'material3', 'miuix', 'preferences']
+        return ['activity', 'navigation', 'foundation', 'material3', 'materialKolor', 'miuix', 'preferences', 'icons', 'extended']
     if key == 'FuyaoTheme':
         return ['foundation', 'material', 'material3', 'materialKolor', 'miuix']
-    if key in ('FuyaoSplashScreen', 'FuyaoLaunchChoice'):
+    if key == 'FuyaoSplashScreen':
         return ['splash']
+    if key == 'FuyaoLaunchChoice':
+        return ['splash', 'material3', 'miuix', 'preferences', 'extended']
     if key == 'FuyaoBackHandler':
         return ['activity', 'navigation']
     if key in ('FuyaoLiquidGlassBar', 'FuyaoDockGesture', 'FuyaoNavigationIndicator'):
@@ -44,12 +46,16 @@ def aliases(key):
         return ['foundation', 'material', 'material3', 'extended', 'miuix', 'miuixMaterial', 'preferences']
     if key in ('FuyaoAppearanceHost', 'FuyaoSystemBars', 'FuyaoStyleHost'):
         return ['activity', 'foundation']
-    if key in ('FuyaoScrollEdge', 'FuyaoNavigationBackdrop', 'FuyaoDockGesture', 'FuyaoDockGeometry'):
+    if key in ('FuyaoScrollEdge', 'FuyaoNavigationBackdrop', 'FuyaoDockGeometry'):
         return ['foundation']
     result = ['foundation', 'material', 'material3', 'miuix']
     if 'Preference' in key or key == 'FuyaoAppearancePage':
         result.append('preferences')
-    if any(k in key for k in ('Icon', 'Action', 'Navigation', 'Bar', 'Search', 'ListRow', 'Affordance')):
+    if key == 'FuyaoAppearancePage':
+        result.append('materialKolor')
+    if (key in ('FuyaoSwitch', 'FuyaoSwitchPreference', 'FuyaoAppearancePage', 'FuyaoChoicePreference',
+                'FuyaoSettingsPage', 'FuyaoStylePreference', 'FuyaoScreen') or
+            any(k in key for k in ('Icon', 'Action', 'Navigation', 'Bar', 'Search', 'ListRow', 'Affordance'))):
         result += ['icons', 'extended', 'miuixIcons']
     return result
 

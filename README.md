@@ -8,7 +8,7 @@ FuyaoUI is a Kotlin and Jetpack Compose library for Android 8 and later. The int
 Use the Gradle wrapper, JDK 17 or newer supported by Gradle, Python 3.12 or newer, Android platforms 37.0 and 37.2 and Build Tools 37.0.0. Set `ANDROID_HOME` or configure `sdk.dir` in an ignored `local.properties`. The library and Catalog start at 27.0.0. Version declarations live in [gradle.properties](gradle.properties) and the [version catalog](gradle/libs.versions.toml).
 
 ```sh
-./gradlew :core:test :ui:test :core:assembleRelease :ui:assembleRelease :liquidglass:assembleRelease :catalog:assembleRelease
+./gradlew :core:test :ui:test :liquidglass:test :core:assembleRelease :ui:assembleRelease :liquidglass:assembleRelease :catalog:assembleRelease
 ./gradlew :core:lintRelease :ui:lintRelease :liquidglass:lintRelease :catalog:lintRelease
 python3 tools/test_upstream.py
 ```
@@ -16,6 +16,8 @@ python3 tools/test_upstream.py
 A successful build produces three AARs in the modules’ `build/outputs/aar` directories and the Catalog APK at `catalog/build/outputs/apk/release/catalog-release.apk`. Missing credentials use the Android debug certificate for the local Release. To use a private key, copy [signing.properties.example](signing.properties.example) to the ignored `signing.properties` and supply all four values. Unsigned variants have a separate application ID. Keep the same certificate when updating a local installation.
 
 The Catalog supports component search, editable examples, appearance selection, long lists, fixed previews, two-pane comparisons and both paged and non-paged navigation. Components, Preview and Settings are peer pages. Tap their tabs or swipe horizontally. Navigation Compose previews the previous page during predictive back from details. Selection and search take priority. The comparison pane keeps its selection local. Catalog starts with original vintage fonts and progressive edge blur where supported. Saved values take precedence. The vintage font preview shows the device family or the bundled era font, with system fallback for missing glyphs. Settings controls the system splash duration. Glass tuning supports live previews, comparison with the InstallerX-Revived defaults and copying parameters.
+
+Material 3 settings use segmented lists, leading icons and switches with check and close glyphs. Appearance includes ten palettes, compatible color specifications and four page transitions. Flinging to either end of a list uses system haptic preferences. See [page design](docs/AppDesign.md) for coverage and integration.
 
 ## Integrate
 
@@ -37,6 +39,6 @@ See [integration and acceptance](docs/Integration.md) for local Maven artifacts,
 
 ## Attribution
 
-See [NOTICE](NOTICE), [original terms](LICENSES) and [design sources](FuyaoUI设计与实施方案.md). The ported FuyaoLocale code retains AGPL-3.0-only terms. AOSP assets, fonts, SDK resources and the glass shader retain their source notices. LibChecker progressive blur is Apache-2.0. The InstallerX Revived color transition, About screens and glass lighting retain GPL-3.0-only or Apache-2.0 according to each source file. Review distribution terms before releasing artifacts.
+See [NOTICE](NOTICE), [original terms](LICENSES) and [design sources](FuyaoUI设计与实施方案.md). The ported FuyaoLocale code retains AGPL-3.0-only terms. AOSP assets, fonts, SDK resources and the glass shader retain their source notices. LibChecker progressive blur and interaction feedback retain Apache-2.0. InstallerX Revived settings, colors, motion, About screens and glass lighting retain GPL-3.0-only or Apache-2.0 according to each source file. Review distribution terms before releasing artifacts.
 
 AI tools assisted implementation and verification. [Vibe PR](https://github.com/fenxer/llm-things/blob/main/stickers/vibe-pr.svg)

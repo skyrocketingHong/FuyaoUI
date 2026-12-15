@@ -91,7 +91,8 @@ Gradle 工具窗口和命令行共用 `checkUpstream`、`updateUpstream` 与 `ro
 | miuix UI、Preference、Icons 与 Icons Symbol | 设置分组、行、选择器、图标、菜单 | Keyboard 和 Locale。核查符号导入、主题颜色和控制器行为 |
 | Compose Graphics 与 miuix Blur | `FuyaoScrollEdge`、固定顶栏、标签与预览下方的独立滚动区 | Photos 核对分层模糊与透明遮罩，Keyboard 核对原生渐进模糊。关掉玻璃底栏后顶部仍能独立工作 |
 | miuix Blur、Shader、Material、Glass 与 Kyant Backdrop、Shapes | 导航指示器、玻璃底栏、安全背景、占位和手势 | Locale 与 Photos 验证底栏，Keyboard 验证玻璃顶栏及独立输入法边界 |
-| InstallerX-Revived dev | 玻璃参数、光照与色散、MD3 与 miuix 关于页 | 固定修订见 [NOTICE](NOTICE)。核对光效、默认值对照和恢复、减少动效与低版本回退 |
+| InstallerX-Revived dev | 玻璃、设置图标、分段行、色板、关于页和返回动效 | 固定修订见 [NOTICE](NOTICE)。核对触边调用次序、开关单次提交、规范回退和手势取消 |
+| LibChecker | 模糊、搜索反馈、折叠和底栏拖动 | 检查触觉去重、中途反向、减少动效与实际选中状态 |
 | Material Color Utilities | 主题色种子、调色板、对比度 | Photos。沿用用户配色，主题变化不修改导出卡片 |
 | AOSP 标签、SDK 修订与字体清单 | 年代控件、选择器、原生边界、窗口与字体 | Locale 和 Catalog。逐文件核验来源与摘要，区分原版和项目定制 |
 

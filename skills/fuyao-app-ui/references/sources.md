@@ -1,5 +1,13 @@
 # 来源、适用范围与更新
 
+<a id="android-reference-apps"></a>
+## Android 参考应用
+
+2026 年 12 月 15 日核对下列固定版本。行为验收见[触觉与动效](motion.md#android-feedback)和[MD3 设置](fuyaoui.md#material-settings)。项目内的 `NOTICE` 记录适配来源与许可。
+
+- [InstallerX-Revived dev](https://github.com/wxxsfxyzm/InstallerX-Revived/tree/f1750a1cc1381dfa7b94af03fd746a097564227b) 的 `MiuixThemeSettingsPage`、`MiuixAdaptiveComponents` 用于确认滚动修饰符次序。MD3 的 `ThemeSettingsPage`、`BaseWidget`、`SwitchWidget`、`SegmentedColumn` 和 `ColorSwatch` 用于核对图标、分组、开关、色板和展开动效。返回动画适配 AndroidX NavHost。miuix 的触边实现以实际解析到的 `ScrollEndHaptic.kt` 为准。
+- [LibChecker](https://github.com/LibChecker/LibChecker/tree/7fac009f96677b9e91588f7fbfad583ccbce3f21) 的 `FloatingNavigationBar`、`ListSearchDelegate`、`PreferenceItemView`、`ThemeTransitionController` 和 `BlurCoordinatorLayout` 分别提供拖动、空搜索结果、折叠与主题切换的参考。保留 FuyaoUI 的安全采样边界，不采集整窗图像。
+
 ## Android 多主题补充核对
 
 2026 年 12 月 14 日补充核对 FuyaoLocale、FuyaoPhotos、FuyaoKeyboard 和 FuyaoColorPicker。见 [Android 主题与组件](fuyaoui.md) 和 [来源数据](corpus.json) 的 android_review 字段。记录工作副本中的局部源码检查，未执行应用构建或设备验收。11 个平级主题、公共顶部滚动边缘和液态玻璃底栏是 FuyaoUI 的设计目标，实际接入情况以消费端为准。

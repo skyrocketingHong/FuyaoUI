@@ -597,7 +597,7 @@
       "MATERIAL3_EXPRESSIVE": "SearchBar",
       "MIUIX": "SearchBar"
     },
-    "check": "输入随时可编辑，清除和退出分开"
+    "check": "输入随时可编辑，清除和退出分开。MD3、miuix 仅对前台有焦点的新空结果反馈一次，关闭动画后图标静止。"
   },
   "FuyaoSearchClear": {
     "group": "输入",
@@ -643,11 +643,11 @@
       "HOLO_KITKAT": "HoloSwitch（4.4 资源）",
       "MATERIAL_LOLLIPOP": "LollipopSwitch",
       "MATERIAL_ROUNDED": "Switch",
-      "MATERIAL_YOU": "Switch（核对 DraggableMaterialSwitch）",
-      "MATERIAL3_EXPRESSIVE": "Switch",
+      "MATERIAL_YOU": "Switch 与连续拖动预览",
+      "MATERIAL3_EXPRESSIVE": "Switch 与连续拖动预览",
       "MIUIX": "Switch"
     },
-    "check": "拖动取消不提交，RTL 滑块只镜像一次"
+    "check": "MD3 使用原生 Switch 与勾叉图标，拖动连续跟手，取消不提交，RTL 只镜像一次。"
   },
   "FuyaoCheckbox": {
     "group": "输入",
@@ -845,9 +845,9 @@
       "MATERIAL_ROUNDED": "共享：Column 滚动",
       "MATERIAL_YOU": "共享：Column 滚动",
       "MATERIAL3_EXPRESSIVE": "共享：Column 滚动",
-      "MIUIX": "适配：滚动与回弹"
+      "MIUIX": "scrollEndHaptic 与 overScrollVertical"
     },
-    "check": "页面滚动视口不因固定栏缩小"
+    "check": "页面按真实安全区滚动，首尾惯性触边调用 scrollEndHaptic。短页、恢复位置和持续顶住边缘不重复反馈。"
   },
   "FuyaoLazyPage": {
     "group": "页面",
@@ -870,9 +870,9 @@
       "MATERIAL_ROUNDED": "共享：LazyColumn",
       "MATERIAL_YOU": "共享：LazyColumn",
       "MATERIAL3_EXPRESSIVE": "共享：LazyColumn",
-      "MIUIX": "适配：原生回弹"
+      "MIUIX": "scrollEndHaptic 与 overScrollVertical"
     },
-    "check": "稳定行键、末项可达、主题切换保留锚点"
+    "check": "稳定行键、末项可达、主题切换保留锚点。快速滚到首尾有一次触觉，miuix 不叠加第二层回弹。"
   },
   "FuyaoPageHeading": {
     "group": "页面",
@@ -972,7 +972,7 @@
       "MATERIAL3_EXPRESSIVE": "SegmentedListItem",
       "MIUIX": "ArrowPreference"
     },
-    "check": "连续选择器、原生水波纹、分段列表和设置箭头按主题展示，长值可换行，禁用不可操作"
+    "check": "声明的 MD3 图标在筛选、多选和返回后保持对齐。切换多选保留行高与操作槽，长值可换行，禁用不可操作。"
   },
   "FuyaoChoiceRow": {
     "group": "页面",
@@ -1122,7 +1122,7 @@
       "MATERIAL3_EXPRESSIVE": "滚入正文分层渐进模糊，避免与原生效果重复",
       "MIUIX": "滚入正文分层渐进模糊，避免与原生效果重复"
     },
-    "check": "API 33 起使用 LibChecker 渐进模糊，API 31 至 32 分层回退。仅处理安全正文，滚动到起点归零。"
+    "check": "API 33 起使用 LibChecker 渐进模糊，31 至 32 分层回退。开关渐变，滚动直接跟手，回顶归零。固定预览和标题不参与采样。"
   },
   "FuyaoNavigationHost": {
     "group": "导航",
@@ -1172,7 +1172,7 @@
       "MATERIAL3_EXPRESSIVE": "适配：Expressive 标题栏",
       "MIUIX": "GlassTopAppBar 或普通标题栏"
     },
-    "check": "真实行高和窗口安全区分开计算"
+    "check": "真实行高和窗口安全区分开计算。MD3 返回图标随 RTL 镜像，固定标题清晰。"
   },
   "FuyaoSearchTopBar": {
     "group": "导航",
@@ -1347,7 +1347,7 @@
       "MATERIAL3_EXPRESSIVE": "原生选中态",
       "MIUIX": "原生选中态"
     },
-    "check": "按实际位置测量，拖动与取消连续"
+    "check": "按实际尺寸测量，分页器和指示器同步，检查拖动中断、反向、RTL 与取消。"
   },
   "FuyaoBackHandler": {
     "group": "导航",
@@ -1372,7 +1372,7 @@
       "MATERIAL3_EXPRESSIVE": "临时状态优先，页面由 NavHost 处理预测性返回",
       "MIUIX": "临时状态优先，页面由 NavHost 处理预测性返回"
     },
-    "check": "Catalog 详情返回时预览原列表。取消手势保持当前页，提交只退一层。搜索与多选优先退出"
+    "check": "通过真实 NavHost 验证四种现代返回转场。取消保留草稿与列表位置，提交只退一层，搜索和多选先退出。"
   },
   "FuyaoLiquidGlassBar": {
     "group": "玻璃",
@@ -1472,7 +1472,7 @@
       "MATERIAL3_EXPRESSIVE": "可选：阻尼拖动",
       "MIUIX": "可选：阻尼拖动"
     },
-    "check": "单击立刻响应，回顶只对当前标签生效"
+    "check": "拖动跨标签时轻触反馈，松手从当前位置衔接分页，取消和拒绝均回到实际选择。仅有效切换确认，双击回顶不误触。"
   },
   "FuyaoSettingsPage": {
     "group": "设置",
@@ -1493,11 +1493,11 @@
       "HOLO_KITKAT": "连续偏好页",
       "MATERIAL_LOLLIPOP": "分节偏好页",
       "MATERIAL_ROUNDED": "分组列表",
-      "MATERIAL_YOU": "分组列表",
-      "MATERIAL3_EXPRESSIVE": "分组列表",
+      "MATERIAL_YOU": "LargeFlexibleTopAppBar 或紧凑栏",
+      "MATERIAL3_EXPRESSIVE": "LargeFlexibleTopAppBar 或紧凑栏",
       "MIUIX": "原生标题与分组"
     },
-    "check": "手机分类、宽窗分栏，保存策略不变"
+    "check": "设置、外观和关于共用标题栏。检查大标题连续收起、短窗和大字号下的紧凑栏、返回和滚动位置。"
   },
   "FuyaoSettingsGroup": {
     "group": "设置",
@@ -1518,11 +1518,11 @@
       "HOLO_KITKAT": "Holo 分类连续列表",
       "MATERIAL_LOLLIPOP": "分节列表",
       "MATERIAL_ROUNDED": "原生连续设置行",
-      "MATERIAL_YOU": "Card",
-      "MATERIAL3_EXPRESSIVE": "Card",
+      "MATERIAL_YOU": "分段 ListItem 与原生交互反馈",
+      "MATERIAL3_EXPRESSIVE": "分段 ListItem 与原生交互反馈",
       "MIUIX": "SmallTitle + Card"
     },
-    "check": "年代连续列表与现代分组分别对齐，整行控件不叠加样例内距"
+    "check": "MD3 外角 16 dp、连接角 5 dp，分组标题与行内图标对齐。展开和收起允许快速反向，年代连续列表保持原生。"
   },
   "FuyaoSectionHeading": {
     "group": "设置",
@@ -1572,7 +1572,7 @@
       "MATERIAL3_EXPRESSIVE": "ListItem",
       "MIUIX": "BasicComponent"
     },
-    "check": "点击和说明分离，独立子操作可达"
+    "check": "MD3 左侧图标跟随语义，24 dp 图标不重复朗读。长说明换行，独立子操作可达，禁用仅降一次对比度。"
   },
   "FuyaoNavigationPreference": {
     "group": "设置",
@@ -1597,7 +1597,7 @@
       "MATERIAL3_EXPRESSIVE": "ListItem",
       "MIUIX": "ArrowPreference"
     },
-    "check": "进入下一级并保留来源滚动"
+    "check": "MD3 使用语义图标及随布局方向镜像的箭头。进入下一级并保留来源滚动。"
   },
   "FuyaoSwitchPreference": {
     "group": "设置",
@@ -1618,11 +1618,11 @@
       "HOLO_KITKAT": "HoloSwitch + 行（4.4 资源）",
       "MATERIAL_LOLLIPOP": "LollipopSwitch + 行",
       "MATERIAL_ROUNDED": "Switch + 行",
-      "MATERIAL_YOU": "Switch + 行",
-      "MATERIAL3_EXPRESSIVE": "Switch + 行",
+      "MATERIAL_YOU": "分段 ListItem、共享交互和图标开关",
+      "MATERIAL3_EXPRESSIVE": "分段 ListItem、共享交互和图标开关",
       "MIUIX": "SwitchPreference"
     },
-    "check": "整行与滑块共用一次提交，拖动可取消"
+    "check": "点击行、点击滑块和拖动释放分别只提交一次。MD3 的勾叉与选中状态一致，禁用和取消不发切换触觉。"
   },
   "FuyaoChoicePreference": {
     "group": "设置",
@@ -1643,11 +1643,11 @@
       "HOLO_KITKAT": "HoloChoiceDialogContent",
       "MATERIAL_LOLLIPOP": "LollipopChoiceContent",
       "MATERIAL_ROUNDED": "适配：单选面板",
-      "MATERIAL_YOU": "适配：单选面板",
-      "MATERIAL3_EXPRESSIVE": "适配：单选面板",
+      "MATERIAL_YOU": "图标行与单选列表",
+      "MATERIAL3_EXPRESSIVE": "图标行与单选列表",
       "MIUIX": "WindowDropdownPreference 或原生单选面板"
     },
-    "check": "单选面板标题与选项文字起点一致，长标签可换行，关闭后恢复入口焦点"
+    "check": "MD3 显示对应图标与当前值，点按打开单选面板，miuix 原生下拉可打开。长标签可换行，关闭后恢复焦点。"
   },
   "FuyaoSliderPreference": {
     "group": "设置",
@@ -1793,11 +1793,11 @@
       "HOLO_KITKAT": "共享：平级单选",
       "MATERIAL_LOLLIPOP": "共享：平级单选",
       "MATERIAL_ROUNDED": "共享：平级单选",
-      "MATERIAL_YOU": "共享：平级单选",
-      "MATERIAL3_EXPRESSIVE": "共享：平级单选",
+      "MATERIAL_YOU": "图标偏好、分段单选和色板预览",
+      "MATERIAL3_EXPRESSIVE": "图标偏好、分段单选和色板预览",
       "MIUIX": "共享：平级单选"
     },
-    "check": "核对系统字体和模糊偏好。Android 5 和 9 的六组配色匹配各自栏位，深浅色前景可读，预览不写入正式偏好。"
+    "check": "MD3 分段图标、动态配色和手动预览匹配实际取色。十种色板按规范回退并保留偏好。检查年代字体、Android 5 与 9 的固定色阶和预览隔离。"
   },
   "FuyaoDialog": {
     "group": "弹层",
@@ -2097,7 +2097,7 @@
       "MATERIAL3_EXPRESSIVE": "共享：系统反馈",
       "MIUIX": "适配：原生反馈"
     },
-    "check": "尊重系统设置，输入法专有振动由应用独立维护"
+    "check": "页面、长列表和可滚动单选面板调用 scrollEndHaptic。快速甩至首尾仅反馈一次，离开边界后可再触发。系统触觉关闭时保持安静。输入法振动独立。"
   },
   "FuyaoMotion": {
     "group": "反馈",
@@ -2122,7 +2122,7 @@
       "MATERIAL3_EXPRESSIVE": "Expressive MotionScheme",
       "MIUIX": "原生动效"
     },
-    "check": "反向不中断业务，减弱动效仍可操作"
+    "check": "开关、折叠、搜索和导航可中断。关闭动画保留操作和系统触觉，退出中的控件不再接收输入。"
   },
   "FuyaoApp": {
     "group": "页面",
@@ -2172,7 +2172,7 @@
       "MATERIAL3_EXPRESSIVE": "共享：声明式页面",
       "MIUIX": "共享：声明式页面"
     },
-    "check": "旧宿主保留原导航栈。列表、表单、加载、空态和错误由库统一呈现。"
+    "check": "旧宿主保留原导航栈，声明式目录和表单可指定 materialIcon。核对单行操作、搜索、选择和重建。"
   },
   "FuyaoLaunchChoice": {
     "group": "设置",

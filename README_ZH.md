@@ -8,7 +8,7 @@ FuyaoUI 是基于 Kotlin 和 Jetpack Compose 的 Android 公共组件库，最�
 使用仓库自带的 Gradle Wrapper、Gradle 支持的 JDK 17 或更高版本、Python 3.12 或更高版本、Android 37.0 与 37.2 编译平台及 Build Tools 37.0.0。通过 `ANDROID_HOME` 或不入库的 `local.properties` 中的 `sdk.dir` 指定 SDK。库和 Catalog 初始版本为 27.0.0。产品版本见 [gradle.properties](gradle.properties)，依赖版本见[版本目录](gradle/libs.versions.toml)。
 
 ```sh
-./gradlew :core:test :ui:test :core:assembleRelease :ui:assembleRelease :liquidglass:assembleRelease :catalog:assembleRelease
+./gradlew :core:test :ui:test :liquidglass:test :core:assembleRelease :ui:assembleRelease :liquidglass:assembleRelease :catalog:assembleRelease
 ./gradlew :core:lintRelease :ui:lintRelease :liquidglass:lintRelease :catalog:lintRelease
 python3 tools/test_upstream.py
 ```
@@ -16,6 +16,8 @@ python3 tools/test_upstream.py
 构建成功后，三个库的 AAR 位于各模块的 `build/outputs/aar` 目录，Catalog 生成本地安装包 `catalog/build/outputs/apk/release/catalog-release.apk`。缺少私有签名配置时，本地 Release 使用 Android 调试证书。需要私有签名时，将[配置样例](signing.properties.example)复制为已忽略的 `signing.properties`，填写全部四项。未签名变体使用独立包名。覆盖安装本地版本时须保持证书一致。
 
 Catalog 支持组件搜索、编辑样例、外观选择、长列表、固定预览、双栏对照以及分页和非分页导航。组件、预览和设置是平级主页面，点按或左右滑动即可切换。详情页通过 Navigation Compose 预览真实返回目标，优先退出选择和搜索。对照栏的主题只在预览中生效。Catalog 默认使用年代原版字体，并在支持的环境中开启顶部渐进式模糊，已有偏好优先。年代字体可切换为系统字体，预览中原字体缺少的字形由系统补齐。设置页可调系统启动屏时长。玻璃调节页使用 InstallerX-Revived 的默认光效，支持实时预览、对照和复制参数。
+
+MD3 设置页使用分段列表、语义图标和带勾叉的开关。设置中的外观页提供十种色板、适配色板的颜色规范及四种页面转场。快速滚动到列表首尾时，公共页面沿用系统触觉设置。可在[页面规范](docs/AppDesign_ZH.md)查看接入与适用范围。
 
 ## 接入
 
@@ -37,6 +39,6 @@ Catalog 支持组件搜索、编辑样例、外观选择、长列表、固定预
 
 ## 来源与许可
 
-详见 [NOTICE](NOTICE)、[原始许可](LICENSES)和[设计来源](FuyaoUI设计与实施方案.md)。移植自 FuyaoLocale 的代码保留 AGPL-3.0-only 条款，AOSP 资源、字体、SDK 资源和玻璃着色器保留各自的来源声明。LibChecker 渐进模糊为 Apache-2.0，InstallerX Revived 的配色过渡、关于页和玻璃光效按来源文件保留 GPL-3.0-only 或 Apache-2.0。对外发布前仍需复核制品分发条款。
+详见 [NOTICE](NOTICE)、[原始许可](LICENSES)和[设计来源](FuyaoUI设计与实施方案.md)。移植自 FuyaoLocale 的代码保留 AGPL-3.0-only 条款，AOSP 资源、字体、SDK 资源和玻璃着色器保留各自的来源声明。LibChecker 的渐进模糊和交互反馈沿用 Apache-2.0。InstallerX Revived 的设置、配色、动效、关于页和玻璃光效按文件保留 GPL-3.0-only 或 Apache-2.0。对外发布前仍需复核制品分发条款。
 
 本项目使用 AI 辅助编码与验证。[Vibe PR](https://github.com/fenxer/llm-things/blob/main/stickers/vibe-pr.svg)

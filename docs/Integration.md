@@ -55,4 +55,6 @@ In Catalog, open an example after scrolling and compare the same example across 
 
 In Catalog, swipe across Components, Preview and Settings. Test quick reversal, cancellation and independent scroll positions. Inspect status and gesture regions and long titles in Appearance and About across themes. Check glass defaults, edits, comparison, reset, cancellation and restart restoration.
 
+Fling the long Preview list from the middle to both edges. Leave an edge and return to it. Check system haptic settings, short pages and repeated edge contact. Inspect Material icons and switch glyphs in Settings. Switch dynamic color, restricted palettes and all four back styles. Verify the collapsing title, interrupted disclosure, empty search feedback and state after cancellation. Glass drags tick on tab crossings and confirm only after navigation settles.
+
 Keep the original application revisions available. If acceptance fails, discard the trial and keep the previous dependencies and navigation. Never erase unknown preference values or user drafts during rollback.

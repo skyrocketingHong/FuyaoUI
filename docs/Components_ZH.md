@@ -27,7 +27,7 @@
 | [FuyaoTextField](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoTextField` | foundation, material, material3, miuix |
 | [FuyaoSearchField](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppInput.kt) | `FuyaoSearchField` | foundation, material, material3, miuix, icons, extended, miuixIcons |
 | [FuyaoSearchClear](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoSearchClear` | foundation, material, material3, miuix, icons, extended, miuixIcons |
-| [FuyaoSwitch](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppControls.kt) | `FuyaoSwitch` | foundation, material, material3, miuix |
+| [FuyaoSwitch](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppControls.kt) | `FuyaoSwitch` | foundation, material, material3, miuix, icons, extended, miuixIcons |
 | [FuyaoCheckbox](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppControls.kt) | `FuyaoCheckbox` | foundation, material, material3, miuix |
 | [FuyaoRadioButton](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppControls.kt) | `FuyaoRadioButton` | foundation, material, material3, miuix |
 | [FuyaoSlider](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoSlider` | foundation, material, material3, miuix |
@@ -61,19 +61,19 @@
 | [FuyaoNavigationBackdrop](../navigation/src/Backdrop.kt) | `FuyaoNavigationBackdrop` | foundation |
 | [FuyaoDockGeometry](../navigation/src/Navigation.kt) | `FuyaoNavigationHost` | foundation |
 | [FuyaoDockGesture](../navigation/liquidglass/src/main/kotlin/photos/LiquidBottomTabs.kt) | `LiquidBottomTabs` | foundation, material3, backdrop, shapes, miuixMaterial |
-| [FuyaoSettingsPage](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Scaffold.kt) | `FuyaoSettingsPage` | foundation, material, material3, miuix |
+| [FuyaoSettingsPage](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Scaffold.kt) | `FuyaoSettingsPage` | foundation, material, material3, miuix, icons, extended, miuixIcons |
 | [FuyaoSettingsGroup](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoSettingsGroup` | foundation, material, material3, miuix |
 | [FuyaoSectionHeading](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppListAppearance.kt) | `FuyaoSectionHeading` | foundation, material, material3, miuix |
 | [FuyaoPreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppSettingsRow.kt) | `FuyaoPreference` | foundation, material, material3, miuix, preferences |
 | [FuyaoNavigationPreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoNavigationPreference` | foundation, material, material3, miuix, preferences, icons, extended, miuixIcons |
-| [FuyaoSwitchPreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoSwitchPreference` | foundation, material, material3, miuix, preferences |
-| [FuyaoChoicePreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppChoicePreference.kt) | `FuyaoChoicePreference` | foundation, material, material3, miuix, preferences |
+| [FuyaoSwitchPreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoSwitchPreference` | foundation, material, material3, miuix, preferences, icons, extended, miuixIcons |
+| [FuyaoChoicePreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppChoicePreference.kt) | `FuyaoChoicePreference` | foundation, material, material3, miuix, preferences, icons, extended, miuixIcons |
 | [FuyaoSliderPreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoSliderPreference` | foundation, material, material3, miuix, preferences |
 | [FuyaoTextPreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoTextPreference` | foundation, material, material3, miuix, preferences |
 | [FuyaoInfoRow](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoInfoRow` | foundation, material, material3, miuix |
 | [FuyaoAboutPage](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoAboutPage` | foundation, material, material3, extended, miuix, miuixMaterial, preferences |
 | [FuyaoLicensePage](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoLicensePage` | foundation, material, material3, miuix |
-| [FuyaoAppearancePage](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoAppearancePage` | foundation, material, material3, miuix, preferences |
+| [FuyaoAppearancePage](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoAppearancePage` | foundation, material, material3, miuix, preferences, materialKolor, icons, extended, miuixIcons |
 | [FuyaoDialog](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppOverlays.kt) | `FuyaoDialog` | foundation, material, material3, miuix |
 | [FuyaoConfirmDialog](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoConfirmDialog` | foundation, material, material3, miuix |
 | [FuyaoBottomSheet](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppSheet.kt) | `FuyaoBottomSheet` | foundation, material, material3, miuix |
@@ -87,8 +87,8 @@
 | [FuyaoErrorState](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoErrorState` | foundation, material, material3, miuix |
 | [FuyaoHaptics](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoHaptics` | foundation, material, material3, miuix |
 | [FuyaoMotion](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppMotionPolicy.kt) | `rememberSystemMotionEnabled` | foundation, material, material3, miuix |
-| [FuyaoApp](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/FuyaoApp.kt) | `FuyaoApp` | activity, navigation, foundation, material3, miuix, preferences |
-| [FuyaoScreen](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/FuyaoApp.kt) | `FuyaoScreen` | foundation, material, material3, miuix |
-| [FuyaoLaunchChoice](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/SettingsPages.kt) | `FuyaoLaunchChoice` | splash |
+| [FuyaoApp](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/FuyaoApp.kt) | `FuyaoApp` | activity, navigation, foundation, material3, materialKolor, miuix, preferences, icons, extended |
+| [FuyaoScreen](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/FuyaoApp.kt) | `FuyaoScreen` | foundation, material, material3, miuix, icons, extended, miuixIcons |
+| [FuyaoLaunchChoice](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/SettingsPages.kt) | `FuyaoLaunchChoice` | splash, material3, miuix, preferences, extended |
 | [FuyaoStyleHost](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppearanceHost.kt) | `FuyaoStyleHost` | activity, foundation |
-| [FuyaoStylePreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppearanceHost.kt) | `FuyaoStylePreference` | foundation, material, material3, miuix, preferences |
+| [FuyaoStylePreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppearanceHost.kt) | `FuyaoStylePreference` | foundation, material, material3, miuix, preferences, icons, extended, miuixIcons |

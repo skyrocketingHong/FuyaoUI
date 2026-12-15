@@ -22,6 +22,14 @@ Android 底栏的连续指示、手势预览、确认选中和退出采样见 [�
 - `apple-design` 中 Web 的 px、Pointer Events 与库参数只是原理示例，不是 SwiftUI 或 Compose 的直接参数表。质量与刚度、阻尼比与 response、bounce 与 duration 不能不经换算互相代入。
 - 触觉和声音只用于有明确因果关系的提交、吸附、成功或错误，与视觉事件同步，不给每个变化都加反馈。
 
+<a id="android-feedback"></a>
+## Android 滚动与触觉
+
+- `FuyaoPage`、`FuyaoLazyPage`、单选列表和库内可滚动的年代弹层统一调用 miuix 的 `Modifier.scrollEndHaptic()`。miuix 采用 `scrollEndHaptic().overScrollVertical()`，纵向滚动关闭默认 `overscrollEffect`。其他主题保留自身的越界效果。只接入模糊的宿主检查已有触觉节点，禁止再次叠加。
+- 参考调用对惯性滚动抵达上下边界反馈，同一边缘离开后才重新触发。不要在首帧、恢复位置、静止贴边或每个滚动帧手动振动。用长列表快甩、短列表、面板、上下边缘和关闭系统触觉分别验证。应用关闭动画后保留直接操作反馈。
+- MD3 开关用同一个提交入口，根据有效变更调用 ToggleOn 或 ToggleOff。玻璃拖动跨标签轻触，实际导航落定后才确认。搜索仅对前台有焦点的新无结果查询反馈一次。折叠控件允许反向，退场立即撤销输入、焦点和辅助功能入口。
+- 顶部模糊强度直接读取滚动距离。只为偏好切换增加过渡，固定预览下的正文视口仍保留渐隐范围。参考修订与代码位置见[来源记录](sources.md#android-reference-apps)。
+
 ## FuyaoPhotos 的时间参考
 
 这些是 2026-10-19 读取 `shared/motion/tokens.json` 的项目值，不是 Apple 官方标准，也不是所有动画都要使用的固定时长：

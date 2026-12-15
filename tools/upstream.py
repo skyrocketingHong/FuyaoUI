@@ -246,7 +246,8 @@ def update(selections, apply, cross_major):
                 if line.startswith('sdk.dir='):
                     env['ANDROID_HOME'] = line.split('=', 1)[1]
         subprocess.run(['python3', 'tools/registry.py'], check=True, cwd=stage)
-        tasks = ['./gradlew', '--no-daemon', ':core:test', ':catalog:assembleRelease', ':catalog:lintRelease',
+        tasks = ['./gradlew', '--no-daemon', ':core:test', ':ui:test', ':liquidglass:test',
+                 ':catalog:assembleRelease', ':catalog:lintRelease',
                  ':core:lintRelease', ':ui:lintRelease', ':liquidglass:lintRelease',
                  *(':' + m + ':publishReleasePublicationToStagingRepository' for m in ('core', 'ui', 'liquidglass'))]
         subprocess.run(tasks + ['--write-locks', '--write-verification-metadata', 'sha256'], cwd=stage, env=env, check=True)

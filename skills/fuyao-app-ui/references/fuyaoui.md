@@ -17,6 +17,13 @@
 - 显示模式、主题色、色板、纯黑、动画、模糊、导航和风格遵循实际能力。普通、透明与玻璃使用一个选择入口。miuix 使用页面 surface 和分组 surfaceContainer，外距 12 dp，分组标题和正文内距 16 dp。自有 Scaffold 缺少 miuix 的弹层宿主时，用 `WindowDropdownPreference`，复核显示模式、筛选和风格均能打开并保存。
 - 以 FuyaoUI 仓库的 `docs/AppDesign_ZH.md` 和 `catalog/src/main/kotlin/MainActivity.kt` 为接入样例。核对实际依赖提供的 API，避免把 Catalog 的组件演示、测试数据或预览操作放入普通应用。
 
+<a id="material-settings"></a>
+## Material 3 设置
+
+- MD3 和 Expressive 设置使用 `surfaceContainer` 页面与 `surfaceBright` 分段行。外距和外角 16 dp，连接角 5 dp。分组标题沿图标起点对齐，前置图标 24 dp，装饰图标不重复朗读。可折叠顶栏按实际高度避让，短窗和减弱动效用紧凑栏。返回与箭头随 RTL 镜像。
+- 库提供内建图标。业务目录和设置行按稳定标识传 `materialIcon`。保留图标、正文、右侧控件的对齐，单选组允许无前置图标。开关拇指显示勾或叉，整行与滑块只提交一次。切勿给 miuix 和年代控件强加 MD3 图标。
+- 十种色板按支持范围切换 2021、2025、2026 规范。受限时显示原因并保留原选择。动态配色关闭后恢复上次手选色。检查预览和生效的颜色一致，正文和说明对比度达标，深浅色切换与重启后再验。
+
 ## 工程入口与核验
 
 - `core` 提供 `FuyaoStyle`、`ThemeCatalog`、`Appearance`、`navigationCapabilities` 和 `Activity.FuyaoSplashScreen()`。`ui` 将 `themes/`、`rendering/` 与 `navigation/src/` 编到同一个 AAR，组件入口位于 `ing.fuyaoskyrocket.ui.component`。可选折射独立编到 `liquidglass`。
