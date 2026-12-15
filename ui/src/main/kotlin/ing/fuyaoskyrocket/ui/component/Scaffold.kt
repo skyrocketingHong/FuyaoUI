@@ -123,7 +123,7 @@ fun FuyaoScaffold(
         else Modifier.background(AppUiTheme.palette.background)
     var consumed by remember { mutableStateOf(WindowInsets(0)) }
     val remaining = insets.exclude(consumed)
-    SubcomposeLayout(modifier.fillMaxSize().then(surface).onConsumedWindowInsetsChanged { consumed = it }) { constraints ->
+    SubcomposeLayout(modifier.fillMaxSize().eraSystemBars(insets).then(surface).onConsumedWindowInsetsChanged { consumed = it }) { constraints ->
         val top = remaining.getTop(this)
         val left = remaining.getLeft(this, layoutDirection)
         val right = remaining.getRight(this, layoutDirection)

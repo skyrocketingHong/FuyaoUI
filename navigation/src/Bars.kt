@@ -32,11 +32,14 @@ fun FuyaoNavigationBar(state: NavigationItems, background: DockBackground? = nul
     val color = if (background == null) AppUiTheme.palette.surface else Color.Transparent
     when (AppUiTheme.policy.controls) {
         AppControlFamily.Material2 -> androidx.compose.material.BottomNavigation(
-            modifier = Modifier.navigationBarsPadding(), backgroundColor = color, contentColor = AppUiTheme.palette.foreground,
+            windowInsets = WindowInsets.navigationBars.only(WindowInsetsSides.Bottom),
+            backgroundColor = AppUiTheme.palette.surface, contentColor = AppUiTheme.palette.surfaceContent,
+            elevation = AppUiTheme.elevation.toolbar,
         ) {
             state.forItems { item, selected, click, mod, enabled ->
                 BottomNavigationItem(selected, click, { FuyaoIcon(item.icon, null) },
-                    modifier = mod, enabled = enabled, label = { FuyaoText(item.label) })
+                    modifier = mod, enabled = enabled, label = { androidx.compose.material.Text(item.label) },
+                    selectedContentColor = AppUiTheme.palette.accent, unselectedContentColor = AppUiTheme.palette.muted)
             }
         }
         AppControlFamily.Miuix -> MiBar(modifier, color = color) {

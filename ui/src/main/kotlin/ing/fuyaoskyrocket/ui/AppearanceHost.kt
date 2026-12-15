@@ -4,9 +4,13 @@ import android.content.SharedPreferences
 import android.view.Window
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalView
@@ -16,6 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import ing.fuyaoskyrocket.ui.component.AppPreferenceOption
 import ing.fuyaoskyrocket.ui.component.FuyaoChoicePreference
 import androidx.core.view.WindowCompat
+import ing.fuyaoskyrocket.ui.lollipop.LocalLollipopColors
 
 @Composable
 fun FuyaoAppearanceHost(
@@ -87,14 +92,53 @@ fun FuyaoStylePreference() {
         catalog.styles.map { AppPreferenceOption(it, it.label) }, { style, _ -> choose(style) })
 }
 
+private data class SystemBarColors(val status: Color, val navigation: Color)
+
+@Composable
+private fun systemBarColors(): SystemBarColors = when (AppUiTheme.style) {
+    FuyaoStyle.ECLAIR, FuyaoStyle.FROYO -> SystemBarColors(Color(0xffdddddd), Color.Black)
+    FuyaoStyle.GINGERBREAD, FuyaoStyle.HOLO_HONEYCOMB, FuyaoStyle.HOLO_ICS,
+    FuyaoStyle.HOLO_KITKAT -> SystemBarColors(Color.Black, Color.Black)
+    FuyaoStyle.MATERIAL_LOLLIPOP -> SystemBarColors(LocalLollipopColors.current.primaryDark, Color.Black)
+    FuyaoStyle.MATERIAL_ROUNDED -> with(androidx.compose.material.MaterialTheme.colors) {
+        SystemBarColors(if (isLight) primaryVariant else surface, surface)
+    }
+    else -> SystemBarColors(AppUiTheme.palette.background, AppUiTheme.palette.background)
+}
+
+// The outer navigation host covers stacked tabs, rails and the whole dock. Standalone
+// screens own their own system bars. Never paint a second layer inside an embedded preview.
+internal val LocalSystemBarsCovered = staticCompositionLocalOf { false }
+
+@Composable
+internal fun Modifier.eraSystemBars(insets: WindowInsets = WindowInsets.safeDrawing): Modifier {
+    if (AppUiTheme.style.effects || LocalSystemBarsCovered.current) return this
+    val colors = systemBarColors()
+    var consumed by remember { mutableStateOf(WindowInsets(0)) }
+    val safe = insets.exclude(consumed)
+    val bars = WindowInsets.systemBars.union(WindowInsets.displayCutout).exclude(consumed)
+    return onConsumedWindowInsetsChanged { consumed = it }.drawWithContent {
+        drawContent()
+        // Limit protection to physical edges. The IME changes content clearance only.
+        val top = minOf(safe.getTop(this), bars.getTop(this)).toFloat()
+        val bottom = minOf(safe.getBottom(this), bars.getBottom(this)).toFloat()
+        val left = minOf(safe.getLeft(this, layoutDirection), bars.getLeft(this, layoutDirection)).toFloat()
+        val right = minOf(safe.getRight(this, layoutDirection), bars.getRight(this, layoutDirection)).toFloat()
+        if (top > 0) drawRect(colors.status, size = Size(size.width, top))
+        if (bottom > 0) drawRect(colors.navigation, Offset(0f, size.height - bottom), Size(size.width, bottom))
+        if (left > 0) drawRect(colors.navigation, size = Size(left, size.height))
+        if (right > 0) drawRect(colors.navigation, Offset(size.width - right, 0f), Size(right, size.height))
+    }
+}
+
 @Composable
 fun FuyaoSystemBars(window: Window) {
     val view = LocalView.current
-    val light = AppUiTheme.palette.background.luminance() > .4f
+    val colors = systemBarColors()
     SideEffect {
         val controller = WindowCompat.getInsetsController(window, view)
-        controller.isAppearanceLightStatusBars = light
-        controller.isAppearanceLightNavigationBars = light
+        controller.isAppearanceLightStatusBars = colors.status.luminance() > .18f
+        controller.isAppearanceLightNavigationBars = colors.navigation.luminance() > .18f
     }
 }
 

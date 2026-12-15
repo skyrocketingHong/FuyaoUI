@@ -97,7 +97,7 @@ fun FuyaoNavigationHost(
     var lastTap by remember { mutableStateOf<Pair<String, Long>?>(null) }
     val latestRequest by rememberUpdatedState(onNavigate)
     val latestReselect by rememberUpdatedState(onReselect)
-    BoxWithConstraints(modifier.fillMaxSize()) {
+    BoxWithConstraints(modifier.fillMaxSize().eraSystemBars()) {
         val width = constraints.maxWidth - horizontal.getLeft(density, direction) - horizontal.getRight(density, direction)
         val glass = LocalGlassStyle.current ?: GlassStyle.Original
         val cell = with(density) {
@@ -189,7 +189,8 @@ fun FuyaoNavigationHost(
             val contentBounds = bounds.offset(-railWidth, -tabsHeight)
             val body = subcompose("body") {
                 val safeRegistry = if (appearance.style.effects && supported && ((!wide && eligible) || dock != null)) registry else null
-                CompositionLocalProvider(LocalDockHeight provides (bottom?.height ?: 0).toDp(),
+                CompositionLocalProvider(LocalSystemBarsCovered provides true,
+                    LocalDockHeight provides (bottom?.height ?: 0).toDp(),
                     LocalGlassBackdrop provides safeRegistry) {
                     val consumed = if (tabsHeight > 0) WindowInsets.safeDrawing.only(WindowInsetsSides.Top) else WindowInsets(0)
                     Box(Modifier.fillMaxSize().consumeWindowInsets(consumed)) { content(capabilities) }
