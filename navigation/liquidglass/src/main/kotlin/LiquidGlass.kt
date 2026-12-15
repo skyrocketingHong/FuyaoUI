@@ -50,13 +50,15 @@ fun FuyaoLiquidGlassBar(state: NavigationItems, background: DockBackground) {
     if (selected < 0) return
     val source = remember(background) { SafeBackdrop(background) }
     val palette = AppUiTheme.palette
+    val style = LocalGlassStyle.current ?: GlassStyle.Default
+    if (state.glassWidth <= (style[GlassParameter.Inset] * 2).dp) return
+    val container = if (AppUiTheme.policy.controls == AppControlFamily.Material3)
+        MaterialTheme.colorScheme.surfaceContainer else palette.secondarySurface
     val colors = MaterialTheme.colorScheme.copy(
-        primary = palette.accent, surface = palette.surface, surfaceContainer = palette.secondarySurface,
+        primary = palette.accent, surface = palette.surface, surfaceContainer = container,
     )
-    val style = LocalGlassStyle.current ?: GlassStyle.Original
-    Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(
-        start = style[GlassParameter.Sides].dp, end = style[GlassParameter.Sides].dp,
-        top = 8.dp, bottom = style[GlassParameter.Bottom].dp),
+    Box(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
+        .padding(top = 8.dp, bottom = style[GlassParameter.Bottom].dp),
         contentAlignment = Alignment.Center) {
         MaterialTheme(colorScheme = colors) {
             key(state.items.map { it.id }) {
@@ -67,14 +69,14 @@ fun FuyaoLiquidGlassBar(state: NavigationItems, background: DockBackground) {
                     },
                     backdrop = source,
                     tabsCount = state.items.size,
-                    modifier = Modifier.widthIn(max = 600.dp).fillMaxWidth().selectableGroup(),
+                    modifier = Modifier.width(state.glassWidth).selectableGroup(),
                     blurEnabled = LocalGlassStyle.current != null || LocalAppearance.current.blur,
                     enabled = state.active && state.items[selected].enabled,
                     pagePosition = state.page,
                 ) {
                     state.items.forEach { item ->
                         val visible = !LocalLiquidBottomTabVisualCopy.current
-                        val ink = if (item.enabled) palette.foreground else palette.muted
+                        val ink = if (item.enabled) palette.surfaceContent else palette.muted
                         LiquidBottomTab(
                             onClick = { state.request(item.id) },
                             selected = item.id == state.selected,
@@ -82,7 +84,7 @@ fun FuyaoLiquidGlassBar(state: NavigationItems, background: DockBackground) {
                             modifier = if (visible) state.itemModifier(item) else Modifier,
                         ) {
                             FuyaoIcon(item.icon, null, Modifier.size(24.dp), tint = ink)
-                            FuyaoText(item.label, style = AppUiTheme.textStyles.label, color = ink,
+                            FuyaoText(item.label, style = state.glassLabelStyle, color = ink,
                                 textAlign = TextAlign.Center, maxLines = 1)
                         }
                     }

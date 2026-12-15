@@ -6,16 +6,16 @@ import android.content.SharedPreferences
 enum class GlassParameter(val key: String, val range: IntRange, val original: Int) {
     Height("height", 60..88, 64),
     Inset("inset", 2..6, 4),
-    Sides("sides", 4..40, 20),
-    Bottom("bottom", 0..32, 8),
-    Opacity("opacity", 10..100, 68),
-    Blur("blur", 0..36, 8),
+    Sides("sides", 0..40, 0), // Zero fits the capsule to the widest label.
+    Bottom("bottom", 0..32, 12),
+    Opacity("opacity", 10..100, 40),
+    Blur("blur", 0..36, 4),
     LensHeight("lens_height", 0..30, 24),
     LensAmount("lens_amount", 0..40, 24),
     SelectionOpacity("selection_opacity", 0..40, 10),
     SelectionHeight("selection_height", 0..24, 10),
     SelectionAmount("selection_amount", 0..36, 14),
-    Highlight("highlight", 0..100, 100),
+    Highlight("highlight", 0..100, 75),
     Shadow("shadow", 0..100, 100),
     InnerShadow("inner_shadow", 0..20, 8),
     Stretch("stretch", 0..100, 100),
@@ -42,7 +42,10 @@ class GlassStyle private constructor(private val values: Map<GlassParameter, Int
     override fun hashCode() = values.hashCode()
 
     companion object {
-        val Original = GlassStyle(GlassParameter.entries.associateWith { it.original })
+        // InstallerX-Revived dev f1750a1c, FloatingBottomBarMode.LiquidGlass.
+        val Default = GlassStyle(GlassParameter.entries.associateWith { it.original })
+        val Original = Default
+
         fun restore(saved: IntArray) = GlassStyle(GlassParameter.entries.associateWith {
             (saved.getOrNull(it.ordinal) ?: it.original).coerceIn(it.range)
         })

@@ -23,7 +23,9 @@ import androidx.compose.ui.platform.*
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.annotation.DrawableRes
@@ -50,6 +52,8 @@ class NavigationItems internal constructor(
     val active: Boolean,
     val request: (String) -> Unit,
     val reselect: ((String) -> Unit)?,
+    val glassLabelStyle: TextStyle,
+    val glassWidth: Dp,
 ) {
     @Composable
     fun itemModifier(item: Destination): Modifier {
@@ -88,7 +92,8 @@ fun FuyaoNavigationHost(
     val appearance = LocalAppearance.current
     val motion = LocalAppMotionEnabled.current
     val colors = AppUiTheme.palette
-    val labelStyle = AppUiTheme.textStyles.label
+    val glass = LocalGlassStyle.current ?: GlassStyle.Default
+    val labelStyle = AppUiTheme.textStyles.label.copy(fontSize = 11.sp, lineHeight = 14.sp)
     val measure = rememberTextMeasurer()
     val density = LocalDensity.current
     val horizontal = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)
@@ -99,18 +104,20 @@ fun FuyaoNavigationHost(
     val latestReselect by rememberUpdatedState(onReselect)
     BoxWithConstraints(modifier.fillMaxSize().eraSystemBars()) {
         val width = constraints.maxWidth - horizontal.getLeft(density, direction) - horizontal.getRight(density, direction)
-        val glass = LocalGlassStyle.current ?: GlassStyle.Original
-        val cell = with(density) {
-            ((width - 2 * glass[GlassParameter.Sides].dp.roundToPx()).coerceAtMost(600.dp.roundToPx()) - 2 * glass[GlassParameter.Inset].dp.roundToPx()) /
-                destinations.size.coerceAtLeast(1)
+        val labels = remember(destinations, labelStyle, measure, density) {
+            destinations.map { measure.measure(it.label, labelStyle, maxLines = 1).size }
         }
-        val fits = remember(cell, destinations, labelStyle, measure, density, glass.contentHeight) {
-            with(density) {
-                cell >= 48.dp.roundToPx() && destinations.all {
-                    val size = measure.measure(it.label, labelStyle, maxLines = 1).size
-                    size.width + 12.dp.roundToPx() <= cell && size.height <= (glass.contentHeight - 26).dp.roundToPx()
-                }
-            }
+        // InstallerX uses equal-width tabs sized to their widest label. A manual margin stretches the bar.
+        val (glassWidth, fits) = with(density) {
+            val sides = glass[GlassParameter.Sides]
+            val inset = 2 * glass[GlassParameter.Inset].dp.roundToPx()
+            val available = (width - 2 * sides.dp.roundToPx()).coerceIn(0, 600.dp.roundToPx())
+            val minimum = maxOf(if (sides == 0) 76.dp.roundToPx() else 48.dp.roundToPx(),
+                (labels.maxOfOrNull { it.width } ?: 0) + 12.dp.roundToPx())
+            val required = minimum * destinations.size + inset
+            val maxLabel = (glass.contentHeight - 25).dp.roundToPx()
+            val barWidth = if (sides == 0) minOf(required, available) else available
+            barWidth.toDp() to (required <= available && labels.all { it.height <= maxLabel })
         }
         val eligible = visible && destinations.isNotEmpty()
         val wide = useRail ?: (width >= with(density) { 600.dp.roundToPx() })
@@ -147,7 +154,7 @@ fun FuyaoNavigationHost(
                 else if (prior?.first == id && now - prior.second <= tapTimeout) latestReselect?.invoke(id)
                 lastTap = id to now
             }
-        }, onReselect)
+        }, onReselect, labelStyle, glassWidth)
         val opacity = if (appearance.transparentBar) appearance.barOpacity.coerceIn(10, 100) / 100f else .48f
         val background = remember(registry, colors.surface, opacity) {
             DockBackground(registry, colors.surface, opacity)

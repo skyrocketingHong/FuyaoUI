@@ -38,7 +38,7 @@
     <string name="fuyao_glass_editor">Customize liquid glass</string>
     <string name="fuyao_glass_save">Apply</string>
     <string name="fuyao_glass_preset">Preset</string>
-    <string name="fuyao_glass_original">Original</string>
+    <string name="fuyao_glass_original">InstallerX-Revived (default)</string>
     <string name="fuyao_glass_clear">Clear</string>
     <string name="fuyao_glass_soft">Frosted</string>
     <string name="fuyao_glass_custom">Custom</string>
@@ -84,6 +84,7 @@
         <item>Neutral</item>
         <item>Monochrome</item>
     </string-array>
-    <string name="fuyao_glass_compare">Compare with original</string>
-    <string name="fuyao_glass_reset">Restore original parameters</string>
+    <string name="fuyao_glass_compare">Compare with default</string>
+    <string name="fuyao_glass_reset">Restore defaults</string>
+    <string name="fuyao_glass_fit_labels">Auto</string>
 </resources>

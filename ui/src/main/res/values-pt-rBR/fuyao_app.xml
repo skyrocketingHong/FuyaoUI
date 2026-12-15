@@ -38,7 +38,7 @@
     <string name="fuyao_glass_editor">Ajustar vidro líquido</string>
     <string name="fuyao_glass_save">Aplicar</string>
     <string name="fuyao_glass_preset">Predefinição</string>
-    <string name="fuyao_glass_original">Original</string>
+    <string name="fuyao_glass_original">InstallerX-Revived (padrão)</string>
     <string name="fuyao_glass_clear">Límpido</string>
     <string name="fuyao_glass_soft">Fosco</string>
     <string name="fuyao_glass_custom">Personalizado</string>
@@ -84,6 +84,7 @@
         <item>Neutra</item>
         <item>Monocromática</item>
     </string-array>
-    <string name="fuyao_glass_compare">Comparar com o original</string>
-    <string name="fuyao_glass_reset">Restaurar valores originais</string>
+    <string name="fuyao_glass_compare">Comparar com o padrão</string>
+    <string name="fuyao_glass_reset">Restaurar padrões</string>
+    <string name="fuyao_glass_fit_labels">Automático</string>
 </resources>

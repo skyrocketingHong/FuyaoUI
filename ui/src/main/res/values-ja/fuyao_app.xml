@@ -38,7 +38,7 @@
     <string name="fuyao_glass_editor">ガラスを調整</string>
     <string name="fuyao_glass_save">適用</string>
     <string name="fuyao_glass_preset">プリセット</string>
-    <string name="fuyao_glass_original">オリジナル</string>
+    <string name="fuyao_glass_original">InstallerX-Revived（デフォルト）</string>
     <string name="fuyao_glass_clear">クリア</string>
     <string name="fuyao_glass_soft">すりガラス</string>
     <string name="fuyao_glass_custom">カスタム</string>
@@ -84,6 +84,7 @@
         <item>ニュートラル</item>
         <item>モノクロ</item>
     </string-array>
-    <string name="fuyao_glass_compare">オリジナルと比較</string>
-    <string name="fuyao_glass_reset">元の設定に戻す</string>
+    <string name="fuyao_glass_compare">デフォルトと比較</string>
+    <string name="fuyao_glass_reset">デフォルトに戻す</string>
+    <string name="fuyao_glass_fit_labels">自動</string>
 </resources>

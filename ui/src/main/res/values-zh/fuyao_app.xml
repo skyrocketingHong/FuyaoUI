@@ -38,7 +38,7 @@
     <string name="fuyao_glass_editor">调节液态玻璃</string>
     <string name="fuyao_glass_save">应用</string>
     <string name="fuyao_glass_preset">预设</string>
-    <string name="fuyao_glass_original">原版</string>
+    <string name="fuyao_glass_original">InstallerX-Revived（默认）</string>
     <string name="fuyao_glass_clear">清透</string>
     <string name="fuyao_glass_soft">磨砂</string>
     <string name="fuyao_glass_custom">自定义</string>
@@ -84,6 +84,7 @@
         <item>中性</item>
         <item>单色</item>
     </string-array>
-    <string name="fuyao_glass_compare">与原版对照</string>
-    <string name="fuyao_glass_reset">恢复原版参数</string>
+    <string name="fuyao_glass_compare">与默认效果对照</string>
+    <string name="fuyao_glass_reset">恢复默认参数</string>
+    <string name="fuyao_glass_fit_labels">自动</string>
 </resources>

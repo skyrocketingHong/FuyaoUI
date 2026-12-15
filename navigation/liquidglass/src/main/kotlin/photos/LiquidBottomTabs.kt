@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -36,10 +37,12 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastCoerceIn
 import androidx.compose.ui.util.lerp
 import com.kyant.backdrop.Backdrop
+import com.kyant.backdrop.BackdropEffectScope
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberCombinedBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
@@ -47,10 +50,27 @@ import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.lens
 import com.kyant.backdrop.effects.vibrancy
-import com.kyant.backdrop.highlight.Highlight
 import com.kyant.backdrop.shadow.InnerShadow
 import com.kyant.backdrop.shadow.Shadow
 import com.kyant.shapes.Capsule
+import ing.fuyaoskyrocket.ui.glass.installerx.installerXDispersionLens
+import ing.fuyaoskyrocket.ui.glass.installerx.rememberGravityRotatedStroke
+import ing.fuyaoskyrocket.ui.glass.installerx.rememberQuantizedGravityAngle
+import top.yukonga.miuix.kmp.material.drawEdgeStroke
+
+// Kyant subtracts lens height from its capture padding. Keep the requested overscan
+// after refraction, including the outer capsule's 16 dp press reach.
+private fun BackdropEffectScope.glassLens(
+    height: Float, amount: Float, pressReach: Float = 0f,
+    indicator: Boolean = false, dispersion: Boolean = false,
+) {
+    if (dispersion) {
+        installerXDispersionLens(height, amount)
+    } else {
+        if (amount > 0f && height > 0f) padding = maxOf(padding, amount + pressReach) + height
+        lens(height, amount, depthEffect = indicator)
+    }
+}
 
 @Composable
 fun LiquidBottomTabs(
@@ -65,7 +85,7 @@ fun LiquidBottomTabs(
     content: @Composable RowScope.() -> Unit
 ) {
     val motion = LocalPhotoMotionEnabled.current
-    val tuning = LocalGlassStyle.current ?: GlassStyle.Original
+    val tuning = LocalGlassStyle.current ?: GlassStyle.Default
     val inset = tuning[Inset].dp
     val stretch = tuning[Stretch] / 100f
     val blurRadius = tuning[Blur].dp
@@ -74,6 +94,11 @@ fun LiquidBottomTabs(
     val isLightTheme = MaterialTheme.colorScheme.surface.luminance() > .5f
     val accentColor = MaterialTheme.colorScheme.primary
     val containerColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = tuning[Opacity] / 100f)
+    val highlight = tuning[GlassParameter.Highlight] / 100f
+    val shadow = tuning[GlassParameter.Shadow] / 100f
+    val gravity = if (highlight > 0f) rememberQuantizedGravityAngle(motion) else null
+    val baseStroke = gravity?.let { rememberGravityRotatedStroke(it, -45f) }
+    val pillStroke = gravity?.let { rememberGravityRotatedStroke(it, 90f) }
     val onSelected by rememberUpdatedState(onTabSelected)
     val selection by rememberUpdatedState(selectedTabIndex)
     val page by rememberUpdatedState(pagePosition)
@@ -137,10 +162,16 @@ fun LiquidBottomTabs(
                         effects = {
                             if (tuning[Vibrancy] == 1) vibrancy()
                             if (blurEnabled && tuning[Blur] > 0) blur(blurRadius.toPx())
-                            lens(lensHeight.toPx(), lensAmount.toPx())
+                            glassLens(lensHeight.toPx(), lensAmount.toPx(), 16.dp.toPx() * stretch)
                         },
-                        highlight = { Highlight.Default.copy(alpha = tuning[GlassParameter.Highlight] / 100f) },
-                        shadow = { Shadow.Default.copy(alpha = tuning[GlassParameter.Shadow] / 100f) },
+                        highlight = null,
+                        onDrawFront = {
+                            if (baseStroke != null) drawEdgeStroke(CircleShape, baseStroke.value, alpha = highlight)
+                        },
+                        shadow = {
+                            Shadow(radius = 10.dp, offset = DpOffset.Zero,
+                                color = Color.Black.copy(alpha = if (isLightTheme) .1f else .2f), alpha = shadow)
+                        },
                         layerBlock = {
                             val progress = dampedDragAnimation.pressProgress
                             val scale = lerp(1f, 1f + 16f.dp.toPx() * stretch / size.width, progress)
@@ -172,18 +203,12 @@ fun LiquidBottomTabs(
                             backdrop = backdrop,
                             shape = { Capsule() },
                             effects = {
-                                val progress = dampedDragAnimation.pressProgress
                                 if (tuning[Vibrancy] == 1) vibrancy()
                                 if (blurEnabled && tuning[Blur] > 0) blur(blurRadius.toPx())
-                                lens(
-                                    lensHeight.toPx() * progress,
-                                    lensAmount.toPx() * progress
-                                )
+                                glassLens(lensHeight.toPx(), lensAmount.toPx())
                             },
-                            highlight = {
-                                val progress = dampedDragAnimation.pressProgress
-                                Highlight.Default.copy(alpha = progress * tuning[GlassParameter.Highlight] / 100f)
-                            },
+                            shadow = null,
+                            highlight = null,
                             onDrawSurface = { drawRect(containerColor) }
                         )
                         .then(if (motion) interactiveHighlight.modifier else Modifier)
@@ -208,24 +233,23 @@ fun LiquidBottomTabs(
                         shape = { Capsule() },
                         effects = {
                             val progress = dampedDragAnimation.pressProgress
-                            lens(
+                            glassLens(
                                 tuning[SelectionHeight].dp.toPx() * progress,
                                 tuning[SelectionAmount].dp.toPx() * progress,
-                                chromaticAberration = tuning[Dispersion] == 1
+                                indicator = true, dispersion = tuning[Dispersion] == 1
                             )
                         },
-                        highlight = {
-                            val progress = dampedDragAnimation.pressProgress
-                            Highlight.Default.copy(alpha = progress * tuning[GlassParameter.Highlight] / 100f)
+                        highlight = null,
+                        onDrawFront = {
+                            if (pillStroke != null) drawEdgeStroke(CircleShape, pillStroke.value,
+                                alpha = dampedDragAnimation.pressProgress * (highlight / .75f).coerceAtMost(1f))
                         },
-                        shadow = {
-                            val progress = dampedDragAnimation.pressProgress
-                            Shadow(alpha = progress * tuning[GlassParameter.Shadow] / 100f)
-                        },
+                        shadow = null,
                         innerShadow = {
                             val progress = dampedDragAnimation.pressProgress
                             InnerShadow(
                                 radius = tuning[GlassParameter.InnerShadow].dp * progress,
+                                color = Color.Black.copy(alpha = .15f),
                                 alpha = if (tuning[GlassParameter.InnerShadow] == 0) 0f else progress
                             )
                         },

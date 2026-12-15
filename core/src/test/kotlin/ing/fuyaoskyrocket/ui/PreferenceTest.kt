@@ -31,11 +31,30 @@ class PreferenceTest {
         val edited = GlassStyle.Original.with(GlassParameter.Height, 0).with(GlassParameter.Inset, 200)
             .with(GlassParameter.Blur, 0)
         assertTrue(edited.contentHeight >= 48)
-        assertEquals(GlassStyle.Original, GlassStyle.read(store))
+        assertEquals(GlassStyle.Default, GlassStyle.read(store))
         assertEquals(edited, GlassStyle.restore(edited.snapshot()))
         edited.save(store)
         assertEquals(edited, GlassStyle.read(store))
         assertEquals(GlassParameter.entries.size, GlassParameter.entries.map { it.key }.distinct().size)
+    }
+
+    @Test fun installerXDefaultsPreserveEarlierTuningAndDrafts() {
+        val defaults = GlassStyle.read(store)
+        assertTrue(values.isEmpty())
+        assertEquals(17, defaults.snapshot().size)
+        assertEquals(56, defaults.contentHeight)
+        assertEquals(40, defaults[GlassParameter.Opacity])
+        assertEquals(4, defaults[GlassParameter.Blur])
+        assertEquals(75, defaults[GlassParameter.Highlight])
+        assertEquals(12, defaults[GlassParameter.Bottom])
+        assertEquals(0, defaults[GlassParameter.Sides])
+        val legacy = GlassStyle.Default.with(GlassParameter.Blur, 9).with(GlassParameter.Sides, 20)
+        legacy.save(store)
+        assertEquals(legacy, GlassStyle.read(store))
+        assertEquals(legacy, GlassStyle.restore(legacy.snapshot()))
+        defaults.save(store)
+        assertEquals(defaults, GlassStyle.read(store))
+        assertEquals(defaults, GlassStyle.restore(defaults.snapshot()))
     }
 
     @Test fun advancedAppearancePersistsWithoutChangingOtherKeys() {

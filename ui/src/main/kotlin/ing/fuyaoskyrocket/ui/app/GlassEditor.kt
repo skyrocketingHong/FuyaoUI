@@ -18,8 +18,8 @@ import ing.fuyaoskyrocket.ui.component.*
 import kotlin.math.roundToInt
 
 private val styleSaver = Saver<GlassStyle, IntArray>(save = { it.snapshot() }, restore = GlassStyle::restore)
-private val clear = GlassStyle.Original.with(Opacity, 32).with(Blur, 4).with(LensAmount, 30)
-private val soft = GlassStyle.Original.with(Opacity, 76).with(Blur, 22).with(LensAmount, 12).with(Dispersion, 0)
+private val clear = GlassStyle.Default.with(Opacity, 32).with(Blur, 4).with(LensAmount, 30)
+private val soft = GlassStyle.Default.with(Opacity, 76).with(Blur, 22).with(LensAmount, 12).with(Dispersion, 0)
 
 private val controls = listOf(
     R.string.fuyao_glass_geometry to listOf(Height, Inset, Sides, Bottom),
@@ -50,12 +50,13 @@ private fun GlassParameter.title() = stringResource(when (this) {
 })
 
 @Composable
-internal fun ParameterSlider(label: String, value: Int, range: IntRange, unit: String, change: (Int) -> Unit) {
+internal fun ParameterSlider(label: String, value: Int, range: IntRange, unit: String,
+                             display: String = "$value $unit", change: (Int) -> Unit) {
     val width = range.last - range.first
     Column(Modifier.fillMaxWidth().padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             FuyaoText(label, Modifier.weight(1f), style = AppUiTheme.textStyles.itemTitle)
-            FuyaoText("$value $unit", Modifier.padding(start = 12.dp), color = AppUiTheme.palette.accent)
+            FuyaoText(display, Modifier.padding(start = 12.dp), color = AppUiTheme.palette.accent)
         }
         FuyaoSlider((value - range.first).toFloat() / width, {
             val next = (range.first + it * width).roundToInt().coerceIn(range)
@@ -70,29 +71,34 @@ internal fun GlassEditor(
     appearance: Appearance, glassBar: GlassBar?, destinations: List<Destination>,
     save: (GlassStyle) -> Unit, back: () -> Unit,
 ) {
-    val saved = LocalGlassStyle.current ?: GlassStyle.Original
+    val saved = LocalGlassStyle.current ?: GlassStyle.Default
     var draft by rememberSaveable(stateSaver = styleSaver) { mutableStateOf(saved) }
-    var preview by rememberSaveable { mutableStateOf(destinations.first().id) }
+    var previewId by rememberSaveable { mutableStateOf(destinations.first().id) }
+    val preview = previewId.takeIf { id -> destinations.any { it.id == id } } ?: destinations.first().id
     var discard by rememberSaveable { mutableStateOf(false) }
-    var original by rememberSaveable { mutableStateOf(false) }
+    var comparing by rememberSaveable { mutableStateOf(false) }
     val close = { if (saved != draft) discard = true else back() }
     FuyaoBackHandler(draft != saved, close)
     val context = LocalContext.current
     val title = stringResource(R.string.fuyao_glass_editor)
-    val presets = listOf(GlassStyle.Original, clear, soft)
+    val presets = listOf(GlassStyle.Default, clear, soft)
     val selected = presets.indexOf(draft)
-    val options = listOf(R.string.fuyao_glass_original, R.string.fuyao_glass_clear,
-        R.string.fuyao_glass_soft, R.string.fuyao_glass_custom)
+    val options = buildList {
+        add(R.string.fuyao_glass_original)
+        add(R.string.fuyao_glass_clear)
+        add(R.string.fuyao_glass_soft)
+        if (selected < 0) add(R.string.fuyao_glass_custom)
+    }
     CompositionLocalProvider(
         LocalAppearance provides appearance.copy(glass = true),
-        LocalGlassStyle provides if (original) GlassStyle.Original else draft,
+        LocalGlassStyle provides if (comparing) GlassStyle.Default else draft,
     ) {
-        FuyaoNavigationHost(destinations, preview, { preview = it }, glassBar = glassBar, useRail = false) { capability ->
+        FuyaoNavigationHost(destinations, preview, { previewId = it }, glassBar = glassBar, useRail = false) { capability ->
             FuyaoNavigationBackdrop(Modifier.fillMaxSize()) {
                 FuyaoScaffold(topBar = {
                     FuyaoTopAppBar(title, back = close, actions = {
                         FuyaoTextButton(stringResource(R.string.fuyao_glass_save),
-                            { save(draft); back() }, enabled = capability.glassAvailable && !original)
+                            { save(draft); back() }, enabled = capability.glassAvailable && !comparing)
                     })
                 }) { padding ->
                     Centered {
@@ -101,12 +107,12 @@ internal fun GlassEditor(
                                 FuyaoPreference(stringResource(if (capability.glassAvailable)
                                     R.string.fuyao_glass_test else R.string.fuyao_glass_unavailable))
                                 FuyaoChoicePreference(stringResource(R.string.fuyao_glass_preset),
-                                    if (selected < 0) 3 else selected,
-                                    options.take(if (selected < 0) 4 else 3).mapIndexed { i, res ->
+                                    if (selected < 0) presets.size else selected,
+                                    options.mapIndexed { i, res ->
                                         AppPreferenceOption(i, stringResource(res))
-                                    }, { i, _ -> presets.getOrNull(i)?.let { draft = it; original = false } })
-                                FuyaoSwitchPreference(stringResource(R.string.fuyao_glass_compare), original,
-                                    { original = it }, enabled = draft != GlassStyle.Original)
+                                    }, { i, _ -> presets.getOrNull(i)?.let { draft = it; comparing = false } })
+                                FuyaoSwitchPreference(stringResource(R.string.fuyao_glass_compare), comparing,
+                                    { comparing = it }, enabled = draft != GlassStyle.Default)
                                 var copied by remember(draft) { mutableStateOf(false) }
                                 FuyaoTextButton(stringResource(if (copied) R.string.fuyao_glass_copied
                                     else R.string.fuyao_glass_copy), {
@@ -119,20 +125,22 @@ internal fun GlassEditor(
                             controls.forEach { (heading, params) ->
                                 FuyaoSettingsGroup(stringResource(heading)) {
                                     params.forEach { param ->
-                                        val change: (Int) -> Unit = { draft = draft.with(param, it); original = false }
+                                        val change: (Int) -> Unit = { draft = draft.with(param, it); comparing = false }
                                         if (param.range.last == 1) {
                                             FuyaoSwitchPreference(param.title(), draft[param] == 1, { change(if (it) 1 else 0) })
                                         } else {
                                             val unit = if (param in listOf(Opacity, SelectionOpacity, Highlight, Shadow, Stretch)) "%" else "dp"
-                                            ParameterSlider(param.title(), draft[param], param.range, unit, change)
+                                            val display = if (param == Sides && draft[param] == 0)
+                                                stringResource(R.string.fuyao_glass_fit_labels) else "${draft[param]} $unit"
+                                            ParameterSlider(param.title(), draft[param], param.range, unit, display, change)
                                         }
                                     }
                                 }
                             }
                             FuyaoOutlinedButton(stringResource(R.string.fuyao_glass_reset), {
-                                draft = GlassStyle.Original
-                                original = false
-                            }, Modifier.fillMaxWidth().padding(16.dp), enabled = draft != GlassStyle.Original)
+                                draft = GlassStyle.Default
+                                comparing = false
+                            }, Modifier.fillMaxWidth().padding(16.dp), enabled = draft != GlassStyle.Default || comparing)
                         }
                     }
                 }

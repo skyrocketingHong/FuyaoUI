@@ -41,3 +41,13 @@ is MaterialKolor by Jordon de Hoog, based on Google's Material Color Utilities.
 See LICENSES/MaterialKolor-LICENSE and LICENSES/MaterialColorUtilities-LICENSE.
 Photos glass controls now accept application settings for their existing
 dimensions, surface, optics and interaction parameters.
+
+The liquid glass defaults and edge lighting follow InstallerX-Revived at
+f1750a1cc1381dfa7b94af03fd746a097564227b, ui-core/src/main/java/com/rosan/installer/ui/core/effects/.
+FloatingBottomBar.kt (GPL-3.0-only, Copyright (C) 2025-2026 InstallerX Revived
+contributors) supplies the lighting in installerx/InstallerXLighting.kt.
+liquid/Lens.kt (Apache-2.0, Copyright 2026 compose-miuix-ui contributors)
+supplies the dispersion shader in installerx/InstallerXLens.kt. The adapter
+binds it to Kyant Backdrop and the existing Photos component. Both paths are
+relative to navigation/liquidglass/src/main/kotlin. Lighting uses the miuix
+material library. Original notices and adaptation details are in those files.

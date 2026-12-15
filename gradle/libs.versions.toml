@@ -24,6 +24,7 @@ icons = { module = "androidx.compose.material:material-icons-core" }
 extended = { module = "androidx.compose.material:material-icons-extended" }
 miuixIcons = { module = "top.yukonga.miuix.kmp:miuix-icons-symbol-android", version.ref = "miuix" }
 miuix = { module = "top.yukonga.miuix.kmp:miuix-ui-android", version.ref = "miuix" }
+miuixMaterial = { module = "top.yukonga.miuix.kmp:miuix-material", version.ref = "miuix" }
 preferences = { module = "top.yukonga.miuix.kmp:miuix-preference-android", version.ref = "miuix" }
 activity = { module = "androidx.activity:activity-compose", version.ref = "activity" }
 splash = { module = "androidx.core:core-splashscreen", version.ref = "splash" }
