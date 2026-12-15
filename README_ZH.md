@@ -15,7 +15,7 @@ python3 tools/test_upstream.py
 
 构建成功后，三个库的 AAR 位于各模块的 `build/outputs/aar` 目录，Catalog 生成本地安装包 `catalog/build/outputs/apk/release/catalog-release.apk`。缺少私有签名配置时，本地 Release 使用 Android 调试证书。需要私有签名时，将[配置样例](signing.properties.example)复制为已忽略的 `signing.properties`，填写全部四项。未签名变体使用独立包名。覆盖安装本地版本时须保持证书一致。
 
-Catalog 支持组件搜索、编辑样例、外观选择、长列表、固定预览、双栏对照以及分页和非分页导航。Navigation Compose 在预测性返回时预览上一页，优先退出选择和搜索。对照栏的主题只在预览中生效。Catalog 默认使用年代原版字体，并在支持的环境中开启顶部渐进式模糊，已有偏好优先。年代字体可切换为系统字体，预览中原字体缺少的字形由系统补齐。设置页可调系统启动屏时长。玻璃调节页支持原版对照、实时预览和复制参数。
+Catalog 支持组件搜索、编辑样例、外观选择、长列表、固定预览、双栏对照以及分页和非分页导航。组件、预览和设置是平级主页面，点按或左右滑动即可切换。详情页通过 Navigation Compose 预览真实返回目标，优先退出选择和搜索。对照栏的主题只在预览中生效。Catalog 默认使用年代原版字体，并在支持的环境中开启顶部渐进式模糊，已有偏好优先。年代字体可切换为系统字体，预览中原字体缺少的字形由系统补齐。设置页可调系统启动屏时长。玻璃调节页使用 InstallerX-Revived 的默认光效，支持实时预览、对照和复制参数。
 
 ## 接入
 
@@ -37,6 +37,6 @@ Catalog 支持组件搜索、编辑样例、外观选择、长列表、固定预
 
 ## 来源与许可
 
-详见 [NOTICE](NOTICE)、[原始许可](LICENSES)和[设计来源](FuyaoUI设计与实施方案.md)。移植自 FuyaoLocale 的代码保留 AGPL-3.0-only 条款，AOSP 资源、字体、SDK 资源和玻璃着色器保留各自的来源声明。LibChecker 渐进模糊为 Apache-2.0，InstallerX Revived 配色过渡保留 GPL-3.0-only。对外发布前仍需复核制品分发条款。
+详见 [NOTICE](NOTICE)、[原始许可](LICENSES)和[设计来源](FuyaoUI设计与实施方案.md)。移植自 FuyaoLocale 的代码保留 AGPL-3.0-only 条款，AOSP 资源、字体、SDK 资源和玻璃着色器保留各自的来源声明。LibChecker 渐进模糊为 Apache-2.0，InstallerX Revived 的配色过渡、关于页和玻璃光效按来源文件保留 GPL-3.0-only 或 Apache-2.0。对外发布前仍需复核制品分发条款。
 
 本项目使用 AI 辅助编码与验证。[Vibe PR](https://github.com/fenxer/llm-things/blob/main/stickers/vibe-pr.svg)

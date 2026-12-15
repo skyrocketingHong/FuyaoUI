@@ -55,12 +55,12 @@
 | [FuyaoNavigationRail](../navigation/src/Bars.kt) | `FuyaoNavigationRail` | foundation, material, material3, miuix, icons, extended, miuixIcons |
 | [FuyaoTabs](../navigation/src/Navigation.kt) | `FuyaoTabs` | foundation, material, material3, miuix |
 | [FuyaoPager](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoPager` | foundation, material, material3, miuix |
-| [FuyaoNavigationIndicator](../navigation/liquidglass/src/main/kotlin/photos/LiquidBottomTabs.kt) | `LiquidBottomTabs` | foundation, material3, backdrop, shapes |
+| [FuyaoNavigationIndicator](../navigation/liquidglass/src/main/kotlin/photos/LiquidBottomTabs.kt) | `LiquidBottomTabs` | foundation, material3, backdrop, shapes, miuixMaterial |
 | [FuyaoBackHandler](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoBackHandler` | activity, navigation |
-| [FuyaoLiquidGlassBar](../navigation/liquidglass/src/main/kotlin/LiquidGlass.kt) | `FuyaoLiquidGlassBar` | foundation, material3, backdrop, shapes |
+| [FuyaoLiquidGlassBar](../navigation/liquidglass/src/main/kotlin/LiquidGlass.kt) | `FuyaoLiquidGlassBar` | foundation, material3, backdrop, shapes, miuixMaterial |
 | [FuyaoNavigationBackdrop](../navigation/src/Backdrop.kt) | `FuyaoNavigationBackdrop` | foundation |
 | [FuyaoDockGeometry](../navigation/src/Navigation.kt) | `FuyaoNavigationHost` | foundation |
-| [FuyaoDockGesture](../navigation/liquidglass/src/main/kotlin/photos/LiquidBottomTabs.kt) | `LiquidBottomTabs` | foundation, material3, backdrop, shapes |
+| [FuyaoDockGesture](../navigation/liquidglass/src/main/kotlin/photos/LiquidBottomTabs.kt) | `LiquidBottomTabs` | foundation, material3, backdrop, shapes, miuixMaterial |
 | [FuyaoSettingsPage](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Scaffold.kt) | `FuyaoSettingsPage` | foundation, material, material3, miuix |
 | [FuyaoSettingsGroup](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoSettingsGroup` | foundation, material, material3, miuix |
 | [FuyaoSectionHeading](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppListAppearance.kt) | `FuyaoSectionHeading` | foundation, material, material3, miuix |
@@ -71,7 +71,7 @@
 | [FuyaoSliderPreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoSliderPreference` | foundation, material, material3, miuix, preferences |
 | [FuyaoTextPreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoTextPreference` | foundation, material, material3, miuix, preferences |
 | [FuyaoInfoRow](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoInfoRow` | foundation, material, material3, miuix |
-| [FuyaoAboutPage](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoAboutPage` | foundation, material, material3, miuix |
+| [FuyaoAboutPage](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoAboutPage` | foundation, material, material3, extended, miuix, miuixMaterial, preferences |
 | [FuyaoLicensePage](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoLicensePage` | foundation, material, material3, miuix |
 | [FuyaoAppearancePage](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoAppearancePage` | foundation, material, material3, miuix, preferences |
 | [FuyaoDialog](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppOverlays.kt) | `FuyaoDialog` | foundation, material, material3, miuix |

@@ -144,19 +144,19 @@
       "Keyboard": "·"
     },
     "themes": {
-      "ECLAIR": "黑色边界",
-      "FROYO": "黑色边界",
+      "ECLAIR": "浅灰状态栏和黑色导航区",
+      "FROYO": "浅灰状态栏和黑色导航区",
       "GINGERBREAD": "黑色边界",
       "HOLO_HONEYCOMB": "黑色边界",
       "HOLO_ICS": "黑色边界",
       "HOLO_KITKAT": "黑色边界",
-      "MATERIAL_LOLLIPOP": "主色深阶",
-      "MATERIAL_ROUNDED": "主题表面",
+      "MATERIAL_LOLLIPOP": "深主色状态栏和黑色导航区",
+      "MATERIAL_ROUNDED": "深主色或暗色表面，底部延续导航表面",
       "MATERIAL_YOU": "系统语义色",
       "MATERIAL3_EXPRESSIVE": "系统语义色",
       "MIUIX": "surface"
     },
-    "check": "状态栏和桌面标题栏取并集"
+    "check": "状态栏和窗口标题栏取并集。年代主题的系统栏不透出正文，上下图标分别匹配背景。"
   },
   {
     "id": "FuyaoText",
@@ -1107,7 +1107,7 @@
       "MATERIAL3_EXPRESSIVE": "Scaffold",
       "MIUIX": "Scaffold"
     },
-    "check": "安全区只消费一次，宿主不持有业务状态"
+    "check": "安全区只消费一次。年代主题的独立详情页滚动后，上下系统栏内不出现列表内容，末项可达。"
   },
   {
     "id": "FuyaoPage",
@@ -1336,12 +1336,12 @@
       "HOLO_ICS": "HoloChoiceRow",
       "HOLO_KITKAT": "HoloChoiceRow",
       "MATERIAL_LOLLIPOP": "LollipopChoiceRow",
-      "MATERIAL_ROUNDED": "适配：单选行",
+      "MATERIAL_ROUNDED": "Material 2 ListItem 和 RadioButton",
       "MATERIAL_YOU": "适配：单选行",
       "MATERIAL3_EXPRESSIVE": "适配：单选行",
       "MIUIX": "RadioButtonPreference"
     },
-    "check": "行内独立操作与选中动作分开"
+    "check": "按年代检查单选指示、按压反馈和文字间距。整行仅一个单选入口，附加操作独立。"
   },
   {
     "id": "FuyaoReorderRow",
@@ -1545,7 +1545,7 @@
       "MATERIAL3_EXPRESSIVE": "底栏或侧栏",
       "MIUIX": "底栏或侧栏"
     },
-    "check": "只有一套真实目的地和回栈"
+    "check": "主导航点击与左右滑动共用一个分页状态，快速点回可反向。顶部标签、底栏和侧栏只显示一个选中项。"
   },
   {
     "id": "FuyaoTopAppBar",
@@ -1791,7 +1791,7 @@
       "MATERIAL3_EXPRESSIVE": "共享：分页坐标",
       "MIUIX": "共享：分页坐标"
     },
-    "check": "滑动只驱动预览，确认页面后才切换业务"
+    "check": "预览跟随滑动，落定后更新选中项。主分页优先于嵌套筛选，取消手势不提交业务。"
   },
   {
     "id": "FuyaoNavigationIndicator",
@@ -1800,7 +1800,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "io.github.kyant0:backdrop:1.0.6",
-      "io.github.kyant0:shapes:1.2.0"
+      "io.github.kyant0:shapes:1.2.0",
+      "top.yukonga.miuix.kmp:miuix-material:0.9.5-rc06"
     ],
     "group": "导航",
     "title": "导航指示",
@@ -1864,7 +1865,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "io.github.kyant0:backdrop:1.0.6",
-      "io.github.kyant0:shapes:1.2.0"
+      "io.github.kyant0:shapes:1.2.0",
+      "top.yukonga.miuix.kmp:miuix-material:0.9.5-rc06"
     ],
     "group": "玻璃",
     "title": "液态玻璃底栏",
@@ -1888,7 +1890,7 @@
       "MATERIAL3_EXPRESSIVE": "可选：Photos LiquidBottomTabs",
       "MIUIX": "可选：Photos LiquidBottomTabs"
     },
-    "check": "调用 Photos 底栏。参数可实时预览、复位、取消和保存。拖动、点击和分页遵循同一份尺寸。"
+    "check": "复用 LiquidBottomTabs。默认、对照和复位使用 InstallerX-Revived dev 光效。17 项参数可预览、取消和保存，旧值优先。"
   },
   {
     "id": "FuyaoNavigationBackdrop",
@@ -1948,7 +1950,7 @@
       "MATERIAL3_EXPRESSIVE": "实测普通栏或胶囊",
       "MIUIX": "实测普通栏或胶囊"
     },
-    "check": "列表、悬浮按钮与反馈只避让一次"
+    "check": "自动宽度按最长标签等分，宽度不足回退。列表、悬浮按钮和反馈只避让一次。"
   },
   {
     "id": "FuyaoDockGesture",
@@ -1957,7 +1959,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "io.github.kyant0:backdrop:1.0.6",
-      "io.github.kyant0:shapes:1.2.0"
+      "io.github.kyant0:shapes:1.2.0",
+      "top.yukonga.miuix.kmp:miuix-material:0.9.5-rc06"
     ],
     "group": "玻璃",
     "title": "滑动和回顶",
@@ -2329,7 +2332,10 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "top.yukonga.miuix.kmp:miuix-material:0.9.5-rc06",
+      "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06"
     ],
     "group": "设置",
     "title": "关于",
@@ -2341,19 +2347,19 @@
       "Keyboard": "AboutFragment"
     },
     "themes": {
-      "ECLAIR": "经典对话框或详情",
-      "FROYO": "经典对话框或详情",
-      "GINGERBREAD": "经典对话框或详情",
-      "HOLO_HONEYCOMB": "Holo 详情",
-      "HOLO_ICS": "Holo 详情",
-      "HOLO_KITKAT": "Holo 详情",
-      "MATERIAL_LOLLIPOP": "初代详情",
-      "MATERIAL_ROUNDED": "原生详情",
-      "MATERIAL_YOU": "原生详情",
-      "MATERIAL3_EXPRESSIVE": "原生详情",
-      "MIUIX": "原生详情"
+      "ECLAIR": "经典标题条、图标与连续信息行",
+      "FROYO": "Froyo 标题条和信息行",
+      "GINGERBREAD": "Gingerbread 标题条和信息行",
+      "HOLO_HONEYCOMB": "平板操作栏与 Holo 信息行",
+      "HOLO_ICS": "Holo 操作栏和信息行",
+      "HOLO_KITKAT": "暗色操作栏与灰阶信息行",
+      "MATERIAL_LOLLIPOP": "Toolbar 和水波纹列表",
+      "MATERIAL_ROUNDED": "居中应用标识和 Material 2 列表",
+      "MATERIAL_YOU": "InstallerX 流动卡片和分段列表",
+      "MATERIAL3_EXPRESSIVE": "InstallerX 流动卡片和 Expressive 分段列表",
+      "MIUIX": "InstallerX 动态背景、分段淡出和原生偏好组"
     },
-    "check": "设置末项进入关于，展示本应用图标、名称、版本和开发者，开源许可可以逐项阅读。"
+    "check": "从设置末项进入，使用宿主图标、名称、版本和可选作者。检查滚动、减少动态效果、年代控件及开源许可入口。"
   },
   {
     "id": "FuyaoLicensePage",
@@ -2420,7 +2426,7 @@
       "MATERIAL3_EXPRESSIVE": "共享：平级单选",
       "MIUIX": "共享：平级单选"
     },
-    "check": "检查字体与模糊默认值，切换风格不覆盖已保存选项。对照窗口不写入正式偏好"
+    "check": "核对系统字体和模糊偏好。Android 5 和 9 的六组配色匹配各自栏位，深浅色前景可读，预览不写入正式偏好。"
   },
   {
     "id": "FuyaoDialog",
@@ -2884,7 +2890,7 @@
       "MATERIAL3_EXPRESSIVE": "共享：整应用接入",
       "MIUIX": "共享：整应用接入"
     },
-    "check": "单工作区从顶栏进入设置，多入口应用在主导航末项打开设置。页面只声明业务数据和事件。"
+    "check": "单工作区从顶栏打开设置。多入口按声明顺序左右滑动，设置为末项。切换主页面不压栈，详情返回原页和原位置。"
   },
   {
     "id": "FuyaoScreen",

@@ -74,7 +74,8 @@ Gradle 工具窗口和命令行共用 `checkUpstream`、`updateUpstream` 与 `ro
 | 布尔设置 | Android 2.x 和 3.0 用复选框，Holo 用文字开关，5.0 用初代滑块 | Switch 与设置行 | SwitchPreference | 整行只有一个无障碍入口，拖动取消不写入，释放最多提交一次 |
 | 刷新列表 | 显式刷新动作 | PullToRefreshBox | PullToRefresh | 同一刷新回调，保留搜索和草稿，提供非手势入口 |
 | 单选设置 | 原版选择对话框 | 单选面板 | 原生下拉选择 | 保留当前值，关闭后恢复焦点 |
-| 主导航 | 顶部标签 | NavigationBar 或 NavigationRail | 原生底栏或侧栏 | 已确认路由决定选中，拖动只预览 |
+| 主导航 | 顶部标签，Material 2 使用底栏或侧栏 | NavigationBar 或 NavigationRail | 原生底栏或侧栏 | 主页面平级，点击和横滑共用分页状态，详情返回原页 |
+| 关于 | 各年代图标行和列表 | 流动卡片和分段列表 | 动态背景和原生偏好组 | 设置末项进入，读取宿主资料，开源许可可达 |
 | [顶部渐进式模糊](FuyaoUI设计与实施方案.md#top-edge) | 沿用原生栏位，不补分割线 | MD3 与 Expressive 仅模糊滚入的正文 | 优先使用顶栏原生渐进模糊，固定标签下方按需复用渐进采样 | 下沿连续淡至清晰，回顶归零，固定前景不模糊，效果不可用时不加硬分割 |
 | 液态玻璃 | 顶部标签不创建底栏，Material 2 使用普通底栏 | 可选公共液态底栏 | 可选同一公共液态底栏 | 禁止采样 HDR 原图，能力不足时回退，保留用户选择 |
 
@@ -90,6 +91,7 @@ Gradle 工具窗口和命令行共用 `checkUpstream`、`updateUpstream` 与 `ro
 | miuix UI、Preference、Icons 与 Icons Symbol | 设置分组、行、选择器、图标、菜单 | Keyboard 和 Locale。核查符号导入、主题颜色和控制器行为 |
 | Compose Graphics 与 miuix Blur | `FuyaoScrollEdge`、固定顶栏、标签与预览下方的独立滚动区 | Photos 核对分层模糊与透明遮罩，Keyboard 核对原生渐进模糊。关掉玻璃底栏后顶部仍能独立工作 |
 | miuix Blur、Shader、Material、Glass 与 Kyant Backdrop、Shapes | 导航指示器、玻璃底栏、安全背景、占位和手势 | Locale 与 Photos 验证底栏，Keyboard 验证玻璃顶栏及独立输入法边界 |
+| InstallerX-Revived dev | 玻璃参数、光照与色散、MD3 与 miuix 关于页 | 固定修订见 [NOTICE](NOTICE)。核对光效、默认值对照和恢复、减少动效与低版本回退 |
 | Material Color Utilities | 主题色种子、调色板、对比度 | Photos。沿用用户配色，主题变化不修改导出卡片 |
 | AOSP 标签、SDK 修订与字体清单 | 年代控件、选择器、原生边界、窗口与字体 | Locale 和 Catalog。逐文件核验来源与摘要，区分原版和项目定制 |
 

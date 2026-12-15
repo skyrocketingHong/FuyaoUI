@@ -53,4 +53,6 @@ The [design](../FuyaoUI设计与实施方案.md) and [mapping](组件映射.csv)
 
 In Catalog, open an example after scrolling and compare the same example across styles. Check the classic bottom selection panel, Holo contextual actions, KitKat dark action bar, Lollipop toolbar, Material 2 rows, Material You groups, Expressive segmented lists and native miuix preferences. Compare sheet and page insets separately. Switch the vintage font setting, inspect Latin text, digits and fallback glyphs, then restart. On supported systems drag back partway, cancel, then complete a second gesture. The current draft and the previous list position must survive.
 
+In Catalog, swipe across Components, Preview and Settings. Test quick reversal, cancellation and independent scroll positions. Inspect status and gesture regions and long titles in Appearance and About across themes. Check glass defaults, edits, comparison, reset, cancellation and restart restoration.
+
 Keep the original application revisions available. If acceptance fails, discard the trial and keep the previous dependencies and navigation. Never erase unknown preference values or user drafts during rollback.

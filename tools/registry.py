@@ -39,7 +39,9 @@ def aliases(key):
     if key == 'FuyaoBackHandler':
         return ['activity', 'navigation']
     if key in ('FuyaoLiquidGlassBar', 'FuyaoDockGesture', 'FuyaoNavigationIndicator'):
-        return ['foundation', 'material3', 'backdrop', 'shapes']
+        return ['foundation', 'material3', 'backdrop', 'shapes', 'miuixMaterial']
+    if key == 'FuyaoAboutPage':
+        return ['foundation', 'material', 'material3', 'extended', 'miuix', 'miuixMaterial', 'preferences']
     if key in ('FuyaoAppearanceHost', 'FuyaoSystemBars', 'FuyaoStyleHost'):
         return ['activity', 'foundation']
     if key in ('FuyaoScrollEdge', 'FuyaoNavigationBackdrop', 'FuyaoDockGesture', 'FuyaoDockGeometry'):

@@ -12,6 +12,8 @@
 - 新应用继承 `FuyaoActivity` 或可选的 `FuyaoGlassActivity`，返回 `AppSpec`。已有 Activity 可调用 `FuyaoApp`，已有导航栈内优先用 `FuyaoScreen`。局部接入用 `FuyaoStyleHost` 与 `FuyaoStylePreference`，保留原业务栈和配色。不要让应用重复写样式监听、导航宿主、设置列表或关于页。
 - 业务页声明 `AppPage`、`PageBody`、`AppSection`、`AppRow`、`AppAction`。目录、分页、表单、空态、加载、错误和确认由库绘制。宿主负责合法值、权限、草稿和结果。专用视口用 `PageBody.Workspace`，局部缺少的控件用 `AppRow.Custom`，默认不参与采样。
 - 单工作区使用顶栏设置入口，多个工作区把设置放在主导航末项。设置顺序为业务分组、通用、关于。通用包括外观、适用时的玻璃调节和启动屏时长。关于读取真实应用图标、名称、版本、构建号和包名，按宿主提供的资料补充开发者、介绍、操作和开源许可。详情技术资料可折叠。
+- 主页面使用同一个 `HorizontalPager`，以稳定 ID 恢复落定页，导航点击、正文横滑和玻璃指示器共享页坐标。详情才进入返回栈，返回原 Tab 和滚动位置。多选、草稿确认及专用手势优先。嵌套筛选通过点按切换，不抢主页面横滑。检查快速反向、取消、RTL 和重建。
+- 关于页采用 InstallerX-Revived dev 的 MD3 流动卡片、分段列表或 miuix 动态背景、滚动淡出与原生偏好组。经典到初代 Material 使用对应的图标行和连续列表，Material 2 使用居中标识和原生列表。保留宿主真实资料，检查减少动效和低版本回退。
 - 显示模式、主题色、色板、纯黑、动画、模糊、导航和风格遵循实际能力。普通、透明与玻璃使用一个选择入口。miuix 使用页面 surface 和分组 surfaceContainer，外距 12 dp，分组标题和正文内距 16 dp。自有 Scaffold 缺少 miuix 的弹层宿主时，用 `WindowDropdownPreference`，复核显示模式、筛选和风格均能打开并保存。
 - 以 FuyaoUI 仓库的 `docs/AppDesign_ZH.md` 和 `catalog/src/main/kotlin/MainActivity.kt` 为接入样例。核对实际依赖提供的 API，避免把 Catalog 的组件演示、测试数据或预览操作放入普通应用。
 
@@ -35,7 +37,7 @@
 | `icecreamsandwich` | `HOLO_ICS` | Android 4.0 Ice Cream Sandwich，亮暗原图、Holo Action Bar、上下文栏和文字开关。 |
 | `kitkat` | `HOLO_KITKAT` | Android 4.4，独立 Roboto 和资源。灰阶强调与白色指示为项目适配，保留原文件。 |
 | `lollipop` | `MATERIAL_LOLLIPOP` | Android 5.0，初代 Toolbar、层级阴影、水波纹、滑块和窗口。 |
-| `material2` | `MATERIAL_ROUNDED` | Material 2，原生圆润组件、固定主题色与弹层行为。 |
+| `material2` | `MATERIAL_ROUNDED` | Material 2，原生单选行、分级配色与弹层行为。 |
 | `material3` | `MATERIAL_YOU` | 官方 Compose Material 3，原生颜色、字体、形状、动态取色及对应前景。 |
 | `expressive` | `MATERIAL3_EXPRESSIVE` | 官方 Expressive 主题与 MotionScheme，核实实际可用的形变和导航组件。 |
 | `miuix` | `MIUIX` | 参考 Keyboard 应用设置，使用原生 MiuixTheme、SmallTitle、Card 和 Preference。 |
@@ -45,7 +47,7 @@
 <a id="era-layout"></a>
 ## 年代页面验收
 
-按年代核对操作位置、原版图标、列表组织、菜单和状态反馈。Android 2.x 在标题下显示图文标签，批量操作置底。Honeycomb 使用复选框，ICS 与 KitKat 使用文字开关和上下文栏，KitKat 浅色正文保持暗色操作栏。Lollipop 使用 Toolbar 和水波纹列表。Material 2 保留连续设置行，Material You 使用分组卡片，Expressive 使用原生分段列表，miuix 采用 SmallTitle、Card 和 ArrowPreference。
+按年代核对操作位置、原版图标、列表组织、菜单和状态反馈。Android 5 和 9 按默认色与六组固定色阶核对栏位、深浅色对比及色块选中标记，保留其他主题的壁纸与色板偏好。Android 2.x 在标题下显示图文标签，批量操作置底。Honeycomb 使用复选框，ICS 与 KitKat 使用文字开关和上下文栏，KitKat 浅色正文保持暗色操作栏。Lollipop 使用 Toolbar 和水波纹列表。Material 2 保留连续设置行，Material You 使用分组卡片，Expressive 使用原生分段列表，miuix 采用 SmallTitle、Card 和 ArrowPreference。
 
 <a id="system-font"></a>
 ## 系统字体切换

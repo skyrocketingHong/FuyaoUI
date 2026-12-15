@@ -18,6 +18,14 @@
 | 设置 → 关于 → 开源许可 | 从宿主读取应用图标、名称、版本、构建号和包名。应用可补充介绍、开发者、操作和许可文件。 |
 | 详情 | 从列表或设置行进入。隐藏主导航，顶栏仅保留一个标题、返回和相关操作。技术信息可折叠。 |
 
+## 导航与主题
+
+多入口共用一个横向分页器。点击顶部标签、底栏或侧栏与左右滑动切换同一组页面，设置也是平级页。切换保留各页的搜索、筛选和滚动位置。打开详情才进入下一层，返回时恢复原 Tab，根页返回不会重放 Tab 访问顺序。多选时先退出选择，未保存编辑通过点击目标 Tab 确认离开。主页面内的分组筛选用点按切换，避免截走正文横滑。
+
+Android 2 至 9 的状态栏与导航区都有不透明底色，横屏侧边与无底栏的详情页也要保护。Android 2.0 和 2.2 用浅灰状态栏，2.3 至 4.4 用黑色。Android 5 使用深主色，Android 9 随明暗模式使用深主色或暗色表面，底部延续导航表面。Android 5 和 9 提供默认色与六组配色。现代主题保留独立的渐进模糊与导航选项。
+
+[关于页](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/About.kt)沿用 [InstallerX-Revived dev](https://github.com/wxxsfxyzm/InstallerX-Revived/tree/f1750a1cc1381dfa7b94af03fd746a097564227b) 的布局。MD3 和 Expressive 使用可折叠大标题、流动背景卡片和分段列表。miuix 使用动态背景、随滚动淡出的应用标识与原生偏好组。关闭动效时保留信息，着色器不可用时使用主题表面。经典、Holo 和初代 Material 使用对应的标题栏、图标行和连续列表，Material 2 使用居中标识和原生列表。应用提供真实资料与操作，未配置的入口不展示。
+
 ## 接入方式
 
 **新应用**使用 `FuyaoActivity`，可选玻璃版使用 `FuyaoGlassActivity`。已有 Activity 可直接在其 Compose 内容中调用 `FuyaoApp`，传入应用独立的偏好存储和 `AppSpec`。如需保留已有导航栈，在 `FuyaoTheme` 内使用 `FuyaoScreen` 并传递打开详情和返回回调。只接入风格选择时，使用 `FuyaoStyleHost` 和 `FuyaoStylePreference` 保留宿主配色与业务偏好。一个页面只有一个导航和安全区负责人。
@@ -143,6 +151,6 @@ class MainActivity : FuyaoActivity() {
 
 浅深色与主题独立保存。支持的主题可用壁纸色、预设色、五种色板、纯黑背景和顶部模糊半径。普通底栏、透明底栏、液态玻璃共用一个选择入口。透明底栏单独设置模糊半径和不透明度。无安全背景、窗口不合适或硬件不足时回退普通栏。关闭顶部模糊不影响整应用入口下单独设置的底栏模糊。
 
-[玻璃调节](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/GlassEditor.kt)提供原版、清透和磨砂预设。可调底栏高度、指示器内缩、两侧与底部间距、表面不透明度、模糊、折射宽度与强度、色彩增强、指示器不透明度、按压折射宽度与强度、高光、投影、内阴影、拉伸和色散。对照期间切回原版不会清空草稿。可以复制参数、恢复原版，点击应用后保存并启用。离开未保存的草稿时先确认。范围、单位与默认值以[参数定义](../core/src/main/kotlin/ing/fuyaoskyrocket/ui/GlassStyle.kt)和编辑器为准。
+[玻璃调节](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/GlassEditor.kt)提供 InstallerX-Revived（默认）、清透和磨砂预设。默认高 64 dp，内缩 4 dp，按最长标签自动等分，每项至少 76 dp，导航安全区上方留 12 dp。表面不透明度为 40%，模糊半径 4 dp，底层折射宽度和强度均为 24 dp，按压指示器分别为 10 dp 和 14 dp，色散强度为 0.5。可调底栏高度、指示器内缩、两侧与底部间距、表面不透明度、模糊、折射宽度与强度、色彩增强、指示器不透明度、按压折射宽度与强度、高光、投影、内阴影、拉伸和色散。已保存的参数优先。与默认效果对照不会清空草稿，可以复制参数、恢复默认值，点击应用后保存并启用。离开未保存的草稿时先确认。范围、单位与默认值以[参数定义](../core/src/main/kotlin/ing/fuyaoskyrocket/ui/GlassStyle.kt)和编辑器为准。
 
 [Catalog](../catalog/src/main/kotlin/MainActivity.kt)与[四端联调](Integration_ZH.md)分别验证整应用和渐进接入。发布前在真实设备检查主题、字号、RTL、启动时长、返回取消、透明与玻璃切换、显示模式下拉和媒体隔离。上游代码和许可见 [NOTICE](../NOTICE)。
