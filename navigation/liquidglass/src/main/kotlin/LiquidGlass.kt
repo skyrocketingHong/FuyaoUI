@@ -53,7 +53,10 @@ fun FuyaoLiquidGlassBar(state: NavigationItems, background: DockBackground) {
     val colors = MaterialTheme.colorScheme.copy(
         primary = palette.accent, surface = palette.surface, surfaceContainer = palette.secondarySurface,
     )
-    Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 20.dp, vertical = 8.dp),
+    val style = LocalGlassStyle.current
+    Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(
+        start = style[GlassParameter.Sides].dp, end = style[GlassParameter.Sides].dp,
+        top = 8.dp, bottom = style[GlassParameter.Bottom].dp),
         contentAlignment = Alignment.Center) {
         MaterialTheme(colorScheme = colors) {
             key(state.items.map { it.id }) {

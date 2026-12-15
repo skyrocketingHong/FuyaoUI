@@ -1,6 +1,11 @@
 package ing.fuyaoskyrocket.ui.miuix
 
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.Color
+import ing.fuyaoskyrocket.ui.LocalAppearance
+import ing.fuyaoskyrocket.ui.Palette
+import ing.fuyaoskyrocket.ui.seed
+import top.yukonga.miuix.kmp.theme.ThemePaletteStyle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -30,25 +35,49 @@ internal fun MiuixAppTheme(
     darkTheme: Boolean,
     content: @Composable () -> Unit,
 ) {
-    val controller = remember(darkTheme) {
+    val appearance = LocalAppearance.current
+    val seed = appearance.accent.seed()
+    val controller = remember(darkTheme, seed, appearance.palette) {
         ThemeController(
             // The host already resolved Light/Dark/System; do not override it.
-            colorSchemeMode = if (darkTheme) ColorSchemeMode.Dark else ColorSchemeMode.Light,
+            colorSchemeMode = when {
+                seed != null && darkTheme -> ColorSchemeMode.MonetDark
+                seed != null -> ColorSchemeMode.MonetLight
+                darkTheme -> ColorSchemeMode.Dark
+                else -> ColorSchemeMode.Light
+            },
+            keyColor = seed,
+            paletteStyle = when (appearance.palette) {
+                Palette.Tonal -> ThemePaletteStyle.TonalSpot
+                Palette.Vibrant -> ThemePaletteStyle.Vibrant
+                Palette.Expressive -> ThemePaletteStyle.Expressive
+                Palette.Neutral -> ThemePaletteStyle.Neutral
+                Palette.Monochrome -> ThemePaletteStyle.Monochrome
+            },
             isDark = darkTheme,
         )
     }
     MiuixTheme(controller = controller) {
-        CompositionLocalProvider(
-            LocalAppUiTheme provides AppUiThemeValues(
-                palette = MiuixTheme.colorScheme.toAppPalette(),
-                textStyles = miuixAppTextStyles(),
-                style = FuyaoStyle.MIUIX,
-                metrics = AppUiMetrics.Modern.copy(listPreferredItemPaddingHorizontal = 16.dp, toolbarHeight = 50.dp, iconButtonSize = 40.dp),
-                policy = ModernPresentationPolicy.copy(controls = AppControlFamily.Miuix),
-            ),
-        ) {
-            content()
-        }
+        if (darkTheme && appearance.pureBlack) {
+            MiuixTheme(colors = MiuixTheme.colorScheme.copy(surface = Color.Black, surfaceContainer = Color.Black)) {
+                MiuixRoles(content)
+            }
+        } else MiuixRoles(content)
+    }
+}
+
+@Composable
+private fun MiuixRoles(content: @Composable () -> Unit) {
+    CompositionLocalProvider(
+        LocalAppUiTheme provides AppUiThemeValues(
+            palette = MiuixTheme.colorScheme.toAppPalette(),
+            textStyles = miuixAppTextStyles(),
+            style = FuyaoStyle.MIUIX,
+            metrics = AppUiMetrics.Modern.copy(listPreferredItemPaddingHorizontal = 16.dp, toolbarHeight = 50.dp, iconButtonSize = 40.dp),
+            policy = ModernPresentationPolicy.copy(controls = AppControlFamily.Miuix),
+        ),
+    ) {
+        content()
     }
 }
 

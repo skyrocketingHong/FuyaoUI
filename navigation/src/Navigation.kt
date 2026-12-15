@@ -99,16 +99,16 @@ fun FuyaoNavigationHost(
     val latestReselect by rememberUpdatedState(onReselect)
     BoxWithConstraints(modifier.fillMaxSize()) {
         val width = constraints.maxWidth - horizontal.getLeft(density, direction) - horizontal.getRight(density, direction)
-        // Photos reserves 20 dp on each side and 4 dp inside the capsule.
+        val glass = LocalGlassStyle.current
         val cell = with(density) {
-            ((width - 40.dp.roundToPx()).coerceAtMost(600.dp.roundToPx()) - 8.dp.roundToPx()) /
+            ((width - 2 * glass[GlassParameter.Sides].dp.roundToPx()).coerceAtMost(600.dp.roundToPx()) - 2 * glass[GlassParameter.Inset].dp.roundToPx()) /
                 destinations.size.coerceAtLeast(1)
         }
-        val fits = remember(cell, destinations, labelStyle, measure, density) {
+        val fits = remember(cell, destinations, labelStyle, measure, density, glass.contentHeight) {
             with(density) {
                 cell >= 48.dp.roundToPx() && destinations.all {
                     val size = measure.measure(it.label, labelStyle, maxLines = 1).size
-                    size.width + 12.dp.roundToPx() <= cell && size.height <= 28.dp.roundToPx()
+                    size.width + 12.dp.roundToPx() <= cell && size.height <= (glass.contentHeight - 26).dp.roundToPx()
                 }
             }
         }
@@ -137,7 +137,7 @@ fun FuyaoNavigationHost(
         val active = shown == target && eligible
         val dock = shown
         val recording = supported && (dock == NavigationForm.Glass ||
-            dock == NavigationForm.Bar && appearance.blur && capabilities.blurAvailable)
+            dock == NavigationForm.Bar && (appearance.blur || appearance.transparentBar) && capabilities.blurAvailable)
         SideEffect { registry.recording = recording }
         val state = NavigationItems(destinations, selected, page, active, { id ->
             if (active && destinations.any { it.id == id && it.enabled }) {
@@ -148,8 +148,9 @@ fun FuyaoNavigationHost(
                 lastTap = id to now
             }
         }, onReselect)
-        val background = remember(registry, colors.surface, appearance.blur) {
-            DockBackground(registry, colors.surface, appearance.blur)
+        val opacity = if (appearance.transparentBar) appearance.barOpacity.coerceIn(10, 100) / 100f else .48f
+        val background = remember(registry, colors.surface, opacity) {
+            DockBackground(registry, colors.surface, opacity)
         }
         SubcomposeLayout(Modifier.fillMaxSize()) { bounds ->
             val loose = bounds.copy(minWidth = 0, minHeight = 0)

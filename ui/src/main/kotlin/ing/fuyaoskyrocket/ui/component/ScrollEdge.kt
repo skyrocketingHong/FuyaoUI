@@ -3,6 +3,7 @@ package ing.fuyaoskyrocket.ui.component
 import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Rect
@@ -26,6 +27,51 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
     if (!safe || Build.VERSION.SDK_INT < 31 || !LocalView.current.isHardwareAccelerated ||
         !appearance.style.effects || !appearance.blur || height <= 0.dp) return this
 
+    val radiusPx = with(LocalDensity.current) { appearance.edgeRadius.coerceIn(2, 32).dp.toPx() }
+    if (Build.VERSION.SDK_INT >= 33) {
+        val native = remember(radiusPx) {
+            try {
+                ProgressiveBlurEffect(radiusPx)
+            } catch (_: IllegalArgumentException) {
+                null
+            } catch (_: UnsupportedOperationException) {
+                null
+            }
+        }
+        if (native != null) {
+            val input = rememberGraphicsLayer()
+            val band = rememberGraphicsLayer()
+            return drawWithContent {
+                val progress = edgeStrength(distancePx(), 24.dp.toPx(), 0f)
+                if (progress <= 0f || size.isEmpty()) {
+                    drawContent()
+                    return@drawWithContent
+                }
+                val edge = ceil(height.toPx() + 32.dp.toPx()).coerceAtMost(size.height)
+                val sampledHeight = ceil(edge + 3f * radiusPx).coerceAtMost(size.height).toInt()
+                input.record { this@drawWithContent.drawContent() }
+                band.renderEffect = native.create(0f, edge, blendIntoSurface = true).asComposeRenderEffect()
+                band.record(size = IntSize(size.width.toInt(), sampledHeight)) { drawLayer(input) }
+                clipRect(top = edge) { drawLayer(input) }
+                clipRect(bottom = edge) {
+                    if (progress == 1f) {
+                        band.alpha = 1f
+                        band.blendMode = BlendMode.SrcOver
+                        drawLayer(band)
+                    } else {
+                        drawContext.canvas.withSaveLayer(Rect(0f, 0f, size.width, edge), Paint()) {
+                            drawLayer(input)
+                            drawRect(Color.Black.copy(alpha = progress), blendMode = BlendMode.DstOut)
+                            band.alpha = progress
+                            band.blendMode = BlendMode.Plus
+                            drawLayer(band)
+                        }
+                    }
+                }
+            }
+        }
+    }
+    // Android 12 and GPUs without a usable runtime shader.
     val source = rememberGraphicsLayer()
     val light = rememberGraphicsLayer()
     val medium = rememberGraphicsLayer()
@@ -53,7 +99,7 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
             drawContext.canvas.withSaveLayer(bounds, Paint()) {
                 drawLayer(source)
                 levels.forEachIndexed { i, layer ->
-                    val radius = (4 + i * 8).dp.toPx()
+                    val radius = radiusPx * (0.2f + 0.4f * i)
                     val extent = edge * (1f - i * .19f)
                     val pixels = ceil(extent + 3f * radius).coerceAtMost(size.height).toInt()
                     layer.renderEffect = BlurEffect(radius, radius, TileMode.Clamp)

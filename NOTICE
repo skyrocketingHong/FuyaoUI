@@ -24,3 +24,20 @@ The original renderer and glass effects come from Kyant0/AndroidLiquidGlass
 Shapes 1.2.0 are by Kyant, licensed under Apache-2.0. See LICENSES/Apache-2.0.txt.
 https://github.com/Kyant0/AndroidLiquidGlass/tree/1.0.6/catalog
 https://github.com/Kyant0/Shapes
+
+The API 33 progressive blur adapts ProgressiveBlurEffect.kt from
+LibChecker/LibChecker 7fac009f96677b9e91588f7fbfad583ccbce3f21, Apache-2.0.
+The view coordinator is replaced by a Compose layer limited to safe content.
+https://github.com/LibChecker/LibChecker
+
+themes/material3/ThemeTransition.kt uses ColorScheme.animateAsState from
+InstallerX-Revived, Copyright (C) 2025-2026 InstallerX Revived contributors.
+GPL-3.0-only, see LICENSES/InstallerX-Revived-GPL-3.0.txt.
+https://github.com/wxxsfxyzm/InstallerX-Revived/blob/f1750a1cc1381dfa7b94af03fd746a097564227b/ui-core/src/main/java/com/rosan/installer/ui/core/color/DynamicColorScheme.kt
+
+themes/material3/Palette.kt adapts PhotoColorScheme.kt from FuyaoPhotos at
+the revision above, AGPL-3.0-only. The Material Color Utilities dependency
+is MaterialKolor by Jordon de Hoog, based on Google's Material Color Utilities.
+See LICENSES/MaterialKolor-LICENSE and LICENSES/MaterialColorUtilities-LICENSE.
+Photos glass controls now accept application settings for their existing
+dimensions, surface, optics and interaction parameters.

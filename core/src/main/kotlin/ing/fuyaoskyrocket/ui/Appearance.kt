@@ -7,6 +7,8 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 /** Invoke before super.onCreate. The Activity's starting theme owns icon, background and post theme. */
 fun Activity.FuyaoSplashScreen() = installSplashScreen()
 
+enum class Accent { Default, Wallpaper, Indigo, Sky, Jade, Rose, Amber, Violet }
+enum class Palette { Tonal, Vibrant, Expressive, Neutral, Monochrome }
 enum class DisplayMode { SYSTEM, LIGHT, DARK }
 
 enum class FuyaoStyle(val label: String, internal val legacyKey: String, val effects: Boolean = false) {
@@ -30,6 +32,13 @@ data class Appearance(
     val motion: Boolean = true,
     val blur: Boolean = false,
     val glass: Boolean = false,
+    val transparentBar: Boolean = false,
+    val accent: Accent = Accent.Default,
+    val palette: Palette = Palette.Tonal,
+    val pureBlack: Boolean = false,
+    val edgeRadius: Int = 10,
+    val navigationBlur: Int = 18,
+    val barOpacity: Int = 32,
 )
 
 class ThemeCatalog(
@@ -56,6 +65,13 @@ class ThemeCatalog(
         motion = store.getBoolean("motion", defaults.motion),
         blur = store.getBoolean("more_blur", defaults.blur),
         glass = store.getBoolean("liquid_glass_navigation_bar", defaults.glass),
+        transparentBar = store.getBoolean("transparent_navigation", defaults.transparentBar),
+        accent = Accent.entries.firstOrNull { it.name == store.getString("accent", null) } ?: defaults.accent,
+        palette = Palette.entries.firstOrNull { it.name == store.getString("palette", null) } ?: defaults.palette,
+        pureBlack = store.getBoolean("pure_black", defaults.pureBlack),
+        edgeRadius = store.getInt("edge_radius", defaults.edgeRadius).coerceIn(2, 32),
+        navigationBlur = store.getInt("navigation_blur", defaults.navigationBlur).coerceIn(0, 36),
+        barOpacity = store.getInt("bar_opacity", defaults.barOpacity).coerceIn(10, 100),
     )
 
     /** Only write explicit changes. Unavailable styles and future preference values survive unrelated edits. */
@@ -75,6 +91,13 @@ class ThemeCatalog(
         if (before.motion != after.motion) editor.putBoolean("motion", after.motion)
         if (before.blur != after.blur) editor.putBoolean("more_blur", after.blur)
         if (before.glass != after.glass) editor.putBoolean("liquid_glass_navigation_bar", after.glass)
+        if (before.transparentBar != after.transparentBar) editor.putBoolean("transparent_navigation", after.transparentBar)
+        if (before.accent != after.accent) editor.putString("accent", after.accent.name)
+        if (before.palette != after.palette) editor.putString("palette", after.palette.name)
+        if (before.pureBlack != after.pureBlack) editor.putBoolean("pure_black", after.pureBlack)
+        if (before.edgeRadius != after.edgeRadius) editor.putInt("edge_radius", after.edgeRadius.coerceIn(2, 32))
+        if (before.navigationBlur != after.navigationBlur) editor.putInt("navigation_blur", after.navigationBlur.coerceIn(0, 36))
+        if (before.barOpacity != after.barOpacity) editor.putInt("bar_opacity", after.barOpacity.coerceIn(10, 100))
         editor.apply()
     }
 }

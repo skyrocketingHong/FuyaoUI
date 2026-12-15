@@ -11,13 +11,43 @@ class PreferenceTest {
         javaClass.classLoader, arrayOf(SharedPreferences::class.java, SharedPreferences.Editor::class.java),
     ) { proxy, method, args ->
         when (method.name) {
-            "getString", "getBoolean" -> values[args[0]] ?: args[1]
+            "getString", "getBoolean", "getInt" -> values[args[0]] ?: args[1]
             "edit" -> proxy
-            "putBoolean", "putString" -> { values[args[0] as String] = args[1]; proxy }
+            "putBoolean", "putString", "putInt" -> { values[args[0] as String] = args[1]; proxy }
             "apply" -> Unit
             else -> error(method.name)
         }
     } as SharedPreferences
+
+    @Test fun splashKeepsOnlyTheRequestedMinimum() {
+        assertEquals(0L, LaunchDuration.remaining(0, 0))
+        assertEquals(600L, LaunchDuration.remaining(800, 200))
+        assertEquals(0L, LaunchDuration.remaining(800, 850))
+        LaunchDuration.save(store, Int.MAX_VALUE)
+        assertEquals(3000, LaunchDuration.read(store))
+    }
+
+    @Test fun tuningIsBoundedAndOnlyExplicitSaveChangesStorage() {
+        val edited = GlassStyle.Original.with(GlassParameter.Height, 0).with(GlassParameter.Inset, 200)
+            .with(GlassParameter.Blur, 0)
+        assertTrue(edited.contentHeight >= 48)
+        assertEquals(GlassStyle.Original, GlassStyle.read(store))
+        assertEquals(edited, GlassStyle.restore(edited.snapshot()))
+        edited.save(store)
+        assertEquals(edited, GlassStyle.read(store))
+        assertEquals(GlassParameter.entries.size, GlassParameter.entries.map { it.key }.distinct().size)
+    }
+
+    @Test fun advancedAppearancePersistsWithoutChangingOtherKeys() {
+        val catalog = ThemeCatalog()
+        val before = catalog.read(store)
+        val after = before.copy(accent = Accent.Jade, palette = Palette.Expressive, pureBlack = true,
+            navigationBlur = 0, barOpacity = 12, transparentBar = true, edgeRadius = 22)
+        catalog.save(store, before, after)
+        assertEquals(after, catalog.read(store))
+        assertFalse(values.containsKey("style"))
+        assertFalse(values.containsKey("more_blur"))
+    }
 
     @Test fun unrelatedWritePreservesUnknownPreferences() {
         values["style"] = "FUTURE"

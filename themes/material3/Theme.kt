@@ -1,6 +1,12 @@
 package ing.fuyaoskyrocket.ui.material
 
 import android.os.Build
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import ing.fuyaoskyrocket.ui.LocalAppearance
+import ing.fuyaoskyrocket.ui.LocalAppMotionEnabled
+import ing.fuyaoskyrocket.ui.seed
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MaterialExpressiveTheme
@@ -47,12 +53,21 @@ internal fun MaterialAppTheme(
     content: @Composable () -> Unit,
 ) {
     val context = LocalContext.current
-    val colorScheme = colors ?: when {
+    val appearance = LocalAppearance.current
+    val seed = appearance.accent.seed()
+    val base = colors ?: when {
+        seed != null -> remember(seed, appearance.palette, darkTheme) {
+            seededColors(seed.toArgb(), darkTheme, appearance.palette)
+        }
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         darkTheme -> androidx.compose.material3.darkColorScheme()
         else -> androidx.compose.material3.lightColorScheme()
     }
+    val target = if (darkTheme && appearance.pureBlack && colors == null) {
+        base.copy(background = Color.Black, surface = Color.Black, surfaceDim = Color.Black, surfaceContainerLowest = Color.Black)
+    } else base
+    val colorScheme = if (LocalAppMotionEnabled.current && colors == null) target.animateAsState() else target
     val providedContent: @Composable () -> Unit = {
         CompositionLocalProvider(
             LocalAppUiTheme provides AppUiThemeValues(

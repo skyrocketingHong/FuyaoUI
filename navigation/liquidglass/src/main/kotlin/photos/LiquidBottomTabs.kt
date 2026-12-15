@@ -4,6 +4,9 @@
 package ing.fuyaoskyrocket.ui.glass.photos
 
 import androidx.compose.material3.MaterialTheme
+import ing.fuyaoskyrocket.ui.LocalGlassStyle
+import ing.fuyaoskyrocket.ui.GlassParameter
+import ing.fuyaoskyrocket.ui.GlassParameter.*
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.graphics.luminance
 import ing.fuyaoskyrocket.ui.LocalAppMotionEnabled as LocalPhotoMotionEnabled
@@ -61,9 +64,15 @@ fun LiquidBottomTabs(
     content: @Composable RowScope.() -> Unit
 ) {
     val motion = LocalPhotoMotionEnabled.current
+    val tuning = LocalGlassStyle.current
+    val inset = tuning[Inset].dp
+    val stretch = tuning[Stretch] / 100f
+    val blurRadius = tuning[Blur].dp
+    val lensHeight = tuning[LensHeight].dp
+    val lensAmount = tuning[LensAmount].dp
     val isLightTheme = MaterialTheme.colorScheme.surface.luminance() > .5f
     val accentColor = MaterialTheme.colorScheme.primary
-    val containerColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = .68f)
+    val containerColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = tuning[Opacity] / 100f)
     val onSelected by rememberUpdatedState(onTabSelected)
     val selection by rememberUpdatedState(selectedTabIndex)
     val page by rememberUpdatedState(pagePosition)
@@ -75,7 +84,7 @@ fun LiquidBottomTabs(
         contentAlignment = Alignment.CenterStart
     ) {
         val density = LocalDensity.current
-        val horizontalInset = with(density) { 4.dp.toPx() }
+        val horizontalInset = with(density) { inset.toPx() }
         val tabWidth = (constraints.maxWidth.toFloat() - horizontalInset * 2f) / tabsCount
 
         val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
@@ -125,22 +134,22 @@ fun LiquidBottomTabs(
                         backdrop = backdrop,
                         shape = { Capsule() },
                         effects = {
-                            vibrancy()
-                            if (blurEnabled) blur(8f.dp.toPx())
-                            lens(24f.dp.toPx(), 24f.dp.toPx())
+                            if (tuning[Vibrancy] == 1) vibrancy()
+                            if (blurEnabled && tuning[Blur] > 0) blur(blurRadius.toPx())
+                            lens(lensHeight.toPx(), lensAmount.toPx())
                         },
                         layerBlock = {
                             val progress = dampedDragAnimation.pressProgress
-                            val scale = lerp(1f, 1f + 16f.dp.toPx() / size.width, progress)
+                            val scale = lerp(1f, 1f + 16f.dp.toPx() * stretch / size.width, progress)
                             scaleX = scale
                             scaleY = scale
                         },
                         onDrawSurface = { drawRect(containerColor) }
                     )
                     .then(if (motion) interactiveHighlight.modifier else Modifier)
-                    .height(64f.dp)
+                    .height(tuning[Height].dp)
                     .fillMaxWidth()
-                    .padding(4f.dp),
+                    .padding(inset),
                 verticalAlignment = Alignment.CenterVertically,
                 content = content
             )
@@ -148,7 +157,7 @@ fun LiquidBottomTabs(
             CompositionLocalProvider(
                 LocalLiquidBottomTabVisualCopy provides true,
                 LocalLiquidBottomTabScale provides {
-                    lerp(1f, 1.2f, dampedDragAnimation.pressProgress)
+                    lerp(1f, 1f + .2f * stretch, dampedDragAnimation.pressProgress)
                 }
             ) {
                 Row(
@@ -161,23 +170,23 @@ fun LiquidBottomTabs(
                             shape = { Capsule() },
                             effects = {
                                 val progress = dampedDragAnimation.pressProgress
-                                vibrancy()
-                                if (blurEnabled) blur(8f.dp.toPx())
+                                if (tuning[Vibrancy] == 1) vibrancy()
+                                if (blurEnabled && tuning[Blur] > 0) blur(blurRadius.toPx())
                                 lens(
-                                    24f.dp.toPx() * progress,
-                                    24f.dp.toPx() * progress
+                                    lensHeight.toPx() * progress,
+                                    lensAmount.toPx() * progress
                                 )
                             },
                             highlight = {
                                 val progress = dampedDragAnimation.pressProgress
-                                Highlight.Default.copy(alpha = progress)
+                                Highlight.Default.copy(alpha = progress * tuning[GlassParameter.Highlight] / 100f)
                             },
                             onDrawSurface = { drawRect(containerColor) }
                         )
                         .then(if (motion) interactiveHighlight.modifier else Modifier)
-                        .height(56f.dp)
+                        .height(tuning.contentHeight.dp)
                         .fillMaxWidth()
-                        .padding(horizontal = 4f.dp)
+                        .padding(horizontal = inset)
                         .graphicsLayer(colorFilter = ColorFilter.tint(accentColor)),
                     verticalAlignment = Alignment.CenterVertically,
                     content = content
@@ -186,7 +195,7 @@ fun LiquidBottomTabs(
 
             Box(
                 Modifier
-                    .padding(horizontal = 4f.dp)
+                    .padding(horizontal = inset)
                     .graphicsLayer {
                         translationX = dampedDragAnimation.value * tabWidth * if (isLtr) 1f else -1f
                     }
@@ -197,44 +206,44 @@ fun LiquidBottomTabs(
                         effects = {
                             val progress = dampedDragAnimation.pressProgress
                             lens(
-                                10f.dp.toPx() * progress,
-                                14f.dp.toPx() * progress,
-                                chromaticAberration = true
+                                tuning[SelectionHeight].dp.toPx() * progress,
+                                tuning[SelectionAmount].dp.toPx() * progress,
+                                chromaticAberration = tuning[Dispersion] == 1
                             )
                         },
                         highlight = {
                             val progress = dampedDragAnimation.pressProgress
-                            Highlight.Default.copy(alpha = progress)
+                            Highlight.Default.copy(alpha = progress * tuning[GlassParameter.Highlight] / 100f)
                         },
                         shadow = {
                             val progress = dampedDragAnimation.pressProgress
-                            Shadow(alpha = progress)
+                            Shadow(alpha = progress * tuning[GlassParameter.Shadow] / 100f)
                         },
                         innerShadow = {
                             val progress = dampedDragAnimation.pressProgress
                             InnerShadow(
-                                radius = 8f.dp * progress,
-                                alpha = progress
+                                radius = tuning[GlassParameter.InnerShadow].dp * progress,
+                                alpha = if (tuning[GlassParameter.InnerShadow] == 0) 0f else progress
                             )
                         },
                         layerBlock = {
-                            scaleX = dampedDragAnimation.scaleX
-                            scaleY = dampedDragAnimation.scaleY
-                            val velocity = dampedDragAnimation.velocity / 10f
+                            scaleX = lerp(1f, dampedDragAnimation.scaleX, stretch)
+                            scaleY = lerp(1f, dampedDragAnimation.scaleY, stretch)
+                            val velocity = dampedDragAnimation.velocity * stretch / 10f
                             scaleX /= 1f - (velocity * 0.75f).fastCoerceIn(-0.2f, 0.2f)
                             scaleY *= 1f - (velocity * 0.25f).fastCoerceIn(-0.2f, 0.2f)
                         },
                         onDrawSurface = {
                             val progress = dampedDragAnimation.pressProgress
                             drawRect(
-                                if (isLightTheme) Color.Black.copy(0.1f)
-                                else Color.White.copy(0.1f),
+                                if (isLightTheme) Color.Black.copy(tuning[SelectionOpacity] / 100f)
+                                else Color.White.copy(tuning[SelectionOpacity] / 100f),
                                 alpha = 1f - progress
                             )
                             drawRect(Color.Black.copy(alpha = 0.03f * progress))
                         }
                     )
-                    .height(56f.dp)
+                    .height(tuning.contentHeight.dp)
                     .fillMaxWidth(1f / tabsCount)
             )
         }

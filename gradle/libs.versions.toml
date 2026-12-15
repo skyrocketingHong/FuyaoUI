@@ -9,8 +9,10 @@ junit = "4.13.2"
 backdrop = "1.0.6"
 shapes = "1.2.0"
 navigation = "2.9.8"
+materialKolor = "5.0.1"
 
 [libraries]
+materialKolor = { module = "com.materialkolor:material-color-utilities", version.ref = "materialKolor" }
 backdrop = { module = "io.github.kyant0:backdrop", version.ref = "backdrop" }
 shapes = { module = "io.github.kyant0:shapes", version.ref = "shapes" }
 navigation = { module = "androidx.navigation:navigation-compose", version.ref = "navigation" }
