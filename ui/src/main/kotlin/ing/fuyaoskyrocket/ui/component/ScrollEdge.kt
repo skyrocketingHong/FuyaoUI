@@ -1,6 +1,8 @@
 package ing.fuyaoskyrocket.ui.component
 
 import android.os.Build
+import androidx.compose.foundation.lazy.LazyListState
+import ing.fuyaoskyrocket.ui.LocalGlassButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
@@ -153,4 +155,12 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
             }
         }
     }
+}
+
+/** For existing keyed lists with their own layout, drag targets or sticky rows.
+ * Apply once to the list, outside its scrolling content and below its fixed actions. */
+@Composable
+fun Modifier.FuyaoScrollEdge(height: Dp, state: LazyListState, safe: Boolean = true): Modifier {
+    val source = if (safe) LocalGlassButton.current?.source ?: Modifier else Modifier
+    return lazyScrollEdge(height, state, safe).then(source).verticalFeedback()
 }

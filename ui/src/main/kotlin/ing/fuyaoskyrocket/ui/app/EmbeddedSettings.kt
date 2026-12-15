@@ -12,6 +12,7 @@ import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.*
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
@@ -104,10 +105,28 @@ fun FuyaoSettings(
     glassButtons: GlassButtonFactory? = LocalGlassButtonFactory.current,
     root: (@Composable SettingsScope.() -> Unit)? = null,
 ) {
+    FuyaoSettings(rememberNavController(), store, modifier, onBack, catalog, defaults, about, destinations,
+        glassBar, glassButtons, root)
+}
+
+/** Supply a dedicated controller to coordinate the host dock with embedded settings details. */
+@Composable
+fun FuyaoSettings(
+    controller: NavHostController,
+    store: SharedPreferences,
+    modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
+    catalog: ThemeCatalog = remember { ThemeCatalog() },
+    defaults: Appearance = Appearance(blur = true, systemFont = false),
+    about: About = About(),
+    destinations: List<Destination> = emptyList(),
+    glassBar: GlassBar? = null,
+    glassButtons: GlassButtonFactory? = LocalGlassButtonFactory.current,
+    root: (@Composable SettingsScope.() -> Unit)? = null,
+) {
     require(destinations.all { it.id.isNotBlank() } && destinations.distinctBy { it.id }.size == destinations.size)
     CompositionLocalProvider(LocalGlassButtonFactory provides glassButtons) {
         SettingsEnvironment(store, catalog, defaults, glassBar, modifier) { binding ->
-            val controller = rememberNavController()
             val latest by rememberUpdatedState(binding)
             val currentRoot by rememberUpdatedState(root)
             val latestBack by rememberUpdatedState(onBack)
@@ -157,27 +176,61 @@ internal fun SettingsEnvironment(
     }
 }
 
-/** Both entry points use the same graph, including predictive back and the editor's draft. */
+/**
+ * Bind settings to a host-owned controller and appearance transaction. Install once in
+ * the existing graph, then place rows from [rows] in any of its destinations. The
+ * host keeps its own Back stack, authorization, persistence and focus restoration.
+ */
+class SettingsPages(
+    private val controller: NavHostController,
+    store: SharedPreferences,
+    catalog: ThemeCatalog,
+    appearance: Appearance,
+    onChange: (Appearance) -> Unit,
+    private val destinations: List<Destination> = emptyList(),
+    glassBar: GlassBar? = null,
+    private val about: About = About(),
+) {
+    private val binding = SettingsBinding(store, catalog, appearance, onChange, glassBar) { style ->
+        style.save(store)
+        onChange(appearance.copy(glass = true, transparentBar = false))
+    }
+
+    private fun request(entry: NavBackStackEntry, route: String) {
+        if (entry !== controller.currentBackStackEntry) return
+        if (route == Back) controller.popBackStack()
+        else controller.navigate("fuyaoui/$route") { launchSingleTop = true }
+    }
+
+    fun rows(entry: NavBackStackEntry) = SettingsScope(binding, destinations.size > 1) { request(entry, it) }
+
+    fun install(graph: NavGraphBuilder) {
+        graph.settingsDestinations(binding, destinations, about, "fuyaoui/", ::request)
+    }
+}
+
+/** All entry points use the same graph, including predictive back and the editor's draft. */
 internal fun NavGraphBuilder.settingsDestinations(
     binding: SettingsBinding, destinations: List<Destination>, about: About,
+    prefix: String = "",
     request: (NavBackStackEntry, String) -> Unit,
 ) {
     val value = binding.value
-    fuyaoPage(AppearanceRoute) { entry -> AppearanceSettings(value, binding.change) { request(entry, Back) } }
-    fuyaoPage(StylesRoute) { entry -> StyleSettings(value, binding.catalog, binding.change) { request(entry, Back) } }
-    fuyaoPage(ColorsRoute) { entry ->
+    fuyaoPage(prefix + AppearanceRoute) { entry -> AppearanceSettings(value, binding.change) { request(entry, Back) } }
+    fuyaoPage(prefix + StylesRoute) { entry -> StyleSettings(value, binding.catalog, binding.change) { request(entry, Back) } }
+    fuyaoPage(prefix + ColorsRoute) { entry ->
         ColorSettings(value, binding.catalog, binding.store, binding.change) { request(entry, Back) }
     }
-    fuyaoPage(MotionRoute) { entry ->
+    fuyaoPage(prefix + MotionRoute) { entry ->
         MotionSettings(binding, destinations) { request(entry, Back) }
     }
-    fuyaoPage(GlassRoute) { entry ->
+    fuyaoPage(prefix + GlassRoute) { entry ->
         if (destinations.size > 1 && binding.glassBar != null && value.style.effects) {
             GlassEditor(value, binding.glassBar, destinations, binding.saveGlass) { request(entry, Back) }
         } else MissingPage { request(entry, Back) }
     }
-    fuyaoPage(AboutRoute) { entry ->
+    fuyaoPage(prefix + AboutRoute) { entry ->
         AboutScreen(about, { request(entry, Back) }) { request(entry, LicenseRoute) }
     }
-    fuyaoPage(LicenseRoute) { entry -> Licenses(about.licenses) { request(entry, Back) } }
+    fuyaoPage(prefix + LicenseRoute) { entry -> Licenses(about.licenses) { request(entry, Back) } }
 }

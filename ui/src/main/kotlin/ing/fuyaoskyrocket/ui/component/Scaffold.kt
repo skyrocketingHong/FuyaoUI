@@ -240,11 +240,10 @@ fun FuyaoLazyPage(
     content: LazyListScope.() -> Unit,
 ) {
     val top = padding.calculateTopPadding()
-    val effect = modifier.fillMaxSize().lazyScrollEdge(top, state, safe)
-    val source = if (safe) LocalGlassButton.current?.source ?: Modifier else Modifier
+    val effect = modifier.fillMaxSize().FuyaoScrollEdge(top, state, safe)
     CompositionLocalProvider(LocalGlassButton provides null) {
         LazyColumn(
-            modifier = effect.then(source).verticalFeedback(),
+            modifier = effect,
             state = state, contentPadding = padding,
             overscrollEffect = pageOverscrollEffect(), content = content,
         )
