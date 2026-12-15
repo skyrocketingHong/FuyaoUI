@@ -9,7 +9,7 @@ junit = "4.13.2"
 backdrop = "1.0.6"
 shapes = "1.2.0"
 navigation = "2.9.8"
-materialKolor = "5.0.1"
+materialKolor = "6.1.0"
 
 [libraries]
 materialKolor = { module = "com.materialkolor:material-color-utilities", version.ref = "materialKolor" }
