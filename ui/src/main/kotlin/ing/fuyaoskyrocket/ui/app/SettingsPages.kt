@@ -2,19 +2,14 @@ package ing.fuyaoskyrocket.ui.app
 
 import android.content.SharedPreferences
 import android.os.Build
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.graphics.drawable.toBitmap
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.component.*
@@ -137,30 +132,6 @@ private fun NavigationControls(value: Appearance, glass: Boolean, change: (Appea
             ParameterSlider(stringResource(R.string.fuyao_glass_opacity), value.barOpacity, 10..100, "%") {
                 change(value.copy(barOpacity = it))
             }
-        }
-    }
-}
-
-@Composable
-internal fun AboutScreen(about: About, back: () -> Unit, licenses: () -> Unit) {
-    val context = LocalContext.current
-    val pm = context.packageManager
-    val info = remember(context) { pm.getPackageInfo(context.packageName, 0) }
-    val icon = remember(context) { pm.getApplicationIcon(context.applicationInfo).toBitmap(192, 192).asImageBitmap() }
-    SettingsPage(stringResource(R.string.fuyao_about), back) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Image(icon, null, Modifier.size(80.dp))
-            FuyaoText(pm.getApplicationLabel(context.applicationInfo).toString(), style = AppUiTheme.textStyles.pageTitle)
-            val code = if (Build.VERSION.SDK_INT >= 28) info.longVersionCode else info.versionCode.toLong()
-            SelectionContainer { FuyaoText("${info.versionName.orEmpty()} ($code)", color = AppUiTheme.palette.muted) }
-            about.description?.let { FuyaoText(it) }
-        }
-        FuyaoSettingsGroup("") {
-            about.author?.let { FuyaoPreference(stringResource(R.string.fuyao_author), summary = it) }
-            FuyaoInfoRow(stringResource(R.string.fuyao_package), context.packageName)
-            about.actions.forEach { ActionEntry(it) }
-            FuyaoNavigationPreference(stringResource(R.string.fuyao_licenses), licenses)
         }
     }
 }

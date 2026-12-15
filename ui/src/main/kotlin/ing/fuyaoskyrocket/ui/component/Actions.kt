@@ -21,6 +21,7 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
+import ing.fuyaoskyrocket.ui.app.InlineAbout
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 @Composable
@@ -196,7 +197,7 @@ fun FuyaoHaptics(): () -> Unit {
 
 @Composable
 fun FuyaoAboutPage(name: String, version: String, license: String, onLicense: () -> Unit) {
-    FuyaoSettingsGroup(name) { FuyaoNavigationPreference(license, onLicense, version) }
+    InlineAbout(name, version, license, onLicense)
 }
 
 @Composable

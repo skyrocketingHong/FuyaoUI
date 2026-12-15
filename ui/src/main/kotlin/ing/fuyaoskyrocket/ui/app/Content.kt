@@ -22,16 +22,23 @@ import ing.fuyaoskyrocket.ui.component.*
 
 @Composable
 internal fun ActionEntry(action: AppAction, toolbar: Boolean = false) {
+    ActionHandler(action) { enabled, click ->
+        if (toolbar) {
+            if (action.image != null) FuyaoToolbarAction(action.image, action.label, click, enabled = enabled)
+            else FuyaoToolbarAction(action.icon, action.label, click, enabled = enabled)
+        } else {
+            FuyaoButton(action.label, click, Modifier.padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 8.dp),
+                enabled = enabled, busyLabel = action.busy)
+        }
+    }
+}
+
+@Composable
+internal fun ActionHandler(action: AppAction, content: @Composable (Boolean, () -> Unit) -> Unit) {
     var asking by rememberSaveable { mutableStateOf(false) }
     val enabled = action.enabled && action.busy == null
     val click = { if (enabled) { if (action.confirmation == null) action.run() else asking = true } }
-    if (toolbar) {
-        if (action.image != null) FuyaoToolbarAction(action.image, action.label, click, enabled = enabled)
-        else FuyaoToolbarAction(action.icon, action.label, click, enabled = enabled)
-    } else {
-        FuyaoButton(action.label, click, Modifier.padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 8.dp),
-            enabled = enabled, busyLabel = action.busy)
-    }
+    content(enabled, click)
     if (action.confirmation != null) {
         FuyaoConfirmDialog(asking && enabled, action.label, action.confirmation, action.label,
             stringResource(R.string.fuyao_cancel), onAccept = {
