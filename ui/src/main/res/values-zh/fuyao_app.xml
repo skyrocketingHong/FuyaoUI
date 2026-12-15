@@ -119,6 +119,9 @@
         <item>Android</item>
         <item>缩放</item>
         <item>经典</item>
+        <item>视差滑动</item>
+        <item>交叉淡化</item>
+        <item>纵向升降</item>
     </string-array>
     <string name="fuyao_expanded">已展开</string>
     <string name="fuyao_collapsed">已收起</string>
@@ -154,4 +157,26 @@
     <string name="fuyao_color_source">配色来源</string>
     <string name="fuyao_color_roles">配色预览</string>
     <string name="fuyao_spec_info">可选规范由色板决定。切换色板时会保留你偏好的版本。</string>
+    <string name="fuyao_personalize">个性化</string>
+    <string name="fuyao_behavior">交互与启动</string>
+    <string name="fuyao_navigation_motion">导航与动效</string>
+    <string name="fuyao_motion_only">页面动效</string>
+    <string name="fuyao_font_title">字体</string>
+    <string name="fuyao_edge_title">滚动效果</string>
+    <string name="fuyao_motion_disabled">已关闭动画</string>
+    <string name="fuyao_motion_enabled">已开启动画</string>
+    <string name="fuyao_glass_hint">尺寸、折射与光影</string>
+    <string name="fuyao_preview_normal">标准</string>
+    <string name="fuyao_preview_black">纯黑</string>
+    <string name="fuyao_preview_auto">自动</string>
+    <string name="fuyao_try_transition">预览转场</string>
+    <string-array name="fuyao_transition_hints">
+        <item>前页以四分之一的速度滑回，形成层次。</item>
+        <item>当前页面缩小并淡出，前页逐渐显现。</item>
+        <item>当前页面向边缘移动，同时缩小。</item>
+        <item>前页从侧边完整滑回。</item>
+        <item>两页沿水平方向小幅错开。</item>
+        <item>页面交替淡入淡出，不产生横向位移。</item>
+        <item>当前页面向下退场，露出下方页面。</item>
+    </string-array>
 </resources>

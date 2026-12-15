@@ -119,6 +119,9 @@
         <item>Android</item>
         <item>縮小</item>
         <item>クラシック</item>
+        <item>視差スライド</item>
+        <item>クロスフェード</item>
+        <item>上下移動</item>
     </string-array>
     <string name="fuyao_expanded">展開済み</string>
     <string name="fuyao_collapsed">折りたたみ済み</string>
@@ -154,4 +157,26 @@
     <string name="fuyao_color_source">色のソース</string>
     <string name="fuyao_color_roles">配色プレビュー</string>
     <string name="fuyao_spec_info">パレットによって選べる仕様が変わります。以前の設定は保持されます。</string>
+    <string name="fuyao_personalize">カスタマイズ</string>
+    <string name="fuyao_behavior">操作と起動</string>
+    <string name="fuyao_navigation_motion">ナビゲーションと動き</string>
+    <string name="fuyao_motion_only">ページの動き</string>
+    <string name="fuyao_font_title">フォント</string>
+    <string name="fuyao_edge_title">スクロール効果</string>
+    <string name="fuyao_motion_disabled">アニメーションなし</string>
+    <string name="fuyao_motion_enabled">アニメーションあり</string>
+    <string name="fuyao_glass_hint">サイズ、屈折、光の調整</string>
+    <string name="fuyao_preview_normal">標準</string>
+    <string name="fuyao_preview_black">完全な黒</string>
+    <string name="fuyao_preview_auto">自動</string>
+    <string name="fuyao_try_transition">切り替えを確認</string>
+    <string-array name="fuyao_transition_hints">
+        <item>前のページが手前の 4 分の 1 の速さで戻ります。</item>
+        <item>現在のページが縮小して消え、前のページに戻ります。</item>
+        <item>現在のページが端へ移動しながら縮小します。</item>
+        <item>前のページが横からスライドして戻ります。</item>
+        <item>両ページを横方向に少しずらします。</item>
+        <item>横移動せずにページがフェードします。</item>
+        <item>現在のページが下に移動し、前のページが現れます。</item>
+    </string-array>
 </resources>

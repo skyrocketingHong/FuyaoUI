@@ -47,14 +47,20 @@ private class Identity(
 )
 
 @Composable
-internal fun AboutScreen(about: About, back: () -> Unit, licenses: () -> Unit) {
+internal fun appVersion(): String {
     val context = LocalContext.current
-    val pm = context.packageManager
-    val version = remember(context) {
-        val info = pm.getPackageInfo(context.packageName, 0)
+    return remember(context) {
+        val info = context.packageManager.getPackageInfo(context.packageName, 0)
         listOfNotNull(info.versionName?.takeIf { it.isNotBlank() }, "(${PackageInfoCompat.getLongVersionCode(info)})")
             .joinToString(" ")
     }
+}
+
+@Composable
+internal fun AboutScreen(about: About, back: () -> Unit, licenses: () -> Unit) {
+    val context = LocalContext.current
+    val pm = context.packageManager
+    val version = appVersion()
     val icon = remember(context) { pm.getApplicationIcon(context.applicationInfo).toBitmap(256, 256).asImageBitmap() }
     val app = Identity(pm.getApplicationLabel(context.applicationInfo).toString(), version,
         stringResource(R.string.fuyao_licenses), licenses, about, icon, context.packageName)

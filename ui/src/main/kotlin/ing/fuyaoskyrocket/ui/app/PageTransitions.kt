@@ -80,6 +80,27 @@ internal fun pageTransitions(
             enter, exit, slideInHorizontally(slide) { -sign * it },
             scaleOut(settle, targetScale = .9f) + fadeOut(settle),
         )
+        BackAnimation.Parallax -> {
+            val travel = tween<IntOffset>(360, easing = AppMotion.StateEasing)
+            val seek = tween<IntOffset>(320, easing = LinearEasing)
+            PageTransitions(
+                slideInHorizontally(travel) { sign * drift } + fadeIn(settle),
+                slideOutHorizontally(travel) { -sign * drift / 2 },
+                slideInHorizontally(seek) { -sign * drift / 2 },
+                slideOutHorizontally(seek) { sign * drift } + fadeOut(tween(320, easing = LinearEasing)),
+            )
+        }
+        BackAnimation.Crossfade -> PageTransitions(
+            fadeIn(tween(260)), ExitTransition.None,
+            fadeIn(tween(260, easing = LinearEasing), initialAlpha = .95f),
+            fadeOut(tween(260, easing = LinearEasing)),
+        )
+        BackAnimation.Lift -> PageTransitions(
+            slideInVertically(tween(400, easing = AppMotion.StateEasing)) { it },
+            scaleOut(tween(400, easing = AppMotion.StateEasing), targetScale = .96f),
+            scaleIn(tween(320, easing = LinearEasing), initialScale = .96f),
+            slideOutVertically(tween(320, easing = LinearEasing)) { it },
+        )
         else -> PageTransitions(
             enter, exit,
             slideInHorizontally(tween(280, easing = LinearEasing)) { -sign * it / 4 } +

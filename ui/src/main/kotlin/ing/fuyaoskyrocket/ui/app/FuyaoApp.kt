@@ -32,6 +32,9 @@ import kotlinx.coroutines.launch
 
 internal const val SettingsRoute = "settings"
 internal const val AppearanceRoute = "appearance"
+internal const val StylesRoute = "styles"
+internal const val ColorsRoute = "colors"
+internal const val MotionRoute = "motion"
 internal const val GlassRoute = "glass"
 internal const val AboutRoute = "about"
 internal const val LicenseRoute = "licenses"
@@ -191,7 +194,7 @@ private fun AppGraph(
                 ) { index ->
                     val id = ids[index]
                     if (id == SettingsRoute) {
-                        AppSettings(spec, store, appearance, tabs, null, glassBar != null, screen::open, screen::request)
+                        AppSettings(spec, store, appearance, tabs, catalog, change, null, glassBar != null, screen::open, screen::request)
                     } else {
                         Screen(roots.getValue(id), directoryStates.getValue(id), lists.getValue(id),
                             tabs, active && selected == id, null, null, screen::open, appearance, catalog,
@@ -212,10 +215,19 @@ private fun AppGraph(
             }
         }
         composable(SettingsRoute) { screen ->
-            AppSettings(spec, store, appearance, false, screen::close, false, screen::open, screen::request)
+            AppSettings(spec, store, appearance, false, catalog, change, screen::close, false, screen::open, screen::request)
         }
         composable(AppearanceRoute) { screen ->
-            AppearanceSettings(appearance, catalog, change, multiple, glassBar != null, store, screen::close)
+            AppearanceSettings(appearance, change, screen::close)
+        }
+        composable(StylesRoute) { screen ->
+            StyleSettings(appearance, catalog, change, screen::close)
+        }
+        composable(ColorsRoute) { screen ->
+            ColorSettings(appearance, catalog, store, change, screen::close)
+        }
+        composable(MotionRoute) { screen ->
+            MotionSettings(appearance, change, multiple, glassBar != null, screen::close)
         }
         composable(GlassRoute) { screen ->
             GlassEditor(appearance, glassBar, destinations, { style ->

@@ -119,6 +119,9 @@
         <item>Android</item>
         <item>Escala</item>
         <item>Clássica</item>
+        <item>Paralaxe</item>
+        <item>Dissolução</item>
+        <item>Elevação</item>
     </string-array>
     <string name="fuyao_expanded">Expandido</string>
     <string name="fuyao_collapsed">Recolhido</string>
@@ -154,4 +157,26 @@
     <string name="fuyao_color_source">Origem das cores</string>
     <string name="fuyao_color_roles">Prévia das cores</string>
     <string name="fuyao_spec_info">A paleta determina as versões disponíveis. Sua preferência é mantida ao trocar de paleta.</string>
+    <string name="fuyao_personalize">Personalização</string>
+    <string name="fuyao_behavior">Interação e inicialização</string>
+    <string name="fuyao_navigation_motion">Navegação e movimento</string>
+    <string name="fuyao_motion_only">Movimento da página</string>
+    <string name="fuyao_font_title">Tipografia</string>
+    <string name="fuyao_edge_title">Efeitos de rolagem</string>
+    <string name="fuyao_motion_disabled">Animações desativadas</string>
+    <string name="fuyao_motion_enabled">Animações ativadas</string>
+    <string name="fuyao_glass_hint">Tamanho, refração e luz</string>
+    <string name="fuyao_preview_normal">Padrão</string>
+    <string name="fuyao_preview_black">Preto puro</string>
+    <string name="fuyao_preview_auto">Auto</string>
+    <string name="fuyao_try_transition">Prévia da transição</string>
+    <string-array name="fuyao_transition_hints">
+        <item>A página anterior volta a um quarto da velocidade da página da frente.</item>
+        <item>A página atual encolhe e desaparece para revelar a anterior.</item>
+        <item>A página atual diminui ao se mover para a borda.</item>
+        <item>A página anterior volta pela lateral.</item>
+        <item>Desloca levemente as duas páginas na horizontal.</item>
+        <item>Alterna a opacidade das páginas sem deslizamento.</item>
+        <item>A página atual desce e revela a anterior.</item>
+    </string-array>
 </resources>

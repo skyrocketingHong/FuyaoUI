@@ -119,6 +119,9 @@
         <item>Android</item>
         <item>Scale</item>
         <item>Classic</item>
+        <item>Parallax</item>
+        <item>Crossfade</item>
+        <item>Lift</item>
     </string-array>
     <string name="fuyao_expanded">Expanded</string>
     <string name="fuyao_collapsed">Collapsed</string>
@@ -154,4 +157,26 @@
     <string name="fuyao_color_source">Color source</string>
     <string name="fuyao_color_roles">Color preview</string>
     <string name="fuyao_spec_info">The palette determines which specifications are available. Your preferred version is kept when you switch palettes.</string>
+    <string name="fuyao_personalize">Personalization</string>
+    <string name="fuyao_behavior">Interaction and startup</string>
+    <string name="fuyao_navigation_motion">Navigation and motion</string>
+    <string name="fuyao_motion_only">Page motion</string>
+    <string name="fuyao_font_title">Typography</string>
+    <string name="fuyao_edge_title">Scroll effects</string>
+    <string name="fuyao_motion_disabled">Animations off</string>
+    <string name="fuyao_motion_enabled">Animations on</string>
+    <string name="fuyao_glass_hint">Size, refraction and lighting</string>
+    <string name="fuyao_preview_normal">Standard</string>
+    <string name="fuyao_preview_black">Pure black</string>
+    <string name="fuyao_preview_auto">Auto</string>
+    <string name="fuyao_try_transition">Preview transition</string>
+    <string-array name="fuyao_transition_hints">
+        <item>Slides the previous page in at a quarter of the foreground speed.</item>
+        <item>Shrinks and fades the current page as the previous one returns.</item>
+        <item>Moves the current page toward the edge while scaling it down.</item>
+        <item>Brings the previous page back from the side.</item>
+        <item>Moves both pages with a short horizontal offset.</item>
+        <item>Fades between pages without sliding.</item>
+        <item>Lowers the current page to reveal the one underneath.</item>
+    </string-array>
 </resources>

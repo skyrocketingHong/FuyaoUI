@@ -30,7 +30,7 @@ enum class Palette {
     }
 }
 
-enum class BackAnimation { Miuix, Android, Scale, Classic }
+enum class BackAnimation { Miuix, Android, Scale, Classic, Parallax, Crossfade, Lift }
 enum class DisplayMode { SYSTEM, LIGHT, DARK }
 
 enum class FuyaoStyle(val label: String, internal val legacyKey: String, val effects: Boolean = false) {

@@ -212,12 +212,18 @@ fun FuyaoAppearancePage(
     var manual by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(Accent.Indigo) }
     // A page must emit one container even when its caller is a transition Box.
     Column(Modifier.fillMaxWidth()) {
-        DisplayOptions(value, { next ->
+        DisplayOptions(value, onChange)
+        FuyaoSettingsGroup(stringResource(R.string.fuyao_transitions)) {
+            MotionChoice(value, onChange)
+            if (value.style.effects) FuyaoSwitchPreference(stringResource(R.string.fuyao_glass), value.glass,
+                { onChange(value.copy(glass = it)) }, materialIcon = Icons.TwoTone.WaterDrop, enabled = glassAvailable)
+        }
+        ColorOptions(value, { next ->
             if (next.accent == Accent.Wallpaper && value.accent != Accent.Wallpaper && value.accent != Accent.Default) {
                 manual = value.accent
             }
             onChange(next)
-        }, glassAvailable) { manual }
+        }) { manual }
         StyleOptions(value, catalog, onStyle)
     }
 }
@@ -256,63 +262,74 @@ internal fun StyleOptions(value: Appearance, catalog: ThemeCatalog, onStyle: (Fu
 }
 
 @Composable
-internal fun DisplayOptions(
-    value: Appearance, onChange: (Appearance) -> Unit, glassAvailable: Boolean?, previousAccent: () -> Accent,
-) {
-    val material = AppUiTheme.policy.controls == AppControlFamily.Material3
-    val dynamic = Build.VERSION.SDK_INT >= 31 && (value.accent == Accent.Wallpaper || value.accent == Accent.Default)
-    if (material) {
-        FuyaoSettingsGroup(stringResource(if (value.style == FuyaoStyle.MATERIAL3_EXPRESSIVE)
-            R.string.fuyao_material_expressive else R.string.fuyao_material)) {
-            BlurChoice(value, onChange)
-            ModeChoice(value, onChange)
+internal fun DisplayOptions(value: Appearance, onChange: (Appearance) -> Unit) {
+    if (value.style.effects) ModePreviews(value, onChange)
+    else FuyaoSettingsGroup("") { ModeChoice(value, onChange) }
+    if (value.style.effects) {
+        FuyaoSettingsGroup(stringResource(R.string.fuyao_display)) {
             BlackChoice(value, onChange)
-            PaletteChoices(value, onChange)
-            if (Build.VERSION.SDK_INT >= 31) {
-                FuyaoSwitchPreference(stringResource(R.string.fuyao_dynamic), dynamic, {
-                    onChange(value.copy(accent = if (it) Accent.Wallpaper else previousAccent()))
-                }, materialIcon = Icons.TwoTone.InvertColors, summary = stringResource(R.string.fuyao_dynamic_hint))
+            BlurChoice(value, onChange)
+            val showBlur = value.blur && Build.VERSION.SDK_INT >= 31
+            DisclosureContent(showBlur) {
+                ing.fuyaoskyrocket.ui.app.ParameterSlider(
+                    stringResource(R.string.fuyao_edge_radius), value.edgeRadius, 2..32, "dp",
+                    materialIcon = Icons.TwoTone.BlurLinear,
+                ) { if (showBlur) onChange(value.copy(edgeRadius = it)) }
             }
         }
+    }
+    FuyaoSettingsGroup(stringResource(R.string.fuyao_font_title)) { FontChoice(value, onChange) }
+}
+
+internal val FuyaoStyle.hasAccent: Boolean
+    get() = effects || this == FuyaoStyle.MATERIAL_LOLLIPOP || this == FuyaoStyle.MATERIAL_ROUNDED
+
+@Composable
+internal fun ColorOptions(value: Appearance, onChange: (Appearance) -> Unit, previousAccent: () -> Accent) {
+    if (!value.style.hasAccent) return
+    val material = AppUiTheme.policy.controls == AppControlFamily.Material3
+    val dynamic = Build.VERSION.SDK_INT >= 31 && (value.accent == Accent.Wallpaper || value.accent == Accent.Default)
+    if (value.style.effects) {
+        FuyaoSettingsGroup(stringResource(R.string.fuyao_color_roles)) { ColorRoles() }
+    }
+    if (material && Build.VERSION.SDK_INT >= 31) {
+        FuyaoSettingsGroup(stringResource(R.string.fuyao_color_source)) {
+            FuyaoSwitchPreference(stringResource(R.string.fuyao_dynamic), dynamic, {
+                onChange(value.copy(accent = if (it) Accent.Wallpaper else previousAccent()))
+            }, materialIcon = Icons.TwoTone.InvertColors, summary = stringResource(R.string.fuyao_dynamic_hint))
+        }
+    }
+    if (value.style.effects && (material || value.accent != Accent.Default)) {
+        FuyaoSettingsGroup(stringResource(R.string.fuyao_colors)) { PaletteChoices(value, onChange) }
+        FuyaoText(stringResource(R.string.fuyao_spec_info),
+            Modifier.fillMaxWidth().padding(horizontal = AppUiTheme.spacing.paneOuterInset + 16.dp).padding(bottom = 12.dp),
+            color = AppUiTheme.palette.muted, style = AppUiTheme.textStyles.metadata)
+    }
+    if (material) {
         SettingsReveal(!dynamic) {
             FuyaoSettingsGroup(stringResource(R.string.fuyao_accent)) {
                 val preview = if (dynamic) value.copy(accent = previousAccent()) else value
                 MaterialSwatches(preview, enabled = !dynamic) { onChange(value.copy(accent = it)) }
             }
         }
-    }
-    FuyaoSettingsGroup(stringResource(R.string.fuyao_display)) {
-        if (!material) ModeChoice(value, onChange)
-        FontChoice(value, onChange)
-        FuyaoSwitchPreference(stringResource(R.string.fuyao_motion), value.motion,
-            { onChange(value.copy(motion = it)) }, materialIcon = Icons.TwoTone.Animation)
-        if (value.style.effects) {
-            if (!material) BlurChoice(value, onChange)
-            if (glassAvailable != null) FuyaoSwitchPreference(stringResource(R.string.fuyao_glass), value.glass,
-                { onChange(value.copy(glass = it)) }, materialIcon = Icons.TwoTone.WaterDrop, enabled = glassAvailable)
-        }
-    }
-    if (AppUiTheme.policy.controls == AppControlFamily.Miuix) {
-        val accents = Accent.entries.filter { it != Accent.Wallpaper || Build.VERSION.SDK_INT >= 31 }
-        FuyaoSettingsGroup(stringResource(R.string.fuyao_colors)) {
+    } else {
+        val accents = Accent.entries.filter { it != Accent.Wallpaper || value.style.effects && Build.VERSION.SDK_INT >= 31 }
+        FuyaoSettingsGroup(stringResource(R.string.fuyao_color_source)) {
             AccentOptions(value.accent, accents) { onChange(value.copy(accent = it)) }
-            if (value.accent != Accent.Default && value.accent in accents) PaletteChoices(value, onChange)
-            BlackChoice(value, onChange)
-        }
-    } else if (value.style == FuyaoStyle.MATERIAL_LOLLIPOP || value.style == FuyaoStyle.MATERIAL_ROUNDED) {
-        FuyaoSettingsGroup(stringResource(R.string.fuyao_colors)) {
-            AccentOptions(value.accent, Accent.entries - Accent.Wallpaper) {
-                onChange(value.copy(accent = it))
-            }
         }
     }
 }
 
 @Composable
+internal fun MotionChoice(value: Appearance, onChange: (Appearance) -> Unit) {
+    FuyaoSwitchPreference(stringResource(R.string.fuyao_motion), value.motion,
+        { onChange(value.copy(motion = it)) }, materialIcon = Icons.TwoTone.Animation)
+}
+
+@Composable
 private fun ModeChoice(value: Appearance, onChange: (Appearance) -> Unit) {
-    val names = listOf(R.string.fuyao_system, R.string.fuyao_light, R.string.fuyao_dark)
     FuyaoChoicePreference(stringResource(R.string.fuyao_mode), value.mode,
-        DisplayMode.entries.map { AppPreferenceOption(it, stringResource(names[it.ordinal])) },
+        DisplayMode.entries.map { AppPreferenceOption(it, it.label()) },
         { mode, _ -> onChange(value.copy(mode = mode)) }, materialIcon = Icons.Default.DarkMode)
 }
 
