@@ -54,7 +54,7 @@ internal fun MiuixBackButton(back: () -> Unit) {
 @Composable
 internal fun CollapsingTopBar(
     title: String, back: (() -> Unit)?, actions: (@Composable RowScope.() -> Unit)?,
-    behavior: TopAppBarScrollBehavior, modifier: Modifier,
+    behavior: TopAppBarScrollBehavior, modifier: Modifier, titleModifier: Modifier, backModifier: Modifier,
 ) {
     val state = behavior.state
     var actionsWidth by remember { mutableIntStateOf(0) }
@@ -97,16 +97,16 @@ internal fun CollapsingTopBar(
         content = {
             if (miuix) {
                 SmallTopAppBar("", defaultWindowInsetsPadding = false, color = Color.Transparent,
-                    navigationIconPadding = 14.dp, navigationIcon = { if (back != null) MiuixBackButton(back) },
+                    navigationIconPadding = 14.dp, navigationIcon = { if (back != null) Box(backModifier) { MiuixBackButton(back) } },
                     actions = trailing)
             } else {
                 TopAppBar(
                     title = {}, windowInsets = WindowInsets(0),
-                    navigationIcon = { if (back != null) MaterialBackButton(back) }, actions = trailing,
+                    navigationIcon = { if (back != null) Box(backModifier) { MaterialBackButton(back) } }, actions = trailing,
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
                 )
             }
-            FuyaoText(title, Modifier.semantics { heading() }, style = large, maxLines = 2,
+            FuyaoText(title, titleModifier.semantics { heading() }, style = large, maxLines = 2,
                 color = AppUiTheme.palette.foreground, overflow = TextOverflow.Ellipsis)
         },
     ) { children, constraints ->

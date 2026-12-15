@@ -5,6 +5,7 @@ import androidx.activity.compose.PredictiveBackHandler
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.compose.animation.AnimatedContentScope
+import androidx.compose.animation.ContentTransform
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.*
@@ -58,6 +59,17 @@ fun FuyaoNavHost(
     controller: NavHostController, startDestination: String, modifier: Modifier = Modifier,
     builder: NavGraphBuilder.() -> Unit,
 ) {
+    FuyaoNavHost(controller, startDestination, modifier, transition = { _, _ -> null }, builder)
+}
+
+/** Let the host supply a paired transform for a shared element, such as a full-screen
+ * preview. Null selects the normal shared transition, including predictive scale. */
+@Composable
+fun FuyaoNavHost(
+    controller: NavHostController, startDestination: String, modifier: Modifier = Modifier,
+    transition: (from: NavBackStackEntry, to: NavBackStackEntry) -> ContentTransform?,
+    builder: NavGraphBuilder.() -> Unit,
+) {
     val value = LocalAppearance.current
     val motion = LocalAppMotionEnabled.current
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
@@ -67,9 +79,11 @@ fun FuyaoNavHost(
     }
     val direction = LocalExitDirection.current
     val owner = LocalNavigationEventDispatcherOwner.current
-    val scale = if (owner != null && value.style.effects && value.backAnimation == BackAnimation.Scale && motion)
-        remember(controller, direction, owner) { ScaleHost(controller, direction, owner) } else null
     val current by controller.currentBackStackEntryAsState()
+    val previous = controller.previousBackStackEntry
+    val customBack = current?.let { from -> previous?.let { transition(from, it) } } != null
+    val scale = if (!customBack && owner != null && value.style.effects && value.backAnimation == BackAnimation.Scale && motion)
+        remember(controller, direction, owner) { ScaleHost(controller, direction, owner) } else null
     PredictiveBackHandler(enabled = scale != null && current != null && controller.previousBackStackEntry != null) {
         if (scale != null) scale.forward(it) else it.collect {}
     }
@@ -78,8 +92,10 @@ fun FuyaoNavHost(
     val dispatcher = if (scale == null) emptyArray() else arrayOf(LocalNavigationEventDispatcherOwner provides scale)
     CompositionLocalProvider(LocalScaleHost provides scale, *dispatcher) {
         NavHost(controller, startDestination = startDestination, modifier = modifier.fillMaxSize(),
-            enterTransition = { transitions.enter }, exitTransition = { transitions.exit },
-            popEnterTransition = { transitions.restore }, popExitTransition = { transitions.dismiss },
+            enterTransition = { transition(initialState, targetState)?.targetContentEnter ?: transitions.enter },
+            exitTransition = { transition(initialState, targetState)?.initialContentExit ?: transitions.exit },
+            popEnterTransition = { transition(initialState, targetState)?.targetContentEnter ?: transitions.restore },
+            popExitTransition = { transition(initialState, targetState)?.initialContentExit ?: transitions.dismiss },
             builder = builder)
     }
 }

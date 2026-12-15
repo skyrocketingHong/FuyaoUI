@@ -57,14 +57,26 @@ fun FuyaoTopAppBar(
     modifier: Modifier = Modifier,
     back: (() -> Unit)? = null,
     actions: (@Composable RowScope.() -> Unit)? = null,
+) = FuyaoTopAppBar(title, modifier, back, actions, Modifier)
+
+/** Attach shared-title and keyboard focus modifiers to the actual endpoints. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun FuyaoTopAppBar(
+    title: String,
+    modifier: Modifier = Modifier,
+    back: (() -> Unit)? = null,
+    actions: (@Composable RowScope.() -> Unit)? = null,
+    titleModifier: Modifier,
+    backModifier: Modifier = Modifier,
 ) {
     val behavior = LocalTitleScroll.current
     if (behavior != null && AppUiTheme.style.effects) {
-        CollapsingTopBar(title, back, actions, behavior, modifier)
+        CollapsingTopBar(title, back, actions, behavior, modifier, titleModifier, backModifier)
         return
     }
     val navigation: @Composable () -> Unit = {
-        if (back != null) {
+        if (back != null) Box(backModifier) {
             when (AppUiTheme.policy.controls) {
                 AppControlFamily.Material3 -> MaterialBackButton(back)
                 AppControlFamily.Miuix -> MiuixBackButton(back)
@@ -82,7 +94,7 @@ fun FuyaoTopAppBar(
             title = { androidx.compose.material.Text(title, maxLines = 2) }, modifier = modifier,
             navigationIcon = if (back != null) navigation else null, actions = actions ?: {}, elevation = 0.dp)
         AppControlFamily.Material3 -> androidx.compose.material3.TopAppBar(
-            title = { androidx.compose.material3.Text(title, maxLines = 2) }, modifier = modifier,
+            title = { androidx.compose.material3.Text(title, modifier = titleModifier, maxLines = 2) }, modifier = modifier,
             navigationIcon = navigation, actions = actions ?: {}, windowInsets = WindowInsets(0),
             colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent))
         AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.SmallTopAppBar(
