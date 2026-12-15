@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import tarfile
@@ -37,6 +38,29 @@ def extract(name, directory, sources):
     return output
 
 
+def validate_classpaths(compile_graph, runtime_graph):
+    """A Kotlin UI call compiled against a different renderer can fail only on device."""
+    def resolved(graph):
+        if ' FAILED' in graph:
+            raise ValueError('Incomplete consumer dependency resolution')
+        selected = {}
+        for line in graph.splitlines():
+            if ' (c)' in line:
+                continue
+            match = re.search(r'(top\.yukonga\.miuix\.kmp:[\w.-]+):([^\s]+)(?: -> ([^\s]+))?', line)
+            if match:
+                selected[match[1]] = match[3] or match[2]
+        return selected
+
+    compile_deps, runtime_deps = resolved(compile_graph), resolved(runtime_graph)
+    for module, version in compile_deps.items():
+        if module in runtime_deps and runtime_deps[module] != version:
+            raise ValueError(f'{module} compiled with {version}, packaged with {runtime_deps[module]}')
+    for artifact in ('core', 'ui', 'liquidglass'):
+        if f'ing.fuyaoskyrocket.ui:{artifact}:' not in runtime_graph:
+            raise ValueError(f'Missing UI integration: {artifact}')
+
+
 def build(name, sources, directory, repo):
     if name == 'Keyboard':
         extract('AppleLikeWavesKotlin', directory, sources)
@@ -52,12 +76,13 @@ def build(name, sources, directory, repo):
     variant = 'fuyaoLiteRelease' if name == 'Keyboard' else 'release'
     task = ':app:assemble' + variant[0].upper() + variant[1:]
     args = ['./gradlew', '-PfuyaoRepository=' + repo.resolve().as_uri(), '--no-daemon']
-    with (directory / 'dependencies.txt').open('w') as report:
-        subprocess.run([*args, ':app:dependencies', '--configuration', variant + 'RuntimeClasspath'],
-                       cwd=project, stdout=report, check=True, env=env)
-    dependencies = (directory/'dependencies.txt').read_text()
-    if 'ing.fuyaoskyrocket.ui:core:' not in dependencies or ' FAILED' in dependencies:
-        raise ValueError('Incomplete consumer dependency resolution')
+    def graph(scope, filename):
+        report = directory / filename
+        with report.open('w') as stream:
+            subprocess.run([*args, ':app:dependencies', '--configuration', variant + scope + 'Classpath'],
+                           cwd=project, stdout=stream, check=True, env=env)
+        return report.read_text()
+    validate_classpaths(graph('Compile', 'compile-dependencies.txt'), graph('Runtime', 'dependencies.txt'))
     subprocess.run([*args, task], cwd=project, check=True, env=env)
     android = '{http://schemas.android.com/apk/res/android}'
     merged = project / 'app/build/intermediates/merged_manifest' / variant

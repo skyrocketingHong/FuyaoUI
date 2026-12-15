@@ -20,6 +20,13 @@ dependencies {
     implementation(libs.material)
     implementation(libs.icons)
     implementation(libs.extended)
+    // A host that already calls miuix must compile against the versions present in
+    // the APK. Constraints align direct dependencies without adding a compile dependency.
+    constraints {
+        api(libs.miuix)
+        api(libs.preferences)
+        api(libs.miuixIcons)
+    }
     implementation(libs.miuixIcons)
     implementation(libs.miuix)
     implementation(libs.preferences)
