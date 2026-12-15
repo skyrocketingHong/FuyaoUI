@@ -84,4 +84,6 @@
         <item>ニュートラル</item>
         <item>モノクロ</item>
     </string-array>
+    <string name="fuyao_glass_compare">オリジナルと比較</string>
+    <string name="fuyao_glass_reset">元の設定に戻す</string>
 </resources>

@@ -9,7 +9,7 @@
     <string name="fuyao_dark">ダーク</string>
     <string name="fuyao_font">旧バージョンのスタイルでシステムフォントを使う</string>
     <string name="fuyao_motion">アニメーション</string>
-    <string name="fuyao_blur">背景のぼかし</string>
+    <string name="fuyao_blur">上端の段階的なぼかし</string>
     <string name="fuyao_glass">液体ガラスのナビゲーションバー</string>
     <string name="fuyao_refresh">更新</string>
     <string name="fuyao_back">戻る</string>

@@ -9,7 +9,7 @@
     <string name="fuyao_dark">Escuro</string>
     <string name="fuyao_font">Fonte do sistema nos estilos clássicos</string>
     <string name="fuyao_motion">Animações</string>
-    <string name="fuyao_blur">Desfoque do fundo</string>
+    <string name="fuyao_blur">Desfoque progressivo superior</string>
     <string name="fuyao_glass">Barra de navegação de vidro líquido</string>
     <string name="fuyao_refresh">Atualizar</string>
     <string name="fuyao_back">Voltar</string>

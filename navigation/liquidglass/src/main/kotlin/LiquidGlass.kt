@@ -53,7 +53,7 @@ fun FuyaoLiquidGlassBar(state: NavigationItems, background: DockBackground) {
     val colors = MaterialTheme.colorScheme.copy(
         primary = palette.accent, surface = palette.surface, surfaceContainer = palette.secondarySurface,
     )
-    val style = LocalGlassStyle.current
+    val style = LocalGlassStyle.current ?: GlassStyle.Original
     Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(
         start = style[GlassParameter.Sides].dp, end = style[GlassParameter.Sides].dp,
         top = 8.dp, bottom = style[GlassParameter.Bottom].dp),
@@ -68,7 +68,7 @@ fun FuyaoLiquidGlassBar(state: NavigationItems, background: DockBackground) {
                     backdrop = source,
                     tabsCount = state.items.size,
                     modifier = Modifier.widthIn(max = 600.dp).fillMaxWidth().selectableGroup(),
-                    blurEnabled = LocalAppearance.current.blur,
+                    blurEnabled = LocalGlassStyle.current != null || LocalAppearance.current.blur,
                     enabled = state.active && state.items[selected].enabled,
                     pagePosition = state.page,
                 ) {

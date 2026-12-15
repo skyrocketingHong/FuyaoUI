@@ -9,7 +9,7 @@
     <string name="fuyao_dark">深色</string>
     <string name="fuyao_font">年代主题使用系统字体</string>
     <string name="fuyao_motion">动画</string>
-    <string name="fuyao_blur">背景模糊</string>
+    <string name="fuyao_blur">顶部渐进式模糊</string>
     <string name="fuyao_glass">液态玻璃底栏</string>
     <string name="fuyao_refresh">刷新</string>
     <string name="fuyao_back">返回</string>

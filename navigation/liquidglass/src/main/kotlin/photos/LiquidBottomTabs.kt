@@ -5,6 +5,7 @@ package ing.fuyaoskyrocket.ui.glass.photos
 
 import androidx.compose.material3.MaterialTheme
 import ing.fuyaoskyrocket.ui.LocalGlassStyle
+import ing.fuyaoskyrocket.ui.GlassStyle
 import ing.fuyaoskyrocket.ui.GlassParameter
 import ing.fuyaoskyrocket.ui.GlassParameter.*
 import androidx.compose.runtime.rememberUpdatedState
@@ -64,7 +65,7 @@ fun LiquidBottomTabs(
     content: @Composable RowScope.() -> Unit
 ) {
     val motion = LocalPhotoMotionEnabled.current
-    val tuning = LocalGlassStyle.current
+    val tuning = LocalGlassStyle.current ?: GlassStyle.Original
     val inset = tuning[Inset].dp
     val stretch = tuning[Stretch] / 100f
     val blurRadius = tuning[Blur].dp
@@ -138,6 +139,8 @@ fun LiquidBottomTabs(
                             if (blurEnabled && tuning[Blur] > 0) blur(blurRadius.toPx())
                             lens(lensHeight.toPx(), lensAmount.toPx())
                         },
+                        highlight = { Highlight.Default.copy(alpha = tuning[GlassParameter.Highlight] / 100f) },
+                        shadow = { Shadow.Default.copy(alpha = tuning[GlassParameter.Shadow] / 100f) },
                         layerBlock = {
                             val progress = dampedDragAnimation.pressProgress
                             val scale = lerp(1f, 1f + 16f.dp.toPx() * stretch / size.width, progress)

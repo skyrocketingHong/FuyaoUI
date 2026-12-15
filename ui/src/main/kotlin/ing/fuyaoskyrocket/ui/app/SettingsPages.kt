@@ -15,6 +15,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringArrayResource
@@ -113,17 +114,19 @@ private fun ColorControls(value: Appearance, change: (Appearance) -> Unit) {
         it != Accent.Wallpaper || Build.VERSION.SDK_INT >= 31
     }
     FuyaoSettingsGroup(stringResource(R.string.fuyao_colors)) {
-        FuyaoChoicePreference(stringResource(R.string.fuyao_accent), value.accent.takeIf { it in available } ?: Accent.Default,
-            available.map { AppPreferenceOption(it, accents[it.ordinal]) },
-            { next, _ -> change(value.copy(accent = next)) })
+        val selected = value.accent.takeIf { it in available } ?: Accent.Default
+        FuyaoPreference(stringResource(R.string.fuyao_accent), summary = accents[selected.ordinal])
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
             available.forEach { accent ->
                 val color = accent.seed() ?: AppUiTheme.palette.accent
-                Box(Modifier.size(48.dp).selectable(value.accent == accent, role = Role.RadioButton) {
+                Box(Modifier.size(48.dp).selectable(selected == accent, role = Role.RadioButton) {
                     change(value.copy(accent = accent))
                 }.semantics { contentDescription = accents[accent.ordinal] }, contentAlignment = Alignment.Center) {
                     Box(Modifier.size(34.dp).background(color, CircleShape), contentAlignment = Alignment.Center) {
-                        if (value.accent == accent) AppSymbolIcon(AppSymbol.Check, null, tint = Color.White)
+                        if (selected == accent) AppSymbolIcon(AppSymbol.Check, null,
+                            tint = if (color.luminance() > .18f) Color.Black else Color.White)
+                        else if (accent == Accent.Default) AppSymbolIcon(AppSymbol.Refresh, null,
+                            tint = if (color.luminance() > .18f) Color.Black else Color.White)
                     }
                 }
             }
@@ -221,7 +224,7 @@ internal fun Licenses(extra: List<License>, back: () -> Unit) {
                         catch (_: IOException) { error }
                     }
                 }
-                text?.let { FuyaoLicensePage(item.name, item.source, it) } ?: FuyaoCircularProgress()
+                text?.let { FuyaoInfoRow(item.source, it) } ?: FuyaoCircularProgress()
             }
         }
     }

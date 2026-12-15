@@ -59,7 +59,7 @@ internal fun MiuixAppTheme(
     }
     MiuixTheme(controller = controller) {
         if (darkTheme && appearance.pureBlack) {
-            MiuixTheme(colors = MiuixTheme.colorScheme.copy(surface = Color.Black, surfaceContainer = Color.Black)) {
+            MiuixTheme(colors = MiuixTheme.colorScheme.copy(surface = Color.Black)) {
                 MiuixRoles(content)
             }
         } else MiuixRoles(content)

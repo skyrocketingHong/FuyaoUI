@@ -99,7 +99,7 @@ fun FuyaoNavigationHost(
     val latestReselect by rememberUpdatedState(onReselect)
     BoxWithConstraints(modifier.fillMaxSize()) {
         val width = constraints.maxWidth - horizontal.getLeft(density, direction) - horizontal.getRight(density, direction)
-        val glass = LocalGlassStyle.current
+        val glass = LocalGlassStyle.current ?: GlassStyle.Original
         val cell = with(density) {
             ((width - 2 * glass[GlassParameter.Sides].dp.roundToPx()).coerceAtMost(600.dp.roundToPx()) - 2 * glass[GlassParameter.Inset].dp.roundToPx()) /
                 destinations.size.coerceAtLeast(1)

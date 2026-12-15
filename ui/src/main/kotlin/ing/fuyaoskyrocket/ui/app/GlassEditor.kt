@@ -70,7 +70,7 @@ internal fun GlassEditor(
     appearance: Appearance, glassBar: GlassBar?, destinations: List<Destination>,
     save: (GlassStyle) -> Unit, back: () -> Unit,
 ) {
-    val saved = LocalGlassStyle.current
+    val saved = LocalGlassStyle.current ?: GlassStyle.Original
     var draft by rememberSaveable(stateSaver = styleSaver) { mutableStateOf(saved) }
     var preview by rememberSaveable { mutableStateOf(destinations.first().id) }
     var discard by rememberSaveable { mutableStateOf(false) }
@@ -84,15 +84,15 @@ internal fun GlassEditor(
     val options = listOf(R.string.fuyao_glass_original, R.string.fuyao_glass_clear,
         R.string.fuyao_glass_soft, R.string.fuyao_glass_custom)
     CompositionLocalProvider(
-        LocalAppearance provides appearance.copy(glass = true, blur = true),
+        LocalAppearance provides appearance.copy(glass = true),
         LocalGlassStyle provides if (original) GlassStyle.Original else draft,
     ) {
         FuyaoNavigationHost(destinations, preview, { preview = it }, glassBar = glassBar, useRail = false) { capability ->
             FuyaoNavigationBackdrop(Modifier.fillMaxSize()) {
                 FuyaoScaffold(topBar = {
                     FuyaoTopAppBar(title, back = close, actions = {
-                        FuyaoToolbarAction(AppSymbol.Check, stringResource(R.string.fuyao_glass_save),
-                            { save(draft); back() }, enabled = capability.glassAvailable)
+                        FuyaoTextButton(stringResource(R.string.fuyao_glass_save),
+                            { save(draft); back() }, enabled = capability.glassAvailable && !original)
                     })
                 }) { padding ->
                     Centered {
@@ -105,7 +105,7 @@ internal fun GlassEditor(
                                     options.take(if (selected < 0) 4 else 3).mapIndexed { i, res ->
                                         AppPreferenceOption(i, stringResource(res))
                                     }, { i, _ -> presets.getOrNull(i)?.let { draft = it; original = false } })
-                                FuyaoSwitchPreference(stringResource(R.string.fuyao_glass_original), original,
+                                FuyaoSwitchPreference(stringResource(R.string.fuyao_glass_compare), original,
                                     { original = it }, enabled = draft != GlassStyle.Original)
                                 var copied by remember(draft) { mutableStateOf(false) }
                                 FuyaoTextButton(stringResource(if (copied) R.string.fuyao_glass_copied
@@ -129,8 +129,10 @@ internal fun GlassEditor(
                                     }
                                 }
                             }
-                            FuyaoButton(stringResource(R.string.fuyao_glass_save), { save(draft); back() },
-                                Modifier.fillMaxWidth().padding(16.dp), enabled = capability.glassAvailable)
+                            FuyaoOutlinedButton(stringResource(R.string.fuyao_glass_reset), {
+                                draft = GlassStyle.Original
+                                original = false
+                            }, Modifier.fillMaxWidth().padding(16.dp), enabled = draft != GlassStyle.Original)
                         }
                     }
                 }

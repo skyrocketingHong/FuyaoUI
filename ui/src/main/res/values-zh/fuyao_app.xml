@@ -84,4 +84,6 @@
         <item>中性</item>
         <item>单色</item>
     </string-array>
+    <string name="fuyao_glass_compare">与原版对照</string>
+    <string name="fuyao_glass_reset">恢复原版参数</string>
 </resources>

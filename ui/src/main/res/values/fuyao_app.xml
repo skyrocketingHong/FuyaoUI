@@ -84,4 +84,6 @@
         <item>Neutral</item>
         <item>Monochrome</item>
     </string-array>
+    <string name="fuyao_glass_compare">Compare with original</string>
+    <string name="fuyao_glass_reset">Restore original parameters</string>
 </resources>
