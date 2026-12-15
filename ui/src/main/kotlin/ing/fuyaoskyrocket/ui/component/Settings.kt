@@ -45,7 +45,7 @@ fun FuyaoSettingsGroup(title: String, modifier: Modifier = Modifier, content: @C
         return
     }
     Column(modifier.fillMaxWidth().padding(horizontal = spacing.paneOuterInset)
-        .padding(bottom = if (spacing.paneOuterInset > 0.dp) 8.dp else 0.dp)) {
+        .padding(bottom = if (spacing.paneOuterInset > 0.dp) 12.dp else 0.dp)) {
         if (title.isNotBlank()) FuyaoSectionHeading(title)
         when (family) {
             AppControlFamily.Miuix ->
@@ -151,12 +151,32 @@ fun FuyaoSliderPreference(title: String, value: Float, onChange: (Float) -> Unit
 
 @Composable
 internal fun SliderPreference(title: String, value: Float, onChange: (Float) -> Unit, materialIcon: ImageVector?) {
-    Column(Modifier.fillMaxWidth().settingSurface().padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 8.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            materialLeading(materialIcon)?.invoke()
-            FuyaoText("$title  ${(value * 100).toInt()}%")
+    SliderSetting(title, "${(value * 100).toInt()}%", materialIcon) {
+        FuyaoSlider(value, onChange, title, Modifier.fillMaxWidth())
+    }
+}
+
+/** Align the label and value on their baselines and center the native track in
+ * its own touch slot. In miuix the painted track is only 28 dp high. */
+@Composable
+internal fun SliderSetting(
+    title: String, display: String, materialIcon: ImageVector?, slider: @Composable () -> Unit,
+) {
+    val family = AppUiTheme.policy.controls
+    val material = family == AppControlFamily.Material3
+    val inset = if (material) 16.dp else AppUiTheme.spacing.contentInset
+    Column(Modifier.fillMaxWidth().settingSurface().padding(horizontal = inset)
+        .padding(top = 16.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (material && materialIcon != null) androidx.compose.material3.Icon(
+                materialIcon, null, Modifier.size(24.dp),
+                tint = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant)
+            FuyaoText(title, Modifier.weight(1f).alignByBaseline(), style = AppUiTheme.textStyles.itemTitle)
+            FuyaoText(display, Modifier.alignByBaseline(), color = AppUiTheme.palette.accent,
+                style = AppUiTheme.textStyles.body.copy(fontFamily = FontFamily.Monospace))
         }
-        FuyaoSlider(value, onChange, title)
+        Box(Modifier.fillMaxWidth().heightIn(min = 48.dp), contentAlignment = Alignment.Center) { slider() }
     }
 }
 

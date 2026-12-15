@@ -3,10 +3,12 @@ package ing.fuyaoskyrocket.ui.app
 import android.content.ClipData
 import android.content.ClipboardManager
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.*
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -14,7 +16,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
@@ -22,7 +23,6 @@ import ing.fuyaoskyrocket.ui.GlassParameter.*
 import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.component.*
 import ing.fuyaoskyrocket.ui.material.materialLeading
-import ing.fuyaoskyrocket.ui.material.settingSurface
 import kotlin.math.roundToInt
 
 private val styleSaver = Saver<GlassStyle, IntArray>(save = { it.snapshot() }, restore = GlassStyle::restore)
@@ -81,18 +81,7 @@ private fun GlassParameter.icon(): ImageVector = when (this) {
 internal fun ParameterSlider(label: String, value: Int, range: IntRange, unit: String,
                              display: String = "$value $unit", materialIcon: ImageVector, change: (Int) -> Unit) {
     val width = range.last - range.first
-    val material = AppUiTheme.policy.controls == AppControlFamily.Material3
-    Column(Modifier.fillMaxWidth().settingSurface().padding(horizontal = if (material) 16.dp else AppUiTheme.spacing.contentInset,
-        vertical = if (material) 12.dp else 8.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (material) {
-                Icon(materialIcon, null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.width(12.dp))
-            }
-            FuyaoText(label, Modifier.weight(1f), style = AppUiTheme.textStyles.itemTitle)
-            FuyaoText(display, Modifier.padding(start = 12.dp), color = AppUiTheme.palette.accent,
-                style = AppUiTheme.textStyles.body.copy(fontFamily = FontFamily.Monospace))
-        }
+    SliderSetting(label, display, materialIcon) {
         FuyaoSlider((value - range.first).toFloat() / width, {
             val next = (range.first + it * width).roundToInt().coerceIn(range)
             if (next != value) change(next)
@@ -129,17 +118,27 @@ internal fun GlassEditor(
         LocalGlassStyle provides if (comparing) GlassStyle.Default else draft,
     ) {
         FuyaoNavigationHost(destinations, preview, { previewId = it }, glassBar = glassBar, useRail = false) { capability ->
-            FuyaoNavigationBackdrop(Modifier.fillMaxSize()) {
-                SettingsScaffold(title, close, actions = {
-                    FuyaoTextButton(stringResource(R.string.fuyao_glass_save),
-                        { save(draft); back() }, enabled = capability.glassAvailable && !comparing)
-                }) { padding ->
+            SettingsScaffold(title, close, actions = {
+                FuyaoTextButton(stringResource(R.string.fuyao_glass_save),
+                    { save(draft); back() }, enabled = capability.glassAvailable && !comparing)
+            }) { padding ->
+                val direction = LocalLayoutDirection.current
+                val dock = padding.calculateBottomPadding()
+                val insets = PaddingValues(start = padding.calculateStartPadding(direction),
+                    top = padding.calculateTopPadding(), end = padding.calculateEndPadding(direction), bottom = 12.dp)
+                // Only this dedicated SDR surface is a source for the preview. Sliders
+                // and their labels never pass under the interactive lens.
+                Box(Modifier.fillMaxSize()) {
+                    val colors = AppUiTheme.palette
+                    val previewColors = listOf(colors.surface, colors.accent.copy(alpha = .16f),
+                        colors.surface, colors.accent.copy(alpha = .24f), colors.surface)
+                    FuyaoNavigationBackdrop(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(dock)) {
+                        Box(Modifier.fillMaxSize().background(colors.background)
+                            .background(Brush.linearGradient(previewColors)))
+                    }
                     Centered {
-                        FuyaoPage(padding = padding) {
+                        FuyaoPage(Modifier.padding(bottom = dock).clipToBounds(), padding = insets) {
                             FuyaoSettingsGroup("") {
-                                FuyaoPreference(stringResource(if (capability.glassAvailable)
-                                    R.string.fuyao_glass_test else R.string.fuyao_glass_unavailable),
-                                    leading = materialLeading(Icons.TwoTone.Info))
                                 FuyaoChoicePreference(stringResource(R.string.fuyao_glass_preset),
                                     if (selected < 0) presets.size else selected,
                                     options.mapIndexed { i, res ->
@@ -160,6 +159,11 @@ internal fun GlassEditor(
                                         copied = true
                                     })
                             }
+                            FuyaoText(stringResource(if (capability.glassAvailable)
+                                R.string.fuyao_glass_test else R.string.fuyao_glass_unavailable),
+                                Modifier.fillMaxWidth().padding(horizontal = AppUiTheme.spacing.paneOuterInset + 16.dp)
+                                    .padding(bottom = 12.dp), color = AppUiTheme.palette.muted,
+                                style = AppUiTheme.textStyles.metadata)
                             controls.forEach { (heading, params) ->
                                 FuyaoSettingsGroup(stringResource(heading)) {
                                     params.forEach { param ->

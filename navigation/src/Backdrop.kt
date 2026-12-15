@@ -9,6 +9,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
@@ -94,8 +95,12 @@ class DockBackground internal constructor(
             if (origin.isSpecified && owner.recording) {
                 layer.renderEffect = refraction
                 layer.record { drawSources(this, origin) }
-                drawLayer(layer)
-                drawRect(surface.copy(alpha = opacity()))
+                // A RenderEffect expands the layer beyond the bar by its filter kernel.
+                // Only the measured bar may composite that backdrop over the page.
+                clipRect {
+                    drawLayer(layer)
+                    drawRect(surface.copy(alpha = opacity()))
+                }
             } else drawRect(surface)
             drawContent()
         }

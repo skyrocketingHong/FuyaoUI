@@ -138,7 +138,7 @@ fun <T : Any> FuyaoChoicePreference(
                                 style = AppUiTheme.textStyles.label,
                                 color = AppUiTheme.palette.muted,
                                 modifier = Modifier
-                                    .padding(horizontal = AppSpacing.lg, vertical = AppSpacing.sm)
+                                    .padding(horizontal = choiceSheetTextInset(), vertical = AppSpacing.sm)
                                     .semantics { heading() },
                             )
                         }
@@ -154,7 +154,7 @@ fun <T : Any> FuyaoChoicePreference(
                     val focus = Modifier.focusChoiceOnOpen(firstChoice == option.value)
                     if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
                         MaterialRadioRow(option.title, option.value == selected, choose,
-                            focus.padding(horizontal = 12.dp), summary = option.summary)
+                            focus.padding(horizontal = ChoiceSheetOuterInset), summary = option.summary)
                     } else {
                         FuyaoChoiceRow(option.title, option.summary, option.value == selected, choose,
                             modifier = focus, titleMaxLines = Int.MAX_VALUE, subtitleMaxLines = Int.MAX_VALUE)

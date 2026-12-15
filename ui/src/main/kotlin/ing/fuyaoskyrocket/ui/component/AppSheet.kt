@@ -4,6 +4,9 @@ import ing.fuyaoskyrocket.ui.lollipop.*
 import ing.fuyaoskyrocket.ui.eclair.*
 import ing.fuyaoskyrocket.ui.AppControlFamily
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,6 +41,14 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
 import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.layout.BottomSheetDefaults
+
+internal val ChoiceSheetOuterInset = 8.dp
+
+@Composable
+internal fun choiceSheetTextInset() =
+    if (AppUiTheme.policy.controls == AppControlFamily.Material3)
+        ChoiceSheetOuterInset + ListItemDefaults.ContentPadding.calculateStartPadding(LocalLayoutDirection.current)
+    else AppUiTheme.spacing.contentInset
 
 /**
  * Theme-aware modal bottom sheet. The Miuix style shows the native miuix window
@@ -213,8 +224,8 @@ fun FuyaoBottomSheet(
                                 .fillMaxWidth()
                                 // Match the horizontal inset of the sheet's row content.
                                 .padding(
-                                    start = AppUiTheme.spacing.contentInset,
-                                    end = AppUiTheme.spacing.contentInset,
+                                    start = choiceSheetTextInset(),
+                                    end = choiceSheetTextInset(),
                                     bottom = AppSpacing.lg,
                                 ),
                         )

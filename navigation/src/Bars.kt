@@ -42,7 +42,7 @@ fun FuyaoNavigationBar(state: NavigationItems, background: DockBackground? = nul
                     selectedContentColor = AppUiTheme.palette.accent, unselectedContentColor = AppUiTheme.palette.muted)
             }
         }
-        AppControlFamily.Miuix -> MiBar(modifier, color = color) {
+        AppControlFamily.Miuix -> MiBar(modifier, color = color, showDivider = background == null) {
             state.forItems { item, selected, click, mod, enabled ->
                 MiItem(selected, click, item.icon, item.label, modifier = mod, enabled = enabled)
             }
