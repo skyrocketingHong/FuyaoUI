@@ -76,6 +76,18 @@
         <item>Rose</item>
         <item>Amber</item>
         <item>Violet</item>
+        <item>Pink</item>
+        <item>Red</item>
+        <item>Orange</item>
+        <item>Yellow</item>
+        <item>Lime</item>
+        <item>Green</item>
+        <item>Cyan</item>
+        <item>Teal</item>
+        <item>Deep purple</item>
+        <item>Blue grey</item>
+        <item>Brown</item>
+        <item>Grey</item>
     </string-array>
     <string-array name="fuyao_palette_names">
         <item>Tonal</item>
@@ -122,4 +134,24 @@
     <string name="fuyao_styles_material">Material Design · 5–9</string>
     <string name="fuyao_styles_modern">Material 3 · 12+</string>
     <string name="fuyao_styles_miuix">Xiaomi</string>
+    <string-array name="fuyao_palette_notes">
+        <item>Soft accents and lightly tinted surfaces.</item>
+        <item>Stronger accents with more saturated controls.</item>
+        <item>Shifts hues for a bolder contrast between roles.</item>
+        <item>Muted colors keep the focus on content.</item>
+        <item>Uses only shades of grey.</item>
+        <item>Colorful accents on neutral surfaces.</item>
+        <item>Shifts the main hue and adds brighter supporting colors.</item>
+        <item>Keeps the seed hue and uses a complementary accent.</item>
+        <item>Stays close to the colors of the source image.</item>
+        <item>Uses the 2026 color, material and finish scheme.</item>
+    </string-array>
+    <string-array name="fuyao_spec_notes">
+        <item>Original Material 3 tone mapping.</item>
+        <item>Expressive tones adjust the contrast of surfaces and controls.</item>
+        <item>Maps CMF colors to surface and accent roles.</item>
+    </string-array>
+    <string name="fuyao_color_source">Color source</string>
+    <string name="fuyao_color_roles">Color preview</string>
+    <string name="fuyao_spec_info">The palette determines which specifications are available. Your preferred version is kept when you switch palettes.</string>
 </resources>

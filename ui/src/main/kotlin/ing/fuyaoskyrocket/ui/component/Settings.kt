@@ -334,14 +334,16 @@ private fun BlackChoice(value: Appearance, onChange: (Appearance) -> Unit) {
 @Composable
 private fun PaletteChoices(value: Appearance, onChange: (Appearance) -> Unit) {
     val palettes = stringArrayResource(R.array.fuyao_palette_names)
+    val notes = stringArrayResource(R.array.fuyao_palette_notes)
+    val versions = stringArrayResource(R.array.fuyao_spec_notes)
     FuyaoChoicePreference(stringResource(R.string.fuyao_palette), value.palette,
-        Palette.entries.map { AppPreferenceOption(it, palettes[it.ordinal]) },
+        Palette.entries.map { AppPreferenceOption(it, palettes[it.ordinal], notes[it.ordinal]) },
         { next, _ -> onChange(value.copy(palette = next)) }, materialIcon = Icons.TwoTone.Style)
     val specs = value.palette.supportedSpecs
     val effective = value.palette.effectiveSpec(value.colorSpec)
     val title = stringResource(R.string.fuyao_spec)
     if (specs.size == 1) {
-        val hint = stringResource(R.string.fuyao_spec_only, effective.year.toString())
+        val hint = stringResource(R.string.fuyao_spec_only, effective.year.toString()) + " " + versions[effective.ordinal]
         if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
             MaterialPreference(title, summary = hint, leading = materialLeading(Icons.TwoTone.DesignServices), enabled = false)
         } else {
@@ -349,7 +351,7 @@ private fun PaletteChoices(value: Appearance, onChange: (Appearance) -> Unit) {
         }
     } else {
         FuyaoChoicePreference(title, effective, specs.map {
-            AppPreferenceOption(it, stringResource(R.string.fuyao_spec_year, it.year.toString()))
+            AppPreferenceOption(it, stringResource(R.string.fuyao_spec_year, it.year.toString()), versions[it.ordinal])
         }, { next, _ -> onChange(value.copy(colorSpec = next)) }, materialIcon = Icons.TwoTone.DesignServices)
     }
 }
@@ -393,28 +395,37 @@ internal fun AccentOptions(current: Accent, available: List<Accent>, choose: (Ac
     val family = AppUiTheme.policy.controls
     val shape = if (family == AppControlFamily.Lollipop) AppUiTheme.shapes.card.roundedShape() else CircleShape
     FuyaoPreference(stringResource(R.string.fuyao_accent), summary = names[selected.ordinal])
-    // Wrap instead of hiding colors off-screen. The 34dp swatch is centered in a 48dp touch target.
-    FlowRow(Modifier.fillMaxWidth().selectableGroup()
+    // Balance the rows, including the last row, without shrinking the hit targets.
+    BoxWithConstraints(Modifier.fillMaxWidth().selectableGroup()
         .padding(horizontal = (AppUiTheme.spacing.contentInset - 7.dp).coerceAtLeast(0.dp))
-        .padding(bottom = 8.dp)) {
-        available.forEach { accent ->
-            val color = when (family) {
-                AppControlFamily.Lollipop -> accent.materialTones()?.primary ?: colorResource(R.color.material_classic_primary)
-                AppControlFamily.Material2 -> {
-                    val dark = !androidx.compose.material.MaterialTheme.colors.isLight
-                    remember(accent, dark) { accent.roundedColors(dark).primary }
-                }
-                else -> accent.seed() ?: if (selected == Accent.Default) AppUiTheme.palette.accent
-                    else AppUiTheme.palette.quietContainer
-            }
-            Box(Modifier.size(48.dp).selectable(selected == accent, role = Role.RadioButton) {
-                if (current != accent) choose(accent)
-            }.semantics { contentDescription = names[accent.ordinal] }, contentAlignment = Alignment.Center) {
-                Box(Modifier.size(34.dp).background(color, shape), contentAlignment = Alignment.Center) {
-                    if (accent == selected || accent == Accent.Default) {
-                        val ink = if (color.luminance() > .18f) Color.Black else Color.White
-                        CompositionLocalProvider(LocalLollipopContentColor provides ink) {
-                            AppSymbolIcon(if (accent == selected) AppSymbol.Check else AppSymbol.Refresh, null, tint = ink)
+        .padding(bottom = 12.dp)) {
+        val capacity = (maxWidth / 48.dp).toInt().coerceAtLeast(1)
+        val rows = (available.size + capacity - 1) / capacity
+        val columns = (available.size + rows - 1) / rows
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            available.chunked(columns).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    row.forEach { accent ->
+                        val color = when (family) {
+                            AppControlFamily.Lollipop -> accent.materialTones()?.primary ?: colorResource(R.color.material_classic_primary)
+                            AppControlFamily.Material2 -> {
+                                val dark = !androidx.compose.material.MaterialTheme.colors.isLight
+                                remember(accent, dark) { accent.roundedColors(dark).primary }
+                            }
+                            else -> accent.seed() ?: if (selected == Accent.Default) AppUiTheme.palette.accent
+                                else AppUiTheme.palette.quietContainer
+                        }
+                        Box(Modifier.size(48.dp).selectable(selected == accent, role = Role.RadioButton) {
+                            if (current != accent) choose(accent)
+                        }.semantics { contentDescription = names[accent.ordinal] }, contentAlignment = Alignment.Center) {
+                            Box(Modifier.size(34.dp).background(color, shape), contentAlignment = Alignment.Center) {
+                                if (accent == selected || accent == Accent.Default) {
+                                    val ink = if (color.luminance() > .18f) Color.Black else Color.White
+                                    CompositionLocalProvider(LocalLollipopContentColor provides ink) {
+                                        AppSymbolIcon(if (accent == selected) AppSymbol.Check else AppSymbol.Refresh, null, tint = ink)
+                                    }
+                                }
+                            }
                         }
                     }
                 }

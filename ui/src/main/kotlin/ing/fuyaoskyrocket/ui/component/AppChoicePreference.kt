@@ -82,9 +82,10 @@ fun <T : Any> FuyaoChoicePreference(
     var visible by remember { mutableStateOf(false) }
     var pending by remember { mutableStateOf<AppPreferenceOption<T>?>(null) }
     val continuousRows = AppUiTheme.policy.continuousLists
+    val current = options.first { it.value == selected }
     FuyaoPreference(
         title = title,
-        summary = options.first { it.value == selected }.title,
+        summary = listOfNotNull(current.title, current.summary).joinToString("\n"),
         summaryMaxLines = Int.MAX_VALUE,
         modifier = modifier.focusRequester(keyboardFocus.trigger),
         onClick = {

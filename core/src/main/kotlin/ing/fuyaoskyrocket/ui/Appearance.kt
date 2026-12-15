@@ -7,7 +7,10 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 /** Invoke before super.onCreate. The Activity's starting theme owns icon, background and post theme. */
 fun Activity.FuyaoSplashScreen() = installSplashScreen()
 
-enum class Accent { Default, Wallpaper, Indigo, Sky, Jade, Rose, Amber, Violet }
+enum class Accent {
+    Default, Wallpaper, Indigo, Sky, Jade, Rose, Amber, Violet,
+    Pink, Red, Orange, Yellow, Lime, Green, Cyan, Teal, DeepPurple, BlueGrey, Brown, Grey,
+}
 enum class ColorSpecVersion(val year: Int) { V2021(2021), V2025(2025), V2026(2026) }
 
 // InstallerX-Revived dev: a temporary restriction never changes the preferred spec.

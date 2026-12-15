@@ -76,6 +76,18 @@
         <item>Rosa</item>
         <item>Âmbar</item>
         <item>Violeta</item>
+        <item>Rosa</item>
+        <item>Vermelho</item>
+        <item>Laranja</item>
+        <item>Amarelo</item>
+        <item>Verde-lima</item>
+        <item>Verde</item>
+        <item>Ciano</item>
+        <item>Verde-azulado</item>
+        <item>Roxo escuro</item>
+        <item>Azul-acinzentado</item>
+        <item>Marrom</item>
+        <item>Cinza</item>
     </string-array>
     <string-array name="fuyao_palette_names">
         <item>Tonal</item>
@@ -122,4 +134,24 @@
     <string name="fuyao_styles_material">Material Design · 5–9</string>
     <string name="fuyao_styles_modern">Material 3 · 12+</string>
     <string name="fuyao_styles_miuix">Xiaomi</string>
+    <string-array name="fuyao_palette_notes">
+        <item>Cores suaves e superfícies levemente tingidas.</item>
+        <item>Aumenta a saturação dos controles.</item>
+        <item>Separa os matizes para destacar os elementos.</item>
+        <item>Reduz a saturação para realçar o conteúdo.</item>
+        <item>Usa apenas tons de cinza.</item>
+        <item>Combina detalhes coloridos com fundos neutros.</item>
+        <item>Desloca o matiz principal e usa cores de apoio vivas.</item>
+        <item>Mantém o matiz original e inclui uma cor complementar.</item>
+        <item>Preserva a relação entre as cores da imagem.</item>
+        <item>Aplica a especificação de 2026 para cor, material e acabamento.</item>
+    </string-array>
+    <string-array name="fuyao_spec_notes">
+        <item>Distribuição de tons original do Material 3.</item>
+        <item>Ajusta o contraste entre superfícies e controles no estilo Expressive.</item>
+        <item>Mapeia as cores CMF para superfícies e destaques.</item>
+    </string-array>
+    <string name="fuyao_color_source">Origem das cores</string>
+    <string name="fuyao_color_roles">Prévia das cores</string>
+    <string name="fuyao_spec_info">A paleta determina as versões disponíveis. Sua preferência é mantida ao trocar de paleta.</string>
 </resources>

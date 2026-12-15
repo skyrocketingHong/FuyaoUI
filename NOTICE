@@ -77,6 +77,10 @@ Paths below are relative to each module's src/main/java/com/rosan/installer/ui:
   app: family/md3/settings/preferred/theme/ThemeSettingsPage.kt and ThemeSettingsWidget.kt
 Palette compatibility follows InstallerX-Revived's PaletteStyle.kt in
 app/src/main/java/com/rosan/installer/domain/settings/model/preferences/theme/.
+Twelve additional theme seeds come from ui-core's color/PresetColors.kt
+at the same revision (GPL-3.0-only, InstallerX Revived contributors). The
+original six FuyaoUI seeds and stored names are retained. Material 1 and 2
+use fixed primary, dark and pale roles in AccentColors.kt.
 Preview colors use the same MaterialKolor computation as the active theme.
 FuyaoUI supplies the shared page and row contracts, native controls, gesture
 preview, reduced motion and localized content. Icons use the AndroidX Material

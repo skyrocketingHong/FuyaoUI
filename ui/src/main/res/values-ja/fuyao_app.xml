@@ -76,6 +76,18 @@
         <item>ローズ</item>
         <item>琥珀</item>
         <item>紫</item>
+        <item>ピンク</item>
+        <item>レッド</item>
+        <item>オレンジ</item>
+        <item>イエロー</item>
+        <item>ライム</item>
+        <item>グリーン</item>
+        <item>シアン</item>
+        <item>ティール</item>
+        <item>ディープパープル</item>
+        <item>ブルーグレー</item>
+        <item>ブラウン</item>
+        <item>グレー</item>
     </string-array>
     <string-array name="fuyao_palette_names">
         <item>トーン</item>
@@ -122,4 +134,24 @@
     <string name="fuyao_styles_material">Material Design · 5–9</string>
     <string name="fuyao_styles_modern">Material 3 · 12 以降</string>
     <string name="fuyao_styles_miuix">Xiaomi</string>
+    <string-array name="fuyao_palette_notes">
+        <item>柔らかなアクセントと淡い背景。</item>
+        <item>彩度を上げて操作部を強調します。</item>
+        <item>色相をずらして配色に変化をつけます。</item>
+        <item>彩度を抑えてコンテンツを引き立てます。</item>
+        <item>白、黒、グレーのみを使います。</item>
+        <item>無彩色の背景に鮮やかなアクセントを加えます。</item>
+        <item>主色の色相を変え、明るい補助色を使います。</item>
+        <item>元の色合いと補色を組み合わせます。</item>
+        <item>元画像の色の関係を保ちます。</item>
+        <item>2026 仕様で色、素材、仕上げの配色を生成します。</item>
+    </string-array>
+    <string-array name="fuyao_spec_notes">
+        <item>初期の Material 3 のトーン配分です。</item>
+        <item>Expressive で背景と操作部のコントラストを調整します。</item>
+        <item>CMF の色を背景とアクセントに割り当てます。</item>
+    </string-array>
+    <string name="fuyao_color_source">色のソース</string>
+    <string name="fuyao_color_roles">配色プレビュー</string>
+    <string name="fuyao_spec_info">パレットによって選べる仕様が変わります。以前の設定は保持されます。</string>
 </resources>

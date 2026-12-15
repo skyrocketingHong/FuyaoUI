@@ -6,6 +6,8 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.compositeOver
 import ing.fuyaoskyrocket.ui.Accent
 import ing.fuyaoskyrocket.ui.presetSeed
+import ing.fuyaoskyrocket.ui.materialTones
+import ing.fuyaoskyrocket.ui.material2.roundedColors
 import ing.fuyaoskyrocket.ui.ColorSpecVersion
 import ing.fuyaoskyrocket.ui.Palette
 import org.junit.Assert.assertEquals
@@ -13,6 +15,20 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PaletteTest {
+    @Test fun presetSeedsAreDistinctAndBothFixedMaterialGenerationsHaveReadableInk() {
+        val presets = Accent.entries.filter { it != Accent.Default && it != Accent.Wallpaper }
+        assertEquals(presets.size, presets.mapNotNull { it.presetSeed() }.distinct().size)
+        presets.forEach { accent ->
+            val tones = requireNotNull(accent.materialTones())
+            assertTrue(contrast(tones.primary, Color.White) >= 4.5f)
+            assertTrue(contrast(tones.deep, Color.White) >= 4.5f)
+            for (dark in listOf(false, true)) {
+                val colors = accent.roundedColors(dark)
+                assertTrue(contrast(colors.primary, colors.onPrimary) >= 4.5f)
+            }
+        }
+    }
+
     @Test fun everyPaletteAndPreferredSpecProducesReadablePairsInBothModes() {
         for (palette in Palette.entries) for (preferred in ColorSpecVersion.entries) {
             for (seed in Accent.entries.mapNotNull { it.presetSeed() }) for (dark in listOf(false, true)) {
