@@ -60,7 +60,7 @@
       "MATERIAL3_EXPRESSIVE": "MaterialExpressiveTheme",
       "MIUIX": "MiuixTheme"
     },
-    "check": "切换后保留当前页及草稿"
+    "check": "切换风格时保留路由、已选项和草稿。核对各年代的栏位、分组和选择行为"
   },
   {
     "id": "FuyaoAppearanceHost",
@@ -188,7 +188,7 @@
       "MATERIAL3_EXPRESSIVE": "Text",
       "MIUIX": "Text"
     },
-    "check": "系统字体、原版字体、中文缺字和字重"
+    "check": "切换年代系统字体，核对中英文预览、标题、列表、输入、弹层与重启恢复。中文缺字使用系统回退"
   },
   {
     "id": "FuyaoIcon",
@@ -1304,10 +1304,10 @@
       "MATERIAL_LOLLIPOP": "水波纹列表",
       "MATERIAL_ROUNDED": "ListItem",
       "MATERIAL_YOU": "ListItem",
-      "MATERIAL3_EXPRESSIVE": "ListItem",
-      "MIUIX": "BasicComponent"
+      "MATERIAL3_EXPRESSIVE": "SegmentedListItem",
+      "MIUIX": "ArrowPreference"
     },
-    "check": "长值重排，整行命中、选中和禁用明确"
+    "check": "连续选择器、原生水波纹、分段列表和设置箭头按主题展示，长值可换行，禁用不可操作"
   },
   {
     "id": "FuyaoChoiceRow",
@@ -1504,11 +1504,11 @@
       "HOLO_KITKAT": "原生栏位，不加分割线",
       "MATERIAL_LOLLIPOP": "原生栏位，不加分割线",
       "MATERIAL_ROUNDED": "原生栏位，不加分割线",
-      "MATERIAL_YOU": "滚入正文渐进模糊",
-      "MATERIAL3_EXPRESSIVE": "滚入正文渐进模糊",
-      "MIUIX": "原生渐进模糊，不重复叠加"
+      "MATERIAL_YOU": "滚入正文分层渐进模糊，避免与原生效果重复",
+      "MATERIAL3_EXPRESSIVE": "滚入正文分层渐进模糊，避免与原生效果重复",
+      "MIUIX": "滚入正文分层渐进模糊，避免与原生效果重复"
     },
-    "check": "顶部最强，下沿连续淡至清晰。停住保持，回顶归零。无横线、硬阴影或色带。固定前景清晰，排除媒体，低版本透明回退"
+    "check": "实测顶栏下沿向正文渐隐。回顶归零，反向跟手，停在中段维持效果。固定预览和标题保持清晰"
   },
   {
     "id": "FuyaoNavigationHost",
@@ -1640,19 +1640,19 @@
       "Keyboard": "·"
     },
     "themes": {
-      "ECLAIR": "EclairBatchPanel",
-      "FROYO": "EclairBatchPanel",
-      "GINGERBREAD": "EclairBatchPanel",
-      "HOLO_HONEYCOMB": "HoloContextualBar",
-      "HOLO_ICS": "HoloContextualBar",
-      "HOLO_KITKAT": "HoloContextualBar",
-      "MATERIAL_LOLLIPOP": "LollipopSelectionBar",
+      "ECLAIR": "底部批量操作面板",
+      "FROYO": "底部批量操作面板",
+      "GINGERBREAD": "底部批量操作面板",
+      "HOLO_HONEYCOMB": "Holo 上下文操作栏",
+      "HOLO_ICS": "Holo 上下文操作栏",
+      "HOLO_KITKAT": "Holo 上下文操作栏",
+      "MATERIAL_LOLLIPOP": "LollipopToolbar 上下文模式",
       "MATERIAL_ROUNDED": "适配：工具栏",
       "MATERIAL_YOU": "适配：上下文栏",
       "MATERIAL3_EXPRESSIVE": "适配：上下文栏",
       "MIUIX": "适配：多选操作区"
     },
-    "check": "退出仅清选择，批量动作由宿主命名"
+    "check": "Android 2.x 的批量操作置底，Holo 用上下文操作栏。退出只清选择"
   },
   {
     "id": "FuyaoNavigationBar",
@@ -1842,19 +1842,19 @@
       "Keyboard": "BackHandler"
     },
     "themes": {
-      "ECLAIR": "共享：宿主返回",
-      "FROYO": "共享：宿主返回",
-      "GINGERBREAD": "共享：宿主返回",
-      "HOLO_HONEYCOMB": "共享：宿主返回",
-      "HOLO_ICS": "共享：宿主返回",
-      "HOLO_KITKAT": "共享：宿主返回",
-      "MATERIAL_LOLLIPOP": "共享：宿主返回",
-      "MATERIAL_ROUNDED": "共享：宿主返回",
-      "MATERIAL_YOU": "共享：宿主返回",
-      "MATERIAL3_EXPRESSIVE": "共享：宿主返回",
-      "MIUIX": "共享：宿主返回"
+      "ECLAIR": "临时状态优先，页面由 NavHost 处理预测性返回",
+      "FROYO": "临时状态优先，页面由 NavHost 处理预测性返回",
+      "GINGERBREAD": "临时状态优先，页面由 NavHost 处理预测性返回",
+      "HOLO_HONEYCOMB": "临时状态优先，页面由 NavHost 处理预测性返回",
+      "HOLO_ICS": "临时状态优先，页面由 NavHost 处理预测性返回",
+      "HOLO_KITKAT": "临时状态优先，页面由 NavHost 处理预测性返回",
+      "MATERIAL_LOLLIPOP": "临时状态优先，页面由 NavHost 处理预测性返回",
+      "MATERIAL_ROUNDED": "临时状态优先，页面由 NavHost 处理预测性返回",
+      "MATERIAL_YOU": "临时状态优先，页面由 NavHost 处理预测性返回",
+      "MATERIAL3_EXPRESSIVE": "临时状态优先，页面由 NavHost 处理预测性返回",
+      "MIUIX": "临时状态优先，页面由 NavHost 处理预测性返回"
     },
-    "check": "优先退出临时状态，手势取消保留草稿"
+    "check": "Catalog 详情返回时预览原列表。取消手势保持当前页，提交只退一层。搜索与多选优先退出"
   },
   {
     "id": "FuyaoLiquidGlassBar",
@@ -1883,11 +1883,11 @@
       "HOLO_KITKAT": "关闭：顶部标签",
       "MATERIAL_LOLLIPOP": "关闭：顶部标签",
       "MATERIAL_ROUNDED": "关闭：普通底栏",
-      "MATERIAL_YOU": "可选：公共液态玻璃",
-      "MATERIAL3_EXPRESSIVE": "可选：公共液态玻璃",
-      "MIUIX": "可选：公共液态玻璃"
+      "MATERIAL_YOU": "可选：Photos LiquidBottomTabs",
+      "MATERIAL3_EXPRESSIVE": "可选：Photos LiquidBottomTabs",
+      "MIUIX": "可选：Photos LiquidBottomTabs"
     },
-    "check": "真实点击区唯一，支持减弱动效和反向拖动"
+    "check": "直接调用 Photos 原版 LiquidBottomTabs，确认单次点击、拖动取消、禁用和拒绝跳转回位"
   },
   {
     "id": "FuyaoNavigationBackdrop",
@@ -2038,15 +2038,15 @@
       "FROYO": "连续列表",
       "GINGERBREAD": "连续列表",
       "HOLO_HONEYCOMB": "连续列表",
-      "HOLO_ICS": "HoloSectionSurface",
-      "HOLO_KITKAT": "HoloSectionSurface",
+      "HOLO_ICS": "Holo 分类连续列表",
+      "HOLO_KITKAT": "Holo 分类连续列表",
       "MATERIAL_LOLLIPOP": "分节列表",
-      "MATERIAL_ROUNDED": "Surface",
-      "MATERIAL_YOU": "Surface",
-      "MATERIAL3_EXPRESSIVE": "Surface",
-      "MIUIX": "Card"
+      "MATERIAL_ROUNDED": "原生连续设置行",
+      "MATERIAL_YOU": "Card",
+      "MATERIAL3_EXPRESSIVE": "Card",
+      "MIUIX": "SmallTitle + Card"
     },
-    "check": "只保留一层表面，原生内缩计入总边距"
+    "check": "年代连续列表与现代分组分别对齐，整行控件不叠加样例内距"
   },
   {
     "id": "FuyaoSectionHeading",
@@ -2218,7 +2218,7 @@
       "MATERIAL3_EXPRESSIVE": "适配：单选面板",
       "MIUIX": "OverlayDropdownPreference"
     },
-    "check": "展示完整当前值，关闭后恢复触发焦点"
+    "check": "单选面板标题与选项文字起点一致，长标签可换行，关闭后恢复入口焦点"
   },
   {
     "id": "FuyaoSliderPreference",
@@ -2419,7 +2419,7 @@
       "MATERIAL3_EXPRESSIVE": "共享：平级单选",
       "MIUIX": "共享：平级单选"
     },
-    "check": "预览不改偏好，确认后保留原有专属参数"
+    "check": "检查字体与模糊默认值，切换风格不覆盖已保存选项。对照窗口不写入正式偏好"
   },
   {
     "id": "FuyaoDialog",
@@ -2518,7 +2518,7 @@
       "MATERIAL3_EXPRESSIVE": "ModalBottomSheet",
       "MIUIX": "WindowBottomSheet"
     },
-    "check": "关闭和重开可中断，独立窗口清除采样"
+    "check": "开关中断与焦点恢复。面板不继承主窗口标题、底栏内距或背景采样"
   },
   {
     "id": "FuyaoDropdownMenu",

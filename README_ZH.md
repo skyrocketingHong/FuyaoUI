@@ -15,13 +15,13 @@ python3 tools/test_upstream.py
 
 构建成功后，三个库的 AAR 位于各模块的 `build/outputs/aar` 目录，Catalog 生成本地安装包 `catalog/build/outputs/apk/release/catalog-release.apk`。缺少私有签名配置时，本地 Release 使用 Android 调试证书。需要私有签名时，将[配置样例](signing.properties.example)复制为已忽略的 `signing.properties`，填写全部四项。未签名变体使用独立包名。覆盖安装本地版本时须保持证书一致。
 
-Catalog 支持组件搜索、编辑样例、外观选择、长列表、固定预览、双栏对照以及分页和非分页导航。对照栏的主题只在预览中生效。启动屏条目说明真实启动主题，应用内不重复播放启动屏。
+Catalog 支持组件搜索、编辑样例、外观选择、长列表、固定预览、双栏对照以及分页和非分页导航。Navigation Compose 在预测性返回时预览上一页，优先退出选择和搜索。对照栏的主题只在预览中生效。Catalog 默认使用年代原版字体，并在支持的环境中开启顶部渐进式模糊，已有偏好优先。年代字体可切换为系统字体，预览中原字体缺少的字形由系统补齐。启动屏条目说明真实启动主题，应用内不重复播放启动屏。
 
 ## 接入
 
 - [core](core) 管理主题标识、偏好兼容、特效判断和启动屏入口。入口 Activity 使用 `Theme.SplashScreen`，配置应用图标、日夜底色和启动后主题。在 `super.onCreate` 前调用 `FuyaoSplashScreen()`。可参考[清单](catalog/src/main/AndroidManifest.xml)和[入口代码](catalog/src/main/kotlin/MainActivity.kt)。
 - [ui](ui) 统一编译[主题](themes)、[绘制代码](rendering)和[基础导航](navigation/src)。应用负责路由、偏好、草稿与授权。通过 `ThemeCatalog` 声明当前可用主题。应用可以传入原有 `app_theme` 存储，也可以直接将不可变的 `Appearance` 交给 `FuyaoTheme`。
-- 可选的 [liquidglass](navigation/liquidglass) 模块提供 `rememberGlassBar()`。仅用 `FuyaoNavigationBackdrop` 登记普通界面和 SDR 背景。HDR 视口、相机、视频、导出画布、独立窗口和底栏自身不得参与采样。宿主统一测量底栏，正文通过传入的内距或 `LocalDockHeight` 避让，底部安全区只计算一次。顶部模糊和玻璃底栏分别从 API 31 和 API 33 起按硬件能力启用。固定预览与操作控件放在滚动特效层外。
+- 可选的 [liquidglass](navigation/liquidglass) 模块提供 `rememberGlassBar()`。该模块按固定提交收录 Photos 的 `LiquidBottomTabs` 与 `LiquidBottomTab` 源码，直接调用原组件及 Kyant Backdrop、Shapes。仅用 `FuyaoNavigationBackdrop` 登记普通界面和 SDR 背景。HDR 视口、相机、视频、导出画布、独立窗口和底栏自身不得参与采样。宿主统一测量底栏，正文通过传入的内距或 `LocalDockHeight` 避让，底部安全区只计算一次。顶部模糊和玻璃底栏分别从 API 31 和 API 33 起按硬件能力启用。固定预览与操作控件放在滚动特效层外。
 
 ```kotlin
 FuyaoTheme(appearance) {
