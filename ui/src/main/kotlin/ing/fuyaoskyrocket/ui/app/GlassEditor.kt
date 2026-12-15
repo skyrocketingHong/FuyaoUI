@@ -47,6 +47,12 @@ private val styleSaver = Saver<GlassStyle, IntArray>(save = { it.snapshot() }, r
 private val clear = GlassStyle.Default.with(Opacity, 32).with(Blur, 4).with(LensAmount, 30)
 private val soft = GlassStyle.Default.with(Opacity, 76).with(Blur, 22).with(LensAmount, 12).with(Dispersion, 0)
 
+// Prism navigation_dock.dart geometry, translated to the existing Photos optics.
+private val wide = GlassStyle.Default.with(Height, 62).with(Sides, 16).with(Bottom, 0)
+    .with(Opacity, 54).with(Blur, 3).with(LensHeight, 20).with(LensAmount, 30)
+    .with(Highlight, 35).with(Shadow, 55).with(InnerShadow, 5)
+    .with(PressGrowth, 16).with(Magnification, 16)
+
 private val controls = listOf(
     R.string.fuyao_glass_geometry to listOf(Height, Inset, Sides, Bottom),
     R.string.fuyao_glass_material to listOf(Opacity, Blur, LensHeight, LensAmount, Vibrancy),
@@ -116,12 +122,13 @@ internal fun GlassEditor(
     FuyaoBackHandler(draft != saved, close)
     val context = LocalContext.current
     val title = stringResource(R.string.fuyao_glass_editor)
-    val presets = listOf(GlassStyle.Default, clear, soft)
+    val presets = listOf(GlassStyle.Default, clear, soft, wide)
     val selected = presets.indexOf(draft)
     val options = buildList {
         add(R.string.fuyao_glass_original)
         add(R.string.fuyao_glass_clear)
         add(R.string.fuyao_glass_soft)
+        add(R.string.fuyao_glass_wide)
         if (selected < 0) add(R.string.fuyao_glass_custom)
     }
     CompositionLocalProvider(

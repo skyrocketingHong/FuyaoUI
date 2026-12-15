@@ -182,4 +182,8 @@
     <string name="fuyao_glass_growth">Aumento da altura da lente</string>
     <string name="fuyao_glass_magnification">Ampliação de ícones e texto</string>
     <string name="fuyao_glass_lighting">Luz e sombra</string>
+    <string name="fuyao_glass_wide">Cristal amplo</string>
+    <string name="fuyao_tab_animation">Animação de abas</string>
+    <string name="fuyao_tab_slide">Deslizar</string>
+    <string name="fuyao_tab_fade">Dissolver</string>
 </resources>

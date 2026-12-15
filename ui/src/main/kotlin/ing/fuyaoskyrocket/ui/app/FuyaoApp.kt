@@ -97,6 +97,10 @@ private fun AppGraph(
     val pager = remember(ids) {
         PagerState(currentPage = ids.indexOf(savedTab).coerceAtLeast(0)) { ids.size }
     }
+    var tabAnimation by remember(store) {
+        val saved = store.getString("tab_animation", null)
+        mutableStateOf(TabAnimation.entries.firstOrNull { it.name == saved } ?: TabAnimation.Slide)
+    }
     val selected = ids[pager.settledPage]
     SideEffect { savedTab = selected }
     val root = roots[selected]
@@ -107,7 +111,8 @@ private fun AppGraph(
     val selecting = root?.body is PageBody.Directory && directoryStates[selected]?.selecting == true
     val scope = key(entry, pager) { rememberCoroutineScope() }
     val motion = LocalAppMotionEnabled.current
-    val drag = remember(scope, pager, motion) { DockDrag(pager, scope, motion) }
+    val effect = if (appearance.style.effects) tabAnimation else TabAnimation.Slide
+    val drag = remember(scope, pager, motion, effect) { DockDrag(pager, scope, motion, effect) }
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val drift = with(LocalDensity.current) { 96.dp.roundToPx() }
     val transitions = remember(appearance.style, appearance.backAnimation, motion, rtl, drift) {
@@ -129,7 +134,7 @@ private fun AppGraph(
             val settling = drag.finish(index)
             scope.launch {
                 if (settling != null) settling.join()
-                else if (motion) pager.animateScrollToPage(index, animationSpec = AppMotion.TabScroll)
+                else if (motion) pager.animateScrollToPage(index, animationSpec = effect.spec)
                 else pager.scrollToPage(index)
                 // A preempted, refused or cancelled request never confirms an uncommitted tab.
                 if (index != previous && pager.settledPage == index && controller.currentBackStackEntry == entry) {
@@ -193,12 +198,19 @@ private fun AppGraph(
                     userScrollEnabled = active && !selecting && root?.discard == null,
                 ) { index ->
                     val id = ids[index]
-                    if (id == SettingsRoute) {
-                        AppSettings(spec, store, appearance, tabs, catalog, change, null, glassBar != null, screen::open, screen::request)
-                    } else {
-                        Screen(roots.getValue(id), directoryStates.getValue(id), lists.getValue(id),
-                            tabs, active && selected == id, null, null, screen::open, appearance, catalog,
-                            inPrimaryPager = true)
+                    val safe = roots[id]?.body?.safeToRecord ?: spec.settings.all { it.safeToRecord }
+                    val fade = motion && effect == TabAnimation.Fade
+                    Box(Modifier.fillMaxSize().pageFrame(pager, index, fade, safe)) {
+                        CompositionLocalProvider(LocalGlassBackdrop provides null) {
+                            if (id == SettingsRoute) {
+                                AppSettings(spec, store, appearance, tabs, catalog, change, null,
+                                    glassBar != null, screen::open, screen::request)
+                            } else {
+                                Screen(roots.getValue(id), directoryStates.getValue(id), lists.getValue(id),
+                                    tabs, active && selected == id, null, null, screen::open, appearance, catalog,
+                                    inPrimaryPager = true)
+                            }
+                        }
                     }
                 }
             }
@@ -227,7 +239,10 @@ private fun AppGraph(
             ColorSettings(appearance, catalog, store, change, screen::close)
         }
         composable(MotionRoute) { screen ->
-            MotionSettings(appearance, change, multiple, glassBar != null, screen::close)
+            MotionSettings(appearance, change, destinations, glassBar, tabAnimation, { animation ->
+                store.edit().putString("tab_animation", animation.name).apply()
+                tabAnimation = animation
+            }, screen::close)
         }
         composable(GlassRoute) { screen ->
             GlassEditor(appearance, glassBar, destinations, { style ->

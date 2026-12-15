@@ -4,7 +4,6 @@ import androidx.annotation.RestrictTo
 import androidx.compose.animation.core.animate
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.runtime.staticCompositionLocalOf
-import ing.fuyaoskyrocket.ui.AppMotion
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
@@ -25,6 +24,7 @@ internal class DockDrag(
     private val pager: PagerState,
     private val scope: CoroutineScope,
     private val motion: Boolean,
+    private val animation: TabAnimation,
 ) {
     private class Drag(start: Float, var target: Int) {
         val position = MutableStateFlow<Float?>(start)
@@ -58,7 +58,7 @@ internal class DockDrag(
                     val from = pager.currentPage + pager.currentPageOffsetFraction
                     val to = start.target.toFloat()
                     if (motion && from != to) {
-                        animate(from, to, animationSpec = AppMotion.TabScroll) { x, _ -> move(x) }
+                        animate(from, to, animationSpec = animation.spec) { x, _ -> move(x) }
                     }
                     move(to)
                 }

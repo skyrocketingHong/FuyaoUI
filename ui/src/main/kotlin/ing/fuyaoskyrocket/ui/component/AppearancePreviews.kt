@@ -3,9 +3,7 @@ package ing.fuyaoskyrocket.ui.component
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -14,12 +12,16 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.*
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
+import ing.fuyaoskyrocket.ui.material.MaterialRadioRow
 import ing.fuyaoskyrocket.ui.material.settingSurface
 
 @Composable
@@ -29,67 +31,113 @@ internal fun DisplayMode.label() = stringResource(when (this) {
     DisplayMode.DARK -> R.string.fuyao_dark
 })
 
+// FlClash pre, theme_preview.dart: split the same scene at 70% / 30%.
 private val HalfScreen = GenericShape { size, _ ->
-    moveTo(0f, 0f)
+    moveTo(size.width * .7f, 0f)
     lineTo(size.width, 0f)
-    lineTo(0f, size.height)
+    lineTo(size.width, size.height)
+    lineTo(size.width * .3f, size.height)
     close()
 }
 
-/** FlClash's mode thumbnails, rendered with the real theme's roles. No window capture. */
+/** One interactive radio row. Render actual controls in a small, input-free viewport.
+ * It has its own density, semantics and backdrop scope. Never capture the application's screen. */
 @Composable
-private fun MiniScreen(appearance: Appearance, mode: DisplayMode, modifier: Modifier = Modifier) {
-    FuyaoTheme(appearance.copy(mode = mode, motion = false)) {
-        val colors = AppUiTheme.palette
-        Column(modifier.fillMaxSize().background(colors.background).padding(8.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                FuyaoIcon(if (mode == DisplayMode.LIGHT) Icons.TwoTone.LightMode else Icons.TwoTone.DarkMode,
-                    null, Modifier.size(16.dp), colors.accent)
-                Spacer(Modifier.fillMaxWidth(.7f).height(5.dp).background(colors.foreground, CircleShape))
+internal fun PreviewChoice(
+    title: String, selected: Boolean, choose: () -> Unit, summary: String? = null,
+    thumbnail: @Composable () -> Unit,
+) {
+    val leading: @Composable () -> Unit = { LiveThumbnail(thumbnail) }
+    if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
+        MaterialRadioRow(title, selected, choose, summary = summary, leading = leading)
+    } else FuyaoChoiceRow(title, summary, selected, choose, leading = leading,
+        titleMaxLines = Int.MAX_VALUE, subtitleMaxLines = Int.MAX_VALUE)
+}
+
+@Composable
+internal fun LiveThumbnail(thumbnail: @Composable () -> Unit) {
+    val density = LocalDensity.current.density
+    val shape = RoundedCornerShape(9.dp)
+    Box(Modifier.size(56.dp, 38.dp).clip(shape)
+        .border(1.dp, AppUiTheme.palette.divider, shape).clearAndSetSemantics {}
+        .focusProperties { canFocus = false }.consumeWindowInsets(WindowInsets.safeDrawing)) {
+        CompositionLocalProvider(
+            LocalDensity provides Density(density / 6.75f, fontScale = 1f),
+            LocalGlassBackdrop provides null, LocalDockHeight provides 0.dp,
+            LocalSystemBarsCovered provides true, LocalAppMotionEnabled provides false,
+        ) { thumbnail() }
+        // Win hit testing over sample switches/tabs without consuming the row tap.
+        Spacer(Modifier.matchParentSize().pointerInput(Unit) {})
+    }
+}
+
+@Composable
+internal fun MiniControls(modifier: Modifier = Modifier, alternate: Boolean = false, underBar: Boolean = false) {
+    val palette = AppUiTheme.palette
+    if (alternate) {
+        Column(modifier.fillMaxSize().background(palette.background)) {
+            Row(Modifier.fillMaxWidth().background(palette.accent).padding(20.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                FuyaoIcon(Icons.TwoTone.ColorLens, null, Modifier.size(32.dp), palette.onAccent)
+                FuyaoText(stringResource(R.string.fuyao_accent), color = palette.onAccent, style = AppUiTheme.textStyles.itemTitle)
             }
-            Column(Modifier.fillMaxWidth().background(colors.secondarySurface, RoundedCornerShape(7.dp))
-                .padding(6.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Spacer(Modifier.fillMaxWidth(.8f).height(4.dp).background(colors.secondaryContent, CircleShape))
-                Spacer(Modifier.fillMaxWidth(.52f).height(3.dp).background(colors.muted, CircleShape))
+            FuyaoNavigationPreference(stringResource(R.string.fuyao_palette), {}, materialIcon = Icons.TwoTone.Style)
+            FuyaoNavigationPreference(stringResource(R.string.fuyao_spec), {}, materialIcon = Icons.TwoTone.DesignServices)
+        }
+        return
+    }
+    Column(modifier.fillMaxSize().background(palette.background).padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(Modifier.fillMaxWidth().background(palette.secondarySurface, RoundedCornerShape(20.dp))
+            .padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            FuyaoIcon(Icons.TwoTone.Notifications,
+                null, Modifier.size(32.dp), palette.accent)
+            FuyaoText(stringResource(R.string.fuyao_appearance),
+                Modifier.weight(1f), style = AppUiTheme.textStyles.itemTitle, maxLines = 1)
+            FuyaoSwitch(true, null)
+        }
+        FuyaoSlider(.68f, {}, "", Modifier.fillMaxWidth())
+        if (underBar) {
+            Spacer(Modifier.weight(1f))
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                listOf(palette.accent, palette.selected, palette.muted).forEach { color ->
+                    Spacer(Modifier.weight(1f).height(48.dp).background(color, RoundedCornerShape(20.dp)))
+                }
             }
-            Spacer(Modifier.align(Alignment.End).size(27.dp, 10.dp).background(colors.accent, CircleShape))
+            return@Column
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            val labels = listOf(R.string.fuyao_preview_auto, R.string.fuyao_light, R.string.fuyao_dark)
+            labels.forEachIndexed { index, label ->
+                FuyaoFilterChip(index == 0, {}, stringResource(label))
+            }
         }
     }
 }
 
 @Composable
+private fun ModeScreen(value: Appearance, mode: DisplayMode, modifier: Modifier = Modifier) {
+    FuyaoTheme(value.copy(mode = mode, motion = false)) { MiniControls(modifier) }
+}
+
+@Composable
 internal fun ModePreviews(value: Appearance, change: (Appearance) -> Unit) {
-    FuyaoSettingsGroup(stringResource(R.string.fuyao_mode)) {
-        Row(Modifier.fillMaxWidth().settingSurface().selectableGroup().padding(10.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            DisplayMode.entries.forEach { mode ->
-                val selected = mode == value.mode
-                val accent = AppUiTheme.palette.accent
-                val name = mode.label()
-                Column(Modifier.weight(1f).clip(RoundedCornerShape(14.dp))
-                    .selectable(selected, role = Role.RadioButton) {
-                        if (!selected) change(value.copy(mode = mode))
-                    }.semantics(mergeDescendants = true) { contentDescription = name }.padding(5.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally) {
-                    val shape = RoundedCornerShape(12.dp)
-                    Box(Modifier.fillMaxWidth().height(84.dp).clip(shape)
-                        .border(if (selected) 2.dp else 1.dp, if (selected) accent else AppUiTheme.palette.divider, shape)
-                        .clearAndSetSemantics {}) {
-                        if (mode == DisplayMode.SYSTEM) {
-                            MiniScreen(value, DisplayMode.DARK)
-                            MiniScreen(value, DisplayMode.LIGHT, Modifier.clip(HalfScreen))
-                        } else MiniScreen(value, mode)
-                        if (selected) FuyaoIcon(Icons.TwoTone.Check, null,
-                            Modifier.align(Alignment.BottomEnd).padding(5.dp).size(20.dp)
-                                .background(accent, CircleShape).padding(3.dp), AppUiTheme.palette.onAccent)
-                    }
-                    FuyaoText(if (mode == DisplayMode.SYSTEM) stringResource(R.string.fuyao_preview_auto) else name,
-                        Modifier.clearAndSetSemantics {}, textAlign = TextAlign.Center,
-                        color = if (selected) accent else AppUiTheme.palette.surfaceContent,
-                        style = AppUiTheme.textStyles.label)
-                }
+    FuyaoSettingsGroup(stringResource(R.string.fuyao_mode), Modifier.selectableGroup()) {
+        DisplayMode.entries.forEach { mode ->
+            PreviewChoice(mode.label(), value.mode == mode, { if (value.mode != mode) change(value.copy(mode = mode)) }) {
+                if (mode == DisplayMode.SYSTEM) {
+                    ModeScreen(value, DisplayMode.LIGHT)
+                    ModeScreen(value, DisplayMode.DARK, Modifier.clip(HalfScreen))
+                } else ModeScreen(value, mode)
+            }
+        }
+    }
+    FuyaoSettingsGroup(stringResource(R.string.fuyao_black), Modifier.selectableGroup()) {
+        listOf(false, true).forEach { black ->
+            val name = stringResource(if (black) R.string.fuyao_preview_black else R.string.fuyao_preview_normal)
+            PreviewChoice(name, black == value.pureBlack, { if (black != value.pureBlack) change(value.copy(pureBlack = black)) }) {
+                ModeScreen(value.copy(pureBlack = black), DisplayMode.DARK)
             }
         }
     }

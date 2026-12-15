@@ -182,4 +182,8 @@
     <string name="fuyao_glass_growth">Lens height increase</string>
     <string name="fuyao_glass_magnification">Icon and label magnification</string>
     <string name="fuyao_glass_lighting">Lighting and shadows</string>
+    <string name="fuyao_glass_wide">Wide crystal</string>
+    <string name="fuyao_tab_animation">Tab animation</string>
+    <string name="fuyao_tab_slide">Slide</string>
+    <string name="fuyao_tab_fade">Fade</string>
 </resources>

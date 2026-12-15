@@ -3,6 +3,7 @@ package ing.fuyaoskyrocket.ui.app
 import android.content.SharedPreferences
 import android.os.Build
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.*
 import androidx.compose.runtime.*
@@ -45,35 +46,32 @@ internal fun AppSettings(
     back: (() -> Unit)?, glass: Boolean, open: (String) -> Unit, navigate: (String) -> Unit,
 ) {
     val safe = spec.settings.all { it.safeToRecord }
-    val layer = if (safe) Modifier.FuyaoNavigationBackdrop() else Modifier
-    Box(Modifier.fillMaxSize().then(layer)) {
-        SettingsPage(stringResource(R.string.fuyao_settings), back, tabs, safe) {
-            Sections(spec.settings, open)
-            FuyaoSettingsGroup(stringResource(R.string.fuyao_personalize)) {
-                FuyaoNavigationPreference(stringResource(R.string.fuyao_appearance),
-                    { navigate(AppearanceRoute) }, appearance.mode.label(), materialIcon = Icons.TwoTone.Brightness6)
-                if (catalog.styles.size > 1) FuyaoNavigationPreference(stringResource(R.string.fuyao_style),
-                    { navigate(StylesRoute) }, appearance.style.label, materialIcon = Icons.TwoTone.Style)
-                if (appearance.style.hasAccent) FuyaoNavigationPreference(stringResource(R.string.fuyao_accent),
-                    { navigate(ColorsRoute) }, accentSummary(appearance), materialIcon = Icons.TwoTone.ColorLens)
-            }
-            FuyaoSettingsGroup(stringResource(R.string.fuyao_behavior)) {
-                if (appearance.style.effects) {
-                    val title = if (spec.hasPrimaryNavigation) R.string.fuyao_navigation_motion else R.string.fuyao_motion_only
-                    val motion = if (!appearance.motion) stringResource(R.string.fuyao_motion_disabled)
-                        else stringArrayResource(R.array.fuyao_back_animations)[appearance.backAnimation.ordinal]
-                    FuyaoNavigationPreference(stringResource(title), { navigate(MotionRoute) },
-                        motion, materialIcon = Icons.TwoTone.Animation)
-                    if (glass) FuyaoNavigationPreference(stringResource(R.string.fuyao_glass_editor),
-                        { navigate(GlassRoute) }, stringResource(R.string.fuyao_glass_hint),
-                        materialIcon = Icons.TwoTone.WaterDrop)
-                } else MotionChoice(appearance, change)
-                FuyaoLaunchChoice(store)
-            }
-            FuyaoSettingsGroup("") {
-                FuyaoNavigationPreference(stringResource(R.string.fuyao_about), { navigate(AboutRoute) },
-                    appVersion(), materialIcon = Icons.TwoTone.Info)
-            }
+    SettingsPage(stringResource(R.string.fuyao_settings), back, tabs, safe) {
+        Sections(spec.settings, open)
+        FuyaoSettingsGroup(stringResource(R.string.fuyao_personalize)) {
+            FuyaoNavigationPreference(stringResource(R.string.fuyao_appearance),
+                { navigate(AppearanceRoute) }, appearance.mode.label(), materialIcon = Icons.TwoTone.Brightness6)
+            if (catalog.styles.size > 1) FuyaoNavigationPreference(stringResource(R.string.fuyao_style),
+                { navigate(StylesRoute) }, appearance.style.label, materialIcon = Icons.TwoTone.Style)
+            if (appearance.style.hasAccent) FuyaoNavigationPreference(stringResource(R.string.fuyao_accent),
+                { navigate(ColorsRoute) }, accentSummary(appearance), materialIcon = Icons.TwoTone.ColorLens)
+        }
+        FuyaoSettingsGroup(stringResource(R.string.fuyao_behavior)) {
+            if (appearance.style.effects) {
+                val title = if (spec.hasPrimaryNavigation) R.string.fuyao_navigation_motion else R.string.fuyao_motion_only
+                val motion = if (!appearance.motion) stringResource(R.string.fuyao_motion_disabled)
+                    else stringArrayResource(R.array.fuyao_back_animations)[appearance.backAnimation.ordinal]
+                FuyaoNavigationPreference(stringResource(title), { navigate(MotionRoute) },
+                    motion, materialIcon = Icons.TwoTone.Animation)
+                if (glass) FuyaoNavigationPreference(stringResource(R.string.fuyao_glass_editor),
+                    { navigate(GlassRoute) }, stringResource(R.string.fuyao_glass_hint),
+                    materialIcon = Icons.TwoTone.WaterDrop)
+            } else MotionChoice(appearance, change)
+            FuyaoLaunchChoice(store)
+        }
+        FuyaoSettingsGroup("") {
+            FuyaoNavigationPreference(stringResource(R.string.fuyao_about), { navigate(AboutRoute) },
+                appVersion(), materialIcon = Icons.TwoTone.Info)
         }
     }
 }
@@ -132,8 +130,10 @@ internal fun ColorSettings(
 
 @Composable
 internal fun MotionSettings(
-    value: Appearance, change: (Appearance) -> Unit, multiple: Boolean, glass: Boolean, back: () -> Unit,
+    value: Appearance, change: (Appearance) -> Unit, destinations: List<Destination>, glass: GlassBar?,
+    tabAnimation: TabAnimation, setTabAnimation: (TabAnimation) -> Unit, back: () -> Unit,
 ) {
+    val multiple = destinations.size > 1
     val heading = if (multiple) R.string.fuyao_navigation_motion else R.string.fuyao_motion_only
     SettingsPage(stringResource(heading), back) {
         FuyaoSettingsGroup(stringResource(R.string.fuyao_transitions)) {
@@ -143,33 +143,49 @@ internal fun MotionSettings(
                 val hints = stringArrayResource(R.array.fuyao_transition_hints)
                 val title = stringResource(if (Build.VERSION.SDK_INT >= 34) R.string.fuyao_predictive_animation
                     else R.string.fuyao_back_animation)
-                FuyaoChoicePreference(title, value.backAnimation, BackAnimation.entries.map {
+                ChoicePreference(title, value.backAnimation, BackAnimation.entries.map {
                     AppPreferenceOption(it, names[it.ordinal], hints[it.ordinal])
-                }, { option, _ -> change(value.copy(backAnimation = option)) },
-                    materialIcon = Icons.TwoTone.Swipe)
+                }, { option, _ -> change(value.copy(backAnimation = option)) }) { animation ->
+                    BackPreview(value.style, animation)
+                }
             }
         }
-        if (multiple) NavigationControls(value, glass, change)
+        if (multiple) {
+            NavigationControls(value, destinations, glass, change)
+            SettingsReveal(value.motion) { TabAnimationChoices(tabAnimation, setTabAnimation) }
+        }
     }
 }
 
 @Composable
-private fun NavigationControls(value: Appearance, glass: Boolean, change: (Appearance) -> Unit) {
+private fun NavigationControls(
+    value: Appearance, destinations: List<Destination>, glass: GlassBar?, change: (Appearance) -> Unit,
+) {
     val options = buildList {
         add(AppPreferenceOption(0, stringResource(R.string.fuyao_native)))
         if (Build.VERSION.SDK_INT >= 31) add(AppPreferenceOption(1, stringResource(R.string.fuyao_transparent)))
-        if (glass) add(AppPreferenceOption(2, stringResource(R.string.fuyao_glass_style)))
+        if (glass != null) add(AppPreferenceOption(2, stringResource(R.string.fuyao_glass_style)))
     }
     if (options.size < 2) return
     val selected = when {
-        value.glass && glass -> 2
+        value.glass && glass != null -> 2
         value.transparentBar -> 1
         else -> 0
     }
-    FuyaoSettingsGroup(stringResource(R.string.fuyao_navigation)) {
-        FuyaoChoicePreference(stringResource(R.string.fuyao_bar), selected, options,
-            { next, _ -> change(value.copy(glass = next == 2, transparentBar = next == 1)) },
-            materialIcon = Icons.TwoTone.Dock)
+    FuyaoSettingsGroup(stringResource(R.string.fuyao_bar), Modifier.selectableGroup()) {
+        options.forEach { option ->
+            val candidate = value.copy(glass = option.value == 2, transparentBar = option.value == 1)
+            PreviewChoice(option.title, selected == option.value, {
+                if (option.value != selected) change(candidate)
+            }) {
+                // Use the installed renderer, the real destinations and the current optical settings.
+                CompositionLocalProvider(LocalAppearance provides candidate) {
+                    FuyaoNavigationHost(destinations, destinations.first().id, {}, useRail = false, glassBar = glass) {
+                        FuyaoNavigationBackdrop(Modifier.fillMaxSize()) { MiniControls(underBar = true) }
+                    }
+                }
+            }
+        }
         DisclosureContent(selected == 1) {
             ParameterSlider(stringResource(R.string.fuyao_glass_blur), value.navigationBlur, 0..36, "dp",
                 materialIcon = Icons.TwoTone.BlurOn) {

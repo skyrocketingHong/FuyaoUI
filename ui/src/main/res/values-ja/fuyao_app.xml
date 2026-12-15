@@ -182,4 +182,8 @@
     <string name="fuyao_glass_growth">押したときのレンズの高さ増加</string>
     <string name="fuyao_glass_magnification">アイコンと文字の拡大</string>
     <string name="fuyao_glass_lighting">光と影</string>
+    <string name="fuyao_glass_wide">ワイドクリスタル</string>
+    <string name="fuyao_tab_animation">タブの切り替え</string>
+    <string name="fuyao_tab_slide">スライド</string>
+    <string name="fuyao_tab_fade">フェード</string>
 </resources>

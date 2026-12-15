@@ -182,4 +182,8 @@
     <string name="fuyao_glass_growth">按压镜片增高</string>
     <string name="fuyao_glass_magnification">图标与文字放大</string>
     <string name="fuyao_glass_lighting">光影</string>
+    <string name="fuyao_glass_wide">宽幅晶透</string>
+    <string name="fuyao_tab_animation">标签切换动画</string>
+    <string name="fuyao_tab_slide">滑动</string>
+    <string name="fuyao_tab_fade">淡化</string>
 </resources>

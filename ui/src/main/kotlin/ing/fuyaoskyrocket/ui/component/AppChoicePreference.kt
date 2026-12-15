@@ -63,10 +63,17 @@ fun <T : Any> FuyaoChoicePreference(
     title: String, selected: T, options: List<AppPreferenceOption<T>>,
     onSelected: (T, FocusRequester) -> Unit, materialIcon: ImageVector?,
     modifier: Modifier = Modifier,
+) = ChoicePreference(title, selected, options, onSelected, materialIcon, modifier)
+
+@Composable
+internal fun <T : Any> ChoicePreference(
+    title: String, selected: T, options: List<AppPreferenceOption<T>>,
+    onSelected: (T, FocusRequester) -> Unit, materialIcon: ImageVector? = null,
+    modifier: Modifier = Modifier, preview: (@Composable (T) -> Unit)? = null,
 ) {
     require(options.isNotEmpty() && options.map { it.value }.distinct().size == options.size)
     require(options.any { it.value == selected })
-    if (AppUiTheme.policy.controls == AppControlFamily.Miuix && options.all { it.summary == null && it.section == null }) {
+    if (preview == null && AppUiTheme.policy.controls == AppControlFamily.Miuix && options.all { it.summary == null && it.section == null }) {
         val trigger = remember { FocusRequester() }
         // Our scaffold owns insets and navigation, but it is not a miuix popup host.
         // WindowDropdownPreference also works inside sheets and embedded pages.
@@ -96,7 +103,7 @@ fun <T : Any> FuyaoChoicePreference(
             keyboardFocus.open(inputMode.inputMode)
             visible = true
         },
-        leading = materialLeading(materialIcon),
+        leading = if (preview == null) materialLeading(materialIcon) else ({ LiveThumbnail { preview(selected) } }),
         trailing = if (continuousRows || AppUiTheme.policy.controls == AppControlFamily.Material3) null else {
             {
                 FuyaoIcon(
@@ -127,7 +134,17 @@ fun <T : Any> FuyaoChoicePreference(
         val headings = (0..selectedIndex).count { i ->
             options[i].section != null && (i == 0 || options[i - 1].section != options[i].section)
         }
-        val state = rememberLazyListState(initialFirstVisibleItemIndex = (selectedIndex + headings - 2).coerceAtLeast(0))
+        val state = rememberLazyListState()
+        LaunchedEffect(state, visible) {
+            if (visible && !keyboardFocus.openedWithKeyboard) {
+                val layout = snapshotFlow { state.layoutInfo.takeIf { it.visibleItemsInfo.isNotEmpty() } }
+                    .filterNotNull().first()
+                val item = layout.visibleItemsInfo.firstOrNull { it.key == selected }
+                if (item == null || item.offset + item.size > layout.viewportEndOffset - layout.afterContentPadding) {
+                    state.scrollToItem((selectedIndex + headings - 2).coerceAtLeast(0))
+                }
+            }
+        }
         val bottom = when (AppUiTheme.policy.controls) {
             AppControlFamily.Material3, AppControlFamily.Material2, AppControlFamily.Miuix ->
                 maxOf(hostBottom, WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding())
@@ -170,12 +187,15 @@ fun <T : Any> FuyaoChoicePreference(
                         }
                     }
                     val focus = Modifier.focusChoiceOnOpen(firstChoice == option.value)
+                    val leading: (@Composable () -> Unit)? = if (preview == null) null else ({
+                        LiveThumbnail { preview(option.value) }
+                    })
                     if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
                         MaterialRadioRow(option.title, option.value == selected, choose,
-                            focus.padding(horizontal = ChoiceSheetOuterInset), summary = option.summary)
+                            focus.padding(horizontal = ChoiceSheetOuterInset), summary = option.summary, leading = leading)
                     } else {
                         FuyaoChoiceRow(option.title, option.summary, option.value == selected, choose,
-                            modifier = focus, titleMaxLines = Int.MAX_VALUE, subtitleMaxLines = Int.MAX_VALUE)
+                            modifier = focus, leading = leading, titleMaxLines = Int.MAX_VALUE, subtitleMaxLines = Int.MAX_VALUE)
                     }
                 }
             }

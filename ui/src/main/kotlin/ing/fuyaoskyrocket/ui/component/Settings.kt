@@ -279,8 +279,7 @@ internal fun DisplayOptions(value: Appearance, onChange: (Appearance) -> Unit) {
     if (value.style.effects) ModePreviews(value, onChange)
     else FuyaoSettingsGroup("") { ModeChoice(value, onChange) }
     if (value.style.effects) {
-        FuyaoSettingsGroup(stringResource(R.string.fuyao_display)) {
-            BlackChoice(value, onChange)
+        FuyaoSettingsGroup(stringResource(R.string.fuyao_edge_title)) {
             BlurChoice(value, onChange)
             val showBlur = value.blur && Build.VERSION.SDK_INT >= 31
             DisclosureContent(showBlur) {
@@ -355,34 +354,29 @@ private fun BlurChoice(value: Appearance, onChange: (Appearance) -> Unit) {
 }
 
 @Composable
-private fun BlackChoice(value: Appearance, onChange: (Appearance) -> Unit) {
-    FuyaoSwitchPreference(stringResource(R.string.fuyao_black), value.pureBlack,
-        { onChange(value.copy(pureBlack = it)) }, materialIcon = Icons.TwoTone.Contrast,
-        summary = stringResource(R.string.fuyao_black_hint))
-}
-
-@Composable
 private fun PaletteChoices(value: Appearance, onChange: (Appearance) -> Unit) {
     val palettes = stringArrayResource(R.array.fuyao_palette_names)
     val notes = stringArrayResource(R.array.fuyao_palette_notes)
     val versions = stringArrayResource(R.array.fuyao_spec_notes)
-    FuyaoChoicePreference(stringResource(R.string.fuyao_palette), value.palette,
+    ChoicePreference(stringResource(R.string.fuyao_palette), value.palette,
         Palette.entries.map { AppPreferenceOption(it, palettes[it.ordinal], notes[it.ordinal]) },
-        { next, _ -> onChange(value.copy(palette = next)) }, materialIcon = Icons.TwoTone.Style)
+        { next, _ -> onChange(value.copy(palette = next)) }) { palette ->
+        FuyaoTheme(value.copy(palette = palette, motion = false)) { MiniControls() }
+    }
     val specs = value.palette.supportedSpecs
     val effective = value.palette.effectiveSpec(value.colorSpec)
     val title = stringResource(R.string.fuyao_spec)
     if (specs.size == 1) {
         val hint = stringResource(R.string.fuyao_spec_only, effective.year.toString()) + " " + versions[effective.ordinal]
-        if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
-            MaterialPreference(title, summary = hint, leading = materialLeading(Icons.TwoTone.DesignServices), enabled = false)
-        } else {
-            FuyaoPreference(title, Modifier.semantics { disabled() }, summary = hint)
-        }
+        val leading: @Composable () -> Unit = { LiveThumbnail { MiniControls() } }
+        FuyaoPreference(title, Modifier.semantics { disabled() }, summary = hint,
+            summaryMaxLines = Int.MAX_VALUE, leading = leading)
     } else {
-        FuyaoChoicePreference(title, effective, specs.map {
+        ChoicePreference(title, effective, specs.map {
             AppPreferenceOption(it, stringResource(R.string.fuyao_spec_year, it.year.toString()), versions[it.ordinal])
-        }, { next, _ -> onChange(value.copy(colorSpec = next)) }, materialIcon = Icons.TwoTone.DesignServices)
+        }, { next, _ -> onChange(value.copy(colorSpec = next)) }) { spec ->
+            FuyaoTheme(value.copy(colorSpec = spec, motion = false)) { MiniControls() }
+        }
     }
 }
 
