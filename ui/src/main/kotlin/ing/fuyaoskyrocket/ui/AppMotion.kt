@@ -12,11 +12,10 @@ import androidx.compose.ui.unit.dp
  * frame timing; this object holds no coroutines, Activity or settings access.
  */
 object AppMotion {
-    // LibChecker uses 280 ms for the floating tab and this curve for direct presses.
-    // The pager and release offset must share the same clock to avoid a jump on release.
     val ExpressiveEasing = CubicBezierEasing(.2f, 0f, 0f, 1f)
-    val TabScroll = tween<Float>(280, easing = ExpressiveEasing)
     val StateEasing = CubicBezierEasing(0.23f, 1f, 0.32f, 1f)
+    // Nagram's manual pager curve. Drag input bypasses the tween, release shares the pager clock.
+    val TabScroll = tween<Float>(540, easing = StateEasing)
     const val StateColorMillis = 160
     const val BarVisibilityMillis = 200
 

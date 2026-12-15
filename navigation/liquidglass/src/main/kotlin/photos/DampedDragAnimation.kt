@@ -38,8 +38,6 @@ internal class DampedDragAnimation(
     private val onSelect: (Int) -> Unit,
 ) {
     private val effectProgress = Animatable(0f)
-    private val effectScaleX = Animatable(1f)
-    private val effectScaleY = Animatable(1f)
     private var settleJob: Job? = null
     private var effectJob: Job? = null
     private var targetIndex = initialIndex
@@ -59,9 +57,7 @@ internal class DampedDragAnimation(
         } ?: animatedValue
     var velocity by mutableFloatStateOf(0f)
         private set
-    val pressProgress: Float get() = effectProgress.value
-    val scaleX: Float get() = effectScaleX.value
-    val scaleY: Float get() = effectScaleY.value
+    val pressProgress: Float get() = effectProgress.value.coerceIn(0f, 1f)
 
     val modifier: Modifier = Modifier.pointerInput(this) {
         awaitEachGesture {
@@ -74,17 +70,18 @@ internal class DampedDragAnimation(
                 return@awaitEachGesture
             }
 
-            val tracker = VelocityTracker()
-            tracker.addPosition(down.uptimeMillis, down.position)
-            var overSlop = 0f
-            val start = awaitHorizontalTouchSlopOrCancellation(down.id) { change, delta ->
-                overSlop = delta
-                change.consume()
-            } ?: return@awaitEachGesture
-            tracker.addPosition(start.uptimeMillis, start.position)
-
-            beginDrag()
+            // Lift on contact. Only a horizontal drag takes the tap away from the tab.
+            press(true)
             try {
+                val tracker = VelocityTracker()
+                tracker.addPosition(down.uptimeMillis, down.position)
+                var overSlop = 0f
+                val start = awaitHorizontalTouchSlopOrCancellation(down.id) { change, delta ->
+                    overSlop = delta
+                    change.consume()
+                } ?: return@awaitEachGesture
+                tracker.addPosition(start.uptimeMillis, start.position)
+                beginDrag()
                 dragBy(overSlop)
                 var pointer = start.id
                 while (dragging) {
@@ -102,6 +99,7 @@ internal class DampedDragAnimation(
                 }
             } finally {
                 cancelDrag()
+                press(false)
             }
         }
     }
@@ -131,7 +129,6 @@ internal class DampedDragAnimation(
         val resisted = value - edge
         // Recover the uncompressed position so a grab during rebound stays at the current frame.
         dragPosition = edge + resisted / (1f - abs(resisted) / EdgeTravel)
-        animateEffects(1f, .82f)
     }
 
     fun dragBy(delta: Float) {
@@ -171,7 +168,6 @@ internal class DampedDragAnimation(
             return
         }
         if (currentPage != null) {
-            animateEffects(0f, 1f)
             pagerOffset = origin - currentPage
             if (abs(pagerOffset) < .001f) {
                 pagerOffset = 0f
@@ -185,7 +181,7 @@ internal class DampedDragAnimation(
             return
         }
         pagerOffset = 0f
-        if (pressOnStart) animateEffects(1f, 78f / 56f) else animateEffects(0f, 1f)
+        if (pressOnStart) press(true)
         settleJob = scope.launch {
             animate(
                 initialValue = origin,
@@ -198,17 +194,16 @@ internal class DampedDragAnimation(
             }
             animatedValue = index.toFloat()
             velocity = 0f
-            if (pressOnStart) animateEffects(0f, 1f)
+            if (pressOnStart) press(false)
         }
     }
 
-    private fun animateEffects(progress: Float, scale: Float) {
+    fun press(down: Boolean) {
         if (!animationsEnabled) return
         effectJob?.cancel()
         effectJob = scope.launch {
-            launch { effectProgress.animateTo(progress, spring(1f, 1000f)) }
-            launch { effectScaleX.animateTo(scale, spring(.6f, 250f)) }
-            launch { effectScaleY.animateTo(scale, spring(.7f, 250f)) }
+            // FlClash's Prism dock uses one spring for both axes of the lens.
+            effectProgress.animateTo(if (down) 1f else 0f, spring(.593f, 311f))
         }
     }
 
@@ -216,6 +211,6 @@ internal class DampedDragAnimation(
         const val EdgeTravel = .24f
         const val MaxDisplayedOvershoot = EdgeTravel * .95f
         const val MaxSettleVelocity = 12f
-        const val ProjectionSeconds = .15f
+        const val ProjectionSeconds = .10f
     }
 }

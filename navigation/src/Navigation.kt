@@ -35,6 +35,7 @@ import ing.fuyaoskyrocket.ui.holo.*
 import ing.fuyaoskyrocket.ui.kitkat.KitKatChrome
 import ing.fuyaoskyrocket.ui.legacy.*
 import ing.fuyaoskyrocket.ui.lollipop.*
+import kotlin.math.roundToInt
 
 data class Destination(
     val id: String,
@@ -54,11 +55,19 @@ class NavigationItems internal constructor(
     val glassLabelStyle: TextStyle,
     val glassWidth: Dp,
 ) {
+    // Only the face follows a swipe. Accessibility and actions use the committed destination.
+    internal val highlighted by derivedStateOf {
+        page?.invoke()?.takeIf { it.isFinite() }?.let { position ->
+            items.getOrNull(position.roundToInt())?.takeIf { it.enabled }?.id
+        } ?: selected
+    }
+
     @Composable
     fun itemModifier(item: Destination): Modifier {
         val action = reselect
         val label = stringResource(R.string.fuyao_top)
         return Modifier.semantics {
+            selected = this@NavigationItems.selected == item.id
             if (active && action != null && this@NavigationItems.selected == item.id && item.enabled) {
                 customActions = listOf(CustomAccessibilityAction(label) { action(item.id); true })
             }
@@ -239,7 +248,7 @@ fun FuyaoTabs(state: NavigationItems) {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup()) {
             state.items.forEach { item ->
                 key(item.id) {
-                    val selected = state.selected == item.id
+                    val selected = state.highlighted == item.id
                     val input = remember { MutableInteractionSource() }
                     val enabled = state.active && item.enabled
                     val control = legacyControlState(input, enabled, selected = selected)
@@ -253,7 +262,7 @@ fun FuyaoTabs(state: NavigationItems) {
                     val indication = if (family == AppControlFamily.Lollipop) LocalIndication.current else null
                     Column(
                         Modifier.widthIn(min = minimum).heightIn(min = maxOf(48.dp, AppUiTheme.metrics.tabHeight))
-                            .then(face).selectable(selected, input, indication, enabled, Role.Tab) { state.request(item.id) }
+                            .then(face).selectable(state.selected == item.id, input, indication, enabled, Role.Tab) { state.request(item.id) }
                             .then(state.itemModifier(item)).revealSelectedTab(selected)
                             .padding(horizontal = inset, vertical = if (classic) 3.dp else 6.dp),
                         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,

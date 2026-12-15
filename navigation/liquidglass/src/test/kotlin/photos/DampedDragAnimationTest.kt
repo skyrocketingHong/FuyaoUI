@@ -33,8 +33,9 @@ class DampedDragAnimationTest {
             bar.finishDrag(0f)
             assertEquals(listOf(1), requests)
             assertEquals(.8f, bar.value, .001f)
-            for (t in 0..280 step 10) {
-                page = AppMotion.ExpressiveEasing.transform(t / 280f)
+            val duration = AppMotion.TabScroll.durationMillis
+            for (t in 0..duration step 10) {
+                page = AppMotion.TabScroll.easing.transform(t.toFloat() / duration)
                 frame(t)
                 assertEquals(.8f + .2f * page, bar.value, .003f)
             }
@@ -61,14 +62,14 @@ class DampedDragAnimationTest {
             assertTrue(bar.value < grabbed)
             bar.cancelDrag()
             frame(100)
-            frame(400)
+            frame(700)
             assertEquals(0f, bar.value, .001f)
             assertTrue(requests.isEmpty())
             bar.beginDrag()
             bar.dragBy(150f)
             bar.finishDrag(0f)
-            frame(500)
-            frame(800)
+            frame(750)
+            frame(1350)
             assertEquals(0f, bar.value, .001f)
             assertEquals(listOf(2), requests)
             bar.dispose()
@@ -76,8 +77,28 @@ class DampedDragAnimationTest {
         }
     }
 
+    @Test fun stationaryPressLiftsBeforeDragAndReleasesWithoutNavigation() {
+        with(Gesture()) {
+            bar.press(true)
+            frame(0)
+            frame(60)
+            assertTrue(bar.pressProgress > 0f)
+            frame(800)
+            assertEquals(1f, bar.pressProgress, .001f)
+            assertEquals(0f, bar.value, 0f)
+            bar.press(false)
+            frame(850)
+            frame(1700)
+            assertEquals(0f, bar.pressProgress, .001f)
+            assertTrue(requests.isEmpty())
+            assertEquals(0, ticks)
+            scope.cancel()
+        }
+    }
+
     @Test fun rtlAndReducedMotionFollowTheFingerButOnlyReleaseRequestsSelection() {
         with(Gesture(ltr = false, motion = false)) {
+            bar.press(true)
             bar.beginDrag()
             bar.dragBy(-75f)
             assertEquals(.75f, bar.value, .001f)

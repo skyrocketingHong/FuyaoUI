@@ -196,8 +196,11 @@ internal fun TabPanels(body: PageBody.Tabs, padding: PaddingValues, open: (Strin
         LazyRow(contentPadding = PaddingValues(horizontal = inset, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(body.panels.size) { index ->
-                FuyaoFilterChip(pages.settledPage == index, {
-                    scope.launch { if (motion) pages.animateScrollToPage(index) else pages.scrollToPage(index) }
+                FuyaoFilterChip(pages.currentPage == index, {
+                    scope.launch {
+                        if (motion) pages.animateScrollToPage(index, animationSpec = AppMotion.TabScroll)
+                        else pages.scrollToPage(index)
+                    }
                 }, body.panels[index].title)
             }
         }

@@ -17,7 +17,7 @@ import top.yukonga.miuix.kmp.basic.NavigationRailItem as MiRailItem
 @Composable
 private fun NavigationItems.forItems(render: @Composable (Destination, Boolean, () -> Unit, Modifier, Boolean) -> Unit) {
     items.forEach { item ->
-        key(item.id) { render(item, selected == item.id, { request(item.id) }, itemModifier(item), active && item.enabled) }
+        key(item.id) { render(item, highlighted == item.id, { request(item.id) }, itemModifier(item), active && item.enabled) }
     }
 }
 

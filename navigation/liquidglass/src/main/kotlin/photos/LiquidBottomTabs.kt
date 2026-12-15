@@ -27,6 +27,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.GraphicsLayerScope
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -41,7 +46,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.util.fastCoerceIn
 import androidx.compose.ui.util.lerp
 import com.kyant.backdrop.Backdrop
 import com.kyant.backdrop.BackdropEffectScope
@@ -105,6 +109,9 @@ fun LiquidBottomTabs(
     val selection by rememberUpdatedState(selectedTabIndex)
     val page by rememberUpdatedState(pagePosition)
 
+    // Kyant exports only the glass surface, never the interactive row. Keep
+    // the tinted copy in front of the lens so dispersion cannot split glyphs.
+    val surfaceBackdrop = rememberLayerBackdrop()
     val tabsBackdrop = rememberLayerBackdrop()
 
     BoxWithConstraints(
@@ -162,6 +169,7 @@ fun LiquidBottomTabs(
                 Modifier
                     .drawBackdrop(
                         backdrop = backdrop,
+                        exportedBackdrop = surfaceBackdrop,
                         shape = { Capsule() },
                         effects = {
                             if (tuning[Vibrancy] == 1) vibrancy()
@@ -195,7 +203,7 @@ fun LiquidBottomTabs(
             CompositionLocalProvider(
                 LocalLiquidBottomTabVisualCopy provides true,
                 LocalLiquidBottomTabScale provides {
-                    lerp(1f, 1f + .2f * stretch, dampedDragAnimation.pressProgress)
+                    lerp(1f, 1f + .16f * stretch, dampedDragAnimation.pressProgress)
                 }
             ) {
                 Row(
@@ -203,19 +211,6 @@ fun LiquidBottomTabs(
                         .clearAndSetSemantics {}
                         .alpha(0f)
                         .layerBackdrop(tabsBackdrop)
-                        .drawBackdrop(
-                            backdrop = backdrop,
-                            shape = { Capsule() },
-                            effects = {
-                                if (tuning[Vibrancy] == 1) vibrancy()
-                                if (blurEnabled && tuning[Blur] > 0) blur(blurRadius.toPx())
-                                glassLens(lensHeight.toPx(), lensAmount.toPx())
-                            },
-                            shadow = null,
-                            highlight = null,
-                            onDrawSurface = { drawRect(containerColor) }
-                        )
-                        .then(if (motion) interactiveHighlight.modifier else Modifier)
                         .height(tuning.contentHeight.dp)
                         .fillMaxWidth()
                         .padding(horizontal = inset)
@@ -225,6 +220,15 @@ fun LiquidBottomTabs(
                 )
             }
 
+            val lensTransform: GraphicsLayerScope.() -> Unit = {
+                // Prism grows each edge by 8 dp, independent of the tab count.
+                val growth = 16.dp.toPx() * stretch * dampedDragAnimation.pressProgress
+                val speed = kotlin.math.abs(dampedDragAnimation.velocity)
+                val pull = (speed * .075f).coerceAtMost(.2f) * stretch
+                scaleX = 1f + growth / size.width.coerceAtLeast(1f) + pull
+                scaleY = maxOf(1f, 1f + growth / size.height.coerceAtLeast(1f) - pull * .5f)
+            }
+            var lensCoordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
             Box(
                 Modifier
                     .padding(horizontal = inset)
@@ -233,7 +237,7 @@ fun LiquidBottomTabs(
                     }
                     .then(if (enabled && motion) interactiveHighlight.gestureModifier else Modifier)
                     .drawBackdrop(
-                        backdrop = rememberCombinedBackdrop(backdrop, tabsBackdrop),
+                        backdrop = rememberCombinedBackdrop(backdrop, surfaceBackdrop),
                         shape = { Capsule() },
                         effects = {
                             val progress = dampedDragAnimation.pressProgress
@@ -245,6 +249,7 @@ fun LiquidBottomTabs(
                         },
                         highlight = null,
                         onDrawFront = {
+                            with(tabsBackdrop) { drawBackdrop(density, lensCoordinates, lensTransform) }
                             if (pillStroke != null) drawEdgeStroke(CircleShape, pillStroke.value,
                                 alpha = dampedDragAnimation.pressProgress * (highlight / .75f).coerceAtMost(1f))
                         },
@@ -257,13 +262,7 @@ fun LiquidBottomTabs(
                                 alpha = if (tuning[GlassParameter.InnerShadow] == 0) 0f else progress
                             )
                         },
-                        layerBlock = {
-                            scaleX = lerp(1f, dampedDragAnimation.scaleX, stretch)
-                            scaleY = lerp(1f, dampedDragAnimation.scaleY, stretch)
-                            val velocity = dampedDragAnimation.velocity * stretch / 10f
-                            scaleX /= 1f - (velocity * 0.75f).fastCoerceIn(-0.2f, 0.2f)
-                            scaleY *= 1f - (velocity * 0.25f).fastCoerceIn(-0.2f, 0.2f)
-                        },
+                        layerBlock = lensTransform,
                         onDrawSurface = {
                             val progress = dampedDragAnimation.pressProgress
                             drawRect(
@@ -274,6 +273,7 @@ fun LiquidBottomTabs(
                             drawRect(Color.Black.copy(alpha = 0.03f * progress))
                         }
                     )
+                    .onGloballyPositioned { lensCoordinates = it }
                     .height(tuning.contentHeight.dp)
                     .fillMaxWidth(1f / tabsCount)
             )
