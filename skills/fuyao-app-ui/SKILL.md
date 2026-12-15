@@ -1,6 +1,6 @@
 ---
 name: fuyao-app-ui
-description: 设计、实现、迁移或审查 Fuyao 系列 Android 和 Apple 应用界面，以及任何应用的 FuyaoUI 接入。涵盖主题、系统字体、原版液态玻璃底栏、顶部渐进式模糊、预测性返回、页面与弹层内距。营销网页和照片导出卡片排版另行处理。
+description: 设计、实现、迁移或审查 Fuyao 系列 Android 和 Apple 应用界面，以及任何应用的 FuyaoUI 接入。涵盖整应用接入、统一设置与关于、主题、系统字体、原版液态玻璃底栏、顶部渐进式模糊、预测性返回、页面与弹层内距。营销网页和照片导出卡片排版另行处理。
 ---
 
 # Fuyao App UI
@@ -11,6 +11,8 @@ description: 设计、实现、迁移或审查 Fuyao 系列 Android 和 Apple �
 ## Android 接入与验收
 
 Fuyao Android 应用、Catalog 和所有 FuyaoUI 消费端共用本节。新页面、已有页面修改和局部接入都要核对涉及的条目。先查宿主实际解析的依赖、页面调用和偏好读写，验收覆盖宿主中的真实入口。保留业务路由、草稿、权限和最低系统版本。单一工作区无需新增主导航，Apple 沿用系统原生方案。
+
+**[整应用接入与页面位置](references/fuyaoui.md#app-shell)**　先用 `AppSpec` 声明数据和事件，让库生成通用界面。已有导航栈可只接入页面。新需求先检查现有组件、平台和原项目能否复用，通用能力缺失时优先补库，应用只写专用内容。单入口在顶栏进入设置，多入口把设置放在主导航末项。关于在设置末项，开源许可在关于页。
 
 1. **[液态玻璃底栏](references/liquid-glass.md)**　通过 `FuyaoNavigationHost` 和 `rememberGlassBar()` 复用 Photos 原版 `LiquidBottomTabs`、`LiquidBottomTab`。禁止在应用或库内另画胶囊、指示器和折射。只登记安全的普通界面与 SDR 图层，条件不足回退普通导航。检查点击、拖动取消、拒绝跳转和唯一选中项。
 2. **[年代设计](references/fuyaoui.md#era-layout)**　按年代选择真实资源、标题栏、标签、菜单、多选操作位置、列表、窗口和反馈。仅换色、字体或圆角不能通过验收。用同一任务切换主题，核对操作仍可达、状态不丢失。

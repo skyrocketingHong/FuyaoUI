@@ -1,41 +1,33 @@
 <p align="center"><a href="README.md">English</a> · 简体中文</p>
 <h1 align="center">FuyaoUI</h1>
 
-FuyaoUI 是基于 Kotlin 和 Jetpack Compose 的 Android 公共组件库，最低支持 Android 8。Catalog 提供从 Eclair 到 Material 3 Expressive 和 miuix 的 11 套平级主题。[组件索引](docs/Components_ZH.md)可定位 85 类组件和行为的实现入口。[映射表](docs/组件映射.csv)记录各主题的设计目标、共享行为、回退方式和验收条件。
+FuyaoUI 是基于 Kotlin 和 Jetpack Compose 的 Android 公共组件库，最低支持 Android 8。Catalog 提供从 Eclair 到 Material 3 Expressive 和 miuix 的 11 套平级主题。[组件索引](docs/Components_ZH.md)可定位 90 类组件和行为的实现入口。[映射表](docs/组件映射.csv)记录各主题的设计目标、共享行为、回退方式和验收条件。
 
 ## 构建与体验
 
 使用仓库自带的 Gradle Wrapper、Gradle 支持的 JDK 17 或更高版本、Python 3.12 或更高版本、Android 37.0 与 37.2 编译平台及 Build Tools 37.0.0。通过 `ANDROID_HOME` 或不入库的 `local.properties` 中的 `sdk.dir` 指定 SDK。库和 Catalog 初始版本为 27.0.0。产品版本见 [gradle.properties](gradle.properties)，依赖版本见[版本目录](gradle/libs.versions.toml)。
 
 ```sh
-./gradlew :core:test :core:assembleRelease :ui:assembleRelease :liquidglass:assembleRelease :catalog:assembleRelease
+./gradlew :core:test :ui:test :core:assembleRelease :ui:assembleRelease :liquidglass:assembleRelease :catalog:assembleRelease
 ./gradlew :core:lintRelease :ui:lintRelease :liquidglass:lintRelease :catalog:lintRelease
 python3 tools/test_upstream.py
 ```
 
 构建成功后，三个库的 AAR 位于各模块的 `build/outputs/aar` 目录，Catalog 生成本地安装包 `catalog/build/outputs/apk/release/catalog-release.apk`。缺少私有签名配置时，本地 Release 使用 Android 调试证书。需要私有签名时，将[配置样例](signing.properties.example)复制为已忽略的 `signing.properties`，填写全部四项。未签名变体使用独立包名。覆盖安装本地版本时须保持证书一致。
 
-Catalog 支持组件搜索、编辑样例、外观选择、长列表、固定预览、双栏对照以及分页和非分页导航。Navigation Compose 在预测性返回时预览上一页，优先退出选择和搜索。对照栏的主题只在预览中生效。Catalog 默认使用年代原版字体，并在支持的环境中开启顶部渐进式模糊，已有偏好优先。年代字体可切换为系统字体，预览中原字体缺少的字形由系统补齐。启动屏条目说明真实启动主题，应用内不重复播放启动屏。
+Catalog 支持组件搜索、编辑样例、外观选择、长列表、固定预览、双栏对照以及分页和非分页导航。Navigation Compose 在预测性返回时预览上一页，优先退出选择和搜索。对照栏的主题只在预览中生效。Catalog 默认使用年代原版字体，并在支持的环境中开启顶部渐进式模糊，已有偏好优先。年代字体可切换为系统字体，预览中原字体缺少的字形由系统补齐。设置页可调系统启动屏时长。玻璃调节页支持原版对照、实时预览和复制参数。
 
 ## 接入
 
-- [core](core) 管理主题标识、偏好兼容、特效判断和启动屏入口。入口 Activity 使用 `Theme.SplashScreen`，配置应用图标、日夜底色和启动后主题。在 `super.onCreate` 前调用 `FuyaoSplashScreen()`。可参考[清单](catalog/src/main/AndroidManifest.xml)和[入口代码](catalog/src/main/kotlin/MainActivity.kt)。
-- [ui](ui) 统一编译[主题](themes)、[绘制代码](rendering)和[基础导航](navigation/src)。应用负责路由、偏好、草稿与授权。通过 `ThemeCatalog` 声明当前可用主题。应用可以传入原有 `app_theme` 存储，也可以直接将不可变的 `Appearance` 交给 `FuyaoTheme`。
-- 可选的 [liquidglass](navigation/liquidglass) 模块提供 `rememberGlassBar()`。该模块按固定提交收录 Photos 的 `LiquidBottomTabs` 与 `LiquidBottomTab` 源码，直接调用原组件及 Kyant Backdrop、Shapes。仅用 `FuyaoNavigationBackdrop` 登记普通界面和 SDR 背景。HDR 视口、相机、视频、导出画布、独立窗口和底栏自身不得参与采样。宿主统一测量底栏，正文通过传入的内距或 `LocalDockHeight` 避让，底部安全区只计算一次。顶部模糊和玻璃底栏分别从 API 31 和 API 33 起按硬件能力启用。固定预览与操作控件放在滚动特效层外。
+新应用引用 `ing.fuyaoskyrocket.ui:ui:27.0.0`，继承 `FuyaoActivity`。需要液态玻璃底栏时改用 `ing.fuyaoskyrocket.ui:liquidglass:27.0.0` 和 `FuyaoGlassActivity`，无需重复声明基础依赖。两种入口都由应用返回 `AppSpec`。库生成导航、设置、外观、关于和许可页面，负责安全区、标题、分组、返回和显示状态。业务数据、权限和操作由应用管理。仅在公共组件无法表达业务时使用专用内容槽。
 
-```kotlin
-FuyaoTheme(appearance) {
-    FuyaoScaffold(topBar = { FuyaoTopAppBar(title) }) { padding ->
-        FuyaoLazyPage(padding = padding) {
-            item("motion") {
-                FuyaoSwitchPreference(motionLabel, appearance.motion, onMotionChange)
-            }
-        }
-    }
-}
-```
+[整应用示例与页面规范](docs/AppDesign_ZH.md)包含可编译的单工作区示例和入口清单。多入口可参考 [Catalog](catalog/src/main/kotlin/MainActivity.kt)。已有导航栈可在 `FuyaoTheme` 内使用 `FuyaoScreen`，也可只用 `FuyaoStyleHost` 和 `FuyaoStylePreference` 管理风格。
 
-公共包名为 `ing.fuyaoskyrocket.ui` 和 `ing.fuyaoskyrocket.ui.component`。消费端构建、回退、许可及待验项目见[接入与验收](docs/Integration_ZH.md)。当前未配置公开 Maven 仓库。
+- [core](core) 管理稳定主题标识、偏好、导航能力、启动屏和玻璃参数。
+- [ui](ui) 编译[应用入口](ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app)、[主题](themes)、[绘制代码](rendering)和[基础导航](navigation/src)。Android 13 及以上复用 LibChecker 渐进模糊，Android 12 使用分层回退。
+- [liquidglass](navigation/liquidglass) 调用 Photos 的 `LiquidBottomTabs` 和 `LiquidBottomTab` 及 Kyant Backdrop、Shapes。玻璃效果从 API 33 起按能力启用。只登记安全的 SDR 界面。HDR 视口、相机、视频、导出画布、独立窗口和底栏自身不得参与采样。
+
+本地 Maven 制品生成、四端联调与回退见[接入与验收](docs/Integration_ZH.md)。当前未配置公开 Maven 仓库。
 
 ## 维护
 
@@ -45,6 +37,6 @@ FuyaoTheme(appearance) {
 
 ## 来源与许可
 
-详见 [NOTICE](NOTICE)、[原始许可](LICENSES)和[设计来源](FuyaoUI设计与实施方案.md)。移植自 FuyaoLocale 的代码保留 AGPL-3.0-only 条款，AOSP 资源、字体、SDK 资源和玻璃着色器保留各自的来源声明。对外发布前仍需复核制品分发条款。
+详见 [NOTICE](NOTICE)、[原始许可](LICENSES)和[设计来源](FuyaoUI设计与实施方案.md)。移植自 FuyaoLocale 的代码保留 AGPL-3.0-only 条款，AOSP 资源、字体、SDK 资源和玻璃着色器保留各自的来源声明。LibChecker 渐进模糊为 Apache-2.0，InstallerX Revived 配色过渡保留 GPL-3.0-only。对外发布前仍需复核制品分发条款。
 
 本项目使用 AI 辅助编码与验证。[Vibe PR](https://github.com/fenxer/llm-things/blob/main/stickers/vibe-pr.svg)

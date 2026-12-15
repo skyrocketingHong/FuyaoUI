@@ -1,0 +1,148 @@
+# Application integration and page design
+
+[Overview](../README.md) · [中文](AppDesign_ZH.md) · [Local artifacts and trials](Integration.md)
+
+The host declares pages, data and event handlers. FuyaoUI assembles these into screens. Updating the shared library delivers the same common behavior to all apps using the entry point. Adding a dependency alone does not replace existing activities or screens.
+
+## Where pages live
+
+| Location | Default content and actions |
+|---|---|
+| Launch | The system starting window shows the application icon. A fresh launch opens the first business page. Restoration keeps the existing back stack. |
+| One business page | Settings is the last toolbar action, or an item in the classic title menu. There is no primary dock. |
+| Multiple business pages | Business destinations retain their declared order, followed by Settings. Vintage styles use tabs. Modern styles adapt between bottom navigation and a rail. |
+| Settings | Host groups appear first, followed by General with Appearance, eligible glass controls and splash duration. About comes last. |
+| Settings → Appearance | Display mode, vintage font, motion, top blur, palette, navigation and design style. Only installed styles appear. Capability restrictions preserve saved choices. |
+| Settings → Customize liquid glass | Available with the glass module, an eligible theme and multiple business destinations. The preview has its own selection, so taps and drags stay in the editor. |
+| Settings → Splash screen duration | Defaults to 800 ms. Options are 0, 300, 500, 800, 1000, 1500, 2000 and 3000 ms. The minimum applies to the next new launch. Zero removes the hold. |
+| Settings → About → Open source licenses | The library reads the app icon, name, version, build number and package. Supply optional description, author, actions and license assets. |
+| Details | List and settings links open a child page. Primary navigation hides. Keep one title, Back and relevant actions. Technical information can collapse. |
+
+## Integration
+
+**New apps** extend `FuyaoActivity` or `FuyaoGlassActivity` for glass. Existing activities can call `FuyaoApp` inside Compose with an app-specific preference store and an `AppSpec`. To preserve an existing graph, place `FuyaoScreen` inside `FuyaoTheme` and supply open and back handlers. For style selection alone use `FuyaoStyleHost` and `FuyaoStylePreference` to keep host colors and preference ownership. Use one navigation and inset owner per page.
+
+First stage a Maven repository as described in [local consumption](Integration.md). Set the Gradle property `fuyaoRepository` to its URI. The following single-module example uses the plain library without extra glass, navigation or Material dependencies. Merge the corresponding plugin and repository declarations into an existing project. The strings illustrate the API. Localize production labels.
+
+`settings.gradle.kts`
+
+```kotlin
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement {
+    repositories {
+        exclusiveContent {
+            forRepository { maven { url = uri(providers.gradleProperty("fuyaoRepository").get()) } }
+            filter { includeGroup("ing.fuyaoskyrocket.ui") }
+        }
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "FuyaoExample"
+```
+
+`build.gradle.kts`
+
+```kotlin
+plugins {
+    id("com.android.application") version "9.5.3"
+    id("org.jetbrains.kotlin.plugin.compose") version "2.4.21"
+}
+android {
+    namespace = "example.fuyao"
+    compileSdk = 37
+    compileSdkMinor = 2
+    defaultConfig { minSdk = 26; targetSdk = 37 }
+    buildFeatures.compose = true
+    buildTypes { release {
+        isMinifyEnabled = true
+        isShrinkResources = true
+        proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+    } }
+}
+dependencies { implementation("ing.fuyaoskyrocket.ui:ui:27.0.0") }
+```
+
+`src/main/res/values/styles.xml`
+
+```xml
+<resources>
+    <style name="Theme.Example.Starting" parent="Theme.FuyaoUI.Starting">
+        <item name="windowSplashScreenAnimatedIcon">@drawable/app_icon</item>
+    </style>
+</resources>
+```
+
+`src/main/AndroidManifest.xml`
+
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:theme="@style/Theme.FuyaoUI" android:label="Library"
+        android:icon="@drawable/app_icon" android:enableOnBackInvokedCallback="true">
+        <activity android:name=".MainActivity" android:exported="true"
+            android:theme="@style/Theme.Example.Starting" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+```
+
+`src/main/kotlin/MainActivity.kt`
+
+```kotlin
+package example.fuyao
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import ing.fuyaoskyrocket.ui.app.*
+
+class MainActivity : FuyaoActivity() {
+    @Composable
+    override fun app(): AppSpec {
+        var enabled by rememberSaveable { mutableStateOf(true) }
+        return AppSpec(
+            pages = listOf(
+                AppPage("home", "Library", PageBody.Directory(
+                    entries = listOf(AppEntry("notes", "Notes")),
+                    searchHint = "Search",
+                )),
+            ),
+            settings = listOf(AppSection("Preferences", listOf(
+                AppRow.Toggle("tips", "Show tips", enabled) { enabled = it },
+            ))),
+            about = About(description = "A small library app"),
+            detail = { id ->
+                if (id == "notes") AppPage(id, "Notes", PageBody.Form(listOf(
+                    AppSection("Status", listOf(
+                        AppRow.Info("tips", "Tips", if (enabled) "On" else "Off"),
+                    )),
+                ))) else null
+            },
+        )
+    }
+}
+```
+
+Supply your own launch icon for `@drawable/app_icon`. The base activity installs the system splash once before `super.onCreate` and uses a monotonic deadline. Configuration recreation and restoration skip the hold. Existing activities calling Compose directly retain their own splash setup, edge-to-edge behavior, bar contrast and `adjustResize`. The example keeps the tips preference only across UI restoration. Persist business preferences in the host.
+
+## Pages and interaction
+
+- The [page model](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/Model.kt) provides directories, grouped forms, tabs, loading, empty, error and workspace views. Page, row and directory entry IDs must be stable and unique within their scope. The library manages query, filters, selection and reselect-to-top. Detail factories describe content without starting requests or submitting changes.
+- Use `AppRow` for switches, checkboxes, radios, choices, fields, sliders, information, links and buttons. The host supplies values and validates and persists changes. Immediate preferences need no extra save. Keep intermediate input and validation feedback while editing. Provide confirmation for destructive actions and a `discard` action for dirty pages.
+- Unwind the IME, overlays and selection before leaving the page. Predictive back previews the previous entry. Cancellation preserves drafts. Restoration and submission have separate owners. Reduced motion preserves navigation and saving.
+- `PageBody.Workspace` provides an independent viewport for sampling or media tools. Apply its measured padding once. Use `AppRow.Custom` for missing local controls. Both are excluded from sampling by default. Only explicitly safe SDR controls may set `safeUi = true`. Never register HDR, video, camera or export surfaces.
+- The same task can use vintage, Material or miuix layouts. Vintage pages use original assets and continuous lists. Miuix uses surface for the page and surfaceContainer for groups, 12 dp outer gutters and matching 16 dp title and row insets. Search, preference rows and overlays own their internal margins. Two panes share physical edges once. Keep vertical and IME padding inside scrolling content.
+
+## Appearance and glass controls
+
+Display mode is independent of style. Eligible styles support wallpaper and preset colors, five palettes, pure black and an adjustable top blur radius. A single chooser controls standard, transparent and liquid glass navigation. The transparent bar has independent blur and opacity. Insufficient space, missing safe layers or unsupported hardware restore ordinary navigation. Disabling top blur preserves the separately configured dock blur in the full app.
+
+The [glass editor](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/GlassEditor.kt) includes Original, Clear and Frosted presets. Adjust height, indicator inset, side and bottom margins, surface opacity, blur, refraction width and amount, vibrancy, indicator opacity, pressed refraction width and amount, highlight, shadow, inner shadow, stretch and dispersion. Compare with the original without losing edits. Copy parameters or reset the draft. Apply saves and enables glass. Leaving a modified draft requires confirmation. See the [parameter definitions](../core/src/main/kotlin/ing/fuyaoskyrocket/ui/GlassStyle.kt) and editor for units, bounds and defaults.
+
+[Catalog](../catalog/src/main/kotlin/MainActivity.kt) and the [four host trials](Integration.md) exercise complete and gradual integration. Verify themes, font scaling, RTL, launch timing, back cancellation, transparent and glass navigation, the display mode chooser and media isolation on devices before release. See [NOTICE](../NOTICE) for source and license details.

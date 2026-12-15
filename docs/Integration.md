@@ -4,6 +4,8 @@
 
 Use the [shared Android integration and acceptance rules](../skills/fuyao-app-ui/SKILL.md#android-contract) when adding or changing a consuming app. Verify each applicable behavior in the host page.
 
+[Application integration and page placement](AppDesign.md)
+
 ## Local consumption
 
 The group is `ing.fuyaoskyrocket.ui`. The three artifacts are `core`, `ui` and `liquidglass`, with matching versions. The bundled Gradle publications target only `build/repository`. Use the coordinates through Gradle so that transitive dependencies, the Compose BOM and resources resolve together. A single copied AAR is insufficient. Applications using UI need compile SDK 37.2. Core alone uses 37.0. All libraries declare min SDK 26.
@@ -24,10 +26,10 @@ The runner prints the working directory under `build/consumers`. Keep the depend
 |---|---|---|
 | Locale | Core, actual launcher, eleven options ordered by stable ID catalog | Keep native renderers, preference transaction, single graph and tile handling. |
 | Photos | UI and glass, existing five routes, explicit SDR layers, appearance settings and host color scheme | Keep original HDR, sharing, media, editing and export code. The trial adapts the custom slider to Material 3 state. |
-| Color | UI, toolbar actions, appearance menu, result labels, information sheet and about controls | Keep sampling, magnification, color space and layout logic. No primary dock. |
+| Color | FuyaoActivity, single workspace, toolbar settings, shared appearance and about pages | Keep sampling, magnification, color space and layout logic. No primary dock. |
 | Keyboard | UI, launcher and IME settings entries, setup and shared settings, standard Lite Release | Keep the keyboard service, clipboard adapter, skin and system dock independent. |
 
-Photos and Color use the compatible wrapper, AGP, Kotlin and compile SDK in their trial patches. Other than Locale, the hosts expose Material You and miuix to start. Their small selectors do not remove the vintage library resources. The patches keep app-specific workspaces and existing fallback code. Do not remove legacy paths or change production packaging until device acceptance and distribution review are complete.
+The Photos patch aligns MaterialKolor with the miuix runtime at 6.1.0 and updates the DynamicScheme import. Photos and Color use the compatible wrapper, AGP, Kotlin and compile SDK in their trial patches. Other than Locale, the hosts expose Material You and miuix to start. Their small selectors do not remove the vintage library resources. The patches keep app-specific workspaces and existing fallback code. Do not remove legacy paths or change production packaging until device acceptance and distribution review are complete.
 
 <a id="updates"></a>
 ## Dependency updates

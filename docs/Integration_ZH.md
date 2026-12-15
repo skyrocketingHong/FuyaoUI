@@ -4,6 +4,8 @@
 
 新应用接入或已有页面改动时，遵循[跨应用 Android 接入与验收规范](../skills/fuyao-app-ui/SKILL.md#android-contract)，在宿主页面逐项核对适用行为。
 
+[整应用接入与页面位置](AppDesign_ZH.md)
+
 ## 本地消费
 
 三个制品使用同一版本，组名为 `ing.fuyaoskyrocket.ui`，制品名分别为 `core`、`ui` 和 `liquidglass`。Gradle 仅配置了本地 `build/repository` 仓库。通过 Gradle 坐标接入，以便一并解析传递依赖、Compose BOM 和资源。单独复制一个 AAR 会缺少关联模块。UI 需要 37.2 编译平台，单独使用 core 只需 37.0，所有库的最低安装版本均为 API 26。
@@ -24,10 +26,10 @@ python3 tools/consumers.py Keyboard
 |---|---|---|
 | Locale | core、实际启动入口、按稳定标识目录平铺的 11 项主题 | 保留原生渲染、偏好事务、单一导航图和磁贴处理。 |
 | Photos | UI 和玻璃底栏、现有五项路由、显式 SDR 采样层、外观设置和宿主配色 | 保留原 HDR、分享、媒体、编辑和导出逻辑。联调版将自定义滑杆适配到 Material 3 状态接口。 |
-| Color | UI、工具栏操作、外观菜单、结果标签、信息面板和关于页控件 | 保留取色、放大镜、色彩空间和布局逻辑，不增加主底栏。 |
+| Color | FuyaoActivity、单工作区、顶栏设置入口、统一外观与关于页 | 保留取色、放大镜、色彩空间和布局逻辑，不增加主底栏。 |
 | Keyboard | UI、桌面和输入法设置入口、引导和公共设置，标准精简版 Release | 保留键盘服务、剪贴板适配、皮肤和系统底栏的独立实现。 |
 
-Photos 和 Color 只在联调补丁中调整 Wrapper、AGP、Kotlin 和编译平台。除 Locale 外，三个应用先开放 Material You 和 miuix。缩短选择器不会移除库内年代资源。应用的专用工作区及原有回退代码继续保留，真机验收和分发许可复核完成后再决定正式打包范围和旧实现的清理。
+Photos 联调补丁将 MaterialKolor 对齐到 miuix 运行时已使用的 6.1.0，并同步更新 DynamicScheme 的包名。Photos 和 Color 只在联调补丁中调整 Wrapper、AGP、Kotlin 和编译平台。除 Locale 外，三个应用先开放 Material You 和 miuix。缩短选择器不会移除库内年代资源。应用的专用工作区及原有回退代码继续保留，真机验收和分发许可复核完成后再决定正式打包范围和旧实现的清理。
 
 <a id="updates"></a>
 ## 依赖更新

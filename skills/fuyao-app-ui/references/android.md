@@ -1,6 +1,6 @@
 # Android 页面配方
 
-本篇记录 Fuyao Photos 的 Material 3 页面样例。跨应用选型先读 [主题与组件](fuyaoui.md)，底栏迁移读 [液态玻璃底栏](liquid-glass.md)。下文的任务卡、20 dp 边界、48 dp 工具栏和媒体布局只用于匹配的场景。Locale 的无框页头、年代列表、官方 MD3 和 miuix 使用各自的标题与尺寸。
+本篇说明 Android 共用交互，并保留 Fuyao Photos 的 Material 3 页面样例。整应用默认入口和设置位置见[统一页面规范](fuyaoui.md#app-shell)。跨应用选型先读 [主题与组件](fuyaoui.md)，底栏迁移读 [液态玻璃底栏](liquid-glass.md)。下文的任务卡、20 dp 边界、48 dp 工具栏和媒体布局只用于匹配的场景。Locale 的无框页头、年代列表、官方 MD3 和 miuix 使用各自的标题与尺寸。
 
 FuyaoPhotos 使用 Compose Material 3。本参考提炼页面构图、任务顺序和状态边界；其动态配色、底栏模糊和可选液态底栏都属于这套主题。目标 App 已有 miuix、Hyperion 或其他后端时，以对应后端的真实原生组件表达相同结构，不以 Material 3 控件换色冒充，也不删除已接受的主题体系。
 
@@ -11,7 +11,7 @@ FuyaoUI 的 `Activity.FuyaoSplashScreen()` 封装 AndroidX 安装调用。参考
 
 1. 查实际启动 Activity、别名、各变体合并清单及主题继承链。按 [Android 官方指南](https://developer.android.com/develop/ui/views/launch/splash-screen/migrate) 复用系统启动窗口。API 31 起由平台呈现，较低版本核对 AndroidX Core SplashScreen 兼容路径与静态图标。不要另建启动 Activity、Compose 倒计时页或路由。
 2. 核对 `Theme.SplashScreen`、`windowSplashScreenBackground`、`windowSplashScreenAnimatedIcon`、`postSplashScreenTheme` 和 `installSplashScreen()` 在 `super.onCreate()` 之前的调用顺序。启动图标取当前应用及变体的资源，核对遮罩安全区。系统读取日夜资源时应用偏好可能尚未就绪，首帧按已恢复外观检查底色、系统栏前景和边距。
-3. 默认随首帧退出。确需短暂等待本地启动状态时，保留条件只读已就绪标志并有明确退出上限。不要在逐帧判断中执行 I/O，或等待网络、授权、媒体解码和输入方案部署。长任务及失败重试留在目标页。
+3. 整应用基类已在 `super.onCreate` 前调用一次启动屏安装。默认最短显示 800 ms，可选 0 至 3000 ms，0 为不额外等待。保存状态重建时跳过额外时长。已有无参入口仍随首帧退出。确需短暂等待本地启动状态时，保留条件只读已就绪标志并有明确退出上限。不要在逐帧判断中执行 I/O，或等待网络、授权、媒体解码和输入方案部署。长任务及失败重试留在目标页。
 4. 分别验收桌面、分享、快捷磁贴和系统设置入口。保留 Intent、恢复状态及返回栈，配置重建不重复执行导入。热启动和输入法服务唤起不主动显示启动屏。Catalog 内的静态样例不能替代真实冷、温启动验收。
 
 ## 标题由谁拥有
@@ -105,7 +105,7 @@ Photos 卡片、元数据和色彩未选图时只显示任务卡与真实来源�
 <a id="top-edge"></a>
 ## 顶部渐进式模糊
 
-新接入的支持主题在没有既有偏好时默认开启顶部效果。检查宿主传入的 `Appearance.blur`，库的空参数默认值为关闭。使用 `FuyaoAppearanceHost` 时通过 `defaults` 提供初值，已有设置优先，不在启动时写回。使用宿主独立开关时沿用原存储。API 31 起，Catalog 按 24 dp 滚入距离渐强，使用 4、12、20 dp 三档模糊，过渡延伸至实测栏下沿以下 32 dp。
+新接入的支持主题在没有既有偏好时默认开启顶部效果。检查宿主传入的 `Appearance.blur`，库的空参数默认值为关闭。使用 `FuyaoAppearanceHost` 时通过 `defaults` 提供初值，已有设置优先，不在启动时写回。使用宿主独立开关时沿用原存储。Catalog 按 24 dp 滚入距离渐强，过渡延伸至实测栏下沿以下 32 dp。API 33 起复用 LibChecker 的渐进模糊，API 31 至 32 和不支持着色器的路径使用分层模糊。半径取当前偏好。
 
 库内 `FuyaoScaffold` 实测栏高并扣除父级已消费的安全区。`FuyaoPage` 和 `FuyaoLazyPage` 接收内容内距。自建视口可在安全正文上调用 `Modifier.FuyaoScrollEdge(height, distancePx, safe)`，传入当前滚入的像素距离。独立媒体视口和已有原生渐进模糊的区域传 `safe = false`。
 

@@ -6,6 +6,15 @@
 
 优先复用真实公共组件。若多个应用遇到同类问题，检查公共层的职责再修改。宿主传递数据、文案和行为。组件负责视觉、焦点、布局和真实操作反馈。主题库不得依赖应用资源类、业务目的地枚举、ViewModel、特权服务或输入法服务。
 
+<a id="app-shell"></a>
+## 整应用接入与页面位置
+
+- 新应用继承 `FuyaoActivity` 或可选的 `FuyaoGlassActivity`，返回 `AppSpec`。已有 Activity 可调用 `FuyaoApp`，已有导航栈内优先用 `FuyaoScreen`。局部接入用 `FuyaoStyleHost` 与 `FuyaoStylePreference`，保留原业务栈和配色。不要让应用重复写样式监听、导航宿主、设置列表或关于页。
+- 业务页声明 `AppPage`、`PageBody`、`AppSection`、`AppRow`、`AppAction`。目录、分页、表单、空态、加载、错误和确认由库绘制。宿主负责合法值、权限、草稿和结果。专用视口用 `PageBody.Workspace`，局部缺少的控件用 `AppRow.Custom`，默认不参与采样。
+- 单工作区使用顶栏设置入口，多个工作区把设置放在主导航末项。设置顺序为业务分组、通用、关于。通用包括外观、适用时的玻璃调节和启动屏时长。关于读取真实应用图标、名称、版本、构建号和包名，按宿主提供的资料补充开发者、介绍、操作和开源许可。详情技术资料可折叠。
+- 显示模式、主题色、色板、纯黑、动画、模糊、导航和风格遵循实际能力。普通、透明与玻璃使用一个选择入口。miuix 使用页面 surface 和分组 surfaceContainer，外距 12 dp，分组标题和正文内距 16 dp。自有 Scaffold 缺少 miuix 的弹层宿主时，用 `WindowDropdownPreference`，复核显示模式、筛选和风格均能打开并保存。
+- 以 FuyaoUI 仓库的 `docs/AppDesign_ZH.md` 和 `catalog/src/main/kotlin/MainActivity.kt` 为接入样例。核对实际依赖提供的 API，避免把 Catalog 的组件演示、测试数据或预览操作放入普通应用。
+
 ## 工程入口与核验
 
 - `core` 提供 `FuyaoStyle`、`ThemeCatalog`、`Appearance`、`navigationCapabilities` 和 `Activity.FuyaoSplashScreen()`。`ui` 将 `themes/`、`rendering/` 与 `navigation/src/` 编到同一个 AAR，组件入口位于 `ing.fuyaoskyrocket.ui.component`。可选折射独立编到 `liquidglass`。
