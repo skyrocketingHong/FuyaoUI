@@ -5,7 +5,7 @@ import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.twotone.Code
 import androidx.compose.material.icons.twotone.Layers
-import androidx.compose.material.icons.twotone.FactCheck
+import androidx.compose.material.icons.automirrored.twotone.FactCheck
 import androidx.compose.material.icons.twotone.Style
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -122,7 +122,7 @@ class MainActivity : FuyaoGlassActivity() {
                             AppRow.Info("source", source, example.path, technical = true, materialIcon = Icons.TwoTone.Code),
                             AppRow.Info("deps", dependencies, example.coordinates, technical = true, materialIcon = Icons.TwoTone.Layers),
                             AppRow.Info("target", target, example.themes.getValue(style.name), materialIcon = Icons.TwoTone.Style),
-                            AppRow.Info("manual", manual, example.check, materialIcon = Icons.TwoTone.FactCheck),
+                            AppRow.Info("manual", manual, example.check, materialIcon = Icons.AutoMirrored.TwoTone.FactCheck),
                         ), collapsible = true),
                     ), compareStyles = true))
                 }
