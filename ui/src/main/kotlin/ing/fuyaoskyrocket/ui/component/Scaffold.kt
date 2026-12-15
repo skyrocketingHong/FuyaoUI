@@ -138,6 +138,33 @@ fun FuyaoScaffold(
     insets: WindowInsets = WindowInsets.safeDrawing,
     bottomBar: (@Composable () -> Unit)? = null,
     content: @Composable (PaddingValues) -> Unit,
+) = FuyaoScaffold(true, modifier, topBar, insets, bottomBar, content)
+
+/** One toolbar and one approved scroll source per scaffold. Use false for media,
+ * side-by-side independent viewports and unrecordable content. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun FuyaoScaffold(
+    safeToRecord: Boolean,
+    modifier: Modifier = Modifier,
+    topBar: @Composable () -> Unit = {},
+    insets: WindowInsets = WindowInsets.safeDrawing,
+    bottomBar: (@Composable () -> Unit)? = null,
+    content: @Composable (PaddingValues) -> Unit,
+) {
+    PageGlass(safeToRecord) {
+        ScaffoldLayout(modifier, topBar, insets, bottomBar, content)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ScaffoldLayout(
+    modifier: Modifier,
+    topBar: @Composable () -> Unit,
+    insets: WindowInsets,
+    bottomBar: (@Composable () -> Unit)?,
+    content: @Composable (PaddingValues) -> Unit,
 ) {
     val density = LocalDensity.current
     val room = with(density) { LocalWindowInfo.current.containerSize.height.toDp() }
@@ -166,7 +193,9 @@ fun FuyaoScaffold(
             maxWidth = (constraints.maxWidth - left - right).coerceAtLeast(0)))
         val bottom = remaining.getBottom(this)
         val panel = subcompose("panel") {
-            if (bottomBar != null) Box(Modifier.fillMaxWidth().consumeWindowInsets(insets)) { bottomBar() }
+            if (bottomBar != null) CompositionLocalProvider(LocalGlassButton provides null) {
+                Box(Modifier.fillMaxWidth().consumeWindowInsets(insets)) { bottomBar() }
+            }
         }.singleOrNull()?.measure(constraints.copy(minWidth = 0, minHeight = 0,
             maxWidth = (constraints.maxWidth - left - right).coerceAtLeast(0)))
         val padding = PaddingValues.Absolute(left.toDp(), (top + bar.height).toDp(), right.toDp(),
@@ -248,12 +277,11 @@ internal fun SettingsScaffold(
     actions: (@Composable RowScope.() -> Unit)? = null,
     content: @Composable (PaddingValues) -> Unit,
 ) {
-    PageGlass(safe && back != null && !tabs) {
-        FuyaoScaffold(
-            topBar = { if (!tabs) FuyaoTopAppBar(title, back = back, actions = actions) },
-            content = content,
-        )
-    }
+    FuyaoScaffold(
+        safeToRecord = safe && !tabs && (back != null || actions != null),
+        topBar = { if (!tabs) FuyaoTopAppBar(title, back = back, actions = actions) },
+        content = content,
+    )
 }
 
 @Composable

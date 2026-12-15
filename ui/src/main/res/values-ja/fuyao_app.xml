@@ -34,6 +34,7 @@
     <string name="fuyao_bar">下部バー</string>
     <string name="fuyao_native">標準</string>
     <string name="fuyao_transparent">透明</string>
+    <string name="fuyao_glass_toolbar">ツールバーのリキッドガラスボタン</string>
     <string name="fuyao_glass_style">リキッドガラス</string>
     <string name="fuyao_glass_editor">ガラスを調整</string>
     <string name="fuyao_glass_save">適用</string>

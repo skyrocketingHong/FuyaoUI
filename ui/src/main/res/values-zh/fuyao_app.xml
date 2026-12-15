@@ -34,6 +34,7 @@
     <string name="fuyao_bar">底栏样式</string>
     <string name="fuyao_native">普通</string>
     <string name="fuyao_transparent">透明</string>
+    <string name="fuyao_glass_toolbar">顶部液态玻璃按钮</string>
     <string name="fuyao_glass_style">液态玻璃</string>
     <string name="fuyao_glass_editor">调节液态玻璃</string>
     <string name="fuyao_glass_save">应用</string>

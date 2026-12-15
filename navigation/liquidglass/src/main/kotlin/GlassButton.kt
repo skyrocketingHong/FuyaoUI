@@ -3,6 +3,9 @@ package ing.fuyaoskyrocket.ui.glass
 import android.os.Build
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import ing.fuyaoskyrocket.ui.GlassBar
+import ing.fuyaoskyrocket.ui.LocalGlassButtonFactory
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
@@ -43,4 +46,14 @@ fun rememberGlassButtonEffect(): GlassButtonEffect? {
         onDrawSurface = { drawRect(tint) },
     )
     return GlassButtonEffect(Modifier.layerBackdrop(layer), button)
+}
+
+/** Install once outside the host graph. Each scaffold owns its button backdrop,
+ * while the navigation bar records only explicitly registered SDR layers. */
+@Composable
+fun FuyaoGlassNavigation(content: @Composable (GlassBar?) -> Unit) {
+    val bar = rememberGlassBar()
+    CompositionLocalProvider(LocalGlassButtonFactory provides { rememberGlassButtonEffect() }) {
+        content(bar)
+    }
 }

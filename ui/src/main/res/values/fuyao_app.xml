@@ -34,6 +34,7 @@
     <string name="fuyao_bar">Bottom bar</string>
     <string name="fuyao_native">Standard</string>
     <string name="fuyao_transparent">Transparent</string>
+    <string name="fuyao_glass_toolbar">Liquid glass toolbar buttons</string>
     <string name="fuyao_glass_style">Liquid glass</string>
     <string name="fuyao_glass_editor">Customize liquid glass</string>
     <string name="fuyao_glass_save">Apply</string>

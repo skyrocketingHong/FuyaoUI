@@ -6,7 +6,6 @@ import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
@@ -101,7 +100,6 @@ private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
     val scope = key(entry, pager) { rememberCoroutineScope() }
     val motion = LocalAppMotionEnabled.current
     val effect = if (appearance.style.effects) LocalTabAnimation.current else TabAnimation.Slide
-    val drag = remember(scope, pager, motion, effect) { DockDrag(pager, scope, motion, effect) }
     val activity = LocalActivity.current
     val feedback = LocalHapticFeedback.current
     val activeDetail = entry?.arguments?.getString("id")
@@ -115,10 +113,8 @@ private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
         } else if (target in ids) {
             val index = ids.indexOf(target)
             val previous = pager.settledPage
-            val settling = drag.finish(index)
             scope.launch {
-                if (settling != null) settling.join()
-                else if (motion) pager.animateScrollToPage(index, animationSpec = effect.spec)
+                if (motion) pager.animateScrollToPage(index, animationSpec = effect.spec)
                 else pager.scrollToPage(index)
                 // A preempted, refused or cancelled request never confirms an uncommitted tab.
                 if (index != previous && pager.settledPage == index && controller.currentBackStackEntry == entry) {
@@ -151,45 +147,26 @@ private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
             }
             // Keep the whole previous surface (including its chrome) in the predictive back preview.
             FuyaoNavigationHost(
-                destinations, selected, screen::request, visible = !selecting,
-                page = { pager.currentPage + pager.currentPageOffsetFraction },
+                destinations, pager, visible = !selecting, glassBar = glassBar,
+                userScrollEnabled = active && !selecting,
+                intercept = if (!active || discard != null) screen::request else null,
+                safeToRecord = { id -> roots[id]?.body?.safeToRecord ?: spec.settings.all { it.safeToRecord } },
                 onReselect = { id -> lists[id]?.let { scroll ->
                     scope.launch { if (motion) scroll.animateScrollToItem(0) else scroll.scrollToItem(0) }
                 } },
-                glassBar = glassBar?.let { bar ->
-                    { items, background ->
-                        val enabled = active && !selecting && root?.discard == null
-                        CompositionLocalProvider(LocalDockDrag provides if (enabled) drag::preview else null) {
-                            bar(items, background)
-                        }
-                    }
-                },
                 tabHeader = {
                     if (root == null) FuyaoTopAppBar(settingsTitle)
                     else PageTitle(root, directoryStates.getValue(selected), null, null)
                 },
-            ) { capability ->
+            ) { index, capability ->
                 val tabs = capability.form == NavigationForm.Tabs
-                HorizontalPager(
-                    state = pager,
-                    modifier = Modifier.fillMaxSize(),
-                    key = { ids[it] },
-                    userScrollEnabled = active && !selecting && root?.discard == null,
-                ) { index ->
-                    val id = ids[index]
-                    val safe = roots[id]?.body?.safeToRecord ?: spec.settings.all { it.safeToRecord }
-                    val fade = motion && effect == TabAnimation.Fade
-                    Box(Modifier.fillMaxSize().pageFrame(pager, index, fade, safe)) {
-                        CompositionLocalProvider(LocalGlassBackdrop provides null) {
-                            if (id == SettingsRoute) {
-                                AppSettings(spec, binding, tabs, null, screen::open, screen::request)
-                            } else {
-                                Screen(roots.getValue(id), directoryStates.getValue(id), lists.getValue(id),
-                                    tabs, active && selected == id, null, null, screen::open, appearance, catalog,
-                                    inPrimaryPager = true)
-                            }
-                        }
-                    }
+                val id = ids[index]
+                if (id == SettingsRoute) {
+                    AppSettings(spec, binding, tabs, null, screen::open, screen::request)
+                } else {
+                    Screen(roots.getValue(id), directoryStates.getValue(id), lists.getValue(id),
+                        tabs, active && selected == id, null, null, screen::open, appearance, catalog,
+                        inPrimaryPager = true)
                 }
             }
         }
@@ -296,28 +273,27 @@ private fun Screen(
             if (wide && body is PageBody.Form && body.compareStyles && catalog.styles.size > 1) ({
                 FuyaoIconToggle(compare, { compare = it }, stringResource(R.string.fuyao_compare))
             }) else null
-        val glass = back != null && !selecting && body.safeToRecord &&
-            body !is PageBody.Tabs && !(wide && compare)
-        PageGlass(glass) {
-            FuyaoScaffold(topBar = {
-                when {
-                    selecting && !classic -> selection()
-                    selecting -> FuyaoTopAppBar(page.title)
-                    !tabs -> PageTitle(page, state, settings, back, compareAction)
-                }
-            }, bottomBar = if (selecting && classic) selection else null) { padding ->
-                when (body) {
-                    is PageBody.Directory -> Directory(body, state, list, padding, open)
-                    is PageBody.Form -> FormBody(body, padding, wide && compare, open, appearance, catalog)
-                    is PageBody.Tabs -> Centered { TabPanels(body, padding, open, swipeEnabled = !inPrimaryPager) }
-                    is PageBody.Workspace -> body.content(padding)
-                    else -> Centered {
-                        FuyaoPage(padding = padding) {
-                            when (body) {
-                                is PageBody.Loading -> FuyaoLoading(body.message)
-                                is PageBody.Empty -> { FuyaoText(body.message, Modifier.padding(16.dp)); ActionEntry(body.action) }
-                                is PageBody.Error -> { FuyaoText(body.message, Modifier.padding(16.dp)); ActionEntry(body.retry) }
-                            }
+        val glass = body.safeToRecord && body !is PageBody.Tabs && !(wide && compare) &&
+            (back != null || settings != null || page.actions.isNotEmpty() ||
+                compareAction != null || body is PageBody.Directory && (body.selectable || body.batchAction != null))
+        FuyaoScaffold(safeToRecord = glass, topBar = {
+            when {
+                selecting && !classic -> selection()
+                selecting -> FuyaoTopAppBar(page.title)
+                !tabs -> PageTitle(page, state, settings, back, compareAction)
+            }
+        }, bottomBar = if (selecting && classic) selection else null) { padding ->
+            when (body) {
+                is PageBody.Directory -> Directory(body, state, list, padding, open)
+                is PageBody.Form -> FormBody(body, padding, wide && compare, open, appearance, catalog)
+                is PageBody.Tabs -> Centered { TabPanels(body, padding, open, swipeEnabled = !inPrimaryPager) }
+                is PageBody.Workspace -> body.content(padding)
+                else -> Centered {
+                    FuyaoPage(padding = padding) {
+                        when (body) {
+                            is PageBody.Loading -> FuyaoLoading(body.message)
+                            is PageBody.Empty -> { FuyaoText(body.message, Modifier.padding(16.dp)); ActionEntry(body.action) }
+                            is PageBody.Error -> { FuyaoText(body.message, Modifier.padding(16.dp)); ActionEntry(body.retry) }
                         }
                     }
                 }

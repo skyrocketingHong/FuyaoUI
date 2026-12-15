@@ -252,7 +252,7 @@ private fun SampleContent(id: String, state: DemoState) {
                 }
             }
             "NavigationHost", "NavigationBar", "NavigationRail", "Tabs", "Pager", "NavigationIndicator",
-            "LiquidGlassBar", "NavigationBackdrop", "DockGeometry", "DockGesture" -> NavigationSample(id)
+            "GlassNavigation", "LiquidGlassBar", "NavigationBackdrop", "DockGeometry", "DockGesture" -> NavigationSample(id)
             else -> error("Unregistered example: $id")
         }
     }
@@ -278,28 +278,55 @@ private fun NavigationSample(id: String) {
     val pager = rememberPagerState(initialPage = selected) { entries.size }
     val scope = rememberCoroutineScope()
     val motion = LocalAppMotionEnabled.current
-    FuyaoSwitchPreference(label("Use pager", "左右翻页"), paged, { paged = it })
+    FuyaoSwitchPreference(label("Use pager", "左右翻页"), paged, {
+        if (it) pager.requestScrollToPage(selected)
+        paged = it
+    })
     FuyaoSwitchPreference(label("SDR source", "登记 SDR 背景"), safe, { safe = it })
     FuyaoSwitchPreference(label("Show navigation", "显示导航"), visible, { visible = it })
     val appearance = LocalAppearance.current
     val preview = appearance.copy(glass = id !in listOf("FuyaoNavigationBar", "FuyaoNavigationRail"))
     FuyaoTheme(preview) {
-        FuyaoNavigationHost(
-            entries, selected.toString(), { route ->
-                val index = route.toInt()
-                if (paged) scope.launch {
-                    if (motion) pager.animateScrollToPage(index, animationSpec = AppMotion.TabScroll) else pager.scrollToPage(index)
-                } else selected = index
-            }, Modifier.height(340.dp).consumeWindowInsets(WindowInsets.safeDrawing),
-            visible = visible, page = if (paged) ({ pager.currentPage + pager.currentPageOffsetFraction }) else null,
-            glassBar = ing.fuyaoskyrocket.ui.glass.rememberGlassBar(), useRail = id == "FuyaoNavigationRail",
-        ) { capability ->
-            val layer = if (safe) Modifier.FuyaoNavigationBackdrop() else Modifier
-            Box(layer.fillMaxSize()) {
-                if (paged) FuyaoPager(pager, { selected = it }) { index ->
+        ing.fuyaoskyrocket.ui.glass.FuyaoGlassNavigation { bar ->
+            val frame = Modifier.height(340.dp).consumeWindowInsets(WindowInsets.safeDrawing)
+            val rail = id == "FuyaoNavigationRail"
+            @Composable fun panel(index: Int, capability: NavigationCapabilities) {
+                if (id == "FuyaoGlassNavigation") {
+                    val list = rememberLazyListState()
+                    var reversed by rememberSaveable { mutableStateOf(false) }
+                    FuyaoScaffold(safeToRecord = safe, insets = WindowInsets(0),
+                        topBar = {
+                            FuyaoTopAppBar(entries[index].label, back = {
+                                if (index == 0) scope.launch { list.scrollToItem(0) }
+                                else if (!paged) selected = index - 1
+                                else scope.launch {
+                                    if (motion) pager.animateScrollToPage(index - 1, animationSpec = AppMotion.TabScroll)
+                                    else pager.scrollToPage(index - 1)
+                                }
+                            }, actions = {
+                                FuyaoToolbarAction(AppSymbol.Sort, label("Reverse order", "反转顺序"), { reversed = !reversed })
+                            })
+                        }) { padding ->
+                        FuyaoLazyPage(state = list, padding = padding, safe = safe) {
+                            items(12) { i -> FuyaoInfoRow(entries[index].label, "${capability.form} · ${if (reversed) 12 - i else i + 1}") }
+                        }
+                    }
+                } else Box(Modifier.fillMaxSize()) {
                     FuyaoPageHeading(entries[index].label)
-                } else FuyaoPageHeading(entries[selected].label)
-                FuyaoText(capability.form.name, Modifier.align(Alignment.Center))
+                    FuyaoText(capability.form.name, Modifier.align(Alignment.Center))
+                }
+            }
+            if (paged) {
+                SideEffect { selected = pager.settledPage }
+                FuyaoNavigationHost(entries, pager, frame, visible = visible,
+                    glassBar = bar, useRail = rail, safeToRecord = { safe }) { index, capability ->
+                    panel(index, capability)
+                }
+            } else FuyaoNavigationHost(entries, selected.toString(), { selected = it.toInt() }, frame,
+                visible = visible, glassBar = bar, useRail = rail) { capability ->
+                Box(if (safe) Modifier.FuyaoNavigationBackdrop() else Modifier) {
+                    panel(selected, capability)
+                }
             }
         }
     }

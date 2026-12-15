@@ -94,3 +94,4 @@
 | [FuyaoLaunchChoice](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/SettingsPages.kt) | `FuyaoLaunchChoice` | splash, material3, miuix, preferences, extended |
 | [FuyaoStyleHost](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppearanceHost.kt) | `FuyaoStyleHost` | activity, foundation |
 | [FuyaoStylePreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppearanceHost.kt) | `FuyaoStylePreference` | foundation, material, material3, miuix, preferences, icons, extended, miuixIcons |
+| [FuyaoGlassNavigation](../navigation/liquidglass/src/main/kotlin/GlassButton.kt) | `FuyaoGlassNavigation` | foundation, material3, backdrop, shapes, miuixMaterial |

@@ -522,7 +522,7 @@
       "MATERIAL3_EXPRESSIVE": "ExpressiveIconButton",
       "MIUIX": "GlassIconButton 或 IconButton"
     },
-    "check": "短窗收纳次要动作，保留主要操作"
+    "check": "图标与读屏标签同步。现代主题在安全页面使用同一玻璃导航层，原生回退后保持启用状态和点击区域。"
   },
   "FuyaoFloatingAction": {
     "group": "操作",
@@ -1322,7 +1322,7 @@
       "MATERIAL3_EXPRESSIVE": "PrimaryTabRow",
       "MIUIX": "TabRow 或 GlassScrollableTabRow"
     },
-    "check": "活动标签自动可见，页内切换不改主导航"
+    "check": "点按与横滑共用页状态，miuix 按最宽标签实测宽度，长标签可滚动，固定取色区不随结果移动。"
   },
   "FuyaoPager": {
     "group": "导航",
@@ -2298,5 +2298,30 @@
       "MIUIX": "既有应用：应用风格设置行"
     },
     "check": "按已接入的风格分组，一次点按选中。稳定 ID 和偏好保留，不重建业务状态。"
+  },
+  "FuyaoGlassNavigation": {
+    "group": "导航",
+    "title": "顶部与底部液态玻璃导航",
+    "source": "FuyaoGlassNavigation",
+    "hosts": {
+      "Color": "固定取色工作区回退",
+      "Locale": "共享工具栏与分页",
+      "Photos": "控制层与设置页",
+      "Keyboard": "设置工具栏"
+    },
+    "themes": {
+      "ECLAIR": "沿用年代导航与按钮",
+      "FROYO": "沿用年代导航与按钮",
+      "GINGERBREAD": "沿用年代导航与按钮",
+      "HOLO_HONEYCOMB": "沿用年代导航与按钮",
+      "HOLO_ICS": "沿用年代导航与按钮",
+      "HOLO_KITKAT": "沿用年代导航与按钮",
+      "MATERIAL_LOLLIPOP": "沿用年代导航与按钮",
+      "MATERIAL_ROUNDED": "沿用年代导航与按钮",
+      "MATERIAL_YOU": "Kyant 圆形镜片与原版玻璃底栏",
+      "MATERIAL3_EXPRESSIVE": "Kyant 圆形镜片与原版玻璃底栏",
+      "MIUIX": "Kyant 圆形镜片与原版玻璃底栏"
+    },
+    "check": "返回与操作按钮共用 44 dp 镜片和 48 dp 点击区。各页独立取样，弹层和禁采样区不参与。关闭效果或设备不支持时保留原生操作。"
   }
 }

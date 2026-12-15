@@ -1,5 +1,10 @@
 package ing.fuyaoskyrocket.ui
 
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import ing.fuyaoskyrocket.ui.app.*
+import kotlinx.coroutines.launch
 import android.os.Build
 import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
@@ -332,6 +337,75 @@ fun FuyaoTabs(
             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             titles.forEachIndexed { index, title ->
                 FuyaoFilterChip(selected == index, { onSelect(index) }, title)
+            }
+        }
+    }
+}
+
+/**
+ * Primary pages for a host with its own business graph. The pager is the only source of
+ * selection. A non-null [intercept] owns tab requests while a draft needs confirmation.
+ * Recording is opt-in. Media workspaces may register individual safe layers instead.
+ */
+@Composable
+fun FuyaoNavigationHost(
+    destinations: List<Destination>,
+    state: PagerState,
+    modifier: Modifier = Modifier,
+    visible: Boolean = true,
+    userScrollEnabled: Boolean = true,
+    glassBar: GlassBar? = null,
+    useRail: Boolean? = null,
+    onRailWidth: (Int) -> Unit = {},
+    tabHeader: (@Composable () -> Unit)? = null,
+    onReselect: ((String) -> Unit)? = null,
+    intercept: ((String) -> Unit)? = null,
+    safeToRecord: (String) -> Boolean = { false },
+    content: @Composable (Int, NavigationCapabilities) -> Unit,
+) {
+    require(destinations.isNotEmpty() && destinations.size == state.pageCount)
+    val motion = LocalAppMotionEnabled.current
+    val animation = if (AppUiTheme.style.effects) LocalTabAnimation.current else TabAnimation.Slide
+    val feedback = LocalHapticFeedback.current
+    val draggable = userScrollEnabled && intercept == null && destinations.all { it.enabled }
+    val scope = key(state) { rememberCoroutineScope() }
+    val drag = remember(state, motion, animation) { DockDrag(state, scope, motion, animation) }
+    DisposableEffect(drag, draggable, visible) { onDispose { drag.preview(null) } }
+    val selected = destinations[state.settledPage].id
+    FuyaoNavigationHost(
+        destinations = destinations, selected = selected, modifier = modifier, visible = visible,
+        page = { state.currentPage + state.currentPageOffsetFraction }, onReselect = onReselect,
+        onNavigate = intercept ?: { id ->
+            val index = destinations.indexOfFirst { it.id == id }
+            val settling = drag.finish(index)
+            scope.launch {
+                if (settling != null) settling.join()
+                else if (motion) state.animateScrollToPage(index, animationSpec = animation.spec)
+                else state.scrollToPage(index)
+                if (selected != id && state.settledPage == index) {
+                    feedback.performHapticFeedback(HapticFeedbackType.Confirm)
+                }
+            }
+            Unit
+        },
+        glassBar = glassBar?.let { bar ->
+            { items, background ->
+                CompositionLocalProvider(LocalDockDrag provides if (draggable && visible) drag::preview else null) {
+                    bar(items, background)
+                }
+            }
+        },
+        useRail = useRail, onRailWidth = onRailWidth, tabHeader = tabHeader,
+    ) { capabilities ->
+        HorizontalPager(
+            state, Modifier.fillMaxSize(), key = { destinations[it].id }, userScrollEnabled = draggable,
+        ) { index ->
+            val capture = safeToRecord(destinations[index].id)
+            val fade = motion && animation == TabAnimation.Fade
+            Box(Modifier.fillMaxSize().pageFrame(state, index, fade, capture)) {
+                // A complete registered page must not record its children a second time.
+                val registry = if (capture) null else LocalGlassBackdrop.current
+                CompositionLocalProvider(LocalGlassBackdrop provides registry) { content(index, capabilities) }
             }
         }
     }

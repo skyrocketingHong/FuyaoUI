@@ -130,6 +130,13 @@ internal fun MotionSettings(binding: SettingsBinding, destinations: List<Destina
                 }
             }
         }
+        if (!multiple && LocalGlassButtonFactory.current != null &&
+            Build.VERSION.SDK_INT >= 33 && androidx.compose.ui.platform.LocalView.current.isHardwareAccelerated) {
+            FuyaoSettingsGroup("") {
+                FuyaoSwitchPreference(stringResource(R.string.fuyao_glass_toolbar), value.glass,
+                    { change(value.copy(glass = it)) }, materialIcon = Icons.TwoTone.WaterDrop)
+            }
+        }
         if (multiple) {
             NavigationControls(value, destinations, binding.glassBar, change)
             SettingsReveal(value.motion) {

@@ -34,6 +34,7 @@
     <string name="fuyao_bar">Barra inferior</string>
     <string name="fuyao_native">Padrão</string>
     <string name="fuyao_transparent">Transparente</string>
+    <string name="fuyao_glass_toolbar">Botões de vidro líquido na barra superior</string>
     <string name="fuyao_glass_style">Vidro líquido</string>
     <string name="fuyao_glass_editor">Ajustar vidro líquido</string>
     <string name="fuyao_glass_save">Aplicar</string>

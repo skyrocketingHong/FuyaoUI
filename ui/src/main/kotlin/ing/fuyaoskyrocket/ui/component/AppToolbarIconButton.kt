@@ -4,18 +4,18 @@ import ing.fuyaoskyrocket.ui.lollipop.*
 import ing.fuyaoskyrocket.ui.eclair.*
 import ing.fuyaoskyrocket.ui.AppControlFamily
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.Alignment
+import ing.fuyaoskyrocket.ui.LocalGlassButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.AppUiTheme
-import ing.fuyaoskyrocket.ui.miuix.miuixSymbolVector
 
 /**
- * Toolbar icon button: a 48×48dp touch slot with a 24dp icon on a transparent
- * background, shared by the modern styles so title-row actions keep one
+ * Toolbar icon button: a 48×48dp touch slot with a 24dp icon and an optional
+ * 44dp lens, shared by the modern styles so title-row actions keep one
  * geometry. Unlike [FuyaoIconButton] it takes the icon directly — the
  * description is required so every toolbar action stays labelled for
  * accessibility.
@@ -33,21 +33,6 @@ fun FuyaoToolbarAction(
     enabled: Boolean = true,
 ) {
     when (AppUiTheme.policy.controls) {
-        AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.IconButton(
-            onClick = onClick,
-            modifier = modifier,
-            enabled = enabled,
-            backgroundColor = Color.Transparent,
-            minWidth = 48.dp,
-            minHeight = 48.dp,
-        ) {
-            top.yukonga.miuix.kmp.basic.Icon(
-                imageVector = icon,
-                contentDescription = contentDescription,
-                modifier = Modifier.size(AppUiTheme.icons.actionSize),
-            )
-        }
-
         AppControlFamily.Lollipop -> LollipopActionButton(onClick, modifier, enabled) { FuyaoIcon(icon, contentDescription, Modifier.size(AppUiTheme.icons.actionSize)) }
 
         AppControlFamily.Eclair -> EclairToolbarButton(contentDescription, onClick, modifier, enabled)
@@ -67,9 +52,10 @@ fun FuyaoToolbarAction(
                 )
             }
 
-        AppControlFamily.Material2, AppControlFamily.Material3 -> FuyaoIconButton(
-            onClick = onClick, modifier = modifier, enabled = enabled,
-        ) { FuyaoIcon(icon, contentDescription, Modifier.size(AppUiTheme.icons.actionSize)) }
+        AppControlFamily.Miuix, AppControlFamily.Material2, AppControlFamily.Material3 ->
+            ToolbarButton(onClick, modifier, enabled) {
+                FuyaoIcon(icon, contentDescription, Modifier.size(AppUiTheme.icons.actionSize))
+            }
     }
 }
 
@@ -87,21 +73,6 @@ fun FuyaoToolbarAction(
     enabled: Boolean = true,
 ) {
     when (AppUiTheme.policy.controls) {
-        AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.IconButton(
-            onClick = onClick,
-            modifier = modifier,
-            enabled = enabled,
-            backgroundColor = Color.Transparent,
-            minWidth = 48.dp,
-            minHeight = 48.dp,
-        ) {
-            top.yukonga.miuix.kmp.basic.Icon(
-                imageVector = symbol.miuixSymbolVector(),
-                contentDescription = contentDescription,
-                modifier = Modifier.size(AppUiTheme.icons.actionSize),
-            )
-        }
-
         AppControlFamily.Lollipop -> LollipopActionButton(onClick, modifier, enabled) { LollipopSymbolIcon(symbol, contentDescription) }
 
         AppControlFamily.Eclair -> EclairToolbarButton(contentDescription, onClick, modifier, enabled, symbol)
@@ -117,8 +88,20 @@ fun FuyaoToolbarAction(
             )
         }
 
-        AppControlFamily.Material2, AppControlFamily.Material3 -> FuyaoIconButton(
-            onClick = onClick, modifier = modifier, enabled = enabled,
-        ) { AppSymbolIcon(symbol, contentDescription, Modifier.size(AppUiTheme.icons.actionSize)) }
+        AppControlFamily.Miuix, AppControlFamily.Material2, AppControlFamily.Material3 ->
+            ToolbarButton(onClick, modifier, enabled) {
+                AppSymbolIcon(symbol, contentDescription, Modifier.size(AppUiTheme.icons.actionSize))
+            }
+    }
+}
+
+@Composable
+private fun ToolbarButton(
+    onClick: () -> Unit, modifier: Modifier, enabled: Boolean, icon: @Composable () -> Unit,
+) {
+    val lens = LocalGlassButton.current
+    FuyaoIconButton(onClick, modifier.size(48.dp), enabled) {
+        if (lens == null) icon()
+        else Box(Modifier.size(44.dp).then(lens.button), contentAlignment = Alignment.Center) { icon() }
     }
 }
