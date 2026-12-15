@@ -72,7 +72,7 @@
       "MATERIAL3_EXPRESSIVE": "共享：宿主偏好",
       "MIUIX": "共享：宿主偏好"
     },
-    "check": "识别旧标识，未知值不覆盖"
+    "check": "恢复已保存的风格、色板和动效。未知偏好在无关编辑时保持原值，组件对照不写宿主偏好。"
   },
   "FuyaoThemeReveal": {
     "group": "主题",
@@ -1122,7 +1122,7 @@
       "MATERIAL3_EXPRESSIVE": "滚入正文分层渐进模糊，避免与原生效果重复",
       "MIUIX": "滚入正文分层渐进模糊，避免与原生效果重复"
     },
-    "check": "API 33 起使用 LibChecker 渐进模糊，31 至 32 分层回退。开关渐变，滚动直接跟手，回顶归零。固定预览和标题不参与采样。"
+    "check": "正文滚入时增强，停在中间保持，回顶归零。检查列表、表单、弹层和固定预览下方。标题清晰，关闭或不允许采样时也不叠字。"
   },
   "FuyaoNavigationHost": {
     "group": "导航",
@@ -1147,7 +1147,7 @@
       "MATERIAL3_EXPRESSIVE": "底栏或侧栏",
       "MIUIX": "底栏或侧栏"
     },
-    "check": "主导航点击与左右滑动共用一个分页状态，快速点回可反向。顶部标签、底栏和侧栏只显示一个选中项。"
+    "check": "点击、横滑和玻璃拖动共用分页位置。点击切页用 540 ms，拖动无补间。高亮随页，读屏选中项只在落定后变更。"
   },
   "FuyaoTopAppBar": {
     "group": "导航",
@@ -1247,7 +1247,7 @@
       "MATERIAL3_EXPRESSIVE": "NavigationBar",
       "MIUIX": "NavigationBar"
     },
-    "check": "目的地由标识匹配，切换不重复入栈"
+    "check": "目的地按标识选择，切换不压栈。透明背景的模糊不越过栏边，不叠加分隔线。"
   },
   "FuyaoNavigationRail": {
     "group": "导航",
@@ -1347,7 +1347,7 @@
       "MATERIAL3_EXPRESSIVE": "原生选中态",
       "MIUIX": "原生选中态"
     },
-    "check": "按实际尺寸测量，分页器和指示器同步，检查拖动中断、反向、RTL 与取消。"
+    "check": "按实际尺寸定位。正文滑动与镜片拖动双向同步。预览选中项独立，松手只请求一次，支持 RTL。"
   },
   "FuyaoBackHandler": {
     "group": "导航",
@@ -1372,7 +1372,7 @@
       "MATERIAL3_EXPRESSIVE": "临时状态优先，页面由 NavHost 处理预测性返回",
       "MIUIX": "临时状态优先，页面由 NavHost 处理预测性返回"
     },
-    "check": "通过真实 NavHost 验证四种现代返回转场。取消保留草稿与列表位置，提交只退一层，搜索和多选先退出。"
+    "check": "七种返回转场使用同一 NavHost。取消保留草稿和位置，完成只退一层。外观返回后能继续打开其他设置。"
   },
   "FuyaoLiquidGlassBar": {
     "group": "玻璃",
@@ -1397,7 +1397,7 @@
       "MATERIAL3_EXPRESSIVE": "可选：Photos LiquidBottomTabs",
       "MIUIX": "可选：Photos LiquidBottomTabs"
     },
-    "check": "复用 LiquidBottomTabs。默认、对照和复位使用 InstallerX-Revived dev 光效。17 项参数可预览、取消和保存，旧值优先。"
+    "check": "直接调用 LiquidBottomTabs。均衡、对照和复位共用默认光效。19 项参数可预览、取消和保存，旧值优先。"
   },
   "FuyaoNavigationBackdrop": {
     "group": "玻璃",
@@ -1472,7 +1472,7 @@
       "MATERIAL3_EXPRESSIVE": "可选：阻尼拖动",
       "MIUIX": "可选：阻尼拖动"
     },
-    "check": "拖动跨标签时轻触反馈，松手从当前位置衔接分页，取消和拒绝均回到实际选择。仅有效切换确认，双击回顶不误触。"
+    "check": "按下即放大，跨项触觉反馈。默认镜片由 56 dp 增至 78 dp，图文放大 20% 并参与折射。检查取消、反向与拒绝。"
   },
   "FuyaoSettingsPage": {
     "group": "设置",
@@ -1493,11 +1493,11 @@
       "HOLO_KITKAT": "连续偏好页",
       "MATERIAL_LOLLIPOP": "分节偏好页",
       "MATERIAL_ROUNDED": "分组列表",
-      "MATERIAL_YOU": "LargeFlexibleTopAppBar 或紧凑栏",
-      "MATERIAL3_EXPRESSIVE": "LargeFlexibleTopAppBar 或紧凑栏",
+      "MATERIAL_YOU": "TwoRowsTopAppBar 或紧凑栏",
+      "MATERIAL3_EXPRESSIVE": "TwoRowsTopAppBar 或紧凑栏",
       "MIUIX": "原生标题与分组"
     },
-    "check": "设置、外观和关于共用标题栏。检查大标题连续收起、短窗和大字号下的紧凑栏、返回和滚动位置。"
+    "check": "一级设置页使用紧凑标题，二级页按实际高度收起。检查短窗、大字号、返回、末项与系统栏避让。"
   },
   "FuyaoSettingsGroup": {
     "group": "设置",
@@ -1647,7 +1647,7 @@
       "MATERIAL3_EXPRESSIVE": "图标行与单选列表",
       "MIUIX": "WindowDropdownPreference 或原生单选面板"
     },
-    "check": "MD3 显示对应图标与当前值，点按打开单选面板，miuix 原生下拉可打开。长标签可换行，关闭后恢复焦点。"
+    "check": "选中项和说明可读。分区标题与选项对齐，长列表延伸至窗口底边，末项停在安全区内。关闭后恢复焦点。"
   },
   "FuyaoSliderPreference": {
     "group": "设置",
@@ -1672,7 +1672,7 @@
       "MATERIAL3_EXPRESSIVE": "Slider + 行",
       "MIUIX": "SliderPreference"
     },
-    "check": "合法区间、单位与复位一致"
+    "check": "标题与数值基线对齐。滑轨独占至少 48 dp 触控高度，单位、范围和复位一致。"
   },
   "FuyaoTextPreference": {
     "group": "设置",
@@ -1797,7 +1797,7 @@
       "MATERIAL3_EXPRESSIVE": "图标偏好、分段单选和色板预览",
       "MIUIX": "共享：平级单选"
     },
-    "check": "MD3 分段图标、动态配色和手动预览匹配实际取色。十种色板按规范回退并保留偏好。检查年代字体、Android 5 与 9 的固定色阶和预览隔离。"
+    "check": "显示模式、配色图标和色块使用真实颜色。检查 18 种手动色、10 种色板和规范说明、年代字体及受限偏好的恢复。"
   },
   "FuyaoDialog": {
     "group": "弹层",
@@ -1872,7 +1872,7 @@
       "MATERIAL3_EXPRESSIVE": "ModalBottomSheet",
       "MIUIX": "WindowBottomSheet"
     },
-    "check": "开关中断与焦点恢复。面板不继承主窗口标题、底栏内距或背景采样"
+    "check": "检查中断重开和焦点恢复。滚动内容自行避让系统栏，固定按钮保留原生避让，弹层不继承页面采样。"
   },
   "FuyaoDropdownMenu": {
     "group": "弹层",
@@ -2147,7 +2147,7 @@
       "MATERIAL3_EXPRESSIVE": "共享：整应用接入",
       "MIUIX": "共享：整应用接入"
     },
-    "check": "单工作区从顶栏打开设置。多入口按声明顺序左右滑动，设置为末项。切换主页面不压栈，详情返回原页和原位置。"
+    "check": "单入口从顶栏打开设置，多入口从末个 Tab 进入。检查个性化、交互与启动、关于和许可。返回后其他设置仍可打开。"
   },
   "FuyaoScreen": {
     "group": "页面",
@@ -2172,7 +2172,7 @@
       "MATERIAL3_EXPRESSIVE": "共享：声明式页面",
       "MIUIX": "共享：声明式页面"
     },
-    "check": "旧宿主保留原导航栈，声明式目录和表单可指定 materialIcon。核对单行操作、搜索、选择和重建。"
+    "check": "预览风格只改变当前面板的组件。实现信息直接展开，设计目标随预览更新。检查旧宿主的原导航栈、搜索和选择。"
   },
   "FuyaoLaunchChoice": {
     "group": "设置",
@@ -2197,7 +2197,7 @@
       "MATERIAL3_EXPRESSIVE": "共享：启动屏时长",
       "MIUIX": "共享：启动屏时长"
     },
-    "check": "启动屏时长由应用独立保存，选择零时不额外等待，配置重建不重播。"
+    "check": "组件演示与正式时长独立。检查标题、数值和选项起点。零值不额外等待，配置重建不重播。"
   },
   "FuyaoStyleHost": {
     "group": "主题",
@@ -2247,6 +2247,6 @@
       "MATERIAL3_EXPRESSIVE": "保留原偏好，按宿主范围回退",
       "MIUIX": "既有应用：应用风格设置行"
     },
-    "check": "既有应用选择风格后更新界面，确认不重复安装主题或重建业务状态。"
+    "check": "按已接入的风格分组，一次点按选中。稳定 ID 和偏好保留，不重建业务状态。"
   }
 }

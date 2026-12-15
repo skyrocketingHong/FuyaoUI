@@ -49,9 +49,9 @@ def aliases(key):
     if key in ('FuyaoScrollEdge', 'FuyaoNavigationBackdrop', 'FuyaoDockGeometry'):
         return ['foundation']
     result = ['foundation', 'material', 'material3', 'miuix']
-    if 'Preference' in key or key == 'FuyaoAppearancePage':
+    if 'Preference' in key or key in ('FuyaoAppearancePage', 'FuyaoScreen'):
         result.append('preferences')
-    if key == 'FuyaoAppearancePage':
+    if key in ('FuyaoAppearancePage', 'FuyaoScreen'):
         result.append('materialKolor')
     if (key in ('FuyaoSwitch', 'FuyaoSwitchPreference', 'FuyaoAppearancePage', 'FuyaoChoicePreference',
                 'FuyaoSettingsPage', 'FuyaoStylePreference', 'FuyaoScreen') or
