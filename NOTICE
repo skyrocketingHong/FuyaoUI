@@ -103,7 +103,11 @@ preset maps Prism's dock height, icon magnification, lens expansion and light
 tint to the existing Photos renderer. The appearance thumbnails and in-place
 tab fade follow FlClash lib/views/theme.dart, lib/views/theme_preview.dart
 and lib/pages/home.dart, with timing from Prism lib/motion.dart. FuyaoUI uses
-live Compose controls, local sample state and no page snapshots. FlClash and
+live Compose controls, local sample state and no page snapshots. The back
+button maps Prism's TonalButtonSize.bar, appBarLeadingWidth and
+LiquidGlassStyle.regular (lib/button.dart, scaffold.dart and liquid_glass.dart)
+to a 44 dp Kyant lens on approved scrolling UI. The continuous title uses
+Material 3 scroll behavior and a single Compose text layout. FlClash and
 Prism are GPL-3.0 projects. See LICENSES/InstallerX-Revived-GPL-3.0.txt
 for the same license text.
 https://github.com/concord-net/FlClash/tree/8cd5c451af22fc4293e435b0b262262211f93486

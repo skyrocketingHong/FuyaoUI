@@ -4,24 +4,15 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.TwoRowsTopAppBar
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -40,6 +31,7 @@ import ing.fuyaoskyrocket.ui.kitkat.KitKatChrome
 import ing.fuyaoskyrocket.ui.legacy.rememberLegacyDrawable
 import ing.fuyaoskyrocket.ui.lollipop.*
 import ing.fuyaoskyrocket.ui.material.MaterialBackButton
+import ing.fuyaoskyrocket.ui.material.SettingsTopBar
 import ing.fuyaoskyrocket.ui.material.LocalMaterialGroup
 import top.yukonga.miuix.kmp.utils.overScrollVertical
 import top.yukonga.miuix.kmp.utils.scrollEndHaptic
@@ -51,6 +43,7 @@ internal val LocalAppContentPadding = staticCompositionLocalOf { PaddingValues()
 internal fun OverlayContent(content: @Composable () -> Unit) {
     CompositionLocalProvider(
         LocalGlassBackdrop provides null,
+        LocalGlassButton provides null,
         LocalMaterialGroup provides false,
         LocalAppContentPadding provides PaddingValues(),
         LocalDockHeight provides 0.dp,
@@ -199,11 +192,14 @@ fun FuyaoLazyPage(
 ) {
     val top = padding.calculateTopPadding()
     val effect = modifier.fillMaxSize().lazyScrollEdge(top, state, safe)
-    LazyColumn(
-        modifier = effect.verticalFeedback(),
-        state = state, contentPadding = padding,
-        overscrollEffect = pageOverscrollEffect(), content = content,
-    )
+    val source = if (safe) LocalGlassButton.current?.source ?: Modifier else Modifier
+    CompositionLocalProvider(LocalGlassButton provides null) {
+        LazyColumn(
+            modifier = effect.then(source).verticalFeedback(),
+            state = state, contentPadding = padding,
+            overscrollEffect = pageOverscrollEffect(), content = content,
+        )
+    }
 }
 
 @Composable
@@ -220,16 +216,17 @@ fun FuyaoPage(
     safe: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(modifier.fillMaxSize().FuyaoScrollEdge(padding.calculateTopPadding(), { state.value.toFloat() }, safe)
-        .pageVerticalScroll(state).padding(padding), content = content)
+    val source = if (safe) LocalGlassButton.current?.source ?: Modifier else Modifier
+    val viewport = modifier.fillMaxSize().FuyaoScrollEdge(padding.calculateTopPadding(), { state.value.toFloat() }, safe)
+        .then(source).pageVerticalScroll(state).padding(padding)
+    CompositionLocalProvider(LocalGlassButton provides null) { Column(viewport, content = content) }
 }
 
-/** InstallerX settings and About share the same two-row top bar. The scaffold
- * measures its current height, so the blur follows collapse without moving the title layer. */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+/** InstallerX's scroll behavior drives one heading and the measured blur boundary. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SettingsScaffold(
-    title: String, back: (() -> Unit)?, tabs: Boolean = false,
+    title: String, back: (() -> Unit)?, tabs: Boolean = false, safe: Boolean = true,
     actions: (@Composable RowScope.() -> Unit)? = null,
     content: @Composable (PaddingValues) -> Unit,
 ) {
@@ -238,38 +235,17 @@ internal fun SettingsScaffold(
     val flexible = !tabs && back != null && AppUiTheme.policy.controls == AppControlFamily.Material3 &&
         LocalAppMotionEnabled.current && room >= 480.dp * density.fontScale.coerceAtLeast(1f)
     val scroll = if (flexible) TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState()) else null
-    FuyaoScaffold(
-        modifier = if (scroll == null) Modifier else Modifier.nestedScroll(scroll.nestedScrollConnection),
-        topBar = {
-            if (scroll != null) {
-                val start = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 0f else 1f
-                TwoRowsTopAppBar(
-                    expandedHeight = TopAppBarDefaults.LargeFlexibleAppBarWithoutSubtitleExpandedHeight,
-                    title = { expanded ->
-                        if (expanded) {
-                            // The native bottom row clips its top while collapsing. Fit the
-                            // full glyph box into the remaining height, anchored on its baseline side.
-                            Text(title, Modifier.graphicsLayer {
-                                val available = scroll.state.heightOffset - scroll.state.heightOffsetLimit
-                                val fit = (available / size.height.coerceAtLeast(1f)).coerceIn(0f, 1f)
-                                transformOrigin = TransformOrigin(start, 1f)
-                                scaleX = fit
-                                scaleY = fit
-                                alpha = ((fit - .35f) / .4f).coerceIn(0f, 1f)
-                            }.padding(bottom = 12.dp), maxLines = 2, overflow = TextOverflow.Ellipsis,
-                                style = MaterialTheme.typography.headlineLarge)
-                        } else Text(title, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    },
-                    windowInsets = WindowInsets(0), scrollBehavior = scroll,
-                    navigationIcon = { if (back != null) MaterialBackButton(back) },
-                    actions = actions ?: {},
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Color.Transparent, scrolledContainerColor = Color.Transparent),
-                )
-            } else if (!tabs) FuyaoTopAppBar(title, back = back, actions = actions)
-        },
-        content = content,
-    )
+    PageGlass(safe && back != null && !tabs && AppUiTheme.policy.controls == AppControlFamily.Material3) {
+        FuyaoScaffold(
+            modifier = if (scroll == null) Modifier else Modifier.nestedScroll(scroll.nestedScrollConnection),
+            topBar = {
+                if (scroll != null && back != null) {
+                    SettingsTopBar(title, back, actions, scroll)
+                } else if (!tabs) FuyaoTopAppBar(title, back = back, actions = actions)
+            },
+            content = content,
+        )
+    }
 }
 
 @Composable

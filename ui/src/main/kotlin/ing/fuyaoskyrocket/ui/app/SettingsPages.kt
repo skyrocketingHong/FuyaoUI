@@ -28,7 +28,7 @@ private fun SettingsPage(
     safe: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    SettingsScaffold(title, back, tabs) { padding ->
+    SettingsScaffold(title, back, tabs, safe) { padding ->
         Centered {
             FuyaoPage(padding = padding, safe = safe) {
                 if (AppUiTheme.policy.controls != AppControlFamily.Material3) Spacer(Modifier.height(8.dp))

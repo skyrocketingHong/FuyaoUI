@@ -37,6 +37,7 @@ import ing.fuyaoskyrocket.ui.AppControlFamily
 import ing.fuyaoskyrocket.ui.FuyaoStyle
 import ing.fuyaoskyrocket.ui.AppUiTheme
 import ing.fuyaoskyrocket.ui.LocalAppMotionEnabled
+import ing.fuyaoskyrocket.ui.LocalGlassButton
 import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.component.FuyaoSectionHeading
 
@@ -84,15 +85,16 @@ internal fun Modifier.settingSurface(): Modifier =
 @Composable
 internal fun MaterialBackButton(onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
+    val glass = LocalGlassButton.current
+    val face = glass?.button ?: Modifier.background(colors.surfaceContainerHighest.copy(alpha = .6f), CircleShape)
     IconButton(
-        onClick = onClick, modifier = Modifier.padding(start = 12.dp, end = 16.dp),
+        onClick = onClick, modifier = Modifier.padding(start = 10.dp, end = 10.dp).size(48.dp),
         shapes = IconButtonDefaults.shapes(shape = CircleShape),
-        colors = IconButtonDefaults.iconButtonColors(
-            containerColor = colors.surfaceContainerHighest.copy(alpha = .6f),
-            contentColor = colors.onSurfaceVariant,
-        ),
     ) {
-        Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.fuyao_back))
+        Box(Modifier.size(44.dp).then(face), contentAlignment = Alignment.Center) {
+            Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.fuyao_back),
+                modifier = Modifier.size(24.dp), tint = colors.onSurface)
+        }
     }
 }
 
