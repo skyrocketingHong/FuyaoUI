@@ -104,6 +104,7 @@ private fun AppGraph(
     val selecting = root?.body is PageBody.Directory && directoryStates[selected]?.selecting == true
     val scope = key(entry, pager) { rememberCoroutineScope() }
     val motion = LocalAppMotionEnabled.current
+    val drag = remember(scope, pager, motion) { DockDrag(pager, scope, motion) }
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val drift = with(LocalDensity.current) { 96.dp.roundToPx() }
     val transitions = remember(appearance.style, appearance.backAnimation, motion, rtl, drift) {
@@ -122,8 +123,10 @@ private fun AppGraph(
         } else if (target in ids) {
             val index = ids.indexOf(target)
             val previous = pager.settledPage
+            val settling = drag.finish(index)
             scope.launch {
-                if (motion) pager.animateScrollToPage(index, animationSpec = AppMotion.TabScroll)
+                if (settling != null) settling.join()
+                else if (motion) pager.animateScrollToPage(index, animationSpec = AppMotion.TabScroll)
                 else pager.scrollToPage(index)
                 // A preempted, refused or cancelled request never confirms an uncommitted tab.
                 if (index != previous && pager.settledPage == index && controller.currentBackStackEntry == entry) {
@@ -166,7 +169,14 @@ private fun AppGraph(
                 onReselect = { id -> lists[id]?.let { scroll ->
                     scope.launch { if (motion) scroll.animateScrollToItem(0) else scroll.scrollToItem(0) }
                 } },
-                glassBar = glassBar,
+                glassBar = glassBar?.let { bar ->
+                    { items, background ->
+                        val enabled = active && !selecting && root?.discard == null
+                        CompositionLocalProvider(LocalDockDrag provides if (enabled) drag::preview else null) {
+                            bar(items, background)
+                        }
+                    }
+                },
                 tabHeader = {
                     if (root == null) FuyaoTopAppBar(settingsTitle)
                     else PageTitle(root, directoryStates.getValue(selected), null, null)

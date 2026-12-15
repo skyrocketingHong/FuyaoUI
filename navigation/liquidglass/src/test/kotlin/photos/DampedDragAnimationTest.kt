@@ -16,10 +16,30 @@ class DampedDragAnimationTest {
         var page = 0f
         var ticks = 0
         val requests = mutableListOf<Int>()
+        val previews = mutableListOf<Float?>()
         val bar = DampedDragAnimation(scope, 0, 2, 100f, 4f, ltr, motion,
-            { selected }, { page }, { ticks++ }, { requests.add(it) })
+            { selected }, { page }, { ticks++ }, { requests.add(it) }, { previews.add(it) })
 
         fun frame(millis: Int) = clock.sendFrame(millis * 1_000_000L)
+    }
+
+    @Test fun primaryDragPreviewsOnlyRealPagesAndAlwaysEndsOnCancellationOrDisposal() {
+        with(Gesture()) {
+            bar.beginDrag()
+            bar.dragBy(-20f)
+            bar.dragBy(130f)
+            bar.dragBy(100f)
+            bar.cancelDrag()
+            assertEquals(4, previews.size)
+            assertArrayEquals(floatArrayOf(0f, 1.1f, 2f), previews.filterNotNull().toFloatArray(), .001f)
+            assertNull(previews.last())
+            bar.beginDrag()
+            bar.dragBy(-12f)
+            bar.dispose()
+            assertNull(previews.last())
+            assertTrue(requests.isEmpty())
+            scope.cancel()
+        }
     }
 
     @Test fun releaseTracksThePagerWithoutJumpingToTheOldSelection() {

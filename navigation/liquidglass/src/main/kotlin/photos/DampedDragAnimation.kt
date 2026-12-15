@@ -36,6 +36,7 @@ internal class DampedDragAnimation(
     private val page: () -> Float?,
     private val onCrossTab: () -> Unit,
     private val onSelect: (Int) -> Unit,
+    private val onPreview: ((Float?) -> Unit)? = null,
 ) {
     private val effectProgress = Animatable(0f)
     private var settleJob: Job? = null
@@ -110,6 +111,7 @@ internal class DampedDragAnimation(
     }
 
     fun dispose() {
+        if (dragging) onPreview?.invoke(null)
         dragging = false
         settleJob?.cancel()
         effectJob?.cancel()
@@ -143,6 +145,7 @@ internal class DampedDragAnimation(
         } else {
             animatedValue = dragPosition.coerceIn(0f, lastPosition)
         }
+        onPreview?.invoke(animatedValue.coerceIn(0f, lastPosition))
     }
 
     fun finishDrag(releaseVelocity: Float) {
@@ -158,6 +161,7 @@ internal class DampedDragAnimation(
 
     private fun settleTo(index: Int, releaseVelocity: Float, pressOnStart: Boolean = false) {
         val origin = value
+        if (dragging) onPreview?.invoke(null)
         val currentPage = pageValue()
         dragging = false
         targetIndex = index

@@ -6,6 +6,7 @@ package ing.fuyaoskyrocket.ui.glass.photos
 import android.view.HapticFeedbackConstants
 import androidx.compose.material3.MaterialTheme
 import ing.fuyaoskyrocket.ui.LocalGlassStyle
+import ing.fuyaoskyrocket.ui.app.LocalDockDrag
 import ing.fuyaoskyrocket.ui.GlassStyle
 import ing.fuyaoskyrocket.ui.GlassParameter
 import ing.fuyaoskyrocket.ui.GlassParameter.*
@@ -125,7 +126,8 @@ fun LiquidBottomTabs(
         val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
         val animationScope = rememberCoroutineScope()
         val host = LocalView.current
-        val dampedDragAnimation = remember(animationScope, host, motion, horizontalInset, isLtr, tabWidth, tabsCount) {
+        val preview = LocalDockDrag.current
+        val dampedDragAnimation = remember(animationScope, host, motion, horizontalInset, isLtr, tabWidth, tabsCount, preview) {
             DampedDragAnimation(
                 scope = animationScope,
                 initialIndex = selectedTabIndex,
@@ -138,6 +140,7 @@ fun LiquidBottomTabs(
                 page = { page?.invoke() },
                 onCrossTab = { host.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK) },
                 onSelect = { onSelected(it) },
+                onPreview = preview,
             )
         }
         LaunchedEffect(selectedTabIndex, dampedDragAnimation) {
