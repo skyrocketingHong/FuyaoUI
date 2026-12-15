@@ -24,6 +24,7 @@ internal class BackdropSource(val layer: GraphicsLayer, val priority: Int) {
 
 internal class BackdropRegistry(val view: View) {
     val sources = mutableStateListOf<BackdropSource>()
+    val drawOrder by derivedStateOf { sources.sortedBy { it.priority } }
     var recording by mutableStateOf(false)
 }
 
@@ -77,7 +78,7 @@ class DockBackground internal constructor(
     fun drawSources(scope: DrawScope, origin: Offset) = with(scope) {
         drawRect(surface)
         if (origin.isSpecified && owner.recording) {
-            owner.sources.sortedBy { it.priority }.forEach { source ->
+            owner.drawOrder.forEach { source ->
                 if (source.position.isSpecified && !source.layer.isReleased) {
                     val offset = source.position - origin
                     translate(offset.x, offset.y) { drawLayer(source.layer) }

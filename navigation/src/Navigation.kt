@@ -138,7 +138,9 @@ fun FuyaoNavigationHost(
         val wide = useRail ?: (width >= with(density) { 600.dp.roundToPx() })
         val supported = Build.VERSION.SDK_INT >= 31 && view.isHardwareAccelerated
         val shader = Build.VERSION.SDK_INT >= 33 && glassBar != null
-        val ready = registry.sources.any { it.position.isSpecified }
+        // Page coordinates change on every horizontal frame. Only source availability
+        // affects layout. Keep the moving coordinates in the draw phase.
+        val ready by remember(registry) { derivedStateOf { registry.sources.any { it.position.isSpecified } } }
         val capabilities = navigationCapabilities(appearance, eligible, wide, fits, ready, supported, shader)
         // A source's position is only known after layout. Measure an inert fallback on that
         // first pass. Commit the real dock immediately once the host and its sources are placed.
@@ -361,6 +363,7 @@ fun FuyaoNavigationHost(
     onReselect: ((String) -> Unit)? = null,
     intercept: ((String) -> Unit)? = null,
     safeToRecord: (String) -> Boolean = { false },
+    beyondViewportPageCount: Int = 0,
     content: @Composable (Int, NavigationCapabilities) -> Unit,
 ) {
     require(destinations.isNotEmpty() && destinations.size == state.pageCount)
@@ -371,6 +374,7 @@ fun FuyaoNavigationHost(
     val scope = key(state) { rememberCoroutineScope() }
     val drag = remember(state, motion, animation) { DockDrag(state, scope, motion, animation) }
     DisposableEffect(drag, draggable, visible) { onDispose { drag.preview(null) } }
+    val preview = remember(drag) { drag::preview }
     val selected = destinations[state.settledPage].id
     FuyaoNavigationHost(
         destinations = destinations, selected = selected, modifier = modifier, visible = visible,
@@ -390,7 +394,7 @@ fun FuyaoNavigationHost(
         },
         glassBar = glassBar?.let { bar ->
             { items, background ->
-                CompositionLocalProvider(LocalDockDrag provides if (draggable && visible) drag::preview else null) {
+                CompositionLocalProvider(LocalDockDrag provides if (draggable && visible) preview else null) {
                     bar(items, background)
                 }
             }
@@ -399,6 +403,7 @@ fun FuyaoNavigationHost(
     ) { capabilities ->
         HorizontalPager(
             state, Modifier.fillMaxSize(), key = { destinations[it].id }, userScrollEnabled = draggable,
+            beyondViewportPageCount = beyondViewportPageCount,
         ) { index ->
             val capture = safeToRecord(destinations[index].id)
             val fade = motion && animation == TabAnimation.Fade
