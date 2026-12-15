@@ -81,10 +81,11 @@ internal fun AppearanceSettings(
     SettingsPage(stringResource(R.string.fuyao_appearance), back) {
         DisplayOptions(appearance, change, glassAvailable = null) { catalog.previousManualAccent(store) }
         if (appearance.style.effects) {
-            if (appearance.blur && Build.VERSION.SDK_INT >= 31) {
+            val showBlur = appearance.blur && Build.VERSION.SDK_INT >= 31
+            SettingsReveal(showBlur) {
                 FuyaoSettingsGroup("") {
                     ParameterSlider(stringResource(R.string.fuyao_edge_radius), appearance.edgeRadius, 2..32, "dp", materialIcon = Icons.TwoTone.BlurLinear) {
-                        change(appearance.copy(edgeRadius = it))
+                        if (showBlur) change(appearance.copy(edgeRadius = it))
                     }
                 }
             }
@@ -120,12 +121,14 @@ private fun NavigationControls(value: Appearance, glass: Boolean, change: (Appea
         FuyaoChoicePreference(stringResource(R.string.fuyao_bar), selected, options,
             { next, _ -> change(value.copy(glass = next == 2, transparentBar = next == 1)) },
             materialIcon = Icons.TwoTone.Dock)
-        if (selected == 1) {
-            ParameterSlider(stringResource(R.string.fuyao_glass_blur), value.navigationBlur, 0..36, "dp", materialIcon = Icons.TwoTone.BlurOn) {
-                change(value.copy(navigationBlur = it))
+        DisclosureContent(selected == 1) {
+            ParameterSlider(stringResource(R.string.fuyao_glass_blur), value.navigationBlur, 0..36, "dp",
+                materialIcon = Icons.TwoTone.BlurOn) {
+                if (selected == 1) change(value.copy(navigationBlur = it))
             }
-            ParameterSlider(stringResource(R.string.fuyao_glass_opacity), value.barOpacity, 10..100, "%", materialIcon = Icons.TwoTone.Opacity) {
-                change(value.copy(barOpacity = it))
+            ParameterSlider(stringResource(R.string.fuyao_glass_opacity), value.barOpacity, 10..100, "%",
+                materialIcon = Icons.TwoTone.Opacity) {
+                if (selected == 1) change(value.copy(barOpacity = it))
             }
         }
     }

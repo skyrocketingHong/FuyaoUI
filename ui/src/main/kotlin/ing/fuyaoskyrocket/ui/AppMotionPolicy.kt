@@ -17,6 +17,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
@@ -59,3 +63,13 @@ internal fun rememberSystemMotionEnabled(): Boolean {
     }
     return enabled
 }
+
+/** Keep an outgoing surface drawable without leaving live actions under the finger. */
+internal fun Modifier.activeWhile(visible: Boolean): Modifier =
+    if (visible) this else clearAndSetSemantics {}
+        .focusProperties { canFocus = false }
+        .pointerInput(Unit) {
+            awaitPointerEventScope {
+                while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
+            }
+        }

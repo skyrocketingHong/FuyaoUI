@@ -15,7 +15,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
@@ -60,13 +59,11 @@ internal fun Sections(sections: List<AppSection>, open: (String) -> Unit) {
             var expanded by rememberSaveable { mutableStateOf(!section.collapsible) }
             if (section.collapsible) {
                 FuyaoSettingsGroup("") {
-                    val status = stringResource(if (expanded) R.string.fuyao_collapse else R.string.fuyao_expand)
+                    val status = stringResource(if (expanded) R.string.fuyao_expanded else R.string.fuyao_collapsed)
                     FuyaoPreference(section.title, Modifier.semantics { stateDescription = status },
                         leading = materialLeading(Icons.TwoTone.Info),
-                        onClick = { expanded = !expanded }, trailing = {
-                            AppSymbolIcon(AppSymbol.Forward, null, Modifier.rotate(if (expanded) 90f else 0f))
-                        })
-                    if (expanded) SectionRows(section, open)
+                        onClick = { expanded = !expanded }, trailing = { DisclosureArrow(expanded) })
+                    DisclosureContent(expanded) { SectionRows(section, open) }
                 }
             } else if (section.title.isEmpty() && section.rows.singleOrNull() is AppRow.Custom) {
                 SectionRows(section, open)

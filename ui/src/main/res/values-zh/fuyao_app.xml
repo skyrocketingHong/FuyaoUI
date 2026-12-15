@@ -108,4 +108,6 @@
         <item>缩放</item>
         <item>经典</item>
     </string-array>
+    <string name="fuyao_expanded">已展开</string>
+    <string name="fuyao_collapsed">已收起</string>
 </resources>

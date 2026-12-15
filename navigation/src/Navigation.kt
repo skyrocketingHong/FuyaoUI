@@ -12,11 +12,9 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.pointer.*
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.*
@@ -181,17 +179,10 @@ fun FuyaoNavigationHost(
             val tabsHeight = tabs?.height ?: 0
             val bottom = subcompose("dock") {
                 if (dock != null && destinations.any { it.id == selected }) {
-                    val blocked = if (active) Modifier else Modifier.clearAndSetSemantics {}
-                        .focusProperties { canFocus = false }
-                        .pointerInput(Unit) {
-                            awaitPointerEventScope {
-                                while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }
-                            }
-                        }
                     Box(Modifier.fillMaxWidth().graphicsLayer {
                         translationY = size.height * (1 - progress.value)
                         alpha = progress.value
-                    }.then(blocked).windowInsetsPadding(horizontal)) {
+                    }.activeWhile(active).windowInsetsPadding(horizontal)) {
                         if (dock == NavigationForm.Glass && glassBar != null) glassBar(state, background)
                         else FuyaoNavigationBar(state, if (recording) background else null)
                     }

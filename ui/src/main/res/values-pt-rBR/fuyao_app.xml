@@ -108,4 +108,6 @@
         <item>Escala</item>
         <item>Clássica</item>
     </string-array>
+    <string name="fuyao_expanded">Expandido</string>
+    <string name="fuyao_collapsed">Recolhido</string>
 </resources>

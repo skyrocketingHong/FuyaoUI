@@ -95,3 +95,8 @@ contributors). AndroidX Navigation Compose drives progress and cancellation.
 themes/miuix/NavSettleEasing.kt and the miuix slide geometry are adapted from
 miuix-nav 0.9.5-rc06, NavSettleEasing.kt and NavTransitions.kt
 (Apache-2.0, Copyright 2026 compose-miuix-ui contributors).
+
+SearchFeedback.kt and the disclosure animations in SettingsMotion.kt adapt
+LibChecker 7fac009f (Apache-2.0), ListSearchDelegate.kt and
+ui/preference/view/PreferenceItemView.kt. They use Compose focus, lifecycle,
+semantics and motion settings. Only the focused search glyph moves.

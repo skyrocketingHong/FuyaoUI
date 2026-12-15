@@ -4,9 +4,11 @@ import ing.fuyaoskyrocket.ui.lollipop.*
 import ing.fuyaoskyrocket.ui.eclair.*
 import ing.fuyaoskyrocket.ui.AppControlFamily
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
@@ -17,6 +19,8 @@ import androidx.compose.material3.SearchBar
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.layout
@@ -54,7 +58,19 @@ fun FuyaoSearchField(
     onQueryChange: (String) -> Unit,
     placeholder: String,
     modifier: Modifier = Modifier,
+) = FuyaoSearchField(query, onQueryChange, placeholder, false, modifier)
+
+/** Set resultsEmpty only for the currently displayed query, after filtering completes. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun FuyaoSearchField(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    placeholder: String,
+    resultsEmpty: Boolean,
+    modifier: Modifier = Modifier,
 ) {
+    val input = remember { MutableInteractionSource() }
     when (AppUiTheme.policy.controls) {
         AppControlFamily.Material2 -> ing.fuyaoskyrocket.ui.material2.RoundedSearchField(query, onQueryChange, placeholder, modifier)
         AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.SearchBar(
@@ -67,6 +83,16 @@ fun FuyaoSearchField(
                     expanded = false,
                     onExpandedChange = {},
                     label = placeholder,
+                    interactionSource = input,
+                    leadingIcon = {
+                        top.yukonga.miuix.kmp.basic.Icon(
+                            imageVector = MiuixIcons.Symbol.Search.toImageVector(),
+                            contentDescription = null, tint = MiuixTheme.colorScheme.onSurfaceContainerHigh,
+                            modifier = Modifier.padding(start = MiuixSearchBarDefaults.LeadingIconStartPadding,
+                                end = MiuixSearchBarDefaults.LeadingIconEndPadding)
+                                .size(20.dp).searchResultFeedback(query, resultsEmpty, input),
+                        )
+                    },
                     trailingIcon = { MiuixSearchClearAction(query, onQueryChange) },
                 )
             },
@@ -96,8 +122,10 @@ fun FuyaoSearchField(
                     onExpandedChange = {},
                     enabled = true,
                     placeholder = { Text(placeholder) },
+                    interactionSource = input,
                     leadingIcon = {
-                        Icon(Icons.Default.Search, contentDescription = null)
+                        Icon(Icons.Default.Search, contentDescription = null,
+                            modifier = Modifier.searchResultFeedback(query, resultsEmpty, input))
                     },
                     trailingIcon = {
                         MaterialSearchClearAction(query, onQueryChange)

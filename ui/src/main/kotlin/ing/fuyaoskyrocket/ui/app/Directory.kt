@@ -73,7 +73,7 @@ internal fun Directory(
     Centered {
         FuyaoLazyPage(state = scroll, padding = padding) {
             if (!state.selecting && (body.searchHint != null || body.filters.isNotEmpty())) {
-                item("controls") { DirectoryControls(body, state) }
+                item("controls") { DirectoryControls(body, state, entries.isEmpty()) }
             }
             if (entries.isEmpty()) item("empty") {
                 FuyaoEmptyState(stringResource(R.string.fuyao_no_matches), stringResource(R.string.fuyao_reset), reset)
@@ -117,7 +117,7 @@ private fun DirectoryRow(item: AppEntry, index: Int, count: Int, state: Director
 }
 
 @Composable
-private fun DirectoryControls(body: PageBody.Directory, state: DirectoryState) {
+private fun DirectoryControls(body: PageBody.Directory, state: DirectoryState, empty: Boolean) {
     val spacing = AppUiTheme.spacing
     val vintage = AppUiTheme.policy.continuousLists
     val gutter = spacing.paneOuterInset.takeIf { it.value > 0 } ?: spacing.contentInset
@@ -125,7 +125,8 @@ private fun DirectoryControls(body: PageBody.Directory, state: DirectoryState) {
         body.searchHint?.let { hint ->
             Row(Modifier.fillMaxWidth().padding(horizontal = gutter, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically) {
-                FuyaoSearchField(state.query, { state.query = it }, hint, Modifier.weight(1f))
+                FuyaoSearchField(state.query, { state.query = it }, hint, resultsEmpty = empty,
+                    modifier = Modifier.weight(1f))
                 if (vintage) FuyaoSearchClear(state.query) { state.query = it }
             }
         }

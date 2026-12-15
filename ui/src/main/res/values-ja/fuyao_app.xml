@@ -108,4 +108,6 @@
         <item>縮小</item>
         <item>クラシック</item>
     </string-array>
+    <string name="fuyao_expanded">展開済み</string>
+    <string name="fuyao_collapsed">折りたたみ済み</string>
 </resources>
