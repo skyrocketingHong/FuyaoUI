@@ -56,7 +56,7 @@ class PreferenceTest {
         val old = catalog.read(store)
         assertEquals(2, values.size)
         catalog.save(store, old, old.copy(blur = true))
-        assertEquals(mapOf("style" to "FUTURE", "color_mode" to "SCHEDULED", "more_blur" to true), values)
+        assertEquals(mapOf("style" to "FUTURE", "color_mode" to "SCHEDULED", "more_blur" to true, "transparent_navigation" to false), values)
     }
 
     @Test fun catalogDefaultsDoNotOverwriteUserChoices() {
@@ -69,7 +69,7 @@ class PreferenceTest {
         val changed = initial.copy(blur = false, systemFont = true)
         catalog.save(store, initial, changed)
         assertEquals(changed, catalog.read(store, defaults))
-        assertEquals(mapOf("more_blur" to false, "system_font_for_retro" to true), values)
+        assertEquals(mapOf("more_blur" to false, "transparent_navigation" to true, "system_font_for_retro" to true), values)
     }
 
     @Test fun rememberBothSidesOfStyleChange() {

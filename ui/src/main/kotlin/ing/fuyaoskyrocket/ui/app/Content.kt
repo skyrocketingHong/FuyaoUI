@@ -1,0 +1,173 @@
+package ing.fuyaoskyrocket.ui.app
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.selection.toggleable
+import kotlinx.coroutines.launch
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.unit.dp
+import ing.fuyaoskyrocket.ui.*
+import ing.fuyaoskyrocket.ui.R
+import ing.fuyaoskyrocket.ui.component.*
+
+@Composable
+internal fun ActionEntry(action: AppAction, toolbar: Boolean = false) {
+    var asking by rememberSaveable { mutableStateOf(false) }
+    val enabled = action.enabled && action.busy == null
+    val click = { if (enabled) { if (action.confirmation == null) action.run() else asking = true } }
+    if (toolbar) {
+        if (action.image != null) FuyaoToolbarAction(action.image, action.label, click, enabled = enabled)
+        else FuyaoToolbarAction(action.icon, action.label, click, enabled = enabled)
+    } else {
+        FuyaoButton(action.label, click, Modifier.padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 8.dp),
+            enabled = enabled, busyLabel = action.busy)
+    }
+    if (action.confirmation != null) {
+        FuyaoConfirmDialog(asking && enabled, action.label, action.confirmation, action.label,
+            stringResource(R.string.fuyao_cancel), onAccept = {
+                asking = false
+                if (enabled) action.run()
+            }, onDismiss = { asking = false })
+    }
+}
+
+@Composable
+internal fun Sections(sections: List<AppSection>, open: (String) -> Unit) {
+    sections.forEach { section ->
+        if (section.rows.isEmpty()) return@forEach
+        key(section.rows.first().id) {
+            var expanded by rememberSaveable { mutableStateOf(!section.collapsible) }
+            if (section.collapsible) {
+                FuyaoSettingsGroup("") {
+                    val status = stringResource(if (expanded) R.string.fuyao_collapse else R.string.fuyao_expand)
+                    FuyaoPreference(section.title, Modifier.semantics { stateDescription = status },
+                        onClick = { expanded = !expanded }, trailing = {
+                            AppSymbolIcon(AppSymbol.Forward, null, Modifier.rotate(if (expanded) 90f else 0f))
+                        })
+                    if (expanded) SectionRows(section, open)
+                }
+            } else if (section.title.isEmpty() && section.rows.singleOrNull() is AppRow.Custom) {
+                SectionRows(section, open)
+            } else FuyaoSettingsGroup(section.title) { SectionRows(section, open) }
+        }
+    }
+}
+
+@Composable
+private fun SectionRows(section: AppSection, open: (String) -> Unit) {
+    section.rows.forEach { row ->
+        key(row.id) { RenderRow(row, open) }
+    }
+}
+
+@Composable
+private fun RenderRow(row: AppRow, open: (String) -> Unit) {
+    when (row) {
+        is AppRow.Check -> FuyaoPreference(row.title, Modifier.toggleable(row.checked, role = Role.Checkbox,
+            onValueChange = row.change), trailing = {
+            Box(Modifier.clearAndSetSemantics {}) { FuyaoCheckbox(row.checked, null) }
+        })
+        is AppRow.Radio -> FuyaoChoiceRow(row.title, null, row.selected, row.choose)
+        is AppRow.Toggle -> FuyaoSwitchPreference(row.title, row.checked, row.change,
+            summary = row.summary, enabled = row.enabled)
+        is AppRow.Choice -> FuyaoChoicePreference(row.title, row.selected, row.options, { v, _ -> row.change(v) })
+        is AppRow.Field -> {
+            FuyaoTextPreference(row.title, row.value, row.change)
+            row.error?.let { reason ->
+                FuyaoText(reason, Modifier.padding(horizontal = AppUiTheme.spacing.contentInset)
+                    .semantics { error(reason) }, color = AppUiTheme.palette.error)
+            }
+        }
+        is AppRow.Slider -> FuyaoSliderPreference(row.title, row.fraction.coerceIn(0f, 1f), row.change)
+        is AppRow.Link -> FuyaoNavigationPreference(row.title, { open(row.target) }, row.summary)
+        is AppRow.Info -> if (row.technical) FuyaoInfoRow(row.title, row.value)
+            else FuyaoPreference(row.title, summary = row.value)
+        is AppRow.Button -> ActionEntry(row.action)
+        is AppRow.Custom -> row.content()
+    }
+}
+
+@Composable
+internal fun FormBody(
+    form: PageBody.Form, padding: PaddingValues, compare: Boolean,
+    open: (String) -> Unit, appearance: Appearance, catalog: ThemeCatalog, change: ((Appearance) -> Unit)?,
+) {
+    var other by rememberSaveable { mutableStateOf(catalog.styles.last()) }
+    val primary = rememberScrollState()
+    val secondary = rememberScrollState()
+    val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
+    val vertical = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding())
+    val panel: @Composable (Appearance, androidx.compose.foundation.ScrollState, (FuyaoStyle) -> Unit) -> Unit =
+        { value, scroll, choose ->
+            Centered {
+                FuyaoPage(state = scroll, padding = vertical, safe = form.safeToRecord) {
+                    if (form.compareStyles && change != null) StyleChoice(value.style, catalog, choose)
+                    Sections(form.sections, open)
+                    Spacer(Modifier.height(AppUiTheme.spacing.bodyVerticalPadding))
+                }
+            }
+        }
+    Row(Modifier.fillMaxSize().padding(start = padding.calculateStartPadding(direction),
+        end = padding.calculateEndPadding(direction))) {
+        Box(Modifier.weight(1f)) { panel(appearance, primary) { change?.invoke(appearance.copy(style = it)) } }
+        if (compare && form.compareStyles) {
+            Box(Modifier.weight(1f)) {
+                FuyaoTheme(appearance.copy(style = other)) {
+                    FuyaoSurface(Modifier.fillMaxSize(), color = AppUiTheme.palette.background) {
+                        panel(LocalAppearance.current, secondary) { other = it }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun Centered(content: @Composable () -> Unit) {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        Box(Modifier.widthIn(max = AppLayout.readableContentMaxWidth).fillMaxWidth()) { content() }
+    }
+}
+
+@Composable
+internal fun StyleChoice(style: FuyaoStyle, catalog: ThemeCatalog, choose: (FuyaoStyle) -> Unit) {
+    FuyaoSettingsGroup("") {
+        FuyaoChoicePreference(stringResource(R.string.fuyao_style), style,
+            catalog.styles.map { AppPreferenceOption(it, it.label) }, { next, _ -> choose(next) })
+    }
+}
+
+@Composable
+internal fun TabPanels(body: PageBody.Tabs, padding: PaddingValues, open: (String) -> Unit) {
+    val pages = rememberPagerState { body.panels.size }
+    val scope = rememberCoroutineScope()
+    val motion = LocalAppMotionEnabled.current
+    val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
+    val inset = AppUiTheme.spacing.contentInset
+    Column(Modifier.fillMaxSize().padding(start = padding.calculateStartPadding(direction),
+        end = padding.calculateEndPadding(direction), top = padding.calculateTopPadding())) {
+        LazyRow(contentPadding = PaddingValues(horizontal = inset, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(body.panels.size) { index ->
+                FuyaoFilterChip(pages.settledPage == index, {
+                    scope.launch { if (motion) pages.animateScrollToPage(index) else pages.scrollToPage(index) }
+                }, body.panels[index].title)
+            }
+        }
+        FuyaoPager(pages, {}) { page ->
+            val panel = body.panels[page]
+            FuyaoLazyPage(padding = PaddingValues(bottom = padding.calculateBottomPadding()), safe = panel.safeToRecord) {
+                items(panel.rows, key = { it.id }) { row -> RenderRow(row, open) }
+            }
+        }
+    }
+}

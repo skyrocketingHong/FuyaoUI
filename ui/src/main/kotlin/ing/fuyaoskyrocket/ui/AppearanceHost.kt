@@ -10,6 +10,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.material3.MaterialTheme
+import ing.fuyaoskyrocket.ui.component.AppPreferenceOption
+import ing.fuyaoskyrocket.ui.component.FuyaoChoicePreference
 import androidx.core.view.WindowCompat
 
 @Composable
@@ -26,18 +31,60 @@ fun FuyaoAppearanceHost(
     defaults: Appearance,
     content: @Composable (Appearance, (Appearance) -> Unit) -> Unit,
 ) {
+    StoredAppearance(store, catalog, defaults) { value, change ->
+        FuyaoTheme(value) { content(value, change) }
+    }
+}
+
+@Composable
+private fun StoredAppearance(
+    store: SharedPreferences,
+    catalog: ThemeCatalog,
+    defaults: Appearance,
+    content: @Composable (Appearance, (Appearance) -> Unit) -> Unit,
+) {
     var current by remember(store, catalog, defaults) { mutableStateOf(catalog.read(store, defaults)) }
     DisposableEffect(store, catalog, defaults) {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, _ -> current = catalog.read(prefs, defaults) }
         store.registerOnSharedPreferenceChangeListener(listener)
         onDispose { store.unregisterOnSharedPreferenceChangeListener(listener) }
     }
-    FuyaoTheme(current) {
-        content(current) { next ->
-            catalog.save(store, current, next, explicitStyle = next == current)
-            current = next
+    content(current) { next ->
+        catalog.save(store, current, next, explicitStyle = next == current)
+        current = next
+    }
+}
+
+private val LocalStyleSelection = compositionLocalOf<Pair<ThemeCatalog, (FuyaoStyle) -> Unit>?> { null }
+
+/** For existing apps whose model owns display mode, Material colors and effect preferences. */
+@Composable
+fun FuyaoStyleHost(
+    mode: DisplayMode = DisplayMode.SYSTEM,
+    blur: Boolean = true,
+    glass: Boolean = false,
+    defaultStyle: FuyaoStyle = FuyaoStyle.MATERIAL_YOU,
+    content: @Composable () -> Unit,
+) {
+    val context = LocalContext.current
+    val store = remember(context) { context.getSharedPreferences("app_theme", 0) }
+    val catalog = remember(defaultStyle) {
+        ThemeCatalog(listOf(FuyaoStyle.MATERIAL_YOU, FuyaoStyle.MIUIX), defaultStyle)
+    }
+    StoredAppearance(store, catalog, Appearance()) { value, change ->
+        val choose: (FuyaoStyle) -> Unit = { change(value.copy(style = it)) }
+        CompositionLocalProvider(LocalStyleSelection provides (catalog to choose)) {
+            FuyaoTheme(value.copy(mode = mode, blur = blur, glass = glass, transparentBar = blur),
+                materialColors = MaterialTheme.colorScheme, content = content)
         }
     }
+}
+
+@Composable
+fun FuyaoStylePreference() {
+    val (catalog, choose) = checkNotNull(LocalStyleSelection.current) { "Wrap this host in FuyaoStyleHost" }
+    FuyaoChoicePreference(stringResource(R.string.fuyao_style), LocalAppearance.current.style,
+        catalog.styles.map { AppPreferenceOption(it, it.label) }, { style, _ -> choose(style) })
 }
 
 @Composable

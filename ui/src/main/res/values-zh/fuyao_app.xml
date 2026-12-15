@@ -1,0 +1,87 @@
+<resources>
+    <string name="fuyao_settings">设置</string>
+    <string name="fuyao_about">关于</string>
+    <string name="fuyao_appearance">外观</string>
+    <string name="fuyao_launch">启动屏时长</string>
+    <string name="fuyao_no_delay">不额外停留</string>
+    <string name="fuyao_launch_hint">下次启动应用时生效。</string>
+    <string name="fuyao_general">通用</string>
+    <string name="fuyao_version">版本</string>
+    <string name="fuyao_author">开发者</string>
+    <string name="fuyao_package">包名</string>
+    <string name="fuyao_licenses">开源许可</string>
+    <string name="fuyao_license_error">无法读取许可文件。</string>
+    <string name="fuyao_cancel">取消</string>
+    <string name="fuyao_discard">放弃尚未保存的修改？</string>
+    <string name="fuyao_discard_action">放弃修改</string>
+    <string name="fuyao_unavailable">页面不可用</string>
+    <string name="fuyao_select">选择</string>
+    <string name="fuyao_selected">已选 %1$d 项</string>
+    <string name="fuyao_select_all">全选</string>
+    <string name="fuyao_clear_selection">清空选择</string>
+    <string name="fuyao_all">全部</string>
+    <string name="fuyao_filter">筛选</string>
+    <string name="fuyao_no_matches">没有匹配项</string>
+    <string name="fuyao_reset">重置</string>
+    <string name="fuyao_expand">展开</string>
+    <string name="fuyao_collapse">收起</string>
+    <string name="fuyao_compare">对照风格</string>
+    <string name="fuyao_colors">色彩与对比度</string>
+    <string name="fuyao_accent">主题色</string>
+    <string name="fuyao_palette">色板</string>
+    <string name="fuyao_black">深色模式使用纯黑背景</string>
+    <string name="fuyao_navigation">导航</string>
+    <string name="fuyao_bar">底栏样式</string>
+    <string name="fuyao_native">普通</string>
+    <string name="fuyao_transparent">透明</string>
+    <string name="fuyao_glass_style">液态玻璃</string>
+    <string name="fuyao_glass_editor">调节液态玻璃</string>
+    <string name="fuyao_glass_save">应用</string>
+    <string name="fuyao_glass_preset">预设</string>
+    <string name="fuyao_glass_original">原版</string>
+    <string name="fuyao_glass_clear">清透</string>
+    <string name="fuyao_glass_soft">磨砂</string>
+    <string name="fuyao_glass_custom">自定义</string>
+    <string name="fuyao_glass_geometry">尺寸与位置</string>
+    <string name="fuyao_glass_material">玻璃表面</string>
+    <string name="fuyao_glass_indicator">选中与按压</string>
+    <string name="fuyao_glass_test">可点按或拖动下方底栏预览。点击“应用”后启用。</string>
+    <string name="fuyao_glass_unavailable">当前风格或可用空间不支持玻璃预览。</string>
+    <string name="fuyao_glass_copy">复制参数</string>
+    <string name="fuyao_glass_copied">已复制</string>
+    <string name="fuyao_glass_height">底栏高度</string>
+    <string name="fuyao_glass_inset">指示器内缩</string>
+    <string name="fuyao_glass_sides">两侧边距</string>
+    <string name="fuyao_glass_bottom">底部间距</string>
+    <string name="fuyao_glass_opacity">表面不透明度</string>
+    <string name="fuyao_glass_blur">模糊半径</string>
+    <string name="fuyao_glass_lens_height">折射边缘宽度</string>
+    <string name="fuyao_glass_lens_amount">折射强度</string>
+    <string name="fuyao_glass_selection_opacity">指示器不透明度</string>
+    <string name="fuyao_glass_selection_height">按压折射宽度</string>
+    <string name="fuyao_glass_selection_amount">按压折射强度</string>
+    <string name="fuyao_glass_highlight">高光强度</string>
+    <string name="fuyao_glass_shadow">投影强度</string>
+    <string name="fuyao_glass_inner_shadow">内阴影半径</string>
+    <string name="fuyao_glass_stretch">拉伸幅度</string>
+    <string name="fuyao_glass_vibrancy">增强色彩</string>
+    <string name="fuyao_glass_dispersion">按压色散</string>
+    <string name="fuyao_edge_radius">顶部模糊半径</string>
+    <string-array name="fuyao_accent_names">
+        <item>主题默认</item>
+        <item>跟随壁纸</item>
+        <item>靛蓝</item>
+        <item>天蓝</item>
+        <item>翡翠</item>
+        <item>玫瑰</item>
+        <item>琥珀</item>
+        <item>紫罗兰</item>
+    </string-array>
+    <string-array name="fuyao_palette_names">
+        <item>柔和</item>
+        <item>鲜明</item>
+        <item>表现力</item>
+        <item>中性</item>
+        <item>单色</item>
+    </string-array>
+</resources>

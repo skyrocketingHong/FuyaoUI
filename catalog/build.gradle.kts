@@ -11,7 +11,7 @@ android {
     defaultConfig {
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
+        versionCode = 3
         versionName = project.version.toString()
     }
     buildFeatures.compose = true
@@ -71,6 +71,5 @@ tasks.named("preBuild") {
 }
 
 android.sourceSets.named("main") {
-    assets.srcDir(rootProject.file("LICENSES"))
     assets.srcDir(layout.buildDirectory.dir("generated/updates").get().asFile)
 }

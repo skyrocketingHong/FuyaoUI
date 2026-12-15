@@ -3,7 +3,7 @@
 | Component | Source | Dependencies |
 |---|---|---|
 | [FuyaoSplashScreen](../core/src/main/kotlin/ing/fuyaoskyrocket/ui/Appearance.kt) | `FuyaoSplashScreen` | splash |
-| [FuyaoTheme](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/Theme.kt) | `FuyaoTheme` | foundation, material, material3, miuix |
+| [FuyaoTheme](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/Theme.kt) | `FuyaoTheme` | foundation, material, material3, materialKolor, miuix |
 | [FuyaoAppearanceHost](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppearanceHost.kt) | `FuyaoAppearanceHost` | activity, foundation |
 | [FuyaoThemeReveal](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppearanceHost.kt) | `FuyaoThemeReveal` | foundation, material, material3, miuix |
 | [FuyaoSystemBars](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppearanceHost.kt) | `FuyaoSystemBars` | activity, foundation |
@@ -87,3 +87,8 @@
 | [FuyaoErrorState](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoErrorState` | foundation, material, material3, miuix |
 | [FuyaoHaptics](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoHaptics` | foundation, material, material3, miuix |
 | [FuyaoMotion](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppMotionPolicy.kt) | `rememberSystemMotionEnabled` | foundation, material, material3, miuix |
+| [FuyaoApp](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/FuyaoApp.kt) | `FuyaoApp` | activity, navigation, foundation, material3, miuix, preferences |
+| [FuyaoScreen](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/FuyaoApp.kt) | `FuyaoScreen` | foundation, material, material3, miuix |
+| [FuyaoLaunchChoice](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/SettingsPages.kt) | `FuyaoLaunchChoice` | splash |
+| [FuyaoStyleHost](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppearanceHost.kt) | `FuyaoStyleHost` | activity, foundation |
+| [FuyaoStylePreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppearanceHost.kt) | `FuyaoStylePreference` | foundation, material, material3, miuix, preferences |

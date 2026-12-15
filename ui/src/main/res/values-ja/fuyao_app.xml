@@ -1,0 +1,87 @@
+<resources>
+    <string name="fuyao_settings">設定</string>
+    <string name="fuyao_about">このアプリについて</string>
+    <string name="fuyao_appearance">外観</string>
+    <string name="fuyao_launch">起動画面の表示時間</string>
+    <string name="fuyao_no_delay">待ち時間なし</string>
+    <string name="fuyao_launch_hint">次回の起動時に適用します。</string>
+    <string name="fuyao_general">一般</string>
+    <string name="fuyao_version">バージョン</string>
+    <string name="fuyao_author">開発者</string>
+    <string name="fuyao_package">パッケージ名</string>
+    <string name="fuyao_licenses">オープンソースライセンス</string>
+    <string name="fuyao_license_error">ライセンスを読み込めません。</string>
+    <string name="fuyao_cancel">キャンセル</string>
+    <string name="fuyao_discard">未保存の変更を破棄しますか？</string>
+    <string name="fuyao_discard_action">破棄</string>
+    <string name="fuyao_unavailable">ページを表示できません</string>
+    <string name="fuyao_select">選択</string>
+    <string name="fuyao_selected">%1$d 件選択中</string>
+    <string name="fuyao_select_all">すべて選択</string>
+    <string name="fuyao_clear_selection">選択解除</string>
+    <string name="fuyao_all">すべて</string>
+    <string name="fuyao_filter">フィルター</string>
+    <string name="fuyao_no_matches">一致する項目なし</string>
+    <string name="fuyao_reset">リセット</string>
+    <string name="fuyao_expand">展開</string>
+    <string name="fuyao_collapse">折りたたむ</string>
+    <string name="fuyao_compare">スタイルを比較</string>
+    <string name="fuyao_colors">色とコントラスト</string>
+    <string name="fuyao_accent">アクセントカラー</string>
+    <string name="fuyao_palette">パレット</string>
+    <string name="fuyao_black">ダークモードで純黒を使用</string>
+    <string name="fuyao_navigation">ナビゲーション</string>
+    <string name="fuyao_bar">下部バー</string>
+    <string name="fuyao_native">標準</string>
+    <string name="fuyao_transparent">透明</string>
+    <string name="fuyao_glass_style">リキッドガラス</string>
+    <string name="fuyao_glass_editor">ガラスを調整</string>
+    <string name="fuyao_glass_save">適用</string>
+    <string name="fuyao_glass_preset">プリセット</string>
+    <string name="fuyao_glass_original">オリジナル</string>
+    <string name="fuyao_glass_clear">クリア</string>
+    <string name="fuyao_glass_soft">すりガラス</string>
+    <string name="fuyao_glass_custom">カスタム</string>
+    <string name="fuyao_glass_geometry">サイズと位置</string>
+    <string name="fuyao_glass_material">ガラス表面</string>
+    <string name="fuyao_glass_indicator">選択とタッチ</string>
+    <string name="fuyao_glass_test">下部バーをタップまたはドラッグして確認し、適用してください。</string>
+    <string name="fuyao_glass_unavailable">スタイルまたは幅がプレビューに対応していません。</string>
+    <string name="fuyao_glass_copy">パラメータをコピー</string>
+    <string name="fuyao_glass_copied">コピーしました</string>
+    <string name="fuyao_glass_height">バーの高さ</string>
+    <string name="fuyao_glass_inset">インジケーターの余白</string>
+    <string name="fuyao_glass_sides">左右の余白</string>
+    <string name="fuyao_glass_bottom">下の余白</string>
+    <string name="fuyao_glass_opacity">表面の不透明度</string>
+    <string name="fuyao_glass_blur">ぼかし半径</string>
+    <string name="fuyao_glass_lens_height">屈折幅</string>
+    <string name="fuyao_glass_lens_amount">屈折の強さ</string>
+    <string name="fuyao_glass_selection_opacity">選択部の不透明度</string>
+    <string name="fuyao_glass_selection_height">押下時の屈折幅</string>
+    <string name="fuyao_glass_selection_amount">押下時の屈折</string>
+    <string name="fuyao_glass_highlight">ハイライト</string>
+    <string name="fuyao_glass_shadow">影の強さ</string>
+    <string name="fuyao_glass_inner_shadow">内側の影の半径</string>
+    <string name="fuyao_glass_stretch">伸縮</string>
+    <string name="fuyao_glass_vibrancy">彩度を高める</string>
+    <string name="fuyao_glass_dispersion">色分散</string>
+    <string name="fuyao_edge_radius">上端のぼかし</string>
+    <string-array name="fuyao_accent_names">
+        <item>テーマの既定値</item>
+        <item>壁紙</item>
+        <item>藍</item>
+        <item>空色</item>
+        <item>翡翠</item>
+        <item>ローズ</item>
+        <item>琥珀</item>
+        <item>紫</item>
+    </string-array>
+    <string-array name="fuyao_palette_names">
+        <item>トーン</item>
+        <item>鮮やか</item>
+        <item>表現豊か</item>
+        <item>ニュートラル</item>
+        <item>モノクロ</item>
+    </string-array>
+</resources>

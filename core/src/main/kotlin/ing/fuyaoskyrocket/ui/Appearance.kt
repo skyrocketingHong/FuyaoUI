@@ -32,7 +32,7 @@ data class Appearance(
     val motion: Boolean = true,
     val blur: Boolean = false,
     val glass: Boolean = false,
-    val transparentBar: Boolean = false,
+    val transparentBar: Boolean = blur,
     val accent: Accent = Accent.Default,
     val palette: Palette = Palette.Tonal,
     val pureBlack: Boolean = false,
@@ -65,7 +65,7 @@ class ThemeCatalog(
         motion = store.getBoolean("motion", defaults.motion),
         blur = store.getBoolean("more_blur", defaults.blur),
         glass = store.getBoolean("liquid_glass_navigation_bar", defaults.glass),
-        transparentBar = store.getBoolean("transparent_navigation", defaults.transparentBar),
+        transparentBar = store.getBoolean("transparent_navigation", store.getBoolean("more_blur", defaults.transparentBar)),
         accent = Accent.entries.firstOrNull { it.name == store.getString("accent", null) } ?: defaults.accent,
         palette = Palette.entries.firstOrNull { it.name == store.getString("palette", null) } ?: defaults.palette,
         pureBlack = store.getBoolean("pure_black", defaults.pureBlack),
@@ -91,7 +91,9 @@ class ThemeCatalog(
         if (before.motion != after.motion) editor.putBoolean("motion", after.motion)
         if (before.blur != after.blur) editor.putBoolean("more_blur", after.blur)
         if (before.glass != after.glass) editor.putBoolean("liquid_glass_navigation_bar", after.glass)
-        if (before.transparentBar != after.transparentBar) editor.putBoolean("transparent_navigation", after.transparentBar)
+        if (before.transparentBar != after.transparentBar || before.blur != after.blur) {
+            editor.putBoolean("transparent_navigation", after.transparentBar)
+        }
         if (before.accent != after.accent) editor.putString("accent", after.accent.name)
         if (before.palette != after.palette) editor.putString("palette", after.palette.name)
         if (before.pureBlack != after.pureBlack) editor.putBoolean("pure_black", after.pureBlack)

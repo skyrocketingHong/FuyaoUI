@@ -1,0 +1,29 @@
+package ing.fuyaoskyrocket.ui.app
+
+import android.content.SharedPreferences
+import android.os.Build
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.Composable
+import ing.fuyaoskyrocket.ui.*
+
+/** A standard app supplies a reactive description and business callbacks only. */
+abstract class FuyaoActivity : ComponentActivity() {
+    protected open val appearanceStore: SharedPreferences by lazy { getSharedPreferences("app_theme", MODE_PRIVATE) }
+    protected open val themes = ThemeCatalog()
+    protected open val initialAppearance = Appearance(blur = true, systemFont = false)
+    @Composable protected open fun glassBar(): GlassBar? = null
+    @Composable protected abstract fun app(): AppSpec
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        FuyaoSplashScreen(if (savedInstanceState == null) LaunchDuration.read(appearanceStore) else 0)
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
+        setContent {
+            FuyaoApp(appearanceStore, themes, initialAppearance, glassBar()) { app() }
+        }
+    }
+}

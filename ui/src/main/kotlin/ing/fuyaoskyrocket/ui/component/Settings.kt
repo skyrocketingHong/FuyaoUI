@@ -133,12 +133,22 @@ fun FuyaoAppearancePage(
     glassAvailable: Boolean = false,
     onStyle: (FuyaoStyle) -> Unit = { onChange(value.copy(style = it)) },
 ) {
+    DisplayOptions(value, onChange, glassAvailable)
+    StyleOptions(value, catalog, onStyle)
+}
+
+@Composable
+internal fun StyleOptions(value: Appearance, catalog: ThemeCatalog, onStyle: (FuyaoStyle) -> Unit) {
     FuyaoSettingsGroup(stringResource(R.string.fuyao_style)) {
         catalog.styles.forEach { style ->
             FuyaoChoiceRow(style.label, null, value.style == style, { onStyle(style) },
                 titleMaxLines = Int.MAX_VALUE)
         }
     }
+}
+
+@Composable
+internal fun DisplayOptions(value: Appearance, onChange: (Appearance) -> Unit, glassAvailable: Boolean?) {
     FuyaoSettingsGroup(stringResource(R.string.fuyao_display)) {
         val names = listOf(R.string.fuyao_system, R.string.fuyao_light, R.string.fuyao_dark)
         FuyaoChoicePreference(stringResource(R.string.fuyao_mode), value.mode,
@@ -166,7 +176,7 @@ fun FuyaoAppearancePage(
             { onChange(value.copy(motion = it)) })
         FuyaoSwitchPreference(stringResource(R.string.fuyao_blur), value.blur,
             { onChange(value.copy(blur = it)) }, enabled = value.style.effects && Build.VERSION.SDK_INT >= 31)
-        FuyaoSwitchPreference(stringResource(R.string.fuyao_glass), value.glass,
+        if (glassAvailable != null) FuyaoSwitchPreference(stringResource(R.string.fuyao_glass), value.glass,
             { onChange(value.copy(glass = it)) }, enabled = value.style.effects && glassAvailable)
     }
 }

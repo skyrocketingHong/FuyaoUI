@@ -137,7 +137,7 @@ fun FuyaoNavigationHost(
         val active = shown == target && eligible
         val dock = shown
         val recording = supported && (dock == NavigationForm.Glass ||
-            dock == NavigationForm.Bar && (appearance.blur || appearance.transparentBar) && capabilities.blurAvailable)
+            dock == NavigationForm.Bar && appearance.transparentBar && capabilities.blurAvailable)
         SideEffect { registry.recording = recording }
         val state = NavigationItems(destinations, selected, page, active, { id ->
             if (active && destinations.any { it.id == id && it.enabled }) {

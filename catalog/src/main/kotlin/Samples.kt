@@ -156,8 +156,20 @@ internal fun Sample(id: String, state: DemoState) {
             }
             "ChoicePreference" -> FuyaoChoicePreference(title, checked,
                 listOf(AppPreferenceOption(true, save), AppPreferenceOption(false, cancel)), { value, _ -> onChange(value) })
-            "SplashScreen" -> FuyaoInfoRow("MainActivity", "Theme.FuyaoCatalog.Starting")
-            "SystemBars" -> FuyaoInfoRow("WindowInsets", WindowInsets.safeDrawing.toString())
+            "StyleHost", "StylePreference" -> FuyaoInfoRow(title, "FuyaoStyleHost · FuyaoStylePreference")
+            "App", "Screen" -> FuyaoSettingsGroup(title) {
+                FuyaoSwitchPreference(label("Notifications", "通知"), checked, onChange)
+                FuyaoTextPreference(label("Name", "名称"), state.draft) { state.draft = it }
+            }
+            "SystemBars" -> {
+                val density = androidx.compose.ui.platform.LocalDensity.current
+                FuyaoSettingsGroup(title) {
+                    FuyaoPreference(label("Status bar", "状态栏"),
+                        summary = with(density) { WindowInsets.statusBars.getTop(this).toDp().value.toInt().toString() + " dp" })
+                    FuyaoPreference(label("Navigation bar", "导航栏"),
+                        summary = with(density) { WindowInsets.navigationBars.getBottom(this).toDp().value.toInt().toString() + " dp" })
+                }
+            }
             "Theme", "ThemeReveal", "Motion", "AppearanceHost", "AppearancePage" -> {
                 val host = LocalAppearance.current
                 var preview by remember(host) { mutableStateOf(host) }
@@ -198,7 +210,7 @@ internal fun Sample(id: String, state: DemoState) {
 @Composable
 private fun license(): String {
     val context = LocalContext.current
-    return remember(context) { context.assets.open("Apache-2.0.txt").bufferedReader().use { it.readText() } }
+    return remember(context) { context.assets.open("fuyaoui/Apache-2.0.txt").bufferedReader().use { it.readText() } }
 }
 
 @Composable

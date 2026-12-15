@@ -1,0 +1,87 @@
+<resources>
+    <string name="fuyao_settings">Configurações</string>
+    <string name="fuyao_about">Sobre</string>
+    <string name="fuyao_appearance">Aparência</string>
+    <string name="fuyao_launch">Duração da tela inicial</string>
+    <string name="fuyao_no_delay">Sem espera</string>
+    <string name="fuyao_launch_hint">Aplicada na próxima inicialização.</string>
+    <string name="fuyao_general">Geral</string>
+    <string name="fuyao_version">Versão</string>
+    <string name="fuyao_author">Desenvolvedor</string>
+    <string name="fuyao_package">Nome do pacote</string>
+    <string name="fuyao_licenses">Licenças de código aberto</string>
+    <string name="fuyao_license_error">Não foi possível ler esta licença.</string>
+    <string name="fuyao_cancel">Cancelar</string>
+    <string name="fuyao_discard">Descartar as alterações?</string>
+    <string name="fuyao_discard_action">Descartar</string>
+    <string name="fuyao_unavailable">Página indisponível</string>
+    <string name="fuyao_select">Selecionar</string>
+    <string name="fuyao_selected">Selecionados: %1$d</string>
+    <string name="fuyao_select_all">Selecionar tudo</string>
+    <string name="fuyao_clear_selection">Limpar seleção</string>
+    <string name="fuyao_all">Tudo</string>
+    <string name="fuyao_filter">Filtro</string>
+    <string name="fuyao_no_matches">Nenhum resultado</string>
+    <string name="fuyao_reset">Redefinir</string>
+    <string name="fuyao_expand">Expandir</string>
+    <string name="fuyao_collapse">Recolher</string>
+    <string name="fuyao_compare">Comparar estilos</string>
+    <string name="fuyao_colors">Cor e contraste</string>
+    <string name="fuyao_accent">Cor de destaque</string>
+    <string name="fuyao_palette">Paleta</string>
+    <string name="fuyao_black">Preto puro no modo escuro</string>
+    <string name="fuyao_navigation">Navegação</string>
+    <string name="fuyao_bar">Barra inferior</string>
+    <string name="fuyao_native">Padrão</string>
+    <string name="fuyao_transparent">Transparente</string>
+    <string name="fuyao_glass_style">Vidro líquido</string>
+    <string name="fuyao_glass_editor">Ajustar vidro líquido</string>
+    <string name="fuyao_glass_save">Aplicar</string>
+    <string name="fuyao_glass_preset">Predefinição</string>
+    <string name="fuyao_glass_original">Original</string>
+    <string name="fuyao_glass_clear">Límpido</string>
+    <string name="fuyao_glass_soft">Fosco</string>
+    <string name="fuyao_glass_custom">Personalizado</string>
+    <string name="fuyao_glass_geometry">Tamanho e posição</string>
+    <string name="fuyao_glass_material">Superfície</string>
+    <string name="fuyao_glass_indicator">Seleção e toque</string>
+    <string name="fuyao_glass_test">Toque ou arraste a barra para testar. Aplique para usar.</string>
+    <string name="fuyao_glass_unavailable">Estilo ou espaço insuficiente para a prévia.</string>
+    <string name="fuyao_glass_copy">Copiar parâmetros</string>
+    <string name="fuyao_glass_copied">Copiado</string>
+    <string name="fuyao_glass_height">Altura</string>
+    <string name="fuyao_glass_inset">Recuo do indicador</string>
+    <string name="fuyao_glass_sides">Margens laterais</string>
+    <string name="fuyao_glass_bottom">Margem inferior</string>
+    <string name="fuyao_glass_opacity">Opacidade da superfície</string>
+    <string name="fuyao_glass_blur">Raio de desfoque</string>
+    <string name="fuyao_glass_lens_height">Largura da lente</string>
+    <string name="fuyao_glass_lens_amount">Refração</string>
+    <string name="fuyao_glass_selection_opacity">Opacidade do indicador</string>
+    <string name="fuyao_glass_selection_height">Largura ao pressionar</string>
+    <string name="fuyao_glass_selection_amount">Refração ao pressionar</string>
+    <string name="fuyao_glass_highlight">Realce</string>
+    <string name="fuyao_glass_shadow">Sombra</string>
+    <string name="fuyao_glass_inner_shadow">Raio da sombra interna</string>
+    <string name="fuyao_glass_stretch">Elasticidade</string>
+    <string name="fuyao_glass_vibrancy">Cores vivas</string>
+    <string name="fuyao_glass_dispersion">Dispersão de cores</string>
+    <string name="fuyao_edge_radius">Desfoque superior</string>
+    <string-array name="fuyao_accent_names">
+        <item>Padrão do tema</item>
+        <item>Papel de parede</item>
+        <item>Índigo</item>
+        <item>Céu</item>
+        <item>Jade</item>
+        <item>Rosa</item>
+        <item>Âmbar</item>
+        <item>Violeta</item>
+    </string-array>
+    <string-array name="fuyao_palette_names">
+        <item>Tonal</item>
+        <item>Vibrante</item>
+        <item>Expressiva</item>
+        <item>Neutra</item>
+        <item>Monocromática</item>
+    </string-array>
+</resources>

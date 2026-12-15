@@ -27,7 +27,7 @@
       "MATERIAL3_EXPRESSIVE": "共享：系统启动屏与首帧交接",
       "MIUIX": "共享：系统启动屏与首帧交接"
     },
-    "check": "按系统版本兼容，冷温启动不重复，热启动不重播。日夜无闪色，外部入口只处理一次，输入法唤起不显示"
+    "check": "冷启动遵循应用设置的最短显示时间，零延迟、热启动和配置重建不重复，外部入口仅处理一次。"
   },
   {
     "id": "FuyaoTheme",
@@ -36,6 +36,7 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "com.materialkolor:material-color-utilities:6.1.0",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
     ],
     "group": "主题",
@@ -1508,7 +1509,7 @@
       "MATERIAL3_EXPRESSIVE": "滚入正文分层渐进模糊，避免与原生效果重复",
       "MIUIX": "滚入正文分层渐进模糊，避免与原生效果重复"
     },
-    "check": "实测顶栏下沿向正文渐隐。回顶归零，反向跟手，停在中段维持效果。固定预览和标题保持清晰"
+    "check": "API 33 起使用 LibChecker 渐进模糊，API 31 至 32 分层回退。仅处理安全正文，滚动到起点归零。"
   },
   {
     "id": "FuyaoNavigationHost",
@@ -1887,7 +1888,7 @@
       "MATERIAL3_EXPRESSIVE": "可选：Photos LiquidBottomTabs",
       "MIUIX": "可选：Photos LiquidBottomTabs"
     },
-    "check": "直接调用 Photos 原版 LiquidBottomTabs，确认单次点击、拖动取消、禁用和拒绝跳转回位"
+    "check": "调用 Photos 底栏。参数可实时预览、复位、取消和保存。拖动、点击和分页遵循同一份尺寸。"
   },
   {
     "id": "FuyaoNavigationBackdrop",
@@ -2216,7 +2217,7 @@
       "MATERIAL_ROUNDED": "适配：单选面板",
       "MATERIAL_YOU": "适配：单选面板",
       "MATERIAL3_EXPRESSIVE": "适配：单选面板",
-      "MIUIX": "OverlayDropdownPreference"
+      "MIUIX": "WindowDropdownPreference 或原生单选面板"
     },
     "check": "单选面板标题与选项文字起点一致，长标签可换行，关闭后恢复入口焦点"
   },
@@ -2352,7 +2353,7 @@
       "MATERIAL3_EXPRESSIVE": "原生详情",
       "MIUIX": "原生详情"
     },
-    "check": "名称、版本、许可由应用传入"
+    "check": "设置末项进入关于，展示本应用图标、名称、版本和开发者，开源许可可以逐项阅读。"
   },
   {
     "id": "FuyaoLicensePage",
@@ -2849,5 +2850,168 @@
       "MIUIX": "原生动效"
     },
     "check": "反向不中断业务，减弱动效仍可操作"
+  },
+  {
+    "id": "FuyaoApp",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/FuyaoApp.kt",
+    "coords": [
+      "androidx.activity:activity-compose:1.13.0",
+      "androidx.navigation:navigation-compose:2.9.8",
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06"
+    ],
+    "group": "页面",
+    "title": "整应用接入",
+    "source": "FuyaoApp",
+    "hosts": {
+      "Color": "·",
+      "Locale": "·",
+      "Photos": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "共享：整应用接入",
+      "FROYO": "共享：整应用接入",
+      "GINGERBREAD": "共享：整应用接入",
+      "HOLO_HONEYCOMB": "共享：整应用接入",
+      "HOLO_ICS": "共享：整应用接入",
+      "HOLO_KITKAT": "共享：整应用接入",
+      "MATERIAL_LOLLIPOP": "共享：整应用接入",
+      "MATERIAL_ROUNDED": "共享：整应用接入",
+      "MATERIAL_YOU": "共享：整应用接入",
+      "MATERIAL3_EXPRESSIVE": "共享：整应用接入",
+      "MIUIX": "共享：整应用接入"
+    },
+    "check": "单工作区从顶栏进入设置，多入口应用在主导航末项打开设置。页面只声明业务数据和事件。"
+  },
+  {
+    "id": "FuyaoScreen",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/FuyaoApp.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "页面",
+    "title": "声明式页面",
+    "source": "FuyaoScreen",
+    "hosts": {
+      "Color": "·",
+      "Locale": "·",
+      "Photos": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "共享：声明式页面",
+      "FROYO": "共享：声明式页面",
+      "GINGERBREAD": "共享：声明式页面",
+      "HOLO_HONEYCOMB": "共享：声明式页面",
+      "HOLO_ICS": "共享：声明式页面",
+      "HOLO_KITKAT": "共享：声明式页面",
+      "MATERIAL_LOLLIPOP": "共享：声明式页面",
+      "MATERIAL_ROUNDED": "共享：声明式页面",
+      "MATERIAL_YOU": "共享：声明式页面",
+      "MATERIAL3_EXPRESSIVE": "共享：声明式页面",
+      "MIUIX": "共享：声明式页面"
+    },
+    "check": "旧宿主保留原导航栈。列表、表单、加载、空态和错误由库统一呈现。"
+  },
+  {
+    "id": "FuyaoLaunchChoice",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/SettingsPages.kt",
+    "coords": [
+      "androidx.core:core-splashscreen:1.2.0"
+    ],
+    "group": "设置",
+    "title": "启动屏时长",
+    "source": "FuyaoLaunchChoice",
+    "hosts": {
+      "Color": "·",
+      "Locale": "·",
+      "Photos": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "共享：启动屏时长",
+      "FROYO": "共享：启动屏时长",
+      "GINGERBREAD": "共享：启动屏时长",
+      "HOLO_HONEYCOMB": "共享：启动屏时长",
+      "HOLO_ICS": "共享：启动屏时长",
+      "HOLO_KITKAT": "共享：启动屏时长",
+      "MATERIAL_LOLLIPOP": "共享：启动屏时长",
+      "MATERIAL_ROUNDED": "共享：启动屏时长",
+      "MATERIAL_YOU": "共享：启动屏时长",
+      "MATERIAL3_EXPRESSIVE": "共享：启动屏时长",
+      "MIUIX": "共享：启动屏时长"
+    },
+    "check": "启动屏时长由应用独立保存，选择零时不额外等待，配置重建不重播。"
+  },
+  {
+    "id": "FuyaoStyleHost",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppearanceHost.kt",
+    "coords": [
+      "androidx.activity:activity-compose:1.13.0",
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00"
+    ],
+    "group": "主题",
+    "title": "既有应用外观接入",
+    "source": "FuyaoStyleHost",
+    "hosts": {
+      "Color": "·",
+      "Photos": "ThemeSettingsContent",
+      "Keyboard": "MainFragment",
+      "Locale": "·"
+    },
+    "themes": {
+      "ECLAIR": "保留原偏好，按宿主范围回退",
+      "FROYO": "保留原偏好，按宿主范围回退",
+      "GINGERBREAD": "保留原偏好，按宿主范围回退",
+      "HOLO_HONEYCOMB": "保留原偏好，按宿主范围回退",
+      "HOLO_ICS": "保留原偏好，按宿主范围回退",
+      "HOLO_KITKAT": "保留原偏好，按宿主范围回退",
+      "MATERIAL_LOLLIPOP": "保留原偏好，按宿主范围回退",
+      "MATERIAL_ROUNDED": "保留原偏好，按宿主范围回退",
+      "MATERIAL_YOU": "既有应用：既有应用外观接入",
+      "MATERIAL3_EXPRESSIVE": "保留原偏好，按宿主范围回退",
+      "MIUIX": "既有应用：既有应用外观接入"
+    },
+    "check": "保留宿主已有导航、模式和配色，系统设置与应用调用使用同一份风格偏好。"
+  },
+  {
+    "id": "FuyaoStylePreference",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppearanceHost.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06"
+    ],
+    "group": "主题",
+    "title": "应用风格设置行",
+    "source": "FuyaoStylePreference",
+    "hosts": {
+      "Color": "·",
+      "Photos": "ThemeSettingsContent",
+      "Keyboard": "MainFragment",
+      "Locale": "·"
+    },
+    "themes": {
+      "ECLAIR": "保留原偏好，按宿主范围回退",
+      "FROYO": "保留原偏好，按宿主范围回退",
+      "GINGERBREAD": "保留原偏好，按宿主范围回退",
+      "HOLO_HONEYCOMB": "保留原偏好，按宿主范围回退",
+      "HOLO_ICS": "保留原偏好，按宿主范围回退",
+      "HOLO_KITKAT": "保留原偏好，按宿主范围回退",
+      "MATERIAL_LOLLIPOP": "保留原偏好，按宿主范围回退",
+      "MATERIAL_ROUNDED": "保留原偏好，按宿主范围回退",
+      "MATERIAL_YOU": "既有应用：应用风格设置行",
+      "MATERIAL3_EXPRESSIVE": "保留原偏好，按宿主范围回退",
+      "MIUIX": "既有应用：应用风格设置行"
+    },
+    "check": "既有应用选择风格后更新界面，确认不重复安装主题或重建业务状态。"
   }
 ]
