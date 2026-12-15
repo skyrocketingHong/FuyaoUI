@@ -2,7 +2,6 @@ package ing.fuyaoskyrocket.ui.honeycomb
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -10,6 +9,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import ing.fuyaoskyrocket.ui.component.pageVerticalScroll
 import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.holo.*
@@ -27,7 +27,7 @@ internal fun HoneycombAlertContent(
         Modifier.width(minOf(configuration.screenWidthDp.dp - 16.dp, 560.dp))
             .heightIn(max = configuration.screenHeightDp.dp * 0.85f), face = LegacyFrameFace.RoundOutline) {
         HoneycombDialogTitle(title)
-        Box(Modifier.fillMaxWidth().weight(1f, false).verticalScroll(rememberScrollState())
+        Box(Modifier.fillMaxWidth().weight(1f, false).pageVerticalScroll(rememberScrollState())
             .padding(horizontal = 32.dp, vertical = 32.dp)) {
             HoloText(message, style = TextStyle(fontFamily = LocalHoloFontFamily.current, fontSize = 16.sp), color = colors.primary)
         }

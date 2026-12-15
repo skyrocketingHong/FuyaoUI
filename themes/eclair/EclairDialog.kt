@@ -4,7 +4,6 @@ import androidx.compose.animation.core.Easing
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -12,6 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.integerResource
 import androidx.compose.ui.unit.dp
+import ing.fuyaoskyrocket.ui.component.pageVerticalScroll
 import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.legacy.*
 
@@ -38,7 +38,7 @@ internal fun EclairAlertContent(
         EclairDialogTitle(title)
         LegacyDialogSurface(rememberClassicDrawable(R.drawable.eclair_popup_center_dark), classicDialogDarkFace,
             Modifier.weight(1f, fill = false)) {
-            Box(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 14.dp, vertical = 12.dp)) {
+            Box(Modifier.fillMaxWidth().pageVerticalScroll(rememberScrollState()).padding(horizontal = 14.dp, vertical = 12.dp)) {
                 BasicText(message, style = eclairTextStyle(18).copy(color = Color.White))
             }
         }

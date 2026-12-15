@@ -13,6 +13,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import ing.fuyaoskyrocket.ui.component.pageVerticalScroll
 import ing.fuyaoskyrocket.ui.legacy.*
 
 // Animation.Material.Dialog points to popup_enter/exit_material: alpha only, no scale.
@@ -50,7 +51,7 @@ internal fun LollipopDialogFrame(title: String?, content: @Composable ColumnScop
 internal fun LollipopAlertContent(title: String, message: String, confirmText: String, onConfirm: () -> Unit,
     dismissText: String?, onDismiss: () -> Unit) {
     LollipopDialogFrame(title) {
-        BasicText(message, Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())
+        BasicText(message, Modifier.weight(1f, fill = false).pageVerticalScroll(rememberScrollState())
             .padding(start = 24.dp, end = 24.dp, top = 18.dp, bottom = 8.dp),
             style = lollipopTextStyle(16).copy(color = LocalLollipopColors.current.foreground))
         FlowRow(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),

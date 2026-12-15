@@ -110,8 +110,10 @@ fun <T : Any> FuyaoChoicePreference(
             modifier = Modifier
                 .fillMaxWidth()
                 .selectableGroup()
+                .verticalFeedback()
                 .heightIn(max = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() * .7f }),
             contentPadding = PaddingValues(vertical = AppSpacing.sm),
+            overscrollEffect = pageOverscrollEffect(),
         ) {
             options.forEachIndexed { index, option ->
                 if (option.section != null && (index == 0 || options[index - 1].section != option.section)) {

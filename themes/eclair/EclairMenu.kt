@@ -5,7 +5,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,6 +15,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
+import ing.fuyaoskyrocket.ui.component.pageVerticalScroll
 import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.component.AppDropdownItem
 import ing.fuyaoskyrocket.ui.legacy.*
@@ -64,7 +64,7 @@ internal fun EclairMenu(expanded: Boolean, onDismiss: () -> Unit, items: List<Ap
         LegacyDialogSurface(rememberClassicDrawable(R.drawable.eclair_menu_background), classicMenuFace,
             Modifier.widthIn(min = 220.dp, max = minOf(360.dp, configuration.screenWidthDp.dp - 16.dp))
                 .heightIn(max = configuration.screenHeightDp.dp * .7f), face = LegacyFrameFace.ArtworkEdges) {
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(4.dp)) {
+        Column(Modifier.pageVerticalScroll(rememberScrollState()).padding(4.dp)) {
             items.forEach { item ->
                 key(item.text) {
                     val interaction = remember { MutableInteractionSource() }

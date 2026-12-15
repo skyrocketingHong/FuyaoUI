@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -57,6 +56,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
+import ing.fuyaoskyrocket.ui.component.pageVerticalScroll
 import ing.fuyaoskyrocket.ui.LocalAppMotionEnabled
 import ing.fuyaoskyrocket.ui.legacy.AnchoredMenuTiming
 import ing.fuyaoskyrocket.ui.legacy.LegacyDialogSurface
@@ -176,7 +176,7 @@ private fun HoloMenuRows(
     LaunchedEffect(expanded, first, keyboard) {
         if (expanded && first >= 0 && keyboard) firstFocus.requestFocus()
     }
-    Box(Modifier.verticalScroll(scroll).padding(vertical = 8.dp)
+    Box(Modifier.pageVerticalScroll(scroll).padding(vertical = 8.dp)
         .onPreviewKeyEvent { pointerViewportY = null; false }
         .pointerInput(expanded) {
             if (!expanded) return@pointerInput

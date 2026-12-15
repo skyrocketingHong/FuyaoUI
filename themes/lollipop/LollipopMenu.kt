@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -44,6 +43,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
+import ing.fuyaoskyrocket.ui.component.pageVerticalScroll
 import ing.fuyaoskyrocket.ui.AppUiTheme
 import ing.fuyaoskyrocket.ui.LocalAppMotionEnabled
 import ing.fuyaoskyrocket.ui.component.AppDropdownItem
@@ -122,7 +122,7 @@ internal fun LollipopMenu(expanded: Boolean, onDismiss: () -> Unit, items: List<
                     .clip(shape)
                     .background(background, shape)
                     .padding(vertical = 8.dp)
-                    .verticalScroll(rememberScrollState()),
+                    .pageVerticalScroll(rememberScrollState()),
             ) {
                 items.forEachIndexed { index, item ->
                     key(item.text) {

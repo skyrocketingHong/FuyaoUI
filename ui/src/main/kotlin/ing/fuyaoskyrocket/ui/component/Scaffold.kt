@@ -27,6 +27,7 @@ import ing.fuyaoskyrocket.ui.kitkat.KitKatChrome
 import ing.fuyaoskyrocket.ui.legacy.rememberLegacyDrawable
 import ing.fuyaoskyrocket.ui.lollipop.*
 import top.yukonga.miuix.kmp.utils.overScrollVertical
+import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 
 internal val LocalAppContentPadding = staticCompositionLocalOf { PaddingValues() }
 
@@ -151,6 +152,24 @@ fun FuyaoScaffold(
     }
 }
 
+// Match InstallerX and Keyboard: the haptic node sees the residual fling after
+// miuix rebound. Attach once to each actual viewport, never to a scaffold or blur layer.
+@Composable
+internal fun Modifier.verticalFeedback(): Modifier {
+    val feedback = scrollEndHaptic()
+    return if (AppUiTheme.policy.controls == AppControlFamily.Miuix && LocalAppMotionEnabled.current)
+        feedback.overScrollVertical() else feedback
+}
+
+@Composable
+internal fun pageOverscrollEffect(): OverscrollEffect? =
+    if (AppUiTheme.policy.controls == AppControlFamily.Miuix || !LocalAppMotionEnabled.current) null
+    else rememberOverscrollEffect()
+
+@Composable
+internal fun Modifier.pageVerticalScroll(state: ScrollState): Modifier =
+    verticalFeedback().verticalScroll(state, overscrollEffect = pageOverscrollEffect())
+
 @Composable
 fun FuyaoLazyPage(
     modifier: Modifier = Modifier,
@@ -163,11 +182,10 @@ fun FuyaoLazyPage(
     val effect = modifier.fillMaxSize().FuyaoScrollEdge(top, {
         if (state.firstVisibleItemIndex > 0) Float.MAX_VALUE else state.firstVisibleItemScrollOffset.toFloat()
     }, safe)
-    val miuix = AppUiTheme.policy.controls == AppControlFamily.Miuix
     LazyColumn(
-        modifier = if (miuix) effect.overScrollVertical() else effect,
+        modifier = effect.verticalFeedback(),
         state = state, contentPadding = padding,
-        overscrollEffect = if (miuix) null else rememberOverscrollEffect(), content = content,
+        overscrollEffect = pageOverscrollEffect(), content = content,
     )
 }
 
@@ -180,7 +198,7 @@ fun FuyaoPage(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(modifier.fillMaxSize().FuyaoScrollEdge(padding.calculateTopPadding(), { state.value.toFloat() }, safe)
-        .verticalScroll(state).padding(padding), content = content)
+        .pageVerticalScroll(state).padding(padding), content = content)
 }
 
 @Composable
