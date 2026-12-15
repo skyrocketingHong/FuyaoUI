@@ -190,13 +190,16 @@ fun FuyaoAppearancePage(
     onStyle: (FuyaoStyle) -> Unit = { onChange(value.copy(style = it)) },
 ) {
     var manual by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(Accent.Indigo) }
-    DisplayOptions(value, { next ->
-        if (next.accent == Accent.Wallpaper && value.accent != Accent.Wallpaper && value.accent != Accent.Default) {
-            manual = value.accent
-        }
-        onChange(next)
-    }, glassAvailable) { manual }
-    StyleOptions(value, catalog, onStyle)
+    // A page must emit one container even when its caller is a transition Box.
+    Column(Modifier.fillMaxWidth()) {
+        DisplayOptions(value, { next ->
+            if (next.accent == Accent.Wallpaper && value.accent != Accent.Wallpaper && value.accent != Accent.Default) {
+                manual = value.accent
+            }
+            onChange(next)
+        }, glassAvailable) { manual }
+        StyleOptions(value, catalog, onStyle)
+    }
 }
 
 @Composable

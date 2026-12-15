@@ -156,7 +156,7 @@ private fun AppGraph(
             val active = screen === entries.value
             if (!multiple) {
                 Screen(spec.pages.first(), directoryStates.getValue(selected), lists.getValue(selected),
-                    false, active, { screen.request(SettingsRoute) }, null, screen::open, appearance, catalog, change)
+                    false, active, { screen.request(SettingsRoute) }, null, screen::open, appearance, catalog)
                 return@composable
             }
             // Keep the whole previous surface (including its chrome) in the predictive back preview.
@@ -184,7 +184,7 @@ private fun AppGraph(
                         AppSettings(spec, store, appearance, tabs, null, glassBar != null, screen::open, screen::request)
                     } else {
                         Screen(roots.getValue(id), directoryStates.getValue(id), lists.getValue(id),
-                            tabs, active && selected == id, null, null, screen::open, appearance, catalog, change,
+                            tabs, active && selected == id, null, null, screen::open, appearance, catalog,
                             inPrimaryPager = true)
                     }
                 }
@@ -198,7 +198,7 @@ private fun AppGraph(
             } else {
                 Screen(page, rememberSaveable(saver = DirectoryState.Saver) { DirectoryState() },
                     rememberLazyListState(), false, screen === entries.value, null, screen::close, screen::open,
-                    appearance, catalog, change)
+                    appearance, catalog)
             }
         }
         composable(SettingsRoute) { screen ->
@@ -263,14 +263,14 @@ fun FuyaoScreen(page: AppPage, onOpen: (String) -> Unit, onBack: (() -> Unit)? =
     val current = LocalAppearance.current
     Screen(page, rememberSaveable(page.id, saver = DirectoryState.Saver) { DirectoryState() },
         rememberLazyListState(), false, true, null, onBack, onOpen, current,
-        remember { ThemeCatalog() }, null)
+        remember { ThemeCatalog() })
 }
 
 @Composable
 private fun Screen(
     page: AppPage, state: DirectoryState, list: LazyListState, tabs: Boolean, active: Boolean,
     settings: (() -> Unit)?, back: (() -> Unit)?, open: (String) -> Unit, appearance: Appearance,
-    catalog: ThemeCatalog, change: ((Appearance) -> Unit)?,
+    catalog: ThemeCatalog,
     inPrimaryPager: Boolean = false,
 ) {
     val body = page.body
@@ -287,7 +287,7 @@ private fun Screen(
         val wide = maxWidth >= 760.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
         var compare by rememberSaveable { mutableStateOf(false) }
         val compareAction: (@Composable () -> Unit)? =
-            if (wide && body is PageBody.Form && body.compareStyles && change != null) ({
+            if (wide && body is PageBody.Form && body.compareStyles && catalog.styles.size > 1) ({
                 FuyaoIconToggle(compare, { compare = it }, stringResource(R.string.fuyao_compare))
             }) else null
         FuyaoScaffold(topBar = {
@@ -299,7 +299,7 @@ private fun Screen(
         }, bottomBar = if (selecting && classic) selection else null) { padding ->
             when (body) {
                 is PageBody.Directory -> Directory(body, state, list, padding, open)
-                is PageBody.Form -> FormBody(body, padding, wide && compare, open, appearance, catalog, change)
+                is PageBody.Form -> FormBody(body, padding, wide && compare, open, appearance, catalog)
                 is PageBody.Tabs -> Centered { TabPanels(body, padding, open, swipeEnabled = !inPrimaryPager) }
                 is PageBody.Workspace -> body.content(padding)
                 else -> Centered {

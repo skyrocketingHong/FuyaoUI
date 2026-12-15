@@ -1,5 +1,6 @@
 package ing.fuyaoskyrocket.ui.app
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -125,34 +126,44 @@ private fun RenderRow(row: AppRow, open: (String) -> Unit) {
 @Composable
 internal fun FormBody(
     form: PageBody.Form, padding: PaddingValues, compare: Boolean,
-    open: (String) -> Unit, appearance: Appearance, catalog: ThemeCatalog, change: ((Appearance) -> Unit)?,
+    open: (String) -> Unit, appearance: Appearance, catalog: ThemeCatalog,
 ) {
-    var other by rememberSaveable { mutableStateOf(catalog.styles.last()) }
+    var left by rememberSaveable { mutableStateOf(appearance.style) }
+    var right by rememberSaveable {
+        mutableStateOf(catalog.styles.lastOrNull { it != appearance.style } ?: appearance.style)
+    }
     val primary = rememberScrollState()
     val secondary = rememberScrollState()
     val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
     val vertical = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding())
-    val panel: @Composable (Appearance, androidx.compose.foundation.ScrollState, (FuyaoStyle) -> Unit) -> Unit =
-        { value, scroll, choose ->
+    val panel: @Composable (FuyaoStyle, androidx.compose.foundation.ScrollState, (FuyaoStyle) -> Unit) -> Unit =
+        { requested, scroll, choose ->
+            val style = if (form.compareStyles && requested in catalog.styles) requested else appearance.style
             Centered {
                 FuyaoPage(state = scroll, padding = vertical, safe = form.safeToRecord) {
-                    if (form.compareStyles && change != null) StyleChoice(value.style, catalog, choose)
-                    Sections(form.sections, open)
+                    if (form.compareStyles) {
+                        StyleChoice(style, catalog, choose)
+                        FuyaoTheme(appearance.copy(style = style)) {
+                            Column(Modifier.fillMaxWidth().background(AppUiTheme.palette.background)) {
+                                Sections(form.sections, open)
+                            }
+                        }
+                    } else Sections(form.sections, open)
+                    form.details?.invoke(style)?.takeIf { it.isNotEmpty() }?.let { rows ->
+                        FuyaoSettingsGroup(stringResource(R.string.fuyao_implementation)) {
+                            rows.forEach { row -> key(row.id) { RenderRow(row, open) } }
+                        }
+                    }
                     Spacer(Modifier.height(AppUiTheme.spacing.bodyVerticalPadding))
                 }
             }
         }
     Row(Modifier.fillMaxSize().padding(start = padding.calculateStartPadding(direction),
         end = padding.calculateEndPadding(direction))) {
-        Box(Modifier.weight(1f)) { panel(appearance, primary) { change?.invoke(appearance.copy(style = it)) } }
+        Box(Modifier.weight(1f)) { panel(left, primary) { left = it } }
         if (compare && form.compareStyles) {
-            Box(Modifier.weight(1f)) {
-                FuyaoTheme(appearance.copy(style = other)) {
-                    FuyaoSurface(Modifier.fillMaxSize(), color = AppUiTheme.palette.background) {
-                        panel(LocalAppearance.current, secondary) { other = it }
-                    }
-                }
-            }
+            Spacer(Modifier.width(AppUiTheme.spacing.paneGap))
+            Box(Modifier.weight(1f)) { panel(right, secondary) { right = it } }
         }
     }
 }

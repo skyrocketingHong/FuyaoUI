@@ -11,6 +11,8 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalConfiguration
 import ing.fuyaoskyrocket.ui.LocalAppearance
+import ing.fuyaoskyrocket.ui.LaunchDuration
+import ing.fuyaoskyrocket.ui.component.FuyaoSettingsGroup
 import ing.fuyaoskyrocket.ui.AppControlFamily
 import ing.fuyaoskyrocket.ui.AppUiTheme
 import ing.fuyaoskyrocket.ui.R as UiR
@@ -97,7 +99,6 @@ class MainActivity : FuyaoGlassActivity() {
                 selectable = true,
             )
         }
-        val implementation = label("Implementation details", "实现信息")
         val source = label("Source", "源码")
         val dependencies = label("Dependencies", "依赖")
         val target = label("Design target", "设计目标")
@@ -115,16 +116,19 @@ class MainActivity : FuyaoGlassActivity() {
                 items.firstOrNull { it.id == id }?.let { example ->
                     AppPage(id, example.displayName(zh), PageBody.Form(listOf(
                         AppSection("", listOf(AppRow.Custom("example", safeUi = true) {
-                            if (id == "FuyaoSplashScreen" || id == "FuyaoLaunchChoice") FuyaoLaunchChoice(appearanceStore)
-                            else Sample(id, sample)
+                            if (id == "FuyaoSplashScreen" || id == "FuyaoLaunchChoice") {
+                                var duration by rememberSaveable { mutableIntStateOf(LaunchDuration.read(appearanceStore)) }
+                                FuyaoSettingsGroup("") { FuyaoLaunchChoice(duration) { duration = it } }
+                            } else Sample(id, sample)
                         })),
-                        AppSection(implementation, listOf(
+                    ), compareStyles = true, details = { preview ->
+                        listOf(
                             AppRow.Info("source", source, example.path, technical = true, materialIcon = Icons.TwoTone.Code),
                             AppRow.Info("deps", dependencies, example.coordinates, technical = true, materialIcon = Icons.TwoTone.Layers),
-                            AppRow.Info("target", target, example.themes.getValue(style.name), materialIcon = Icons.TwoTone.Style),
+                            AppRow.Info("target", target, example.themes.getValue(preview.name), materialIcon = Icons.TwoTone.Style),
                             AppRow.Info("manual", manual, example.check, materialIcon = Icons.AutoMirrored.TwoTone.FactCheck),
-                        ), collapsible = true),
-                    ), compareStyles = true))
+                        )
+                    }))
                 }
             },
         )

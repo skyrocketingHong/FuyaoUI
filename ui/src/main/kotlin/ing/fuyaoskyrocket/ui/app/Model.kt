@@ -6,6 +6,7 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
+import ing.fuyaoskyrocket.ui.FuyaoStyle
 import ing.fuyaoskyrocket.ui.component.AppPreferenceOption
 import ing.fuyaoskyrocket.ui.component.AppSymbol
 
@@ -58,7 +59,12 @@ class AppPage(
 }
 
 sealed interface PageBody {
-    class Form(val sections: List<AppSection>, val compareStyles: Boolean = false) : PageBody
+    /** Comparison is local to each preview. Read-only details stay in the host theme. */
+    class Form(
+        val sections: List<AppSection>,
+        val compareStyles: Boolean = false,
+        @param:IntroducedAt("27.0.0") val details: ((FuyaoStyle) -> List<AppRow.Info>)? = null,
+    ) : PageBody
     class Directory(
         val entries: List<AppEntry>,
         val searchHint: String? = null,

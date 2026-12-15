@@ -110,4 +110,5 @@
     </string-array>
     <string name="fuyao_expanded">Expanded</string>
     <string name="fuyao_collapsed">Collapsed</string>
+    <string name="fuyao_implementation">Implementation details</string>
 </resources>

@@ -67,10 +67,18 @@ internal fun AppSettings(
 @Composable
 fun FuyaoLaunchChoice(store: SharedPreferences) {
     var duration by remember(store) { mutableIntStateOf(LaunchDuration.read(store)) }
+    FuyaoLaunchChoice(duration) { millis ->
+        LaunchDuration.save(store, millis)
+        duration = millis
+    }
+}
+
+@Composable
+fun FuyaoLaunchChoice(duration: Int, onChange: (Int) -> Unit) {
     val choices = (listOf(0, 300, 500, 800, 1000, 1500, 2000, LaunchDuration.Maximum) + duration).distinct().sorted()
     FuyaoChoicePreference(stringResource(R.string.fuyao_launch), duration,
         choices.map { AppPreferenceOption(it, if (it == 0) stringResource(R.string.fuyao_no_delay) else "$it ms") },
-        { millis, _ -> LaunchDuration.save(store, millis); duration = millis }, materialIcon = Icons.TwoTone.Timer)
+        { millis, _ -> onChange(millis) }, materialIcon = Icons.TwoTone.Timer)
 }
 
 @Composable

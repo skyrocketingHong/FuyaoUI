@@ -39,6 +39,16 @@ internal class DemoState {
 
 @Composable
 internal fun Sample(id: String, state: DemoState) {
+    when (id.removePrefix("Fuyao")) {
+        "TextPreference", "SliderPreference", "SwitchPreference", "ChoicePreference", "NavigationPreference",
+        "Preference", "InfoRow", "StyleHost", "StylePreference", "ChoiceRow", "ReorderRow" ->
+            FuyaoSettingsGroup("") { SampleContent(id, state) }
+        else -> SampleContent(id, state)
+    }
+}
+
+@Composable
+private fun SampleContent(id: String, state: DemoState) {
     val title = label("Preview", "预览")
     val save = label("Save", "保存")
     val cancel = label("Cancel", "取消")
