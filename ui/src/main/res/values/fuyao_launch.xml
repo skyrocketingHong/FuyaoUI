@@ -1,0 +1,11 @@
+<resources>
+    <color name="fuyao_startup_background">#FFFBFE</color>
+    <style name="Theme.FuyaoUI" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/fuyao_startup_background</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+    <style name="Theme.FuyaoUI.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/fuyao_startup_background</item>
+        <item name="postSplashScreenTheme">@style/Theme.FuyaoUI</item>
+    </style>
+</resources>
