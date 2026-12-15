@@ -83,8 +83,20 @@
         <item>Expressiva</item>
         <item>Neutra</item>
         <item>Monocromática</item>
+        <item>Arco-íris</item>
+        <item>Salada de frutas</item>
+        <item>Fidelidade</item>
+        <item>Conteúdo</item>
+        <item>CMF</item>
     </string-array>
     <string name="fuyao_glass_compare">Comparar com o padrão</string>
     <string name="fuyao_glass_reset">Restaurar padrões</string>
     <string name="fuyao_glass_fit_labels">Automático</string>
+    <string name="fuyao_material">Material 3</string>
+    <string name="fuyao_material_expressive">Material 3 Expressive</string>
+    <string name="fuyao_dynamic">Cor dinâmica</string>
+    <string name="fuyao_dynamic_hint">Use as cores do papel de parede.</string>
+    <string name="fuyao_spec">Especificação de cores</string>
+    <string name="fuyao_spec_year">Especificação %1$s</string>
+    <string name="fuyao_spec_only">Esta paleta só aceita a especificação %1$s.</string>
 </resources>

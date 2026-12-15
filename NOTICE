@@ -72,8 +72,12 @@ adapt InstallerX-Revived at f1750a1cc1381dfa7b94af03fd746a097564227b
 Paths below are relative to each module's src/main/java/com/rosan/installer/ui:
   ui-md3: md3/widgets/setting/BaseWidget.kt, SwitchWidget.kt, RadioButtonWidget.kt,
           ListItemMotion.kt, NavigationIcon.kt, NavigationItemWidget.kt, SegmentedColumn.kt
+          md3/widgets/card/ColorSwatch.kt
   ui-core: core/theme/Shape.kt, core/icons/AppIcons.kt
-  app: family/md3/settings/preferred/theme/ThemeSettingsPage.kt
+  app: family/md3/settings/preferred/theme/ThemeSettingsPage.kt and ThemeSettingsWidget.kt
+Palette compatibility follows InstallerX-Revived's PaletteStyle.kt in
+app/src/main/java/com/rosan/installer/domain/settings/model/preferences/theme/.
+Preview colors use the same MaterialKolor computation as the active theme.
 FuyaoUI supplies the shared page and row contracts, native controls, gesture
 preview, reduced motion and localized content. Icons use the AndroidX Material
 Icons library. Scroll-end haptics call the miuix modifier directly.

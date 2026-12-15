@@ -83,8 +83,20 @@
         <item>表現豊か</item>
         <item>ニュートラル</item>
         <item>モノクロ</item>
+        <item>レインボー</item>
+        <item>フルーツサラダ</item>
+        <item>原色重視</item>
+        <item>コンテンツ</item>
+        <item>CMF</item>
     </string-array>
     <string name="fuyao_glass_compare">デフォルトと比較</string>
     <string name="fuyao_glass_reset">デフォルトに戻す</string>
     <string name="fuyao_glass_fit_labels">自動</string>
+    <string name="fuyao_material">Material 3</string>
+    <string name="fuyao_material_expressive">Material 3 Expressive</string>
+    <string name="fuyao_dynamic">ダイナミックカラー</string>
+    <string name="fuyao_dynamic_hint">壁紙の色をテーマに使用します。</string>
+    <string name="fuyao_spec">カラー仕様</string>
+    <string name="fuyao_spec_year">仕様 %1$s</string>
+    <string name="fuyao_spec_only">このパレットでは仕様 %1$s のみ使用できます。</string>
 </resources>

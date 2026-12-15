@@ -6,9 +6,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
 
 @Composable
-internal fun Accent.seed(): Color? = when (this) {
-    Accent.Default -> null
-    Accent.Wallpaper -> if (Build.VERSION.SDK_INT >= 31) colorResource(android.R.color.system_accent1_500) else null
+internal fun Accent.seed(): Color? =
+    if (this == Accent.Wallpaper && Build.VERSION.SDK_INT >= 31) colorResource(android.R.color.system_accent1_500)
+    else presetSeed()
+
+internal fun Accent.presetSeed(): Color? = when (this) {
+    Accent.Default, Accent.Wallpaper -> null
     Accent.Indigo -> Color(0xff4055ba)
     Accent.Sky -> Color(0xff1475c4)
     Accent.Jade -> Color(0xff007961)

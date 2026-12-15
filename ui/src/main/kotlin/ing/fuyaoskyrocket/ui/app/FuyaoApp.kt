@@ -199,7 +199,7 @@ private fun AppGraph(
             AppSettings(spec, store, appearance, false, directBack, false, open, ::request)
         }
         composable(AppearanceRoute) {
-            AppearanceSettings(appearance, catalog, change, multiple, glassBar != null, directBack)
+            AppearanceSettings(appearance, catalog, change, multiple, glassBar != null, store, directBack)
         }
         composable(GlassRoute) {
             GlassEditor(appearance, glassBar, destinations, { style ->

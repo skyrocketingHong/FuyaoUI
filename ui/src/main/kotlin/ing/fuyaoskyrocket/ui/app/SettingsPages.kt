@@ -9,7 +9,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
@@ -76,12 +75,11 @@ fun FuyaoLaunchChoice(store: SharedPreferences) {
 @Composable
 internal fun AppearanceSettings(
     appearance: Appearance, catalog: ThemeCatalog, change: (Appearance) -> Unit,
-    multiple: Boolean, glass: Boolean, back: () -> Unit,
+    multiple: Boolean, glass: Boolean, store: SharedPreferences, back: () -> Unit,
 ) {
     SettingsPage(stringResource(R.string.fuyao_appearance), back) {
-        DisplayOptions(appearance, change, glassAvailable = null)
+        DisplayOptions(appearance, change, glassAvailable = null) { catalog.previousManualAccent(store) }
         if (appearance.style.effects) {
-            ColorControls(appearance, change)
             if (appearance.blur && Build.VERSION.SDK_INT >= 31) {
                 FuyaoSettingsGroup("") {
                     ParameterSlider(stringResource(R.string.fuyao_edge_radius), appearance.edgeRadius, 2..32, "dp", materialIcon = Icons.TwoTone.BlurLinear) {
@@ -92,25 +90,6 @@ internal fun AppearanceSettings(
             if (multiple) NavigationControls(appearance, glass, change)
         }
         StyleOptions(appearance, catalog) { change(appearance.copy(style = it)) }
-    }
-}
-
-@Composable
-private fun ColorControls(value: Appearance, change: (Appearance) -> Unit) {
-    val palettes = stringArrayResource(R.array.fuyao_palette_names)
-    val available = Accent.entries.filter {
-        it != Accent.Wallpaper || Build.VERSION.SDK_INT >= 31
-    }
-    FuyaoSettingsGroup(stringResource(R.string.fuyao_colors)) {
-        AccentOptions(value.accent, available) { change(value.copy(accent = it)) }
-        if (value.accent in available && value.accent != Accent.Default) {
-            FuyaoChoicePreference(stringResource(R.string.fuyao_palette), value.palette,
-                Palette.entries.map { AppPreferenceOption(it, palettes[it.ordinal]) },
-                { next, _ -> change(value.copy(palette = next)) }, materialIcon = Icons.TwoTone.Style)
-        }
-        FuyaoSwitchPreference(stringResource(R.string.fuyao_black), value.pureBlack,
-            { change(value.copy(pureBlack = it)) }, materialIcon = Icons.TwoTone.Contrast,
-            summary = stringResource(R.string.fuyao_black_hint))
     }
 }
 

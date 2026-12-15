@@ -83,8 +83,20 @@
         <item>Expressive</item>
         <item>Neutral</item>
         <item>Monochrome</item>
+        <item>Rainbow</item>
+        <item>Fruit Salad</item>
+        <item>Fidelity</item>
+        <item>Content</item>
+        <item>CMF</item>
     </string-array>
     <string name="fuyao_glass_compare">Compare with default</string>
     <string name="fuyao_glass_reset">Restore defaults</string>
     <string name="fuyao_glass_fit_labels">Auto</string>
+    <string name="fuyao_material">Material 3</string>
+    <string name="fuyao_material_expressive">Material 3 Expressive</string>
+    <string name="fuyao_dynamic">Dynamic color</string>
+    <string name="fuyao_dynamic_hint">Use colors from your wallpaper.</string>
+    <string name="fuyao_spec">Color specification</string>
+    <string name="fuyao_spec_year">Spec %1$s</string>
+    <string name="fuyao_spec_only">This palette only supports Spec %1$s.</string>
 </resources>

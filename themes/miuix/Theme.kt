@@ -4,6 +4,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.Color
 import ing.fuyaoskyrocket.ui.LocalAppearance
 import ing.fuyaoskyrocket.ui.Palette
+import ing.fuyaoskyrocket.ui.ColorSpecVersion
+import top.yukonga.miuix.kmp.theme.ThemeColorSpec
 import ing.fuyaoskyrocket.ui.seed
 import top.yukonga.miuix.kmp.theme.ThemePaletteStyle
 import androidx.compose.runtime.Composable
@@ -37,7 +39,7 @@ internal fun MiuixAppTheme(
 ) {
     val appearance = LocalAppearance.current
     val seed = appearance.accent.seed()
-    val controller = remember(darkTheme, seed, appearance.palette) {
+    val controller = remember(darkTheme, seed, appearance.palette, appearance.colorSpec) {
         ThemeController(
             // The host already resolved Light/Dark/System; do not override it.
             colorSchemeMode = when {
@@ -47,12 +49,20 @@ internal fun MiuixAppTheme(
                 else -> ColorSchemeMode.Light
             },
             keyColor = seed,
+            colorSpec = if (appearance.palette.effectiveSpec(appearance.colorSpec) == ColorSpecVersion.V2025)
+                ThemeColorSpec.Spec2025 else ThemeColorSpec.Spec2021,
             paletteStyle = when (appearance.palette) {
                 Palette.Tonal -> ThemePaletteStyle.TonalSpot
                 Palette.Vibrant -> ThemePaletteStyle.Vibrant
                 Palette.Expressive -> ThemePaletteStyle.Expressive
                 Palette.Neutral -> ThemePaletteStyle.Neutral
                 Palette.Monochrome -> ThemePaletteStyle.Monochrome
+                Palette.Rainbow -> ThemePaletteStyle.Rainbow
+                Palette.FruitSalad -> ThemePaletteStyle.FruitSalad
+                Palette.Fidelity -> ThemePaletteStyle.Fidelity
+                Palette.Content -> ThemePaletteStyle.Content
+                // The controller automatically uses Spec 2026 for CMF.
+                Palette.Cmf -> ThemePaletteStyle.Cmf
             },
             isDark = darkTheme,
         )

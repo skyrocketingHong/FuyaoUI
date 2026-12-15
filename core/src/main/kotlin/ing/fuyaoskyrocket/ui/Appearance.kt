@@ -8,7 +8,25 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 fun Activity.FuyaoSplashScreen() = installSplashScreen()
 
 enum class Accent { Default, Wallpaper, Indigo, Sky, Jade, Rose, Amber, Violet }
-enum class Palette { Tonal, Vibrant, Expressive, Neutral, Monochrome }
+enum class ColorSpecVersion(val year: Int) { V2021(2021), V2025(2025), V2026(2026) }
+
+// InstallerX-Revived dev: a temporary restriction never changes the preferred spec.
+enum class Palette {
+    Tonal, Vibrant, Expressive, Neutral, Monochrome, Rainbow, FruitSalad, Fidelity, Content, Cmf;
+
+    val supportedSpecs: List<ColorSpecVersion>
+        get() = when (this) {
+            Tonal, Vibrant, Expressive, Neutral -> listOf(ColorSpecVersion.V2021, ColorSpecVersion.V2025)
+            Cmf -> listOf(ColorSpecVersion.V2026)
+            else -> listOf(ColorSpecVersion.V2021)
+        }
+
+    fun effectiveSpec(preferred: ColorSpecVersion): ColorSpecVersion {
+        val supported = supportedSpecs
+        return preferred.takeIf { it in supported } ?: supported.last()
+    }
+}
+
 enum class DisplayMode { SYSTEM, LIGHT, DARK }
 
 enum class FuyaoStyle(val label: String, internal val legacyKey: String, val effects: Boolean = false) {
@@ -25,6 +43,7 @@ enum class FuyaoStyle(val label: String, internal val legacyKey: String, val eff
     MIUIX("miuix", "MIUIX", true),
 }
 
+@OptIn(ExperimentalVersionOverloading::class)
 data class Appearance(
     val style: FuyaoStyle = FuyaoStyle.MATERIAL_YOU,
     val mode: DisplayMode = DisplayMode.SYSTEM,
@@ -39,6 +58,7 @@ data class Appearance(
     val edgeRadius: Int = 10,
     val navigationBlur: Int = 18,
     val barOpacity: Int = 32,
+    @param:IntroducedAt("27.0.0") val colorSpec: ColorSpecVersion = ColorSpecVersion.V2021,
 )
 
 class ThemeCatalog(
@@ -56,6 +76,12 @@ class ThemeCatalog(
     fun previousVariant(style: FuyaoStyle, store: SharedPreferences) =
         previousVariant(style, store.getString("last_variant." + style.legacyKey, null))
 
+    fun previousManualAccent(store: SharedPreferences): Accent {
+        val raw = store.getString("last_manual_accent", null)
+        return Accent.entries.firstOrNull { it.name == raw && it != Accent.Default && it != Accent.Wallpaper }
+            ?: Accent.Indigo
+    }
+
     fun read(store: SharedPreferences) = read(store, Appearance())
 
     fun read(store: SharedPreferences, defaults: Appearance) = Appearance(
@@ -72,6 +98,8 @@ class ThemeCatalog(
         edgeRadius = store.getInt("edge_radius", defaults.edgeRadius).coerceIn(2, 32),
         navigationBlur = store.getInt("navigation_blur", defaults.navigationBlur).coerceIn(0, 36),
         barOpacity = store.getInt("bar_opacity", defaults.barOpacity).coerceIn(10, 100),
+        colorSpec = ColorSpecVersion.entries.firstOrNull { it.name == store.getString("color_spec", null) }
+            ?: defaults.colorSpec,
     )
 
     /** Only write explicit changes. Unavailable styles and future preference values survive unrelated edits. */
@@ -94,7 +122,13 @@ class ThemeCatalog(
         if (before.transparentBar != after.transparentBar || before.blur != after.blur) {
             editor.putBoolean("transparent_navigation", after.transparentBar)
         }
-        if (before.accent != after.accent) editor.putString("accent", after.accent.name)
+        if (before.accent != after.accent) {
+            if (after.accent == Accent.Wallpaper && before.accent != Accent.Default) {
+                editor.putString("last_manual_accent", before.accent.name)
+            }
+            editor.putString("accent", after.accent.name)
+        }
+        if (before.colorSpec != after.colorSpec) editor.putString("color_spec", after.colorSpec.name)
         if (before.palette != after.palette) editor.putString("palette", after.palette.name)
         if (before.pureBlack != after.pureBlack) editor.putBoolean("pure_black", after.pureBlack)
         if (before.edgeRadius != after.edgeRadius) editor.putInt("edge_radius", after.edgeRadius.coerceIn(2, 32))

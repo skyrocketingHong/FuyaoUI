@@ -57,6 +57,24 @@ class PreferenceTest {
         assertEquals(defaults, GlassStyle.restore(defaults.snapshot()))
     }
 
+    @Test fun effectiveColorSpecAndWallpaperDoNotEraseChoices() {
+        val catalog = ThemeCatalog()
+        val custom = Appearance(accent = Accent.Jade, colorSpec = ColorSpecVersion.V2025)
+        catalog.save(store, Appearance(), custom)
+        val wallpaper = custom.copy(accent = Accent.Wallpaper, palette = Palette.Cmf)
+        catalog.save(store, custom, wallpaper)
+        val restored = catalog.read(store)
+        assertEquals(wallpaper, restored)
+        assertEquals(Accent.Jade, catalog.previousManualAccent(store))
+        assertEquals(ColorSpecVersion.V2026, restored.palette.effectiveSpec(restored.colorSpec))
+        assertEquals(ColorSpecVersion.V2021, Palette.Content.effectiveSpec(restored.colorSpec))
+        assertEquals(ColorSpecVersion.V2025, Palette.Tonal.effectiveSpec(restored.colorSpec))
+        values["color_spec"] = "FUTURE"
+        val fallback = catalog.read(store)
+        catalog.save(store, fallback, fallback.copy(pureBlack = true))
+        assertEquals("FUTURE", values["color_spec"])
+    }
+
     @Test fun advancedAppearancePersistsWithoutChangingOtherKeys() {
         val catalog = ThemeCatalog()
         val before = catalog.read(store)

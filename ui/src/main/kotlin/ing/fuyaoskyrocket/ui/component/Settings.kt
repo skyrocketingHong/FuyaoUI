@@ -172,7 +172,13 @@ fun FuyaoAppearancePage(
     glassAvailable: Boolean = false,
     onStyle: (FuyaoStyle) -> Unit = { onChange(value.copy(style = it)) },
 ) {
-    DisplayOptions(value, onChange, glassAvailable)
+    var manual by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(Accent.Indigo) }
+    DisplayOptions(value, { next ->
+        if (next.accent == Accent.Wallpaper && value.accent != Accent.Wallpaper && value.accent != Accent.Default) {
+            manual = value.accent
+        }
+        onChange(next)
+    }, glassAvailable) { manual }
     StyleOptions(value, catalog, onStyle)
 }
 
@@ -191,52 +197,50 @@ internal fun StyleOptions(value: Appearance, catalog: ThemeCatalog, onStyle: (Fu
 }
 
 @Composable
-internal fun DisplayOptions(value: Appearance, onChange: (Appearance) -> Unit, glassAvailable: Boolean?) {
-    FuyaoSettingsGroup(stringResource(R.string.fuyao_display)) {
-        val names = listOf(R.string.fuyao_system, R.string.fuyao_light, R.string.fuyao_dark)
-        FuyaoChoicePreference(stringResource(R.string.fuyao_mode), value.mode,
-            DisplayMode.entries.map { AppPreferenceOption(it, stringResource(names[it.ordinal])) },
-            { mode, _ -> onChange(value.copy(mode = mode)) }, materialIcon = Icons.Default.DarkMode)
-        val vintage = AppUiTheme.policy.continuousLists
-        val sampleFamily = when {
-            value.systemFont -> FontFamily.Default
-            vintage -> AppUiTheme.textStyles.itemTitle.fontFamily
-            else -> EclairFont
-        }
-        val fontLabel = when {
-            value.systemFont -> stringResource(R.string.fuyao_font_system)
-            value.style in setOf(FuyaoStyle.HOLO_ICS, FuyaoStyle.HOLO_KITKAT, FuyaoStyle.MATERIAL_LOLLIPOP) -> "Roboto"
-            else -> "Droid Sans"
-        }
-        val title = stringResource(R.string.fuyao_font)
-        val hint = stringResource(R.string.fuyao_font_fallback)
-        val sample = stringResource(R.string.fuyao_font_sample, fontLabel)
-        val sampleStyle = AppUiTheme.textStyles.body.copy(fontFamily = sampleFamily)
-        val fontChange: (Boolean) -> Unit = { onChange(value.copy(systemFont = it)) }
-        if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
-            MaterialSwitchRow(title, value.systemFont, fontChange, Modifier, hint, true, Icons.TwoTone.FontDownload) {
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(hint, style = AppUiTheme.textStyles.body)
-                    Text(sample, style = sampleStyle)
-                }
+internal fun DisplayOptions(
+    value: Appearance, onChange: (Appearance) -> Unit, glassAvailable: Boolean?, previousAccent: () -> Accent,
+) {
+    val material = AppUiTheme.policy.controls == AppControlFamily.Material3
+    val dynamic = Build.VERSION.SDK_INT >= 31 && (value.accent == Accent.Wallpaper || value.accent == Accent.Default)
+    if (material) {
+        FuyaoSettingsGroup(stringResource(if (value.style == FuyaoStyle.MATERIAL3_EXPRESSIVE)
+            R.string.fuyao_material_expressive else R.string.fuyao_material)) {
+            BlurChoice(value, onChange)
+            ModeChoice(value, onChange)
+            BlackChoice(value, onChange)
+            PaletteChoices(value, onChange)
+            if (Build.VERSION.SDK_INT >= 31) {
+                FuyaoSwitchPreference(stringResource(R.string.fuyao_dynamic), dynamic, {
+                    onChange(value.copy(accent = if (it) Accent.Wallpaper else previousAccent()))
+                }, materialIcon = Icons.TwoTone.InvertColors, summary = stringResource(R.string.fuyao_dynamic_hint))
             }
-        } else {
-            FuyaoSwitchPreference(title, value.systemFont, fontChange, summary = hint)
-            FuyaoText(sample, Modifier.fillMaxWidth().padding(horizontal = AppUiTheme.spacing.contentInset)
-                .padding(bottom = 12.dp), style = sampleStyle, color = AppUiTheme.palette.muted)
         }
+        SettingsReveal(!dynamic) {
+            FuyaoSettingsGroup(stringResource(R.string.fuyao_accent)) {
+                val preview = if (dynamic) value.copy(accent = previousAccent()) else value
+                MaterialSwatches(preview, enabled = !dynamic) { onChange(value.copy(accent = it)) }
+            }
+        }
+    }
+    FuyaoSettingsGroup(stringResource(R.string.fuyao_display)) {
+        if (!material) ModeChoice(value, onChange)
+        FontChoice(value, onChange)
         FuyaoSwitchPreference(stringResource(R.string.fuyao_motion), value.motion,
             { onChange(value.copy(motion = it)) }, materialIcon = Icons.TwoTone.Animation)
         if (value.style.effects) {
-            FuyaoSwitchPreference(stringResource(R.string.fuyao_blur), value.blur,
-                { onChange(value.copy(blur = it)) }, materialIcon = Icons.TwoTone.BlurOn,
-                summary = stringResource(if (Build.VERSION.SDK_INT >= 31) R.string.fuyao_blur_hint else R.string.fuyao_blur_unsupported),
-                enabled = Build.VERSION.SDK_INT >= 31)
+            if (!material) BlurChoice(value, onChange)
             if (glassAvailable != null) FuyaoSwitchPreference(stringResource(R.string.fuyao_glass), value.glass,
                 { onChange(value.copy(glass = it)) }, materialIcon = Icons.TwoTone.WaterDrop, enabled = glassAvailable)
         }
     }
-    if (value.style == FuyaoStyle.MATERIAL_LOLLIPOP || value.style == FuyaoStyle.MATERIAL_ROUNDED) {
+    if (AppUiTheme.policy.controls == AppControlFamily.Miuix) {
+        val accents = Accent.entries.filter { it != Accent.Wallpaper || Build.VERSION.SDK_INT >= 31 }
+        FuyaoSettingsGroup(stringResource(R.string.fuyao_colors)) {
+            AccentOptions(value.accent, accents) { onChange(value.copy(accent = it)) }
+            if (value.accent != Accent.Default && value.accent in accents) PaletteChoices(value, onChange)
+            BlackChoice(value, onChange)
+        }
+    } else if (value.style == FuyaoStyle.MATERIAL_LOLLIPOP || value.style == FuyaoStyle.MATERIAL_ROUNDED) {
         FuyaoSettingsGroup(stringResource(R.string.fuyao_colors)) {
             AccentOptions(value.accent, Accent.entries - Accent.Wallpaper) {
                 onChange(value.copy(accent = it))
@@ -246,15 +250,92 @@ internal fun DisplayOptions(value: Appearance, onChange: (Appearance) -> Unit, g
 }
 
 @Composable
+private fun ModeChoice(value: Appearance, onChange: (Appearance) -> Unit) {
+    val names = listOf(R.string.fuyao_system, R.string.fuyao_light, R.string.fuyao_dark)
+    FuyaoChoicePreference(stringResource(R.string.fuyao_mode), value.mode,
+        DisplayMode.entries.map { AppPreferenceOption(it, stringResource(names[it.ordinal])) },
+        { mode, _ -> onChange(value.copy(mode = mode)) }, materialIcon = Icons.Default.DarkMode)
+}
+
+@Composable
+private fun BlurChoice(value: Appearance, onChange: (Appearance) -> Unit) {
+    FuyaoSwitchPreference(stringResource(R.string.fuyao_blur), value.blur,
+        { onChange(value.copy(blur = it)) }, materialIcon = Icons.TwoTone.BlurOn,
+        summary = stringResource(if (Build.VERSION.SDK_INT >= 31) R.string.fuyao_blur_hint else R.string.fuyao_blur_unsupported),
+        enabled = Build.VERSION.SDK_INT >= 31)
+}
+
+@Composable
+private fun BlackChoice(value: Appearance, onChange: (Appearance) -> Unit) {
+    FuyaoSwitchPreference(stringResource(R.string.fuyao_black), value.pureBlack,
+        { onChange(value.copy(pureBlack = it)) }, materialIcon = Icons.TwoTone.Contrast,
+        summary = stringResource(R.string.fuyao_black_hint))
+}
+
+@Composable
+private fun PaletteChoices(value: Appearance, onChange: (Appearance) -> Unit) {
+    val palettes = stringArrayResource(R.array.fuyao_palette_names)
+    FuyaoChoicePreference(stringResource(R.string.fuyao_palette), value.palette,
+        Palette.entries.map { AppPreferenceOption(it, palettes[it.ordinal]) },
+        { next, _ -> onChange(value.copy(palette = next)) }, materialIcon = Icons.TwoTone.Style)
+    val specs = value.palette.supportedSpecs
+    val effective = value.palette.effectiveSpec(value.colorSpec)
+    val title = stringResource(R.string.fuyao_spec)
+    if (specs.size == 1) {
+        val hint = stringResource(R.string.fuyao_spec_only, effective.year.toString())
+        if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
+            MaterialPreference(title, summary = hint, leading = materialLeading(Icons.TwoTone.DesignServices), enabled = false)
+        } else {
+            FuyaoPreference(title, Modifier.semantics { disabled() }, summary = hint)
+        }
+    } else {
+        FuyaoChoicePreference(title, effective, specs.map {
+            AppPreferenceOption(it, stringResource(R.string.fuyao_spec_year, it.year.toString()))
+        }, { next, _ -> onChange(value.copy(colorSpec = next)) }, materialIcon = Icons.TwoTone.DesignServices)
+    }
+}
+
+@Composable
+private fun FontChoice(value: Appearance, onChange: (Appearance) -> Unit) {
+    val vintage = AppUiTheme.policy.continuousLists
+    val sampleFamily = when {
+        value.systemFont -> FontFamily.Default
+        vintage -> AppUiTheme.textStyles.itemTitle.fontFamily
+        else -> EclairFont
+    }
+    val fontLabel = when {
+        value.systemFont -> stringResource(R.string.fuyao_font_system)
+        value.style in setOf(FuyaoStyle.HOLO_ICS, FuyaoStyle.HOLO_KITKAT, FuyaoStyle.MATERIAL_LOLLIPOP) -> "Roboto"
+        else -> "Droid Sans"
+    }
+    val title = stringResource(R.string.fuyao_font)
+    val hint = stringResource(R.string.fuyao_font_fallback)
+    val sample = stringResource(R.string.fuyao_font_sample, fontLabel)
+    val sampleStyle = AppUiTheme.textStyles.body.copy(fontFamily = sampleFamily)
+    val fontChange: (Boolean) -> Unit = { onChange(value.copy(systemFont = it)) }
+    if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
+        MaterialSwitchRow(title, value.systemFont, fontChange, Modifier, hint, true, Icons.TwoTone.FontDownload) {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(hint, style = AppUiTheme.textStyles.body)
+                Text(sample, style = sampleStyle)
+            }
+        }
+    } else {
+        FuyaoSwitchPreference(title, value.systemFont, fontChange, summary = hint)
+        FuyaoText(sample, Modifier.fillMaxWidth().padding(horizontal = AppUiTheme.spacing.contentInset)
+            .padding(bottom = 12.dp), style = sampleStyle, color = AppUiTheme.palette.muted)
+    }
+}
+
+@Composable
 internal fun AccentOptions(current: Accent, available: List<Accent>, choose: (Accent) -> Unit) {
     val names = stringArrayResource(R.array.fuyao_accent_names)
     val selected = current.takeIf { it in available } ?: Accent.Default
     val family = AppUiTheme.policy.controls
     val shape = if (family == AppControlFamily.Lollipop) AppUiTheme.shapes.card.roundedShape() else CircleShape
-    FuyaoPreference(stringResource(R.string.fuyao_accent), summary = names[selected.ordinal],
-        leading = materialLeading(Icons.TwoTone.Palette))
+    FuyaoPreference(stringResource(R.string.fuyao_accent), summary = names[selected.ordinal])
     // Wrap instead of hiding colors off-screen. The 34dp swatch is centered in a 48dp touch target.
-    FlowRow(Modifier.fillMaxWidth().settingSurface().selectableGroup()
+    FlowRow(Modifier.fillMaxWidth().selectableGroup()
         .padding(horizontal = (AppUiTheme.spacing.contentInset - 7.dp).coerceAtLeast(0.dp))
         .padding(bottom = 8.dp)) {
         available.forEach { accent ->

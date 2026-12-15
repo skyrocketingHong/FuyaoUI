@@ -20,6 +20,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
@@ -96,6 +98,14 @@ internal fun MaterialForwardIcon() {
     Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null)
 }
 
+// Some generated container pairs need full opacity for small supporting text.
+internal fun supportingInk(foreground: Color, background: Color): Color {
+    val muted = foreground.copy(alpha = .7f)
+    val actual = muted.compositeOver(background).luminance() + .05f
+    val base = background.luminance() + .05f
+    return if (maxOf(actual, base) >= 4.5f * minOf(actual, base)) muted else foreground
+}
+
 @Composable
 internal fun MaterialPreference(
     title: String,
@@ -124,10 +134,10 @@ internal fun MaterialPreference(
         contentColor = scheme.onSurface,
         leadingContentColor = scheme.onSurfaceVariant,
         trailingContentColor = scheme.onSurfaceVariant,
-        supportingContentColor = scheme.onSurface.copy(alpha = .7f),
+        supportingContentColor = supportingInk(scheme.onSurface, if (grouped) scheme.surfaceBright else scheme.surfaceContainer),
         selectedContainerColor = scheme.primaryContainer,
         selectedContentColor = scheme.onPrimaryContainer,
-        selectedSupportingContentColor = scheme.onPrimaryContainer.copy(alpha = .7f),
+        selectedSupportingContentColor = supportingInk(scheme.onPrimaryContainer, scheme.primaryContainer),
         selectedLeadingContentColor = scheme.onPrimaryContainer,
         selectedTrailingContentColor = scheme.onPrimaryContainer,
     )

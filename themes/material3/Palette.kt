@@ -10,16 +10,30 @@ import com.materialkolor.dynamiccolor.DynamicScheme
 import com.materialkolor.hct.Hct
 import com.materialkolor.scheme.*
 import ing.fuyaoskyrocket.ui.Palette
+import ing.fuyaoskyrocket.ui.ColorSpecVersion
 
-internal fun seededColors(seed: Int, dark: Boolean, palette: Palette): ColorScheme {
+internal val DefaultMaterialSeed = Color(0xff6750a4)
+
+internal fun seededColors(
+    seed: Int, dark: Boolean, palette: Palette, preferred: ColorSpecVersion,
+): ColorScheme {
     val hct = Hct.fromInt(seed)
-    val spec = ColorSpec.SpecVersion.SPEC_2021
+    val spec = when (palette.effectiveSpec(preferred)) {
+        ColorSpecVersion.V2021 -> ColorSpec.SpecVersion.SPEC_2021
+        ColorSpecVersion.V2025 -> ColorSpec.SpecVersion.SPEC_2025
+        ColorSpecVersion.V2026 -> ColorSpec.SpecVersion.SPEC_2026
+    }
     val scheme = when (palette) {
         Palette.Tonal -> SchemeTonalSpot(hct, dark, 0.0, spec)
         Palette.Neutral -> SchemeNeutral(hct, dark, 0.0, spec)
         Palette.Vibrant -> SchemeVibrant(hct, dark, 0.0, spec)
         Palette.Expressive -> SchemeExpressive(hct, dark, 0.0, spec)
         Palette.Monochrome -> SchemeMonochrome(hct, dark, 0.0, spec)
+        Palette.Rainbow -> SchemeRainbow(hct, dark, 0.0, spec)
+        Palette.FruitSalad -> SchemeFruitSalad(hct, dark, 0.0, spec)
+        Palette.Fidelity -> SchemeFidelity(hct, dark, 0.0, spec)
+        Palette.Content -> SchemeContent(hct, dark, 0.0, spec)
+        Palette.Cmf -> SchemeCmf(hct, dark, 0.0, spec)
     }
     return scheme.composeColors()
 }

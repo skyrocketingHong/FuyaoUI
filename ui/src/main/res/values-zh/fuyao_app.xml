@@ -83,8 +83,20 @@
         <item>表现力</item>
         <item>中性</item>
         <item>单色</item>
+        <item>彩虹</item>
+        <item>缤纷</item>
+        <item>保真</item>
+        <item>内容</item>
+        <item>CMF</item>
     </string-array>
     <string name="fuyao_glass_compare">与默认效果对照</string>
     <string name="fuyao_glass_reset">恢复默认参数</string>
     <string name="fuyao_glass_fit_labels">自动</string>
+    <string name="fuyao_material">Material 3</string>
+    <string name="fuyao_material_expressive">Material 3 Expressive</string>
+    <string name="fuyao_dynamic">动态配色</string>
+    <string name="fuyao_dynamic_hint">从系统壁纸提取主题色。</string>
+    <string name="fuyao_spec">颜色规范</string>
+    <string name="fuyao_spec_year">%1$s 规范</string>
+    <string name="fuyao_spec_only">此色板仅支持 %1$s 规范。</string>
 </resources>

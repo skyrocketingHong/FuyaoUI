@@ -22,12 +22,15 @@ val LocalDockHeight = compositionLocalOf { 0.dp }
 @Composable internal fun isGlassNavigationBarVisible() = LocalDockHeight.current > 0.dp
 
 @Composable
+internal fun DisplayMode.isDark(): Boolean = when (this) {
+    DisplayMode.SYSTEM -> isSystemInDarkTheme()
+    DisplayMode.DARK -> true
+    DisplayMode.LIGHT -> false
+}
+
+@Composable
 fun FuyaoTheme(appearance: Appearance, materialColors: androidx.compose.material3.ColorScheme? = null, content: @Composable () -> Unit) {
-    val dark = when (appearance.mode) {
-        DisplayMode.SYSTEM -> isSystemInDarkTheme()
-        DisplayMode.DARK -> true
-        DisplayMode.LIGHT -> false
-    }
+    val dark = appearance.mode.isDark()
     val stableContent = rememberUpdatedState(content)
     val body = remember { movableContentOf { stableContent.value() } }
     CompositionLocalProvider(
