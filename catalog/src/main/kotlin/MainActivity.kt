@@ -3,10 +3,16 @@ package ing.fuyaoskyrocket.ui.catalog
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.twotone.Code
+import androidx.compose.material.icons.twotone.Layers
+import androidx.compose.material.icons.twotone.FactCheck
+import androidx.compose.material.icons.twotone.Style
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalConfiguration
 import ing.fuyaoskyrocket.ui.LocalAppearance
+import ing.fuyaoskyrocket.ui.AppControlFamily
+import ing.fuyaoskyrocket.ui.AppUiTheme
 import ing.fuyaoskyrocket.ui.R as UiR
 import ing.fuyaoskyrocket.ui.app.*
 import ing.fuyaoskyrocket.ui.glass.FuyaoGlassActivity
@@ -66,14 +72,18 @@ class MainActivity : FuyaoGlassActivity() {
         val affected = data?.getOrNull()?.second.orEmpty()
         val zh = chinese
         val style = LocalAppearance.current.style
+        val material = AppUiTheme.policy.controls == AppControlFamily.Material3
         val library = when {
             data == null -> PageBody.Loading(label("Loading components", "正在加载组件"))
             data?.isFailure == true -> PageBody.Error(label("Could not read components", "无法读取组件"),
                 AppAction(label("Retry", "重试")) { retry++ })
             else -> PageBody.Directory(
-                entries = items.map {
-                    AppEntry(it.id, it.displayName(zh), if (zh) it.group else groupNames[it.group] ?: it.group,
-                        keywords = it.search)
+                entries = remember(items, zh, material) {
+                    items.map { item ->
+                        AppEntry(item.id, item.displayName(zh),
+                            if (zh) item.group else groupNames[item.group] ?: item.group,
+                            keywords = item.search, materialIcon = if (material) componentIcon(item.id) else null)
+                    }
                 },
                 searchHint = label("Search components", "搜索组件"),
                 filters = listOf(
@@ -109,10 +119,10 @@ class MainActivity : FuyaoGlassActivity() {
                             else Sample(id, sample)
                         })),
                         AppSection(implementation, listOf(
-                            AppRow.Info("source", source, example.path, technical = true),
-                            AppRow.Info("deps", dependencies, example.coordinates, technical = true),
-                            AppRow.Info("target", target, example.themes.getValue(style.name)),
-                            AppRow.Info("manual", manual, example.check),
+                            AppRow.Info("source", source, example.path, technical = true, materialIcon = Icons.TwoTone.Code),
+                            AppRow.Info("deps", dependencies, example.coordinates, technical = true, materialIcon = Icons.TwoTone.Layers),
+                            AppRow.Info("target", target, example.themes.getValue(style.name), materialIcon = Icons.TwoTone.Style),
+                            AppRow.Info("manual", manual, example.check, materialIcon = Icons.TwoTone.FactCheck),
                         ), collapsible = true),
                     ), compareStyles = true))
                 }

@@ -113,9 +113,11 @@ internal fun Sample(id: String, state: DemoState) {
             "ChoiceRow" -> FuyaoChoiceRow(title, null, checked, toggle)
             "ReorderRow" -> FuyaoReorderRow("$title ${state.status + 1}", title, label("Up", "上移"),
                 label("Down", "下移"), state.status > 0, state.status < 2) { state.status += it }
-            "RowAffordance", "ListRow" -> FuyaoListRow(title, state.saved, toggle)
-            "Preference" -> FuyaoPreference(title, onClick = toggle)
-            "NavigationPreference" -> FuyaoNavigationPreference(title, toggle)
+            "RowAffordance", "ListRow" -> FuyaoListRow(title, state.saved, toggle, materialIcon = componentIcon(id))
+            "Preference" -> FuyaoPreference(title, onClick = toggle, leading = {
+                AppSymbolIcon(AppSymbol.Settings, null)
+            })
+            "NavigationPreference" -> FuyaoNavigationPreference(title, toggle, materialIcon = componentIcon(id))
             "InfoRow" -> FuyaoInfoRow(title, id)
             "AboutPage" -> {
                 val context = LocalContext.current
@@ -149,16 +151,16 @@ internal fun Sample(id: String, state: DemoState) {
             "ErrorState" -> FuyaoErrorState(label("Sample error", "示例错误"), label("Retry", "重试"), toggle)
             "Haptics" -> FuyaoButton(title, haptics)
             "Refresh" -> FuyaoRefresh(false, toggle) { FuyaoButton(label("Refresh", "刷新"), toggle) }
-            "SwitchPreference" -> FuyaoSwitchPreference(title, checked, onChange)
+            "SwitchPreference" -> FuyaoSwitchPreference(title, checked, onChange, materialIcon = componentIcon(id))
             "SettingsGroup" -> FuyaoSettingsGroup(title) {
-                FuyaoSwitchPreference(title, checked, onChange)
+                FuyaoSwitchPreference(title, checked, onChange, materialIcon = componentIcon(id))
                 FuyaoTextPreference(save, state.draft) { state.draft = it }
             }
             "ChoicePreference" -> FuyaoChoicePreference(title, checked,
-                listOf(AppPreferenceOption(true, save), AppPreferenceOption(false, cancel)), { value, _ -> onChange(value) })
+                listOf(AppPreferenceOption(true, save), AppPreferenceOption(false, cancel)), { value, _ -> onChange(value) }, materialIcon = componentIcon(id))
             "StyleHost", "StylePreference" -> FuyaoInfoRow(title, "FuyaoStyleHost · FuyaoStylePreference")
             "App", "Screen" -> FuyaoSettingsGroup(title) {
-                FuyaoSwitchPreference(label("Notifications", "通知"), checked, onChange)
+                FuyaoSwitchPreference(label("Notifications", "通知"), checked, onChange, materialIcon = Icons.Filled.Notifications)
                 FuyaoTextPreference(label("Name", "名称"), state.draft) { state.draft = it }
             }
             "SystemBars" -> {

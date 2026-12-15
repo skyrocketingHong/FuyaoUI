@@ -4,7 +4,9 @@
 // ListItemMotion, SwitchWidget and RadioButtonWidget. See NOTICE.
 package ing.fuyaoskyrocket.ui.material
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -32,6 +34,7 @@ import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.AppControlFamily
+import ing.fuyaoskyrocket.ui.FuyaoStyle
 import ing.fuyaoskyrocket.ui.AppUiTheme
 import ing.fuyaoskyrocket.ui.LocalAppMotionEnabled
 import ing.fuyaoskyrocket.ui.R
@@ -210,4 +213,45 @@ internal fun MaterialRadioRow(
                 colors = RadioButtonDefaults.colors(selectedColor = LocalContentColor.current),
                 interactionSource = interaction)
         })
+}
+
+/** Leave the leading edge, label and trailing slot in place when multi-select starts. */
+@Composable
+internal fun MaterialDirectoryRow(
+    title: String, summary: String?, enabled: Boolean, index: Int, count: Int,
+    icon: ImageVector?, checked: Boolean?, onClick: () -> Unit,
+) {
+    val row = if (checked == null) Modifier else Modifier.semantics(mergeDescendants = true) {
+        role = Role.Checkbox
+        toggleableState = ToggleableState(checked)
+    }
+    val trailing: @Composable () -> Unit = {
+        Crossfade(checked != null, animationSpec = if (LocalAppMotionEnabled.current) tween(150) else snap(),
+            modifier = Modifier.size(24.dp).clearAndSetSemantics {}, label = "DirectorySelection") { selecting ->
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                if (selecting) Checkbox(checked == true, onCheckedChange = null, enabled = enabled)
+                else if (enabled) MaterialForwardIcon()
+            }
+        }
+    }
+    val haptic = when (checked) {
+        true -> HapticFeedbackType.ToggleOff
+        false -> HapticFeedbackType.ToggleOn
+        null -> HapticFeedbackType.VirtualKey
+    }
+    if (AppUiTheme.style == FuyaoStyle.MATERIAL3_EXPRESSIVE) {
+        val feedback = LocalHapticFeedback.current
+        SegmentedListItem(
+            onClick = { feedback.performHapticFeedback(haptic); onClick() }, enabled = enabled,
+            shapes = ListItemDefaults.segmentedShapes(index, count),
+            modifier = row.fillMaxWidth().padding(horizontal = AppUiTheme.spacing.paneOuterInset)
+                .padding(bottom = ListItemDefaults.SegmentedGap),
+            colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceBright),
+            leadingContent = materialLeading(icon), trailingContent = trailing,
+            supportingContent = summary?.let { { Text(it) } },
+        ) { Text(title) }
+    } else {
+        MaterialPreference(title, row, summary, enabled = enabled, onClick = onClick,
+            leading = materialLeading(icon), trailing = trailing, clickHaptic = haptic)
+    }
 }

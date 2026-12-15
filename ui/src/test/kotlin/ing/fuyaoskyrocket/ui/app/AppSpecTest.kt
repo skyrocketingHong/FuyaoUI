@@ -1,5 +1,7 @@
 package ing.fuyaoskyrocket.ui.app
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.twotone.Info
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -20,6 +22,21 @@ class AppSpecTest {
         assertTrue(directory.filtered("video", "media").isEmpty())
         assertEquals(entries, directory.filtered("", "removed-filter"))
         assertThrows(IllegalArgumentException::class.java) { PageBody.Directory(entries + entries) }
+    }
+
+    @Test fun optionalIconsKeepPreviousPositionalCallsAndRowIds() {
+        val icon = Icons.TwoTone.Info
+        val calls = mutableListOf<Boolean>()
+        val submit: (Boolean) -> Unit = { calls.add(it) }
+        val existing = AppRow.Toggle("logging", "Log", false, null, true, submit)
+        val enriched = AppRow.Toggle("logging", "Log", false, materialIcon = icon, change = submit)
+        assertEquals(existing.id, enriched.id)
+        assertNull(existing.materialIcon)
+        assertSame(icon, enriched.materialIcon)
+        enriched.change(true)
+        assertEquals(listOf(true), calls)
+        val entry = AppEntry("logging", "Log", materialIcon = icon)
+        assertSame(icon, PageBody.Directory(listOf(entry)).filtered("log", "").single().materialIcon)
     }
 
     @Test fun customViewsNeverBecomeImplicitBackdropSources() {

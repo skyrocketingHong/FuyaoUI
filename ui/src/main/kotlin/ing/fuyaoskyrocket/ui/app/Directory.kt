@@ -16,6 +16,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
+import ing.fuyaoskyrocket.ui.material.MaterialDirectoryRow
 import ing.fuyaoskyrocket.ui.component.*
 import kotlinx.coroutines.launch
 
@@ -76,14 +77,16 @@ internal fun Directory(
                 item("controls") { DirectoryControls(body, state, entries.isEmpty()) }
             }
             if (entries.isEmpty()) item("empty") {
-                FuyaoEmptyState(stringResource(R.string.fuyao_no_matches), stringResource(R.string.fuyao_reset), reset)
+                Box(animateListRow()) {
+                    FuyaoEmptyState(stringResource(R.string.fuyao_no_matches), stringResource(R.string.fuyao_reset), reset)
+                }
             }
             groups.forEach { (title, items) ->
                 if (cards) {
                     // Bound the amount of work per lazy item even for an ungrouped directory.
                     items.chunked(16).forEachIndexed { block, rows ->
                         item("group:$title:$block") {
-                            FuyaoSettingsGroup(if (block == 0) title else "") {
+                            FuyaoSettingsGroup(if (block == 0) title else "", animateListRow()) {
                                 rows.forEachIndexed { i, item ->
                                     key(item.id) { DirectoryRow(item, i, rows.size, state, open) }
                                 }
@@ -91,9 +94,12 @@ internal fun Directory(
                         }
                     }
                 } else {
-                    if (title.isNotBlank()) item("heading:$title") { FuyaoSectionHeading(title) }
+                    if (title.isNotBlank()) item("heading:$title") {
+                        val inset = AppUiTheme.spacing.paneOuterInset
+                        FuyaoSectionHeading(title, animateListRow(Modifier.padding(horizontal = inset)))
+                    }
                     itemsIndexed(items, key = { _, item -> "row:" + item.id }) { i, item ->
-                        DirectoryRow(item, i, items.size, state, open)
+                        Box(animateListRow()) { DirectoryRow(item, i, items.size, state, open) }
                     }
                 }
             }
@@ -104,13 +110,22 @@ internal fun Directory(
 
 @Composable
 private fun DirectoryRow(item: AppEntry, index: Int, count: Int, state: DirectoryState, open: (String) -> Unit) {
-    if (!state.selecting) {
+    val checked = item.id in state.selected
+    val change: (Boolean) -> Unit = { add ->
+        if (state.selecting && item.enabled) {
+            state.selected = if (add) state.selected + item.id else state.selected - item.id
+        }
+    }
+    if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
+        MaterialDirectoryRow(item.title, item.summary, item.enabled, index, count, item.materialIcon,
+            checked.takeIf { state.selecting }) {
+            if (state.selecting) change(!checked) else open(item.id)
+        }
+    } else if (!state.selecting) {
         FuyaoListRow(item.title, item.summary, { open(item.id) }, item.enabled, index, count)
     } else {
-        val checked = item.id in state.selected
-        FuyaoPreference(item.title, Modifier.toggleable(checked, enabled = item.enabled, role = Role.Checkbox) {
-            state.selected = if (it) state.selected + item.id else state.selected - item.id
-        }, summary = item.summary, trailing = {
+        FuyaoPreference(item.title, Modifier.toggleable(checked, enabled = item.enabled, role = Role.Checkbox,
+            onValueChange = change), summary = item.summary, trailing = {
             Box(Modifier.clearAndSetSemantics {}) { FuyaoCheckbox(checked, null, enabled = item.enabled) }
         })
     }

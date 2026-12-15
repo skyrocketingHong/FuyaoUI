@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -22,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.app.InlineAbout
+import ing.fuyaoskyrocket.ui.material.MaterialDirectoryRow
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 @Composable
@@ -72,23 +74,20 @@ fun FuyaoListRow(
     enabled: Boolean = true,
     groupIndex: Int = 0,
     groupSize: Int = 1,
+) = FuyaoListRow(title, value, onClick, enabled, groupIndex, groupSize, null)
+
+@Composable
+fun FuyaoListRow(
+    title: String, value: String?, onClick: () -> Unit, enabled: Boolean = true,
+    groupIndex: Int = 0, groupSize: Int = 1, materialIcon: ImageVector?,
 ) {
-    if (AppUiTheme.style == FuyaoStyle.MATERIAL3_EXPRESSIVE) {
-        SegmentedListItem(
-            onClick = onClick, enabled = enabled,
-            shapes = ListItemDefaults.segmentedShapes(groupIndex, groupSize),
-            modifier = Modifier.fillMaxWidth().padding(horizontal = AppUiTheme.spacing.paneOuterInset)
-                .padding(bottom = ListItemDefaults.SegmentedGap),
-            supportingContent = value?.let { { Text(it) } },
-            trailingContent = { FuyaoRowAffordance(enabled) },
-        ) { Text(title) }
-    } else if (enabled && AppUiTheme.policy.controls == AppControlFamily.Miuix) {
-        FuyaoNavigationPreference(title, onClick, value)
-    } else {
-        val chevron = enabled && AppUiTheme.policy.controls == AppControlFamily.Material3
-        FuyaoPreference(title, if (enabled) Modifier else Modifier.semantics { disabled() },
-            value, onClick = if (enabled) onClick else null,
-            trailing = if (chevron) ({ FuyaoRowAffordance(true) }) else null)
+    when {
+        AppUiTheme.policy.controls == AppControlFamily.Material3 ->
+            MaterialDirectoryRow(title, value, enabled, groupIndex, groupSize, materialIcon, null, onClick)
+        enabled && AppUiTheme.policy.controls == AppControlFamily.Miuix ->
+            FuyaoNavigationPreference(title, onClick, value)
+        else -> FuyaoPreference(title, if (enabled) Modifier else Modifier.semantics { disabled() },
+            value, onClick = if (enabled) onClick else null)
     }
 }
 

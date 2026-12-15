@@ -110,7 +110,12 @@ fun FuyaoNavigationPreference(title: String, onOpen: () -> Unit, summary: String
 }
 
 @Composable
-fun FuyaoTextField(value: String, onChange: (String) -> Unit, label: String, modifier: Modifier = Modifier) {
+fun FuyaoTextField(value: String, onChange: (String) -> Unit, label: String, modifier: Modifier = Modifier) =
+    TextFieldBody(value, onChange, label, modifier, null)
+
+@Composable
+private fun TextFieldBody(value: String, onChange: (String) -> Unit, label: String, modifier: Modifier,
+                          materialIcon: ImageVector?) {
     when (AppUiTheme.policy.controls) {
         AppControlFamily.Eclair -> EclairSearchField(value, onChange, label, modifier, ImeAction.Done)
         AppControlFamily.Lollipop -> LollipopSearchField(value, onChange, label, modifier, imeAction = ImeAction.Done)
@@ -119,7 +124,8 @@ fun FuyaoTextField(value: String, onChange: (String) -> Unit, label: String, mod
         AppControlFamily.Material2 -> androidx.compose.material.OutlinedTextField(
             value, onChange, modifier, label = { FuyaoText(label) }, singleLine = true)
         AppControlFamily.Material3 -> androidx.compose.material3.OutlinedTextField(
-            value, onChange, modifier, label = { FuyaoText(label) }, singleLine = true)
+            value, onChange, modifier, label = { Text(label) },
+            leadingIcon = materialLeading(materialIcon), singleLine = true)
         AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.TextField(
             value = value, onValueChange = onChange, modifier = modifier, label = label, singleLine = true)
     }
@@ -140,17 +146,28 @@ fun FuyaoSlider(value: Float, onChange: (Float) -> Unit, label: String, modifier
 }
 
 @Composable
-fun FuyaoSliderPreference(title: String, value: Float, onChange: (Float) -> Unit) {
+fun FuyaoSliderPreference(title: String, value: Float, onChange: (Float) -> Unit) =
+    SliderPreference(title, value, onChange, null)
+
+@Composable
+internal fun SliderPreference(title: String, value: Float, onChange: (Float) -> Unit, materialIcon: ImageVector?) {
     Column(Modifier.fillMaxWidth().settingSurface().padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 8.dp)) {
-        FuyaoText("$title  ${(value * 100).toInt()}%")
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            materialLeading(materialIcon)?.invoke()
+            FuyaoText("$title  ${(value * 100).toInt()}%")
+        }
         FuyaoSlider(value, onChange, title)
     }
 }
 
 @Composable
-fun FuyaoTextPreference(title: String, value: String, onChange: (String) -> Unit) {
-    FuyaoTextField(value, onChange, title, Modifier.fillMaxWidth().settingSurface()
-        .padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 12.dp))
+fun FuyaoTextPreference(title: String, value: String, onChange: (String) -> Unit) =
+    TextPreference(title, value, onChange, null)
+
+@Composable
+internal fun TextPreference(title: String, value: String, onChange: (String) -> Unit, materialIcon: ImageVector?) {
+    TextFieldBody(value, onChange, title, Modifier.fillMaxWidth().settingSurface()
+        .padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 12.dp), materialIcon)
 }
 
 @Composable

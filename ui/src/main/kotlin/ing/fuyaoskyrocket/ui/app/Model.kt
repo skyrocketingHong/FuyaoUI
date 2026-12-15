@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalVersionOverloading::class)
+
 package ing.fuyaoskyrocket.ui.app
 
 import androidx.annotation.DrawableRes
@@ -87,6 +89,7 @@ data class AppEntry(
     val summary: String? = null,
     val keywords: String = "",
     val enabled: Boolean = true,
+    @param:IntroducedAt("27.0.0") val materialIcon: ImageVector? = null,
 )
 
 class AppFilter(val id: String, val label: String, val matches: (AppEntry) -> Boolean)
@@ -102,17 +105,47 @@ class AppSection(
 sealed class AppRow(val id: String) {
     init { require(id.isNotBlank()) }
 
-    class Toggle(id: String, val title: String, val checked: Boolean, val summary: String? = null,
-                 val enabled: Boolean = true, val change: (Boolean) -> Unit) : AppRow(id)
-    class Choice(id: String, val title: String, val selected: String,
-                 val options: List<AppPreferenceOption<String>>, val change: (String) -> Unit) : AppRow(id)
-    class Check(id: String, val title: String, val checked: Boolean, val change: (Boolean) -> Unit) : AppRow(id)
-    class Radio(id: String, val title: String, val selected: Boolean, val choose: () -> Unit) : AppRow(id)
+    // Keep the positional callback constructors for existing callers. Supplying a
+    // Material glyph is optional and never changes a row's identity or callback.
+    class Toggle(
+        id: String, val title: String, val checked: Boolean, val summary: String? = null,
+        val enabled: Boolean = true, val materialIcon: ImageVector?, val change: (Boolean) -> Unit,
+    ) : AppRow(id) {
+        constructor(id: String, title: String, checked: Boolean, summary: String? = null,
+                    enabled: Boolean = true, change: (Boolean) -> Unit) :
+            this(id, title, checked, summary, enabled, null, change)
+    }
+    class Choice(
+        id: String, val title: String, val selected: String, val options: List<AppPreferenceOption<String>>,
+        val materialIcon: ImageVector?, val change: (String) -> Unit,
+    ) : AppRow(id) {
+        constructor(id: String, title: String, selected: String, options: List<AppPreferenceOption<String>>,
+                    change: (String) -> Unit) : this(id, title, selected, options, null, change)
+    }
+    class Check(id: String, val title: String, val checked: Boolean, val materialIcon: ImageVector?,
+                val change: (Boolean) -> Unit) : AppRow(id) {
+        constructor(id: String, title: String, checked: Boolean, change: (Boolean) -> Unit) :
+            this(id, title, checked, null, change)
+    }
+    class Radio(id: String, val title: String, val selected: Boolean, val materialIcon: ImageVector?,
+                val choose: () -> Unit) : AppRow(id) {
+        constructor(id: String, title: String, selected: Boolean, choose: () -> Unit) :
+            this(id, title, selected, null, choose)
+    }
     class Field(id: String, val title: String, val value: String, val error: String? = null,
-                val change: (String) -> Unit) : AppRow(id)
-    class Slider(id: String, val title: String, val fraction: Float, val change: (Float) -> Unit) : AppRow(id)
-    class Info(id: String, val title: String, val value: String, val technical: Boolean = false) : AppRow(id)
-    class Link(id: String, val title: String, val target: String, val summary: String? = null) : AppRow(id)
+                val materialIcon: ImageVector?, val change: (String) -> Unit) : AppRow(id) {
+        constructor(id: String, title: String, value: String, error: String? = null, change: (String) -> Unit) :
+            this(id, title, value, error, null, change)
+    }
+    class Slider(id: String, val title: String, val fraction: Float, val materialIcon: ImageVector?,
+                 val change: (Float) -> Unit) : AppRow(id) {
+        constructor(id: String, title: String, fraction: Float, change: (Float) -> Unit) :
+            this(id, title, fraction, null, change)
+    }
+    class Info(id: String, val title: String, val value: String, val technical: Boolean = false,
+               @param:IntroducedAt("27.0.0") val materialIcon: ImageVector? = null) : AppRow(id)
+    class Link(id: String, val title: String, val target: String, val summary: String? = null,
+               @param:IntroducedAt("27.0.0") val materialIcon: ImageVector? = null) : AppRow(id)
     class Button(id: String, val action: AppAction) : AppRow(id)
     /** Excluded by default. Only opt in for ordinary SDR controls, never a media viewport. */
     class Custom(id: String, val safeUi: Boolean = false, val content: @Composable () -> Unit) : AppRow(id)

@@ -64,6 +64,7 @@ android {
 dependencies {
     implementation(project(":liquidglass"))
     implementation(libs.icons)
+    implementation(libs.extended)
 }
 tasks.named("preBuild") {
     dependsOn(":verifyComponents", ":verifyAssets")

@@ -6,6 +6,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.Text
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
@@ -17,10 +19,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.material.materialLeading
+import ing.fuyaoskyrocket.ui.material.MaterialRadioRow
+import ing.fuyaoskyrocket.ui.material.MaterialPreference
 import ing.fuyaoskyrocket.ui.component.*
 
 @Composable
@@ -83,24 +88,35 @@ private fun SectionRows(section: AppSection, open: (String) -> Unit) {
 private fun RenderRow(row: AppRow, open: (String) -> Unit) {
     when (row) {
         is AppRow.Check -> FuyaoPreference(row.title, Modifier.toggleable(row.checked, role = Role.Checkbox,
-            onValueChange = row.change), trailing = {
+            onValueChange = row.change), leading = materialLeading(row.materialIcon), trailing = {
             Box(Modifier.clearAndSetSemantics {}) { FuyaoCheckbox(row.checked, null) }
         })
-        is AppRow.Radio -> FuyaoChoiceRow(row.title, null, row.selected, row.choose)
+        is AppRow.Radio -> if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
+            MaterialRadioRow(row.title, row.selected, row.choose, leading = materialLeading(row.materialIcon))
+        } else FuyaoChoiceRow(row.title, null, row.selected, row.choose)
         is AppRow.Toggle -> FuyaoSwitchPreference(row.title, row.checked, row.change,
-            summary = row.summary, enabled = row.enabled)
-        is AppRow.Choice -> FuyaoChoicePreference(row.title, row.selected, row.options, { v, _ -> row.change(v) })
+            summary = row.summary, enabled = row.enabled, materialIcon = row.materialIcon)
+        is AppRow.Choice -> FuyaoChoicePreference(row.title, row.selected, row.options,
+            { v, _ -> row.change(v) }, materialIcon = row.materialIcon)
         is AppRow.Field -> {
-            FuyaoTextPreference(row.title, row.value, row.change)
+            TextPreference(row.title, row.value, row.change, row.materialIcon)
             row.error?.let { reason ->
                 FuyaoText(reason, Modifier.padding(horizontal = AppUiTheme.spacing.contentInset)
                     .semantics { error(reason) }, color = AppUiTheme.palette.error)
             }
         }
-        is AppRow.Slider -> FuyaoSliderPreference(row.title, row.fraction.coerceIn(0f, 1f), row.change)
-        is AppRow.Link -> FuyaoNavigationPreference(row.title, { open(row.target) }, row.summary)
-        is AppRow.Info -> if (row.technical) FuyaoInfoRow(row.title, row.value)
-            else FuyaoPreference(row.title, summary = row.value)
+        is AppRow.Slider -> SliderPreference(row.title, row.fraction.coerceIn(0f, 1f), row.change, row.materialIcon)
+        is AppRow.Link -> FuyaoNavigationPreference(row.title, { open(row.target) }, row.summary, row.materialIcon)
+        is AppRow.Info -> when {
+            row.technical && AppUiTheme.policy.controls == AppControlFamily.Material3 ->
+                MaterialPreference(row.title, leading = materialLeading(row.materialIcon), supporting = {
+                    SelectionContainer {
+                        Text(row.value, style = AppUiTheme.textStyles.body, fontFamily = FontFamily.Monospace)
+                    }
+                })
+            row.technical -> FuyaoInfoRow(row.title, row.value)
+            else -> FuyaoPreference(row.title, summary = row.value, leading = materialLeading(row.materialIcon))
+        }
         is AppRow.Button -> ActionEntry(row.action)
         is AppRow.Custom -> row.content()
     }
