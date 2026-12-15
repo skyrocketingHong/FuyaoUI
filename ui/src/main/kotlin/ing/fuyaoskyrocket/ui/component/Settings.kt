@@ -222,15 +222,34 @@ fun FuyaoAppearancePage(
     }
 }
 
+/** Presentation only. Style identity, preference keys and source directories stay flat. */
+internal val FuyaoStyle.sectionTitle: Int get() = when (this) {
+    FuyaoStyle.ECLAIR, FuyaoStyle.FROYO, FuyaoStyle.GINGERBREAD -> R.string.fuyao_styles_classic
+    FuyaoStyle.HOLO_HONEYCOMB, FuyaoStyle.HOLO_ICS, FuyaoStyle.HOLO_KITKAT -> R.string.fuyao_styles_holo
+    FuyaoStyle.MATERIAL_LOLLIPOP, FuyaoStyle.MATERIAL_ROUNDED -> R.string.fuyao_styles_material
+    FuyaoStyle.MATERIAL_YOU, FuyaoStyle.MATERIAL3_EXPRESSIVE -> R.string.fuyao_styles_modern
+    FuyaoStyle.MIUIX -> R.string.fuyao_styles_miuix
+}
+
+@Composable
+internal fun ThemeCatalog.styleChoices(): List<AppPreferenceOption<FuyaoStyle>> {
+    val group = styles.size > 3 && styles.any { it.sectionTitle != styles.first().sectionTitle }
+    return styles.map { AppPreferenceOption(it, it.label, section = if (group) stringResource(it.sectionTitle) else null) }
+}
+
 @Composable
 internal fun StyleOptions(value: Appearance, catalog: ThemeCatalog, onStyle: (FuyaoStyle) -> Unit) {
-    FuyaoSettingsGroup(stringResource(R.string.fuyao_style), Modifier.selectableGroup()) {
-        catalog.styles.forEach { style ->
-            if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
-                MaterialRadioRow(style.label, value.style == style, { onStyle(style) })
-            } else {
-                FuyaoChoiceRow(style.label, null, value.style == style, { onStyle(style) },
-                    titleMaxLines = Int.MAX_VALUE)
+    Column(Modifier.fillMaxWidth().selectableGroup()) {
+        catalog.styles.groupBy { it.sectionTitle }.forEach { (title, styles) ->
+            FuyaoSettingsGroup(stringResource(title)) {
+                styles.forEach { style ->
+                    if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
+                        MaterialRadioRow(style.label, value.style == style, { onStyle(style) })
+                    } else {
+                        FuyaoChoiceRow(style.label, null, value.style == style, { onStyle(style) },
+                            titleMaxLines = Int.MAX_VALUE)
+                    }
+                }
             }
         }
     }

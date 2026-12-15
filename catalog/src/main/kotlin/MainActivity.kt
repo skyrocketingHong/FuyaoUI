@@ -3,10 +3,8 @@ package ing.fuyaoskyrocket.ui.catalog
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.twotone.Code
-import androidx.compose.material.icons.twotone.Layers
+import androidx.compose.material.icons.twotone.*
 import androidx.compose.material.icons.automirrored.twotone.FactCheck
-import androidx.compose.material.icons.twotone.Style
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalConfiguration
@@ -135,24 +133,38 @@ class MainActivity : FuyaoGlassActivity() {
     }
 }
 
+/** A local example of an event reminder. None of these controls write preferences. */
 @Composable
-private fun previewControls(): PageBody.Tabs {
-    val labels = listOf(label("Switch", "开关"), label("Checkbox", "复选框"), label("Radio", "单选"))
-    var switches by rememberSaveable { mutableStateOf(listOf(0)) }
-    var checks by rememberSaveable { mutableStateOf(listOf(0)) }
-    var selected by rememberSaveable { mutableIntStateOf(0) }
-    return PageBody.Tabs(labels.mapIndexed { page, title ->
-        AppSection(title, List(64) { i ->
-            val text = "$title ${i+1}"
-            when (page) {
-                0 -> AppRow.Toggle(i.toString(), text, i in switches) {
-                    switches = if (it) switches + i else switches - i
-                }
-                1 -> AppRow.Check(i.toString(), text, i in checks) {
-                    checks = if (it) checks + i else checks - i
-                }
-                else -> AppRow.Radio(i.toString(), text, i == selected) { selected = i }
-            }
-        })
-    })
+private fun previewControls(): PageBody.Form {
+    var sound by rememberSaveable { mutableStateOf(true) }
+    var vibration by rememberSaveable { mutableStateOf(true) }
+    var volume by rememberSaveable { mutableFloatStateOf(.6f) }
+    var selected by rememberSaveable { mutableIntStateOf(1) }
+    var details by rememberSaveable { mutableStateOf(true) }
+    var location by rememberSaveable { mutableStateOf(false) }
+    val times = listOf(label("At the event", "活动开始时"), label("10 minutes before", "提前 10 分钟"),
+        label("30 minutes before", "提前 30 分钟"))
+    val summary = listOfNotNull(
+        times[selected], if (location) label("Lakeside trail", "湖畔步道") else null,
+        if (sound) label("Volume", "音量") + " ${(volume * 100).toInt()}%" else null,
+        if (vibration) label("Vibrate", "振动") else null,
+    ).joinToString(" · ")
+    return PageBody.Form(compareStyles = true, sections = listOf(
+        AppSection(label("Sample reminder", "提醒示例"), listOf(
+            AppRow.Info("notification", if (details) label("Weekend walk", "周末徒步") else label("Upcoming event", "活动提醒"),
+                summary, materialIcon = Icons.TwoTone.NotificationsActive),
+        )),
+        AppSection(label("Sound and vibration", "声音与振动"), buildList {
+            add(AppRow.Toggle("sound", label("Sound", "提示音"), sound, materialIcon = Icons.TwoTone.MusicNote) { sound = it })
+            if (sound) add(AppRow.Slider("volume", label("Volume", "音量"), volume, Icons.TwoTone.VolumeUp) { volume = it })
+            add(AppRow.Toggle("vibrate", label("Vibrate", "振动"), vibration, materialIcon = Icons.TwoTone.Vibration) { vibration = it })
+        }),
+        AppSection(label("Show in notification", "通知内容"), listOf(
+            AppRow.Check("details", label("Event name", "活动名称"), details, Icons.TwoTone.Event) { details = it },
+            AppRow.Check("location", label("Location", "地点"), location, Icons.TwoTone.Place) { location = it },
+        )),
+        AppSection(label("Remind me", "提醒时间"), times.mapIndexed { index, title ->
+            AppRow.Radio("time-$index", title, index == selected) { selected = index }
+        }),
+    ))
 }

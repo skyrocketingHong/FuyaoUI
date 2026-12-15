@@ -111,4 +111,15 @@
     <string name="fuyao_expanded">已展开</string>
     <string name="fuyao_collapsed">已收起</string>
     <string name="fuyao_implementation">实现信息</string>
+    <string name="fuyao_live_preview">实时预览</string>
+    <string name="fuyao_preview_colors">色彩</string>
+    <string name="fuyao_preview_grid">网格</string>
+    <string name="fuyao_preview_default">默认效果</string>
+    <string name="fuyao_preview_local">组件预览</string>
+    <string name="fuyao_preview_style">预览风格</string>
+    <string name="fuyao_styles_classic">经典 Android · 2.x</string>
+    <string name="fuyao_styles_holo">Holo · 3–4</string>
+    <string name="fuyao_styles_material">Material Design · 5–9</string>
+    <string name="fuyao_styles_modern">Material 3 · 12 及以后</string>
+    <string name="fuyao_styles_miuix">小米风格</string>
 </resources>

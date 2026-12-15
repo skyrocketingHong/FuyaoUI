@@ -143,8 +143,20 @@ internal fun FormBody(
                 FuyaoPage(state = scroll, padding = vertical, safe = form.safeToRecord) {
                     if (form.compareStyles) {
                         StyleChoice(style, catalog, choose)
+                        // The heading and metadata belong to the host. Only this viewport
+                        // changes style, keeping the same outer alignment as its siblings.
+                        if (form.details != null) {
+                            FuyaoSectionHeading(stringResource(R.string.fuyao_preview_local),
+                                Modifier.padding(horizontal = AppUiTheme.spacing.paneOuterInset))
+                        }
                         FuyaoTheme(appearance.copy(style = style)) {
-                            Column(Modifier.fillMaxWidth().background(AppUiTheme.palette.background)) {
+                            val colors = AppUiTheme.palette
+                            val tint = if (style == appearance.style && style.effects && form.details != null)
+                                androidx.compose.ui.graphics.lerp(colors.background, colors.accent, .075f)
+                            else colors.background
+                            Column(Modifier.fillMaxWidth().background(tint)
+                                .heightIn(min = 96.dp).padding(vertical = if (form.details != null) 8.dp else 0.dp),
+                                verticalArrangement = Arrangement.Center) {
                                 Sections(form.sections, open)
                             }
                         }
@@ -178,8 +190,8 @@ internal fun Centered(content: @Composable () -> Unit) {
 @Composable
 internal fun StyleChoice(style: FuyaoStyle, catalog: ThemeCatalog, choose: (FuyaoStyle) -> Unit) {
     FuyaoSettingsGroup("") {
-        FuyaoChoicePreference(stringResource(R.string.fuyao_style), style,
-            catalog.styles.map { AppPreferenceOption(it, it.label) }, { next, _ -> choose(next) },
+        FuyaoChoicePreference(stringResource(R.string.fuyao_preview_style), style,
+            catalog.styleChoices(), { next, _ -> choose(next) },
             materialIcon = Icons.TwoTone.ColorLens)
     }
 }

@@ -73,7 +73,8 @@ private fun SampleContent(id: String, state: DemoState) {
         "CircularProgress", "LinearProgress", "AdaptiveLayout", "Refresh",
     )
     val frame = if (standalone) Modifier.padding(horizontal = spacing.contentInset, vertical = 12.dp) else Modifier
-    Column(Modifier.fillMaxWidth().then(frame), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.fillMaxWidth().then(frame), verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalAlignment = if (standalone) Alignment.CenterHorizontally else Alignment.Start) {
         when (component) {
             "Text" -> FuyaoText(title)
             "Icon" -> FuyaoIcon(Icons.Default.Settings, title)
@@ -249,7 +250,7 @@ private fun NavigationSample(id: String) {
             entries, selected.toString(), { route ->
                 val index = route.toInt()
                 if (paged) scope.launch {
-                    if (motion) pager.animateScrollToPage(index) else pager.scrollToPage(index)
+                    if (motion) pager.animateScrollToPage(index, animationSpec = AppMotion.TabScroll) else pager.scrollToPage(index)
                 } else selected = index
             }, Modifier.height(340.dp).consumeWindowInsets(WindowInsets.safeDrawing),
             visible = visible, page = if (paged) ({ pager.currentPage + pager.currentPageOffsetFraction }) else null,

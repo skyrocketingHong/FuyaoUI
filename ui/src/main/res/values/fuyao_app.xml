@@ -111,4 +111,15 @@
     <string name="fuyao_expanded">Expanded</string>
     <string name="fuyao_collapsed">Collapsed</string>
     <string name="fuyao_implementation">Implementation details</string>
+    <string name="fuyao_live_preview">Live preview</string>
+    <string name="fuyao_preview_colors">Colors</string>
+    <string name="fuyao_preview_grid">Grid</string>
+    <string name="fuyao_preview_default">Default preview</string>
+    <string name="fuyao_preview_local">Component preview</string>
+    <string name="fuyao_preview_style">Preview style</string>
+    <string name="fuyao_styles_classic">Classic Android · 2.x</string>
+    <string name="fuyao_styles_holo">Holo · 3–4</string>
+    <string name="fuyao_styles_material">Material Design · 5–9</string>
+    <string name="fuyao_styles_modern">Material 3 · 12+</string>
+    <string name="fuyao_styles_miuix">Xiaomi</string>
 </resources>
