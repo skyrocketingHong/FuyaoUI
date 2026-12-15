@@ -2,21 +2,31 @@ package ing.fuyaoskyrocket.ui.app
 
 import android.content.ClipData
 import android.content.ClipboardManager
-import androidx.compose.foundation.background
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.*
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -128,9 +138,10 @@ internal fun GlassEditor(
                 val insets = PaddingValues(start = padding.calculateStartPadding(direction),
                     top = padding.calculateTopPadding(), end = padding.calculateEndPadding(direction), bottom = 12.dp)
                 Column(Modifier.fillMaxSize()) {
-                    Box(Modifier.fillMaxWidth().weight(1f).clipToBounds()) {
+                    val scroll = rememberScrollState()
+                    Box(Modifier.fillMaxWidth().weight(1f)) {
                         Centered {
-                            FuyaoPage(padding = insets) {
+                            FuyaoPage(Modifier.previewBoundary(scroll), state = scroll, padding = insets) {
                                 FuyaoSettingsGroup("") {
                                     FuyaoChoicePreference(stringResource(R.string.fuyao_glass_preset),
                                         if (selected < 0) presets.size else selected,
@@ -194,83 +205,121 @@ internal fun GlassEditor(
         { discard = false; back() }, { discard = false })
 }
 
-/** The two fixed test surfaces make the same draft comparable at any scroll position.
- * Never sample the labels, editing controls or the bar itself. */
+/** Only fade the last part of the parameter list. The fixed card stays sharp,
+ * and the last control becomes fully opaque as it reaches its resting position. */
+private fun Modifier.previewBoundary(scroll: ScrollState) =
+    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithCache {
+        val reach = minOf(32.dp.toPx(), size.height).coerceAtLeast(1f)
+        val fade = Brush.verticalGradient(
+            listOf(Color.Transparent, Color.Black),
+            startY = size.height - reach, endY = size.height,
+        )
+        onDrawWithContent {
+            drawContent()
+            val remaining = (scroll.maxValue - scroll.value).coerceAtLeast(0)
+            if (remaining > 0) drawRect(fade, alpha = (remaining / reach).coerceAtMost(1f),
+                blendMode = BlendMode.DstOut)
+        }
+    }
+
+/** Sample the pattern alone. The card, controls and live navigation stay outside the capture. */
 @Composable
 private fun GlassPreview(height: Dp, comparing: Boolean, available: Boolean) {
     var grid by rememberSaveable { mutableStateOf(false) }
-    val palette = AppUiTheme.palette
+    val mix by animateFloatAsState(if (grid) 1f else 0f,
+        if (LocalAppMotionEnabled.current) tween(260, easing = AppMotion.ExpressiveEasing) else snap(),
+        label = "Glass preview background")
     val density = LocalDensity.current
     val inset = AppUiTheme.spacing.paneOuterInset
     val material = AppUiTheme.policy.controls == AppControlFamily.Material3
-    val textInset = inset + if (material) 16.dp else AppUiTheme.spacing.contentInset
-    val patternHeight = if (available) {
-        val style = LocalGlassStyle.current ?: GlassStyle.Default
-        // The real bar ends Bottom dp above navigation. Give its preview the
-        // same breathing room above at the default, without masking edits below.
-        val navigation = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-        style[Height].dp + style[Bottom].dp + GlassStyle.Default[Bottom].dp + navigation
-    } else height
+    val surface = if (material) MaterialTheme.colorScheme.surfaceBright else AppUiTheme.palette.secondarySurface
+    val safe = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal).asPaddingValues()
+    val style = LocalGlassStyle.current ?: GlassStyle.Default
+    // Leave room for the measured dock on the initial layout and while falling back.
+    val patternHeight = if (available) style[Height].dp + style[Bottom].dp + GlassStyle.Default[Bottom].dp
+        else (height - safe.calculateBottomPadding()).coerceAtLeast(0.dp)
     val compact = with(density) { LocalWindowInfo.current.containerSize.height.toDp() } <
         480.dp * density.fontScale.coerceAtLeast(1f)
-    if (!compact && available) {
-        Box(Modifier.fillMaxWidth().background(palette.surface)
-            .padding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal).asPaddingValues()),
-            contentAlignment = Alignment.Center) {
-            Row(Modifier.widthIn(max = AppLayout.readableContentMaxWidth).fillMaxWidth()
-                .padding(start = inset, end = textInset, top = 4.dp, bottom = 4.dp).heightIn(min = 48.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                // Match the native heading's start, type and baseline. Its usual
-                // extra gap below belongs to a list, so balance it in this row.
-                FuyaoSectionHeading(stringResource(if (comparing) R.string.fuyao_preview_default else R.string.fuyao_live_preview),
-                    Modifier.weight(1f).padding(top = if (material) 8.dp else 0.dp))
-                FuyaoFilterChip(!grid, { grid = false }, stringResource(R.string.fuyao_preview_colors))
-                FuyaoFilterChip(grid, { grid = true }, stringResource(R.string.fuyao_preview_grid))
+    Box(Modifier.fillMaxWidth().padding(safe).padding(top = 8.dp), contentAlignment = Alignment.Center) {
+        FuyaoCard(Modifier.widthIn(max = AppLayout.readableContentMaxWidth)
+            .fillMaxWidth().padding(horizontal = inset), containerColor = surface) {
+            if (!compact && available) {
+                PreviewHeader(material, comparing, grid) { grid = it }
+            }
+            val palette = AppUiTheme.palette
+            FuyaoNavigationBackdrop(Modifier.fillMaxWidth().height(patternHeight)) {
+                Spacer(Modifier.fillMaxSize().clip(AppUiTheme.shapes.card.roundedShape())
+                    .previewPattern(palette) { mix })
             }
         }
     }
-    FuyaoNavigationBackdrop(Modifier.fillMaxWidth().height(patternHeight)) {
-        // The enclosing scaffold has consumed these insets. The dock measurement
-        // includes the system gesture area, which must stay clear of the pattern.
-        Box(Modifier.fillMaxSize().background(palette.surface)
-            .padding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal).asPaddingValues()),
-            contentAlignment = Alignment.Center) {
-            Spacer(Modifier.widthIn(max = AppLayout.readableContentMaxWidth).fillMaxSize()
-                .padding(horizontal = inset)
-                .clip(RoundedCornerShape(AppUiTheme.shapes.card.radius)).drawWithCache {
-                    val tile = 12.dp.toPx()
-                    val line = palette.surfaceContent.copy(alpha = .26f)
-                    val spectrum = listOf(
-                        Color(0xff646dec), Color(0xff4ba8e6), Color(0xff18bbad),
-                        Color(0xffffc75a), Color(0xfff97a6d), Color(0xffab7cea),
-                    ).map { lerp(palette.surface, it, .67f) }
-                    onDrawBehind {
-                        if (grid) {
-                            drawRect(palette.secondarySurface)
-                            var x = size.width / 2f % tile
-                            while (x < size.width) {
-                                drawLine(line, Offset(x, 0f), Offset(x, size.height), 1.dp.toPx())
-                                x += tile
-                            }
-                            var y = size.height / 2f % tile
-                            while (y < size.height) {
-                                drawLine(line, Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
-                                y += tile
-                            }
-                        } else {
-                            val width = size.width / spectrum.size
-                            spectrum.forEachIndexed { index, color ->
-                                drawRect(color, Offset(index * width, 0f), Size(width + 1f, size.height))
-                            }
-                            var x = -size.height
-                            while (x < size.width) {
-                                drawLine(Color.White.copy(alpha = .25f), Offset(x, size.height),
-                                    Offset(x + size.height * .45f, 0f), 5.dp.toPx())
-                                x += tile * 2f
-                            }
+}
+
+@Composable
+private fun PreviewHeader(material: Boolean, comparing: Boolean, grid: Boolean, change: (Boolean) -> Unit) {
+    val labels = listOf(stringResource(R.string.fuyao_preview_colors), stringResource(R.string.fuyao_preview_grid))
+    val selected = if (grid) 1 else 0
+    val end = if (material) 16.dp else AppUiTheme.spacing.contentInset
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val narrow = maxWidth < 336.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
+        Row(Modifier.fillMaxWidth().padding(end = end, top = 4.dp, bottom = 4.dp).heightIn(min = 48.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            FuyaoSectionHeading(stringResource(if (comparing) R.string.fuyao_preview_default else R.string.fuyao_live_preview),
+                Modifier.weight(1f).padding(top = if (material) 8.dp else 0.dp))
+            if (material) {
+                SingleChoiceSegmentedButtonRow {
+                    labels.forEachIndexed { index, name ->
+                        SegmentedButton(selected = index == selected, onClick = { change(index == 1) },
+                            shape = SegmentedButtonDefaults.itemShape(index, labels.size),
+                            contentPadding = PaddingValues(horizontal = 12.dp), icon = {}) {
+                            if (narrow) FuyaoIcon(if (index == 0) Icons.TwoTone.ColorLens else Icons.TwoTone.GridView,
+                                name, Modifier.size(20.dp))
+                            else Text(name, style = MaterialTheme.typography.labelLarge)
                         }
                     }
-                })
+                }
+            } else {
+                top.yukonga.miuix.kmp.basic.TabRow(
+                    tabs = labels, selectedTabIndex = selected, onTabSelected = { change(it == 1) },
+                    modifier = Modifier.width(if (narrow) 136.dp else 156.dp), minWidth = 56.dp,
+                    height = 36.dp, itemSpacing = 4.dp,
+                )
+            }
+        }
+    }
+}
+
+/** Soft color transitions reveal tint while the fine lines expose changes in refraction. */
+private fun Modifier.previewPattern(palette: AppPalette, gridFraction: () -> Float) = drawWithCache {
+    val tile = 12.dp.toPx()
+    val spectrum = Brush.horizontalGradient(listOf(
+        Color(0xff6382ec), Color(0xff42c6dc), Color(0xff64cdab),
+        Color(0xffffcf75), Color(0xfffc8985), Color(0xffa07ce8),
+    ).map { lerp(palette.surface, it, .72f) })
+    onDrawBehind {
+        val grid = gridFraction()
+        if (grid < 1f) {
+            drawRect(spectrum)
+            var x = -size.height
+            while (x < size.width) {
+                drawLine(Color.White.copy(alpha = .22f), Offset(x, size.height),
+                    Offset(x + size.height * .55f, 0f), 3.dp.toPx())
+                x += tile * 2
+            }
+        }
+        if (grid > 0f) {
+            drawRect(palette.secondarySurface, alpha = grid)
+            val line = palette.surfaceContent.copy(alpha = .21f * grid)
+            var x = size.width / 2f % tile
+            while (x < size.width) {
+                drawLine(line, Offset(x, 0f), Offset(x, size.height), 1.dp.toPx())
+                x += tile
+            }
+            var y = size.height / 2f % tile
+            while (y < size.height) {
+                drawLine(line, Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
+                y += tile
+            }
         }
     }
 }
