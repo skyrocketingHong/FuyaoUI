@@ -2,7 +2,6 @@ package ing.fuyaoskyrocket.ui.app
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -205,21 +204,19 @@ internal fun TabPanels(body: PageBody.Tabs, padding: PaddingValues, open: (Strin
     val inset = AppUiTheme.spacing.contentInset
     Column(Modifier.fillMaxSize().padding(start = padding.calculateStartPadding(direction),
         end = padding.calculateEndPadding(direction), top = padding.calculateTopPadding())) {
-        LazyRow(contentPadding = PaddingValues(horizontal = inset, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(body.panels.size) { index ->
-                FuyaoFilterChip(pages.currentPage == index, {
-                    scope.launch {
-                        if (motion) pages.animateScrollToPage(index, animationSpec = AppMotion.TabScroll)
-                        else pages.scrollToPage(index)
-                    }
-                }, body.panels[index].title)
+        val animation = LocalTabAnimation.current
+        FuyaoTabs(body.panels.map { it.title }, pages.currentPage, { index ->
+            scope.launch {
+                if (motion) pages.animateScrollToPage(index, animationSpec = animation.spec)
+                else pages.scrollToPage(index)
             }
-        }
+        }, Modifier.padding(horizontal = inset, vertical = 8.dp))
         // Nested horizontal pagers would consume a swipe intended for the next primary destination.
         HorizontalPager(state = pages, userScrollEnabled = swipeEnabled) { page ->
             val panel = body.panels[page]
-            FuyaoLazyPage(padding = PaddingValues(bottom = padding.calculateBottomPadding()), safe = panel.safeToRecord) {
+            val fade = motion && AppUiTheme.style.effects && animation == TabAnimation.Fade
+            FuyaoLazyPage(Modifier.pageFrame(pages, page, fade, record = false),
+                padding = PaddingValues(bottom = padding.calculateBottomPadding()), safe = panel.safeToRecord) {
                 items(panel.rows, key = { it.id }) { row -> RenderRow(row, open) }
             }
         }

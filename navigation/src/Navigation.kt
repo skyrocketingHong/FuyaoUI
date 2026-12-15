@@ -294,3 +294,45 @@ fun FuyaoTabs(state: NavigationItems) {
         }
     }
 }
+
+/** A secondary, scrollable set of peer pages. The caller supplies a single pager state. */
+@Composable
+fun FuyaoTabs(
+    titles: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier,
+) {
+    require(selected in titles.indices)
+    when (AppUiTheme.policy.controls) {
+        AppControlFamily.Material3 -> androidx.compose.material3.SecondaryScrollableTabRow(
+            selectedTabIndex = selected, modifier = modifier.fillMaxWidth(),
+            edgePadding = 0.dp, divider = {}, containerColor = Color.Transparent,
+        ) {
+            titles.forEachIndexed { index, title ->
+                androidx.compose.material3.Tab(
+                    selected = selected == index, onClick = { if (selected != index) onSelect(index) },
+                    text = { FuyaoText(title, maxLines = 1, style = AppUiTheme.textStyles.label,
+                        color = if (index == selected) AppUiTheme.palette.accent else AppUiTheme.palette.muted) },
+                )
+            }
+        }
+        AppControlFamily.Miuix -> {
+            val measure = rememberTextMeasurer()
+            val type = AppUiTheme.textStyles.itemTitle
+            val density = LocalDensity.current
+            val minimum = remember(measure, type, density, titles) {
+                val widest = titles.maxOf { measure.measure(it, type, softWrap = false).size.width }
+                with(density) { (widest.toDp() + 28.dp).coerceAtLeast(72.dp) }
+            }
+            top.yukonga.miuix.kmp.basic.TabRow(
+                tabs = titles, selectedTabIndex = selected, onTabSelected = onSelect,
+                modifier = modifier.fillMaxWidth().padding(vertical = 4.dp), minWidth = minimum,
+                maxWidth = maxOf(minimum, 192.dp), height = 40.dp * density.fontScale.coerceAtLeast(1f),
+            )
+        }
+        else -> Row(modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            titles.forEachIndexed { index, title ->
+                FuyaoFilterChip(selected == index, { onSelect(index) }, title)
+            }
+        }
+    }
+}

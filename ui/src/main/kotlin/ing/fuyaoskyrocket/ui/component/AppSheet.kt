@@ -1,5 +1,9 @@
 package ing.fuyaoskyrocket.ui.component
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.ui.platform.LocalView
+import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
+import androidx.navigationevent.findViewTreeNavigationEventDispatcherOwner
 import ing.fuyaoskyrocket.ui.lollipop.*
 import ing.fuyaoskyrocket.ui.eclair.*
 import ing.fuyaoskyrocket.ui.AppControlFamily
@@ -231,6 +235,14 @@ internal fun SheetWindow(
                 // The sheet lives in its own window, where the wallpaper backdrop recorded
                 // in the main window would refract with the wrong coordinates. Clearing the
                 // backdrop makes the glass widgets fall back to their Material rendering.
+                // Material's dialog owns a separate dispatcher. A parent with a scoped
+                // predictive transition must not steal Back from this window.
+                val windowOwner = LocalView.current.findViewTreeNavigationEventDispatcherOwner()
+                if (windowOwner != null && windowOwner !== LocalNavigationEventDispatcherOwner.current) {
+                    CompositionLocalProvider(LocalNavigationEventDispatcherOwner provides windowOwner) {
+                        BackHandler(enabled = visible, onBack = onDismiss)
+                    }
+                }
                 OverlayContent {
                     if (title != null) {
                         Text(

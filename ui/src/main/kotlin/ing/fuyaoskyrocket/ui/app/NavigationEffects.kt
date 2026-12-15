@@ -74,8 +74,8 @@ fun FuyaoNavHost(
         if (scale != null) scale.forward(it) else it.collect {}
     }
     DisposableEffect(scale) { onDispose { scale?.dispose() } }
-    val input = scale ?: owner
-    val dispatcher = if (input == null) emptyArray() else arrayOf(LocalNavigationEventDispatcherOwner provides input)
+    // Preserve view-tree discovery for sheets and other separate windows.
+    val dispatcher = if (scale == null) emptyArray() else arrayOf(LocalNavigationEventDispatcherOwner provides scale)
     CompositionLocalProvider(LocalScaleHost provides scale, *dispatcher) {
         NavHost(controller, startDestination = startDestination, modifier = modifier.fillMaxSize(),
             enterTransition = { transitions.enter }, exitTransition = { transitions.exit },
