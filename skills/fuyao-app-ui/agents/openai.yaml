@@ -1,4 +1,4 @@
 interface:
   display_name: "Fuyao App UI"
-  short_description: "统一 Fuyao 应用的多主题组件、液态玻璃底栏和 Apple 原生页面设计"
-  default_prompt: "使用 $fuyao-app-ui 检查当前应用与主题，按 Fuyao 的平台规范设计或优化界面，保留业务状态和专用交互。"
+  short_description: "按 FuyaoUI 跨应用约定实现与验收 Android 界面及 Apple 原生页面"
+  default_prompt: "使用 $fuyao-app-ui 核对当前应用的实际接入，按平台规范实现界面并检查适用的验收项，保留业务状态与专用交互。"

@@ -2,6 +2,8 @@
 
 [Overview](../README.md) · [中文](Integration_ZH.md) · [Component sources](Components.md)
 
+Use the [shared Android integration and acceptance rules](../skills/fuyao-app-ui/SKILL.md#android-contract) when adding or changing a consuming app. Verify each applicable behavior in the host page.
+
 ## Local consumption
 
 The group is `ing.fuyaoskyrocket.ui`. The three artifacts are `core`, `ui` and `liquidglass`, with matching versions. The bundled Gradle publications target only `build/repository`. Use the coordinates through Gradle so that transitive dependencies, the Compose BOM and resources resolve together. A single copied AAR is insufficient. Applications using UI need compile SDK 37.2. Core alone uses 37.0. All libraries declare min SDK 26.

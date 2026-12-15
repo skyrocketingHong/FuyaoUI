@@ -2,6 +2,8 @@
 
 [项目说明](../README_ZH.md) · [English](Integration.md) · [组件源码](Components_ZH.md)
 
+新应用接入或已有页面改动时，遵循[跨应用 Android 接入与验收规范](../skills/fuyao-app-ui/SKILL.md#android-contract)，在宿主页面逐项核对适用行为。
+
 ## 本地消费
 
 三个制品使用同一版本，组名为 `ing.fuyaoskyrocket.ui`，制品名分别为 `core`、`ui` 和 `liquidglass`。Gradle 仅配置了本地 `build/repository` 仓库。通过 Gradle 坐标接入，以便一并解析传递依赖、Compose BOM 和资源。单独复制一个 AAR 会缺少关联模块。UI 需要 37.2 编译平台，单独使用 core 只需 37.0，所有库的最低安装版本均为 API 26。

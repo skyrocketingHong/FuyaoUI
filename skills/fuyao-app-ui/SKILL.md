@@ -1,25 +1,37 @@
 ---
 name: fuyao-app-ui
-description: 设计、实现、迁移或审查 Fuyao 系列 Android 和 Apple 应用界面。用于 FuyaoUI 公共组件、平级主题、历史 Android 控件、Material 3、miuix、顶部渐进式模糊、液态玻璃底栏、设置、编辑工作区及自适应布局。保留现有业务状态和平台交互。营销网页、照片导出卡片排版另行处理。
+description: 设计、实现、迁移或审查 Fuyao 系列 Android 和 Apple 应用界面，以及任何应用的 FuyaoUI 接入。涵盖主题、系统字体、原版液态玻璃底栏、顶部渐进式模糊、预测性返回、页面与弹层内距。营销网页和照片导出卡片排版另行处理。
 ---
 
 # Fuyao App UI
 
 先确定应用、平台、页面任务和目标主题。保留业务状态、授权、最小系统版本及已有主题选择。要求输出方案时，只交付方案和明确指定的材料。要求实施时，以目标仓库当前能编译的接口为准。
 
-## 按任务读取
+<a id="android-contract"></a>
+## Android 接入与验收
+
+Fuyao Android 应用、Catalog 和所有 FuyaoUI 消费端共用本节。新页面、已有页面修改和局部接入都要核对涉及的条目。先查宿主实际解析的依赖、页面调用和偏好读写，验收覆盖宿主中的真实入口。保留业务路由、草稿、权限和最低系统版本。单一工作区无需新增主导航，Apple 沿用系统原生方案。
+
+1. **[液态玻璃底栏](references/liquid-glass.md)**　通过 `FuyaoNavigationHost` 和 `rememberGlassBar()` 复用 Photos 原版 `LiquidBottomTabs`、`LiquidBottomTab`。禁止在应用或库内另画胶囊、指示器和折射。只登记安全的普通界面与 SDR 图层，条件不足回退普通导航。检查点击、拖动取消、拒绝跳转和唯一选中项。
+2. **[年代设计](references/fuyaoui.md#era-layout)**　按年代选择真实资源、标题栏、标签、菜单、多选操作位置、列表、窗口和反馈。仅换色、字体或圆角不能通过验收。用同一任务切换主题，核对操作仍可达、状态不丢失。
+3. **[顶部渐进式模糊](references/android.md#top-edge)**　支持时默认开启，保留已保存的选择。正文滚到固定栏下方时顶部最模糊，向正文连续淡出。中段停留保持效果，回顶归零。标题、操作和固定预览保持清晰。关闭底栏玻璃后单独复核顶部效果。
+4. **[预测性返回](references/android.md#predictive-back)**　接入宿主真实返回栈，手势跟随进度预览上一页。先处理临时模式和未保存编辑。中途取消保留当前页及草稿，完成只退一层，恢复列表位置。
+5. **[页面与弹层内距](references/android.md#content-insets)**　核算主题控件自带内距、安全区、输入法和实测底栏高度，每项只消费一次。逐个打开详情、子页、弹窗和底部面板，检查文字对齐、末项可达及双栏边界。
+6. **[系统字体开关](references/fuyaoui.md#system-font)**　提供年代主题时，让开关实际切换系统字族和原版字体，预览与使用该偏好的控件同步更新。检查标题、列表、输入框和弹窗，切换主题及重启后复核。原字体缺字由系统补齐。
+
+后续明确适用于多个应用的要求，按主题并入本节和对应参考，修订时替换旧约定。只属于单个应用的偏好保留在该项目。公共行为变更同步组件验收条件。
+
+## 其他按需参考
 
 - Android 启动屏（Splash Screen）、启动主题或首帧交接，读 [启动屏接入与验收](references/android.md#splash-screen)。核对实际入口，不在系统启动屏后重复展示品牌页。
-- Android 公共界面、跨应用统一样式、MD3、miuix、年代主题或主题切换，先读 [FuyaoUI 主题与组件](references/fuyaoui.md)。核对现有依赖、主题入口、页面宿主和设置读写。只引用真实存在的公共接口。
-- 顶栏、固定标签和滚动内容的衔接，读 [Android 顶部渐进式模糊](references/android.md#top-edge)。仅模糊滚入的内容，向正文平滑淡出，顶部不用硬分割。
-- 液态玻璃底栏、分页联动、底栏占位或底栏背景采样，读 [Android 液态玻璃底栏](references/liquid-glass.md)。先检查当前页面是否有底部主导航。
+- Android 公共组件、主题注册和稳定标识见 [FuyaoUI 主题与组件](references/fuyaoui.md)。
 - 入口、分组、工具页、详情或编辑工作区，读 [页面结构与状态](references/design-dna.md)，按平台选 [Android 页面配方](references/android.md) 或 [Apple 原生配方](references/apple.md)。照片工作区的局部尺寸仅用于相应场景。
 - 动画、连续输入、进度和转场，读 [动效](references/motion.md)。核对当前平台及系统减少动态效果设置。
 - 需要复核旧约定、更新规范或重新学习页面时，读 [来源与样本](references/sources.md)。其中的源码路径用于查证，技能不依赖本机目录。
 
 ## 组件库实施入口
 
-仓库内按 [接入说明](../../docs/Integration_ZH.md) 和 [组件索引](../../docs/Components_ZH.md) 定位实现。独立安装技能时，在实际 FuyaoUI 检出中按同名文档定位。矩阵中的名称可能代表组合行为。先核对索引所指的 Kotlin 入口，再填写调用代码。修改公开组件后同步 `registry/components.json`，运行 `generateComponents` 和 `verifyComponents`，再验证对应模块及消费端。
+有 FuyaoUI 源码时，从仓库根目录的 `docs/Integration_ZH.md` 和 `docs/Components_ZH.md` 定位实现。矩阵中的名称可能代表组合行为。先核对实际 Kotlin 入口，再填写调用代码。修改公开组件后同步 `registry/components.json`，运行 `generateComponents` 和 `verifyComponents`，再验证对应模块及消费端。
 
 ## 修改前先确定四件事
 
