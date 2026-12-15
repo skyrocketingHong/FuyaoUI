@@ -5,7 +5,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.material3.TwoRowsTopAppBar
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
@@ -13,9 +14,13 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -193,15 +198,19 @@ fun FuyaoLazyPage(
     content: LazyListScope.() -> Unit,
 ) {
     val top = padding.calculateTopPadding()
-    val effect = modifier.fillMaxSize().FuyaoScrollEdge(top, {
-        if (state.firstVisibleItemIndex > 0) Float.MAX_VALUE else state.firstVisibleItemScrollOffset.toFloat()
-    }, safe)
+    val effect = modifier.fillMaxSize().lazyScrollEdge(top, state, safe)
     LazyColumn(
         modifier = effect.verticalFeedback(),
         state = state, contentPadding = padding,
         overscrollEffect = pageOverscrollEffect(), content = content,
     )
 }
+
+@Composable
+internal fun Modifier.lazyScrollEdge(height: Dp, state: LazyListState, safe: Boolean = true) =
+    FuyaoScrollEdge(height, {
+        if (state.firstVisibleItemIndex > 0) Float.MAX_VALUE else state.firstVisibleItemScrollOffset.toFloat()
+    }, safe)
 
 @Composable
 fun FuyaoPage(
@@ -226,15 +235,31 @@ internal fun SettingsScaffold(
 ) {
     val density = LocalDensity.current
     val room = with(density) { LocalWindowInfo.current.containerSize.height.toDp() }
-    val flexible = !tabs && AppUiTheme.policy.controls == AppControlFamily.Material3 &&
+    val flexible = !tabs && back != null && AppUiTheme.policy.controls == AppControlFamily.Material3 &&
         LocalAppMotionEnabled.current && room >= 480.dp * density.fontScale.coerceAtLeast(1f)
     val scroll = if (flexible) TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState()) else null
     FuyaoScaffold(
         modifier = if (scroll == null) Modifier else Modifier.nestedScroll(scroll.nestedScrollConnection),
         topBar = {
             if (scroll != null) {
-                LargeFlexibleTopAppBar(
-                    title = { Text(title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                val start = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 0f else 1f
+                TwoRowsTopAppBar(
+                    expandedHeight = TopAppBarDefaults.LargeFlexibleAppBarWithoutSubtitleExpandedHeight,
+                    title = { expanded ->
+                        if (expanded) {
+                            // The native bottom row clips its top while collapsing. Fit the
+                            // full glyph box into the remaining height, anchored on its baseline side.
+                            Text(title, Modifier.graphicsLayer {
+                                val available = scroll.state.heightOffset - scroll.state.heightOffsetLimit
+                                val fit = (available / size.height.coerceAtLeast(1f)).coerceIn(0f, 1f)
+                                transformOrigin = TransformOrigin(start, 1f)
+                                scaleX = fit
+                                scaleY = fit
+                                alpha = ((fit - .35f) / .4f).coerceIn(0f, 1f)
+                            }.padding(bottom = 12.dp), maxLines = 2, overflow = TextOverflow.Ellipsis,
+                                style = MaterialTheme.typography.headlineLarge)
+                        } else Text(title, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    },
                     windowInsets = WindowInsets(0), scrollBehavior = scroll,
                     navigationIcon = { if (back != null) MaterialBackButton(back) },
                     actions = actions ?: {},

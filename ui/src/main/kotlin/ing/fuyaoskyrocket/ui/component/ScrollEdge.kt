@@ -22,17 +22,24 @@ import ing.fuyaoskyrocket.ui.LocalAppearance
 import ing.fuyaoskyrocket.ui.edgeStrength
 import kotlin.math.ceil
 
+/** Opaque vintage chrome and modern chrome without a readable backdrop both
+ * need a clear title area. Clip the scrolling content without sampling it. */
+private fun Modifier.protectChrome(height: Dp) = if (height == 0.dp) this else drawWithContent {
+    clipRect(top = height.toPx().coerceAtMost(size.height)) { this@drawWithContent.drawContent() }
+}
+
 /** Keep the fixed foreground and unsafe media outside this modifier. */
 @Composable
 fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean = true): Modifier {
     val appearance = LocalAppearance.current
+    if (!height.isSpecified || height < 0.dp) return this
     if (!safe || Build.VERSION.SDK_INT < 31 || !LocalView.current.isHardwareAccelerated ||
-        !appearance.style.effects || !height.isSpecified || height < 0.dp) return this
+        !appearance.style.effects) return protectChrome(height)
 
     // LibChecker animates the preference change, not the scroll distance. A
     // viewport below a fixed preview has zero overlap but still owns its 32 dp fade.
     val opacity = rememberBlurProgress(appearance.blur)
-    if (!appearance.blur && opacity.value == 0f) return this
+    if (!appearance.blur && opacity.value == 0f) return protectChrome(height)
     val radiusPx = with(LocalDensity.current) { appearance.edgeRadius.coerceIn(2, 32).dp.toPx() }
     if (Build.VERSION.SDK_INT >= 33) {
         val native = remember(radiusPx) {
@@ -53,10 +60,14 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
                     drawContent()
                     return@drawWithContent
                 }
-                val edge = ceil(height.toPx() + 32.dp.toPx()).coerceAtMost(size.height)
+                val bar = height.toPx().coerceAtMost(size.height)
+                val edge = ceil(bar + 32.dp.toPx()).coerceAtMost(size.height)
+                // Anchor the ramp to the toolbar, independent of the status bar,
+                // cutout and expanded title height. A tall inset must not dilute it.
+                val start = (bar - 48.dp.toPx()).coerceAtLeast(0f)
                 val sampledHeight = ceil(edge + 3f * radiusPx).coerceAtMost(size.height).toInt()
                 input.record { this@drawWithContent.drawContent() }
-                band.renderEffect = native.create(0f, edge, blendIntoSurface = true).asComposeRenderEffect()
+                band.renderEffect = native.create(start, edge, blendIntoSurface = true).asComposeRenderEffect()
                 band.record(size = IntSize(size.width.toInt(), sampledHeight)) { drawLayer(input) }
                 clipRect(top = edge) { drawLayer(input) }
                 clipRect(bottom = edge) {
@@ -66,7 +77,7 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
                         drawLayer(band)
                     } else {
                         drawContext.canvas.withSaveLayer(Rect(0f, 0f, size.width, edge), Paint()) {
-                            drawLayer(input)
+                            clipRect(top = bar) { drawLayer(input) }
                             drawRect(Color.Black.copy(alpha = progress), blendMode = BlendMode.DstOut)
                             band.alpha = progress
                             band.blendMode = BlendMode.Plus
@@ -100,7 +111,7 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
             drawContent()
             return@drawWithContent
         }
-        val bar = height.toPx()
+        val bar = height.toPx().coerceAtMost(size.height)
         // Start the transition below the measured bar. A fade confined to the
         // bar is already transparent where the first line starts scrolling under it.
         val edge = ceil(bar + 32.dp.toPx()).coerceAtMost(size.height)
@@ -109,10 +120,10 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
         clipRect(top = edge) { drawLayer(source) }
         clipRect(bottom = edge) {
             drawContext.canvas.withSaveLayer(bounds, Paint()) {
-                drawLayer(source)
+                clipRect(top = bar) { drawLayer(source) }
                 levels.forEachIndexed { i, layer ->
                     val (radius, effect) = blurs[i]
-                    val extent = edge * (1f - i * .19f)
+                    val extent = edge - minOf(12.dp.toPx(), edge * .19f) * i
                     val pixels = ceil(extent + 3f * radius).coerceAtMost(size.height).toInt()
                     layer.renderEffect = effect
                     layer.record(size = IntSize(size.width.toInt(), pixels)) { drawLayer(source) }
@@ -133,6 +144,12 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
                     drawRect(mask, blendMode = BlendMode.DstOut)
                     drawLayer(blend)
                 }
+                val fade = Brush.verticalGradient(
+                    listOf(Color.Transparent, Color.Black),
+                    startY = (bar - 48.dp.toPx()).coerceAtLeast(0f),
+                    endY = edge,
+                )
+                drawRect(fade, blendMode = BlendMode.DstIn)
             }
         }
     }

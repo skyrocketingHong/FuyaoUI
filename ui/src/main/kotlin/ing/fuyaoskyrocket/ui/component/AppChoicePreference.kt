@@ -122,6 +122,7 @@ fun <T : Any> FuyaoChoicePreference(
             modifier = Modifier
                 .fillMaxWidth()
                 .selectableGroup()
+                .lazyScrollEdge(0.dp, state)
                 .verticalFeedback()
                 .heightIn(max = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() * .7f }),
             contentPadding = PaddingValues(vertical = AppSpacing.sm),

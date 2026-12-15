@@ -79,7 +79,7 @@ half4 main(float2 p) {
   float weight = smoothstep(0.0, 1.0, level - 3.0 * ramp);
   if (surfaceBlend > 0.0) {
     weight -= smoothstep(0.0, 1.0, level - 1.0 - 3.0 * ramp);
-    weight *= (1.0 - $PROGRESSIVE_SURFACE_TINT_ALPHA * (1.0 - ramp)) * smoothstep(0.0, 0.40, t);
+    weight *= (1.0 - $PROGRESSIVE_SURFACE_TINT_ALPHA * (1.0 - ramp)) * smoothstep(0.0, 0.85, t);
   }
   return child.eval(p) * half(weight);
 }
