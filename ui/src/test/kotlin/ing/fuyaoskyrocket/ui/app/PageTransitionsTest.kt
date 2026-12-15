@@ -1,0 +1,35 @@
+package ing.fuyaoskyrocket.ui.app
+
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import ing.fuyaoskyrocket.ui.BackAnimation
+import ing.fuyaoskyrocket.ui.FuyaoStyle
+import ing.fuyaoskyrocket.ui.miuix.MiuixNavEasing
+import org.junit.Assert.*
+import org.junit.Test
+
+class PageTransitionsTest {
+    @Test fun reducedMotionClearsBothSidesOfEveryTransition() {
+        for (animation in BackAnimation.entries) for (rtl in listOf(false, true)) {
+            val still = pageTransitions(FuyaoStyle.MATERIAL_YOU, animation, false, rtl, 96)
+            assertEquals(EnterTransition.None, still.enter)
+            assertEquals(ExitTransition.None, still.exit)
+            assertEquals(EnterTransition.None, still.restore)
+            assertEquals(ExitTransition.None, still.dismiss)
+            val active = pageTransitions(FuyaoStyle.MATERIAL_YOU, animation, true, rtl, 96)
+            assertNotEquals(EnterTransition.None, active.restore)
+            assertNotEquals(ExitTransition.None, active.dismiss)
+        }
+    }
+
+    @Test fun easingCanBeSoughtForwardAndBackwardWithoutRinging() {
+        for (curve in listOf(MiuixNavEasing, FastOutExtraSlowIn)) {
+            val values = (0..1000).map { curve.transform(it / 1000f) }
+            assertEquals(0f, values.first(), .001f)
+            assertEquals(1f, values.last(), .001f)
+            assertTrue(values.all { it in 0f..1f })
+            assertTrue(values.zipWithNext().all { (a, b) -> b + 1e-5f >= a })
+        }
+        assertEquals(.4f, FastOutExtraSlowIn.transform(.166666f), .001f)
+    }
+}

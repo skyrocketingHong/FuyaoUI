@@ -99,4 +99,13 @@
     <string name="fuyao_spec">カラー仕様</string>
     <string name="fuyao_spec_year">仕様 %1$s</string>
     <string name="fuyao_spec_only">このパレットでは仕様 %1$s のみ使用できます。</string>
+    <string name="fuyao_transitions">画面遷移</string>
+    <string name="fuyao_predictive_animation">予測型「戻る」アニメーション</string>
+    <string name="fuyao_back_animation">戻るアニメーション</string>
+    <string-array name="fuyao_back_animations">
+        <item>miuix</item>
+        <item>Android</item>
+        <item>縮小</item>
+        <item>クラシック</item>
+    </string-array>
 </resources>

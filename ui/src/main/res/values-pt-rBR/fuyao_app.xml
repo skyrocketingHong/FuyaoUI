@@ -99,4 +99,13 @@
     <string name="fuyao_spec">Especificação de cores</string>
     <string name="fuyao_spec_year">Especificação %1$s</string>
     <string name="fuyao_spec_only">Esta paleta só aceita a especificação %1$s.</string>
+    <string name="fuyao_transitions">Transições de página</string>
+    <string name="fuyao_predictive_animation">Animação de retorno preditivo</string>
+    <string name="fuyao_back_animation">Animação de retorno</string>
+    <string-array name="fuyao_back_animations">
+        <item>miuix</item>
+        <item>Android</item>
+        <item>Escala</item>
+        <item>Clássica</item>
+    </string-array>
 </resources>

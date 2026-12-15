@@ -79,7 +79,8 @@ class PreferenceTest {
         val catalog = ThemeCatalog()
         val before = catalog.read(store)
         val after = before.copy(accent = Accent.Jade, palette = Palette.Expressive, pureBlack = true,
-            navigationBlur = 0, barOpacity = 12, transparentBar = true, edgeRadius = 22)
+            navigationBlur = 0, barOpacity = 12, transparentBar = true, edgeRadius = 22,
+            backAnimation = BackAnimation.Scale)
         catalog.save(store, before, after)
         assertEquals(after, catalog.read(store))
         assertFalse(values.containsKey("style"))

@@ -27,6 +27,7 @@ enum class Palette {
     }
 }
 
+enum class BackAnimation { Miuix, Android, Scale, Classic }
 enum class DisplayMode { SYSTEM, LIGHT, DARK }
 
 enum class FuyaoStyle(val label: String, internal val legacyKey: String, val effects: Boolean = false) {
@@ -59,6 +60,7 @@ data class Appearance(
     val navigationBlur: Int = 18,
     val barOpacity: Int = 32,
     @param:IntroducedAt("27.0.0") val colorSpec: ColorSpecVersion = ColorSpecVersion.V2021,
+    @param:IntroducedAt("27.0.0") val backAnimation: BackAnimation = BackAnimation.Miuix,
 )
 
 class ThemeCatalog(
@@ -100,6 +102,8 @@ class ThemeCatalog(
         barOpacity = store.getInt("bar_opacity", defaults.barOpacity).coerceIn(10, 100),
         colorSpec = ColorSpecVersion.entries.firstOrNull { it.name == store.getString("color_spec", null) }
             ?: defaults.colorSpec,
+        backAnimation = BackAnimation.entries.firstOrNull { it.name == store.getString("back_animation", null) }
+            ?: defaults.backAnimation,
     )
 
     /** Only write explicit changes. Unavailable styles and future preference values survive unrelated edits. */
@@ -128,6 +132,7 @@ class ThemeCatalog(
             }
             editor.putString("accent", after.accent.name)
         }
+        if (before.backAnimation != after.backAnimation) editor.putString("back_animation", after.backAnimation.name)
         if (before.colorSpec != after.colorSpec) editor.putString("color_spec", after.colorSpec.name)
         if (before.palette != after.palette) editor.putString("palette", after.palette.name)
         if (before.pureBlack != after.pureBlack) editor.putBoolean("pure_black", after.pureBlack)

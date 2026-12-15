@@ -3,8 +3,6 @@ package ing.fuyaoskyrocket.ui.app
 import android.content.SharedPreferences
 import android.net.Uri
 import androidx.activity.compose.LocalActivity
-import androidx.compose.animation.*
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListState
@@ -104,7 +102,11 @@ private fun AppGraph(
     val selecting = root?.body is PageBody.Directory && directoryStates[selected]?.selecting == true
     val scope = key(entry, pager) { rememberCoroutineScope() }
     val motion = LocalAppMotionEnabled.current
-    val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val drift = with(LocalDensity.current) { 96.dp.roundToPx() }
+    val transitions = remember(appearance.style, appearance.backAnimation, motion, rtl, drift) {
+        pageTransitions(appearance.style, appearance.backAnimation, motion, rtl, drift)
+    }
     val activity = LocalActivity.current
     val feedback = LocalHapticFeedback.current
     val activeDetail = entry?.arguments?.getString("id")
@@ -143,18 +145,10 @@ private fun AppGraph(
         if (controller.currentBackStackEntry == entry) controller.popBackStack()
     }
     NavHost(controller, startDestination = MainRoute, modifier = Modifier.fillMaxSize(),
-        enterTransition = {
-            if (motion) slideInHorizontally(tween(280)) { it * direction } else EnterTransition.None
-        },
-        exitTransition = {
-            if (motion) slideOutHorizontally(tween(280)) { -it * direction / 4 } else ExitTransition.None
-        },
-        popEnterTransition = {
-            if (motion) slideInHorizontally(tween(280)) { -it * direction / 4 } else EnterTransition.None
-        },
-        popExitTransition = {
-            if (motion) slideOutHorizontally(tween(280)) { it * direction } else ExitTransition.None
-        },
+        enterTransition = { transitions.enter },
+        exitTransition = { transitions.exit },
+        popEnterTransition = { transitions.restore },
+        popExitTransition = { transitions.dismiss },
     ) {
         composable(MainRoute) { screen ->
             val active = screen == entry

@@ -10,6 +10,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
@@ -86,6 +87,15 @@ internal fun AppearanceSettings(
                         change(appearance.copy(edgeRadius = it))
                     }
                 }
+            }
+            val animations = stringArrayResource(R.array.fuyao_back_animations)
+            FuyaoSettingsGroup(stringResource(R.string.fuyao_transitions)) {
+                val title = stringResource(if (Build.VERSION.SDK_INT >= 34) R.string.fuyao_predictive_animation
+                    else R.string.fuyao_back_animation)
+                FuyaoChoicePreference(title, appearance.backAnimation,
+                    BackAnimation.entries.map { AppPreferenceOption(it, animations[it.ordinal]) },
+                    { option, _ -> change(appearance.copy(backAnimation = option)) },
+                    materialIcon = Icons.TwoTone.Animation)
             }
             if (multiple) NavigationControls(appearance, glass, change)
         }

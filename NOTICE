@@ -86,3 +86,12 @@ Navigation drag feedback and theme entry timing adapt LibChecker/LibChecker
 7fac009f96677b9e91588f7fbfad583ccbce3f21 (Apache-2.0), FloatingNavigationBar.kt
 and ThemeTransitionController.kt. The pager confirms a destination only after
 selection. Theme entry animates the existing UI without capturing the window.
+
+ui/.../app/PageTransitions.kt adapts the timing, geometry and easing in
+InstallerX-Revived f1750a1c, app/src/main/java/com/rosan/installer/ui/animation/
+predictiveback/{AospNavTransition,ScaleNavTransition,ClassicNavTransition,
+NavTransitionEasing}.kt (GPL-3.0-only, Copyright (C) 2026 InstallerX Revived
+contributors). AndroidX Navigation Compose drives progress and cancellation.
+themes/miuix/NavSettleEasing.kt and the miuix slide geometry are adapted from
+miuix-nav 0.9.5-rc06, NavSettleEasing.kt and NavTransitions.kt
+(Apache-2.0, Copyright 2026 compose-miuix-ui contributors).

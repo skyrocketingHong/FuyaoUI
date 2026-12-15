@@ -99,4 +99,13 @@
     <string name="fuyao_spec">颜色规范</string>
     <string name="fuyao_spec_year">%1$s 规范</string>
     <string name="fuyao_spec_only">此色板仅支持 %1$s 规范。</string>
+    <string name="fuyao_transitions">页面转场</string>
+    <string name="fuyao_predictive_animation">预测性返回动画</string>
+    <string name="fuyao_back_animation">返回动画</string>
+    <string-array name="fuyao_back_animations">
+        <item>miuix</item>
+        <item>Android</item>
+        <item>缩放</item>
+        <item>经典</item>
+    </string-array>
 </resources>
