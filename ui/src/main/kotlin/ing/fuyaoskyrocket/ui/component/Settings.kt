@@ -3,6 +3,12 @@ package ing.fuyaoskyrocket.ui.component
 import android.os.Build
 import kotlin.math.roundToInt
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.KeyboardActionHandler
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -133,17 +139,81 @@ private fun TextFieldBody(value: String, onChange: (String) -> Unit, label: Stri
     }
 }
 
+/** Keep the editor state and IME composition with the caller across appearance changes. */
 @Composable
-fun FuyaoSlider(value: Float, onChange: (Float) -> Unit, label: String, modifier: Modifier = Modifier) {
+fun FuyaoTextField(
+    state: TextFieldState, label: String, modifier: Modifier = Modifier, enabled: Boolean = true,
+    lineLimits: TextFieldLineLimits = TextFieldLineLimits.SingleLine,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default, onKeyboardAction: KeyboardActionHandler? = null,
+    textStyle: TextStyle = AppUiTheme.textStyles.body, useLabelAsPlaceholder: Boolean = false,
+) {
+    val ink = textStyle.copy(color = AppUiTheme.palette.foreground)
+    when (AppUiTheme.policy.controls) {
+        AppControlFamily.Material3 -> androidx.compose.material3.OutlinedTextField(
+            state = state, modifier = modifier, enabled = enabled, textStyle = ink,
+            label = if (label.isEmpty()) null else ({ Text(label) }),
+            keyboardOptions = keyboardOptions, onKeyboardAction = onKeyboardAction, lineLimits = lineLimits,
+        )
+        AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.TextField(
+            state = state, modifier = modifier, label = label, enabled = enabled, textStyle = ink,
+            keyboardOptions = keyboardOptions, onKeyboardAction = onKeyboardAction, lineLimits = lineLimits,
+            useLabelAsPlaceholder = useLabelAsPlaceholder,
+        )
+        else -> androidx.compose.foundation.text.BasicTextField(
+            state = state, modifier = modifier.semantics { contentDescription = label },
+            enabled = enabled, textStyle = ink, lineLimits = lineLimits, keyboardOptions = keyboardOptions,
+            onKeyboardAction = onKeyboardAction, decorator = { inner ->
+                Column(Modifier.fillMaxWidth().padding(8.dp)) {
+                    if (label.isNotEmpty()) FuyaoText(label, style = AppUiTheme.textStyles.metadata)
+                    inner()
+                    FuyaoDivider()
+                }
+            },
+        )
+    }
+}
+
+@Composable
+fun FuyaoSlider(value: Float, onChange: (Float) -> Unit, label: String, modifier: Modifier = Modifier) =
+    RangeSlider(value, onChange, label, modifier, 0f..1f, 0, true, null)
+
+@Composable
+private fun RangeSlider(value: Float, onChange: (Float) -> Unit, label: String, modifier: Modifier,
+                        range: ClosedFloatingPointRange<Float>, steps: Int, enabled: Boolean, finish: (() -> Unit)?) {
+    require(range.start < range.endInclusive && steps >= 0)
     val control = modifier.semantics { contentDescription = label }
     when (AppUiTheme.policy.controls) {
-        AppControlFamily.Material3 -> androidx.compose.material3.Slider(value, onChange, control)
-        AppControlFamily.Material2 -> androidx.compose.material.Slider(value, onChange, control)
-        AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.Slider(value, onChange, control)
-        else -> Row(control) {
-            FuyaoButton("−", { onChange((value - .05f).coerceAtLeast(0f)) }, enabled = value > 0)
-            FuyaoButton("+", { onChange((value + .05f).coerceAtMost(1f)) }, enabled = value < 1)
+        AppControlFamily.Material3 -> {
+            val state = androidx.compose.material3.rememberSliderState(value, steps, range)
+            state.value = value
+            androidx.compose.material3.Slider(state, onChange, control, enabled, onValueChangeFinished = finish)
         }
+        AppControlFamily.Material2 -> androidx.compose.material.Slider(value, onChange, control, enabled,
+            valueRange = range, steps = steps, onValueChangeFinished = finish)
+        AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.Slider(value, onChange, control, enabled,
+            valueRange = range, steps = steps, onValueChangeFinished = finish)
+        else -> Row(control) {
+            val step = (range.endInclusive - range.start) / if (steps > 0) steps + 1 else 20
+            fun move(delta: Float) {
+                onChange((value + delta).coerceIn(range))
+                finish?.invoke()
+            }
+            FuyaoButton("−", { move(-step) }, enabled = enabled && value > range.start)
+            FuyaoButton("+", { move(step) }, enabled = enabled && value < range.endInclusive)
+        }
+    }
+}
+
+/** Share the measured label, editable value and native track. Only the host commits a draft. */
+@Composable
+fun FuyaoSliderPreference(
+    title: String, value: Float, display: String, onChange: (Float) -> Unit,
+    valueRange: ClosedFloatingPointRange<Float>, steps: Int = 0, enabled: Boolean = true,
+    onValueChangeFinished: (() -> Unit)? = null, onEdit: (() -> Unit)? = null,
+    actions: (@Composable RowScope.() -> Unit)? = null,
+) {
+    SliderSetting(title, display, null, onEdit?.takeIf { enabled }, actions) {
+        RangeSlider(value, onChange, title, Modifier.fillMaxWidth(), valueRange, steps, enabled, onValueChangeFinished)
     }
 }
 
@@ -174,7 +244,9 @@ internal fun ParameterSlider(label: String, value: Int, range: IntRange, unit: S
  * its own touch slot. In miuix the painted track is only 28 dp high. */
 @Composable
 internal fun SliderSetting(
-    title: String, display: String, materialIcon: ImageVector?, slider: @Composable () -> Unit,
+    title: String, display: String, materialIcon: ImageVector?,
+    edit: (() -> Unit)? = null, actions: (@Composable RowScope.() -> Unit)? = null,
+    slider: @Composable () -> Unit,
 ) {
     val family = AppUiTheme.policy.controls
     val material = family == AppControlFamily.Material3
@@ -187,8 +259,11 @@ internal fun SliderSetting(
                 materialIcon, null, Modifier.size(24.dp),
                 tint = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant)
             FuyaoText(title, Modifier.weight(1f).alignByBaseline(), style = AppUiTheme.textStyles.itemTitle)
-            FuyaoText(display, Modifier.alignByBaseline(), color = AppUiTheme.palette.accent,
+            val target = if (edit == null) Modifier else Modifier.clickable(role = Role.Button, onClick = edit)
+                .padding(vertical = 12.dp, horizontal = 4.dp)
+            FuyaoText(display, Modifier.alignByBaseline().then(target), color = AppUiTheme.palette.accent,
                 style = AppUiTheme.textStyles.body.copy(fontFamily = FontFamily.Monospace))
+            actions?.invoke(this)
         }
         Box(Modifier.fillMaxWidth().heightIn(min = 48.dp), contentAlignment = Alignment.Center) { slider() }
     }

@@ -89,6 +89,7 @@ internal fun MaterialAppTheme(
     val colorScheme = if (LocalAppMotionEnabled.current && colors == null) target.animateAsState() else target
     val providedContent: @Composable () -> Unit = {
         CompositionLocalProvider(
+            androidx.compose.material3.LocalContentColor provides MaterialTheme.colorScheme.onSurface,
             LocalAppUiTheme provides AppUiThemeValues(
                 palette = MaterialTheme.colorScheme.toAppPalette(),
                 textStyles = materialAppTextStyles(expressive),
