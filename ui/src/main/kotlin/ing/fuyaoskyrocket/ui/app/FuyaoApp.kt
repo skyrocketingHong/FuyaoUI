@@ -9,6 +9,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Home
@@ -32,6 +34,7 @@ internal const val AppearanceRoute = "appearance"
 internal const val GlassRoute = "glass"
 internal const val AboutRoute = "about"
 internal const val LicenseRoute = "licenses"
+private const val MainRoute = "main"
 private const val DetailRoute = "detail/{id}"
 private const val Back = "back"
 
@@ -72,43 +75,48 @@ private fun AppGraph(
 ) {
     val controller = rememberNavController()
     val entry by controller.currentBackStackEntryAsState()
-    val home = spec.pages.first().route()
-    val route = entry?.destination?.route ?: home
+    val route = entry?.destination?.route ?: MainRoute
     val multiple = spec.hasPrimaryNavigation
     val settingsTitle = stringResource(R.string.fuyao_settings)
     val destinations = spec.pages.mapIndexed { index, page ->
         Destination(page.route(), page.title,
             page.icon ?: if (index == 0) Icons.Default.Home else Icons.AutoMirrored.Filled.List,
             classicIcon = page.classicIcon)
-    } + Destination(SettingsRoute, settingsTitle, Icons.Filled.Settings,
-        classicIcon = R.drawable.eclair_ic_menu_preferences)
+    } + if (multiple) listOf(Destination(SettingsRoute, settingsTitle, Icons.Filled.Settings,
+        classicIcon = R.drawable.eclair_ic_menu_preferences)) else emptyList()
     val roots = spec.pages.associateBy { it.route() }
-    val root = roots[route]
+
+    // Persist the stable ID, never a transient swipe offset or an index into a changing list.
+    val ids = destinations.map { it.id }
+    var savedTab by rememberSaveable { mutableStateOf(ids.first()) }
+    val pager = remember(ids) {
+        PagerState(currentPage = ids.indexOf(savedTab).coerceAtLeast(0)) { ids.size }
+    }
+    val selected = ids[pager.settledPage]
+    SideEffect { savedTab = selected }
+    val root = roots[selected]
     val directoryStates = roots.keys.associateWith { id ->
         key(id) { rememberSaveable(saver = DirectoryState.Saver) { DirectoryState() } }
     }
     val lists = roots.keys.associateWith { id -> key(id) { rememberLazyListState() } }
-    val selecting = root?.body is PageBody.Directory && directoryStates[route]?.selecting == true
+    val selecting = root?.body is PageBody.Directory && directoryStates[selected]?.selecting == true
     val scope = rememberCoroutineScope()
     val motion = LocalAppMotionEnabled.current
     val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
     val activity = LocalActivity.current
-    var pending by remember(entry) { mutableStateOf<String?>(null) }
-    val current = root ?: entry?.arguments?.getString("id")?.let(spec.detail)
+    var pending by remember(entry, selected) { mutableStateOf<String?>(null) }
     val activeDetail = entry?.arguments?.getString("id")
+    val current = if (route == MainRoute) root else activeDetail?.let(spec.detail)
     fun go(target: String) {
         if (target == Back) {
             if (controller.previousBackStackEntry != null) controller.popBackStack() else activity?.finish()
-        } else if (target == home) {
-            controller.popBackStack(home, inclusive = false)
-        } else if (target != route) {
-            controller.navigate(target) {
-                if (target in roots || multiple && target == SettingsRoute) {
-                    popUpTo(home) { saveState = true }
-                    restoreState = true
-                }
-                launchSingleTop = !target.startsWith("detail/")
+        } else if (target in ids) {
+            val index = ids.indexOf(target)
+            scope.launch {
+                if (motion) pager.animateScrollToPage(index) else pager.scrollToPage(index)
             }
+        } else if (target != route) {
+            controller.navigate(target) { launchSingleTop = !target.startsWith("detail/") }
         }
     }
     fun request(target: String) {
@@ -123,68 +131,86 @@ private fun AppGraph(
     val directBack: () -> Unit = {
         if (controller.currentBackStackEntry == entry) controller.popBackStack()
     }
-    val isMain = multiple && destinations.any { it.id == route }
-    FuyaoNavigationHost(
-        destinations, route, ::request, visible = isMain && !selecting,
-        onReselect = { id -> lists[id]?.let { scroll ->
-            scope.launch { if (motion) scroll.animateScrollToItem(0) else scroll.scrollToItem(0) }
-        } },
-        glassBar = glassBar,
-        tabHeader = {
-            if (root == null) FuyaoTopAppBar(settingsTitle)
-            else PageTitle(root, directoryStates.getValue(route), null, null)
+    NavHost(controller, startDestination = MainRoute, modifier = Modifier.fillMaxSize(),
+        enterTransition = {
+            if (motion) slideInHorizontally(tween(280)) { it * direction } else EnterTransition.None
         },
-    ) { capability ->
-        val tabs = capability.form == NavigationForm.Tabs
-        NavHost(controller, startDestination = home, modifier = Modifier.fillMaxSize(),
-            enterTransition = {
-                if (motion) slideInHorizontally(tween(280)) { it * direction } else EnterTransition.None
-            },
-            exitTransition = {
-                if (motion) slideOutHorizontally(tween(280)) { -it * direction / 4 } else ExitTransition.None
-            },
-            popEnterTransition = {
-                if (motion) slideInHorizontally(tween(280)) { -it * direction / 4 } else EnterTransition.None
-            },
-            popExitTransition = {
-                if (motion) slideOutHorizontally(tween(280)) { it * direction } else ExitTransition.None
-            },
-        ) {
-            roots.forEach { (id, page) ->
-                composable(id) { screen ->
-                    Screen(page, directoryStates.getValue(id), lists.getValue(id), tabs, screen == entry,
-                        settings, null, open, appearance, catalog, change)
+        exitTransition = {
+            if (motion) slideOutHorizontally(tween(280)) { -it * direction / 4 } else ExitTransition.None
+        },
+        popEnterTransition = {
+            if (motion) slideInHorizontally(tween(280)) { -it * direction / 4 } else EnterTransition.None
+        },
+        popExitTransition = {
+            if (motion) slideOutHorizontally(tween(280)) { it * direction } else ExitTransition.None
+        },
+    ) {
+        composable(MainRoute) { screen ->
+            val active = screen == entry
+            if (!multiple) {
+                Screen(spec.pages.first(), directoryStates.getValue(selected), lists.getValue(selected),
+                    false, active, settings, null, open, appearance, catalog, change)
+                return@composable
+            }
+            // Keep the whole previous surface (including its chrome) in the predictive back preview.
+            FuyaoNavigationHost(
+                destinations, selected, { if (active) request(it) }, visible = !selecting,
+                page = { pager.currentPage + pager.currentPageOffsetFraction },
+                onReselect = { id -> lists[id]?.let { scroll ->
+                    scope.launch { if (motion) scroll.animateScrollToItem(0) else scroll.scrollToItem(0) }
+                } },
+                glassBar = glassBar,
+                tabHeader = {
+                    if (root == null) FuyaoTopAppBar(settingsTitle)
+                    else PageTitle(root, directoryStates.getValue(selected), null, null)
+                },
+            ) { capability ->
+                val tabs = capability.form == NavigationForm.Tabs
+                HorizontalPager(
+                    state = pager,
+                    modifier = Modifier.fillMaxSize(),
+                    key = { ids[it] },
+                    userScrollEnabled = active && !selecting && root?.discard == null,
+                ) { index ->
+                    val id = ids[index]
+                    if (id == SettingsRoute) {
+                        AppSettings(spec, store, appearance, tabs, null, glassBar != null, open, ::request)
+                    } else {
+                        Screen(roots.getValue(id), directoryStates.getValue(id), lists.getValue(id),
+                            tabs, active && selected == id, null, null, open, appearance, catalog, change,
+                            inPrimaryPager = true)
+                    }
                 }
             }
-            composable(DetailRoute) { screen ->
-                val id = screen.arguments?.getString("id").orEmpty()
-                val page = spec.detail(id)
-                if (page == null) {
-                    MissingPage(directBack)
-                } else {
-                    Screen(page, rememberSaveable(saver = DirectoryState.Saver) { DirectoryState() },
-                        rememberLazyListState(), false, screen == entry, null, back, open, appearance, catalog, change)
-                }
-            }
-            composable(SettingsRoute) {
-                AppSettings(spec, store, appearance, tabs, if (multiple) null else directBack,
-                    multiple && glassBar != null, open, ::request)
-            }
-            composable(AppearanceRoute) {
-                AppearanceSettings(appearance, catalog, change, multiple, glassBar != null, directBack)
-            }
-            composable(GlassRoute) {
-                GlassEditor(appearance, glassBar, destinations, { style ->
-                    saveGlass(style)
-                    change(appearance.copy(glass = true, transparentBar = false))
-                }, directBack)
-            }
-            composable(AboutRoute) { AboutScreen(spec.about, directBack) { request(LicenseRoute) } }
-            composable(LicenseRoute) { Licenses(spec.about.licenses, directBack) }
         }
+        composable(DetailRoute) { screen ->
+            val id = screen.arguments?.getString("id").orEmpty()
+            val page = spec.detail(id)
+            if (page == null) {
+                MissingPage(directBack)
+            } else {
+                Screen(page, rememberSaveable(saver = DirectoryState.Saver) { DirectoryState() },
+                    rememberLazyListState(), false, screen == entry, null, back, open, appearance, catalog, change)
+            }
+        }
+        composable(SettingsRoute) {
+            AppSettings(spec, store, appearance, false, directBack, false, open, ::request)
+        }
+        composable(AppearanceRoute) {
+            AppearanceSettings(appearance, catalog, change, multiple, glassBar != null, directBack)
+        }
+        composable(GlassRoute) {
+            GlassEditor(appearance, glassBar, destinations, { style ->
+                saveGlass(style)
+                change(appearance.copy(glass = true, transparentBar = false))
+            }, directBack)
+        }
+        composable(AboutRoute) { AboutScreen(spec.about, directBack) { request(LicenseRoute) } }
+        composable(LicenseRoute) { Licenses(spec.about.licenses, directBack) }
     }
     val discard = current?.discard
-    FuyaoBackHandler(discard != null && !selecting && directoryStates[route]?.query.isNullOrEmpty(), back)
+    val localMode = route == MainRoute && (selecting || !directoryStates[selected]?.query.isNullOrEmpty())
+    FuyaoBackHandler(discard != null && !localMode, back)
     if (discard != null) {
         FuyaoConfirmDialog(pending != null, discard.label,
             discard.confirmation ?: stringResource(R.string.fuyao_discard), discard.label,
@@ -238,6 +264,7 @@ private fun Screen(
     page: AppPage, state: DirectoryState, list: LazyListState, tabs: Boolean, active: Boolean,
     settings: (() -> Unit)?, back: (() -> Unit)?, open: (String) -> Unit, appearance: Appearance,
     catalog: ThemeCatalog, change: ((Appearance) -> Unit)?,
+    inPrimaryPager: Boolean = false,
 ) {
     val body = page.body
     val selecting = body is PageBody.Directory && state.selecting
@@ -266,7 +293,7 @@ private fun Screen(
             when (body) {
                 is PageBody.Directory -> Directory(body, state, list, padding, open)
                 is PageBody.Form -> FormBody(body, padding, wide && compare, open, appearance, catalog, change)
-                is PageBody.Tabs -> Centered { TabPanels(body, padding, open) }
+                is PageBody.Tabs -> Centered { TabPanels(body, padding, open, swipeEnabled = !inPrimaryPager) }
                 is PageBody.Workspace -> body.content(padding)
                 else -> Centered {
                     FuyaoPage(padding = padding) {

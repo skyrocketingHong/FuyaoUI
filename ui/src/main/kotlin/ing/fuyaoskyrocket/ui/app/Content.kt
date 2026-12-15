@@ -3,6 +3,7 @@ package ing.fuyaoskyrocket.ui.app
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.selection.toggleable
 import kotlinx.coroutines.launch
@@ -147,7 +148,7 @@ internal fun StyleChoice(style: FuyaoStyle, catalog: ThemeCatalog, choose: (Fuya
 }
 
 @Composable
-internal fun TabPanels(body: PageBody.Tabs, padding: PaddingValues, open: (String) -> Unit) {
+internal fun TabPanels(body: PageBody.Tabs, padding: PaddingValues, open: (String) -> Unit, swipeEnabled: Boolean) {
     val pages = rememberPagerState { body.panels.size }
     val scope = rememberCoroutineScope()
     val motion = LocalAppMotionEnabled.current
@@ -163,7 +164,8 @@ internal fun TabPanels(body: PageBody.Tabs, padding: PaddingValues, open: (Strin
                 }, body.panels[index].title)
             }
         }
-        FuyaoPager(pages, {}) { page ->
+        // Nested horizontal pagers would consume a swipe intended for the next primary destination.
+        HorizontalPager(state = pages, userScrollEnabled = swipeEnabled) { page ->
             val panel = body.panels[page]
             FuyaoLazyPage(padding = PaddingValues(bottom = padding.calculateBottomPadding()), safe = panel.safeToRecord) {
                 items(panel.rows, key = { it.id }) { row -> RenderRow(row, open) }
