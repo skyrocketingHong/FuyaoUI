@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.compose.*
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
@@ -74,7 +75,8 @@ private fun AppGraph(
     store: SharedPreferences, glassBar: GlassBar?, saveGlass: (GlassStyle) -> Unit,
 ) {
     val controller = rememberNavController()
-    val entry = controller.currentBackStackEntryAsState().value
+    val entries = controller.currentBackStackEntryAsState()
+    val entry = entries.value
     val route = entry?.destination?.route ?: MainRoute
     val multiple = spec.hasPrimaryNavigation
     val settingsTitle = stringResource(R.string.fuyao_settings)
@@ -132,18 +134,18 @@ private fun AppGraph(
             controller.navigate(target) { launchSingleTop = !target.startsWith("detail/") }
         }
     }
-    fun request(target: String) {
-        if (controller.currentBackStackEntry != entry) return
+    // Predictive back precomposes the previous screen while the outgoing entry
+    // is still current. Bind taps to that screen, and read live commands at click time.
+    val latestRequest = rememberUpdatedState<(String) -> Unit> { target ->
         if (discard != null) pending = target else go(target)
     }
-    val open: (String) -> Unit = { id ->
-        if (id != activeDetail) request("detail/" + Uri.encode(id))
+    fun NavBackStackEntry.request(target: String) {
+        if (controller.currentBackStackEntry === this) latestRequest.value(target)
     }
-    val settings: (() -> Unit)? = if (multiple) null else ({ request(SettingsRoute) })
-    val back: () -> Unit = { request(Back) }
-    val directBack: () -> Unit = {
-        if (controller.currentBackStackEntry == entry) controller.popBackStack()
+    fun NavBackStackEntry.open(id: String) {
+        if (id != arguments?.getString("id")) request("detail/" + Uri.encode(id))
     }
+    fun NavBackStackEntry.close() = request(Back)
     NavHost(controller, startDestination = MainRoute, modifier = Modifier.fillMaxSize(),
         enterTransition = { transitions.enter },
         exitTransition = { transitions.exit },
@@ -151,15 +153,15 @@ private fun AppGraph(
         popExitTransition = { transitions.dismiss },
     ) {
         composable(MainRoute) { screen ->
-            val active = screen == entry
+            val active = screen === entries.value
             if (!multiple) {
                 Screen(spec.pages.first(), directoryStates.getValue(selected), lists.getValue(selected),
-                    false, active, settings, null, open, appearance, catalog, change)
+                    false, active, { screen.request(SettingsRoute) }, null, screen::open, appearance, catalog, change)
                 return@composable
             }
             // Keep the whole previous surface (including its chrome) in the predictive back preview.
             FuyaoNavigationHost(
-                destinations, selected, { if (active) request(it) }, visible = !selecting,
+                destinations, selected, screen::request, visible = !selecting,
                 page = { pager.currentPage + pager.currentPageOffsetFraction },
                 onReselect = { id -> lists[id]?.let { scroll ->
                     scope.launch { if (motion) scroll.animateScrollToItem(0) else scroll.scrollToItem(0) }
@@ -179,10 +181,10 @@ private fun AppGraph(
                 ) { index ->
                     val id = ids[index]
                     if (id == SettingsRoute) {
-                        AppSettings(spec, store, appearance, tabs, null, glassBar != null, open, ::request)
+                        AppSettings(spec, store, appearance, tabs, null, glassBar != null, screen::open, screen::request)
                     } else {
                         Screen(roots.getValue(id), directoryStates.getValue(id), lists.getValue(id),
-                            tabs, active && selected == id, null, null, open, appearance, catalog, change,
+                            tabs, active && selected == id, null, null, screen::open, appearance, catalog, change,
                             inPrimaryPager = true)
                     }
                 }
@@ -192,29 +194,30 @@ private fun AppGraph(
             val id = screen.arguments?.getString("id").orEmpty()
             val page = spec.detail(id)
             if (page == null) {
-                MissingPage(directBack)
+                MissingPage(screen::close)
             } else {
                 Screen(page, rememberSaveable(saver = DirectoryState.Saver) { DirectoryState() },
-                    rememberLazyListState(), false, screen == entry, null, back, open, appearance, catalog, change)
+                    rememberLazyListState(), false, screen === entries.value, null, screen::close, screen::open,
+                    appearance, catalog, change)
             }
         }
-        composable(SettingsRoute) {
-            AppSettings(spec, store, appearance, false, directBack, false, open, ::request)
+        composable(SettingsRoute) { screen ->
+            AppSettings(spec, store, appearance, false, screen::close, false, screen::open, screen::request)
         }
-        composable(AppearanceRoute) {
-            AppearanceSettings(appearance, catalog, change, multiple, glassBar != null, store, directBack)
+        composable(AppearanceRoute) { screen ->
+            AppearanceSettings(appearance, catalog, change, multiple, glassBar != null, store, screen::close)
         }
-        composable(GlassRoute) {
+        composable(GlassRoute) { screen ->
             GlassEditor(appearance, glassBar, destinations, { style ->
                 saveGlass(style)
                 change(appearance.copy(glass = true, transparentBar = false))
-            }, directBack)
+            }, screen::close)
         }
-        composable(AboutRoute) { AboutScreen(spec.about, directBack) { request(LicenseRoute) } }
-        composable(LicenseRoute) { Licenses(spec.about.licenses, directBack) }
+        composable(AboutRoute) { screen -> AboutScreen(spec.about, screen::close) { screen.request(LicenseRoute) } }
+        composable(LicenseRoute) { screen -> Licenses(spec.about.licenses, screen::close) }
     }
     val localMode = route == MainRoute && (selecting || !directoryStates[selected]?.query.isNullOrEmpty())
-    FuyaoBackHandler(discard != null && !localMode, back)
+    FuyaoBackHandler(discard != null && !localMode) { entry?.close() }
     if (discard != null) {
         FuyaoConfirmDialog(pending != null, discard.label,
             discard.confirmation ?: stringResource(R.string.fuyao_discard), discard.label,
