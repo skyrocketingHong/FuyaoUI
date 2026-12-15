@@ -37,7 +37,6 @@ import androidx.core.graphics.drawable.toBitmap
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.component.*
-import top.yukonga.miuix.kmp.basic.SmallTopAppBar
 import top.yukonga.miuix.kmp.preference.ArrowPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
@@ -167,13 +166,7 @@ private fun MiuixAbout(app: Identity, title: String, back: () -> Unit) {
             }
         }
     }
-    FuyaoScaffold(topBar = {
-        SmallTopAppBar(
-            title, titleColor = MiuixTheme.colorScheme.onSurface.copy(alpha = progress()),
-            color = Color.Transparent, defaultWindowInsetsPadding = false,
-            navigationIcon = { FuyaoToolbarAction(AppSymbol.Back, stringResource(R.string.fuyao_back), back) },
-        )
-    }) { padding ->
+    SettingsScaffold(title, back) { padding ->
         MiuixAboutBackground(progress)
         Centered {
             BoxWithConstraints(Modifier.fillMaxSize()) {

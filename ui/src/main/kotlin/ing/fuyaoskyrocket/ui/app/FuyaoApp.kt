@@ -3,7 +3,6 @@ package ing.fuyaoskyrocket.ui.app
 import android.content.SharedPreferences
 import android.net.Uri
 import androidx.activity.compose.LocalActivity
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -19,9 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.compose.*
@@ -40,7 +37,7 @@ internal const val AboutRoute = "about"
 internal const val LicenseRoute = "licenses"
 private const val MainRoute = "main"
 private const val DetailRoute = "detail/{id}"
-private const val Back = "back"
+internal const val Back = "back"
 
 private fun AppPage.route() = "root/" + Uri.encode(id)
 
@@ -56,27 +53,17 @@ fun FuyaoApp(
     glassBar: GlassBar? = null,
     app: @Composable () -> AppSpec,
 ) {
-    FuyaoAppearanceHost(store, catalog, defaults) { appearance, change ->
+    SettingsEnvironment(store, catalog, defaults, glassBar) { binding ->
         LocalActivity.current?.window?.let { FuyaoSystemBars(it) }
-        var glassStyle by remember(store) { mutableStateOf(GlassStyle.read(store)) }
-        CompositionLocalProvider(LocalGlassStyle provides glassStyle) {
-            FuyaoThemeReveal {
-                Box(Modifier.fillMaxSize().background(AppUiTheme.palette.background)) {
-                    AppGraph(app(), appearance, catalog, change, store, glassBar) {
-                        it.save(store)
-                        glassStyle = it
-                    }
-                }
-            }
-        }
+        AppGraph(app(), binding)
     }
 }
 
 @Composable
-private fun AppGraph(
-    spec: AppSpec, appearance: Appearance, catalog: ThemeCatalog, change: (Appearance) -> Unit,
-    store: SharedPreferences, glassBar: GlassBar?, saveGlass: (GlassStyle) -> Unit,
-) {
+private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
+    val appearance = binding.value
+    val catalog = binding.catalog
+    val glassBar = binding.glassBar
     val controller = rememberNavController()
     val entries = controller.currentBackStackEntryAsState()
     val entry = entries.value
@@ -97,10 +84,6 @@ private fun AppGraph(
     val pager = remember(ids) {
         PagerState(currentPage = ids.indexOf(savedTab).coerceAtLeast(0)) { ids.size }
     }
-    var tabAnimation by remember(store) {
-        val saved = store.getString("tab_animation", null)
-        mutableStateOf(TabAnimation.entries.firstOrNull { it.name == saved } ?: TabAnimation.Slide)
-    }
     val selected = ids[pager.settledPage]
     SideEffect { savedTab = selected }
     val root = roots[selected]
@@ -111,13 +94,9 @@ private fun AppGraph(
     val selecting = root?.body is PageBody.Directory && directoryStates[selected]?.selecting == true
     val scope = key(entry, pager) { rememberCoroutineScope() }
     val motion = LocalAppMotionEnabled.current
-    val effect = if (appearance.style.effects) tabAnimation else TabAnimation.Slide
+    val effect = if (appearance.style.effects) binding.tabAnimation else TabAnimation.Slide
     val drag = remember(scope, pager, motion, effect) { DockDrag(pager, scope, motion, effect) }
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val drift = with(LocalDensity.current) { 96.dp.roundToPx() }
-    val transitions = remember(appearance.style, appearance.backAnimation, motion, rtl, drift) {
-        pageTransitions(appearance.style, appearance.backAnimation, motion, rtl, drift)
-    }
+    val transitions = rememberPageTransitions(appearance)
     val activity = LocalActivity.current
     val feedback = LocalHapticFeedback.current
     val activeDetail = entry?.arguments?.getString("id")
@@ -203,8 +182,7 @@ private fun AppGraph(
                     Box(Modifier.fillMaxSize().pageFrame(pager, index, fade, safe)) {
                         CompositionLocalProvider(LocalGlassBackdrop provides null) {
                             if (id == SettingsRoute) {
-                                AppSettings(spec, store, appearance, tabs, catalog, change, null,
-                                    glassBar != null, screen::open, screen::request)
+                                AppSettings(spec, binding, tabs, null, screen::open, screen::request)
                             } else {
                                 Screen(roots.getValue(id), directoryStates.getValue(id), lists.getValue(id),
                                     tabs, active && selected == id, null, null, screen::open, appearance, catalog,
@@ -227,31 +205,9 @@ private fun AppGraph(
             }
         }
         composable(SettingsRoute) { screen ->
-            AppSettings(spec, store, appearance, false, catalog, change, screen::close, false, screen::open, screen::request)
+            AppSettings(spec, binding, false, screen::close, screen::open, screen::request)
         }
-        composable(AppearanceRoute) { screen ->
-            AppearanceSettings(appearance, change, screen::close)
-        }
-        composable(StylesRoute) { screen ->
-            StyleSettings(appearance, catalog, change, screen::close)
-        }
-        composable(ColorsRoute) { screen ->
-            ColorSettings(appearance, catalog, store, change, screen::close)
-        }
-        composable(MotionRoute) { screen ->
-            MotionSettings(appearance, change, destinations, glassBar, tabAnimation, { animation ->
-                store.edit().putString("tab_animation", animation.name).apply()
-                tabAnimation = animation
-            }, screen::close)
-        }
-        composable(GlassRoute) { screen ->
-            GlassEditor(appearance, glassBar, destinations, { style ->
-                saveGlass(style)
-                change(appearance.copy(glass = true, transparentBar = false))
-            }, screen::close)
-        }
-        composable(AboutRoute) { screen -> AboutScreen(spec.about, screen::close) { screen.request(LicenseRoute) } }
-        composable(LicenseRoute) { screen -> Licenses(spec.about.licenses, screen::close) }
+        settingsDestinations(binding, destinations, spec.about) { screen, target -> screen.request(target) }
     }
     val localMode = route == MainRoute && (selecting || !directoryStates[selected]?.query.isNullOrEmpty())
     FuyaoBackHandler(discard != null && !localMode) { entry?.close() }
@@ -271,7 +227,7 @@ private fun AppGraph(
 }
 
 @Composable
-private fun MissingPage(back: () -> Unit) {
+internal fun MissingPage(back: () -> Unit) {
     FuyaoSettingsPage(stringResource(R.string.fuyao_unavailable), back) {
         FuyaoButton(stringResource(R.string.fuyao_back), back)
     }
@@ -327,24 +283,28 @@ private fun Screen(
             if (wide && body is PageBody.Form && body.compareStyles && catalog.styles.size > 1) ({
                 FuyaoIconToggle(compare, { compare = it }, stringResource(R.string.fuyao_compare))
             }) else null
-        FuyaoScaffold(topBar = {
-            when {
-                selecting && !classic -> selection()
-                selecting -> FuyaoTopAppBar(page.title)
-                !tabs -> PageTitle(page, state, settings, back, compareAction)
-            }
-        }, bottomBar = if (selecting && classic) selection else null) { padding ->
-            when (body) {
-                is PageBody.Directory -> Directory(body, state, list, padding, open)
-                is PageBody.Form -> FormBody(body, padding, wide && compare, open, appearance, catalog)
-                is PageBody.Tabs -> Centered { TabPanels(body, padding, open, swipeEnabled = !inPrimaryPager) }
-                is PageBody.Workspace -> body.content(padding)
-                else -> Centered {
-                    FuyaoPage(padding = padding) {
-                        when (body) {
-                            is PageBody.Loading -> FuyaoLoading(body.message)
-                            is PageBody.Empty -> { FuyaoText(body.message, Modifier.padding(16.dp)); ActionEntry(body.action) }
-                            is PageBody.Error -> { FuyaoText(body.message, Modifier.padding(16.dp)); ActionEntry(body.retry) }
+        val glass = back != null && !selecting && body.safeToRecord &&
+            body !is PageBody.Tabs && !(wide && compare)
+        PageGlass(glass) {
+            FuyaoScaffold(topBar = {
+                when {
+                    selecting && !classic -> selection()
+                    selecting -> FuyaoTopAppBar(page.title)
+                    !tabs -> PageTitle(page, state, settings, back, compareAction)
+                }
+            }, bottomBar = if (selecting && classic) selection else null) { padding ->
+                when (body) {
+                    is PageBody.Directory -> Directory(body, state, list, padding, open)
+                    is PageBody.Form -> FormBody(body, padding, wide && compare, open, appearance, catalog)
+                    is PageBody.Tabs -> Centered { TabPanels(body, padding, open, swipeEnabled = !inPrimaryPager) }
+                    is PageBody.Workspace -> body.content(padding)
+                    else -> Centered {
+                        FuyaoPage(padding = padding) {
+                            when (body) {
+                                is PageBody.Loading -> FuyaoLoading(body.message)
+                                is PageBody.Empty -> { FuyaoText(body.message, Modifier.padding(16.dp)); ActionEntry(body.action) }
+                                is PageBody.Error -> { FuyaoText(body.message, Modifier.padding(16.dp)); ActionEntry(body.retry) }
+                            }
                         }
                     }
                 }

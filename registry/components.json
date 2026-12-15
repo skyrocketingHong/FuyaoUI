@@ -1147,7 +1147,7 @@
       "MATERIAL3_EXPRESSIVE": "底栏或侧栏",
       "MIUIX": "底栏或侧栏"
     },
-    "check": "点击、横滑和玻璃拖动共用分页位置。点击切页用 540 ms，拖动无补间。高亮随页，读屏选中项只在落定后变更。"
+    "check": "点击、横滑和玻璃拖动共用分页位置。滑动切页 540 ms，淡化 220 ms，拖动无补间。高亮随页，读屏选中项只在落定后变更。"
   },
   "FuyaoTopAppBar": {
     "group": "导航",
@@ -1493,11 +1493,11 @@
       "HOLO_KITKAT": "连续偏好页",
       "MATERIAL_LOLLIPOP": "分节偏好页",
       "MATERIAL_ROUNDED": "分组列表",
-      "MATERIAL_YOU": "TwoRowsTopAppBar 或紧凑栏",
-      "MATERIAL3_EXPRESSIVE": "TwoRowsTopAppBar 或紧凑栏",
+      "MATERIAL_YOU": "单标题跟随滚动或紧凑栏",
+      "MATERIAL3_EXPRESSIVE": "单标题跟随滚动或紧凑栏",
       "MIUIX": "原生标题与分组"
     },
-    "check": "一级设置页使用紧凑标题，二级页按实际高度收起。检查短窗、大字号、返回、末项与系统栏避让。"
+    "check": "主页面和子页面共用同一标题。核对移动、缩放、字重和折返。检查短窗、大字号、返回、末项与系统栏避让。"
   },
   "FuyaoSettingsGroup": {
     "group": "设置",
@@ -2173,6 +2173,31 @@
       "MIUIX": "共享：声明式页面"
     },
     "check": "预览风格只改变当前面板的组件。实现信息直接展开，设计目标随预览更新。检查旧宿主的原导航栈、搜索和选择。"
+  },
+  "FuyaoSettings": {
+    "group": "设置",
+    "title": "嵌入应用设置",
+    "source": "FuyaoSettings",
+    "hosts": {
+      "Color": "·",
+      "Locale": "·",
+      "Photos": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "整页、分组或单行接入，使用宿主偏好",
+      "FROYO": "整页、分组或单行接入，使用宿主偏好",
+      "GINGERBREAD": "整页、分组或单行接入，使用宿主偏好",
+      "HOLO_HONEYCOMB": "整页、分组或单行接入，使用宿主偏好",
+      "HOLO_ICS": "整页、分组或单行接入，使用宿主偏好",
+      "HOLO_KITKAT": "整页、分组或单行接入，使用宿主偏好",
+      "MATERIAL_LOLLIPOP": "整页、分组或单行接入，使用宿主偏好",
+      "MATERIAL_ROUNDED": "整页、分组或单行接入，使用宿主偏好",
+      "MATERIAL_YOU": "整页、分组或单行接入，使用宿主偏好",
+      "MATERIAL3_EXPRESSIVE": "整页、分组或单行接入，使用宿主偏好",
+      "MIUIX": "整页、分组或单行接入，使用宿主偏好"
+    },
+    "check": "宿主可嵌入全部设置、分组或单行。核对返回与偏好持久化。组件示例只写演示存储。"
   },
   "FuyaoLaunchChoice": {
     "group": "设置",

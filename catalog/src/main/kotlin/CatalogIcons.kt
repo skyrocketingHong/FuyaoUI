@@ -57,7 +57,7 @@ internal fun componentIcon(id: String): ImageVector = when (id.removePrefix("Fuy
     "LiquidGlassBar" -> Icons.TwoTone.WaterDrop
     "DockGeometry" -> Icons.TwoTone.SettingsOverscan
     "DockGesture" -> Icons.TwoTone.Swipe
-    "SettingsPage" -> Icons.TwoTone.Settings
+    "Settings", "SettingsPage" -> Icons.TwoTone.Settings
     "SettingsGroup" -> Icons.TwoTone.Category
     "Preference" -> Icons.TwoTone.Tune
     "InfoRow", "AboutPage" -> Icons.TwoTone.Info

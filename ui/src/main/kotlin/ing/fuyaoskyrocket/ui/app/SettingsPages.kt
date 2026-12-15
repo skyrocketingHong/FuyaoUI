@@ -21,7 +21,7 @@ import kotlinx.coroutines.withContext
 import java.io.IOException
 
 @Composable
-private fun SettingsPage(
+internal fun SettingsPage(
     title: String,
     back: (() -> Unit)?,
     tabs: Boolean = false,
@@ -41,43 +41,17 @@ private fun SettingsPage(
 
 @Composable
 internal fun AppSettings(
-    spec: AppSpec, store: SharedPreferences, appearance: Appearance, tabs: Boolean,
-    catalog: ThemeCatalog, change: (Appearance) -> Unit,
-    back: (() -> Unit)?, glass: Boolean, open: (String) -> Unit, navigate: (String) -> Unit,
+    spec: AppSpec, binding: SettingsBinding, tabs: Boolean,
+    back: (() -> Unit)?, open: (String) -> Unit, navigate: (String) -> Unit,
 ) {
-    val safe = spec.settings.all { it.safeToRecord }
-    SettingsPage(stringResource(R.string.fuyao_settings), back, tabs, safe) {
+    SettingsPage(stringResource(R.string.fuyao_settings), back, tabs, spec.settings.all { it.safeToRecord }) {
         Sections(spec.settings, open)
-        FuyaoSettingsGroup(stringResource(R.string.fuyao_personalize)) {
-            FuyaoNavigationPreference(stringResource(R.string.fuyao_appearance),
-                { navigate(AppearanceRoute) }, appearance.mode.label(), materialIcon = Icons.TwoTone.Brightness6)
-            if (catalog.styles.size > 1) FuyaoNavigationPreference(stringResource(R.string.fuyao_style),
-                { navigate(StylesRoute) }, appearance.style.label, materialIcon = Icons.TwoTone.Style)
-            if (appearance.style.hasAccent) FuyaoNavigationPreference(stringResource(R.string.fuyao_accent),
-                { navigate(ColorsRoute) }, accentSummary(appearance), materialIcon = Icons.TwoTone.ColorLens)
-        }
-        FuyaoSettingsGroup(stringResource(R.string.fuyao_behavior)) {
-            if (appearance.style.effects) {
-                val title = if (spec.hasPrimaryNavigation) R.string.fuyao_navigation_motion else R.string.fuyao_motion_only
-                val motion = if (!appearance.motion) stringResource(R.string.fuyao_motion_disabled)
-                    else stringArrayResource(R.array.fuyao_back_animations)[appearance.backAnimation.ordinal]
-                FuyaoNavigationPreference(stringResource(title), { navigate(MotionRoute) },
-                    motion, materialIcon = Icons.TwoTone.Animation)
-                if (glass) FuyaoNavigationPreference(stringResource(R.string.fuyao_glass_editor),
-                    { navigate(GlassRoute) }, stringResource(R.string.fuyao_glass_hint),
-                    materialIcon = Icons.TwoTone.WaterDrop)
-            } else MotionChoice(appearance, change)
-            FuyaoLaunchChoice(store)
-        }
-        FuyaoSettingsGroup("") {
-            FuyaoNavigationPreference(stringResource(R.string.fuyao_about), { navigate(AboutRoute) },
-                appVersion(), materialIcon = Icons.TwoTone.Info)
-        }
+        SettingsScope(binding, spec.hasPrimaryNavigation, navigate).Content()
     }
 }
 
 @Composable
-private fun accentSummary(value: Appearance): String {
+internal fun accentSummary(value: Appearance): String {
     val names = stringArrayResource(R.array.fuyao_accent_names)
     val wallpaper = value.style.effects && Build.VERSION.SDK_INT >= 31
     val accent = when {

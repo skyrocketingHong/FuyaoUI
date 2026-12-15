@@ -31,7 +31,6 @@ import ing.fuyaoskyrocket.ui.kitkat.KitKatChrome
 import ing.fuyaoskyrocket.ui.legacy.rememberLegacyDrawable
 import ing.fuyaoskyrocket.ui.lollipop.*
 import ing.fuyaoskyrocket.ui.material.MaterialBackButton
-import ing.fuyaoskyrocket.ui.material.SettingsTopBar
 import ing.fuyaoskyrocket.ui.material.LocalMaterialGroup
 import top.yukonga.miuix.kmp.utils.overScrollVertical
 import top.yukonga.miuix.kmp.utils.scrollEndHaptic
@@ -51,6 +50,7 @@ internal fun OverlayContent(content: @Composable () -> Unit) {
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FuyaoTopAppBar(
     title: String,
@@ -58,10 +58,18 @@ fun FuyaoTopAppBar(
     back: (() -> Unit)? = null,
     actions: (@Composable RowScope.() -> Unit)? = null,
 ) {
+    val behavior = LocalTitleScroll.current
+    if (behavior != null && AppUiTheme.style.effects) {
+        CollapsingTopBar(title, back, actions, behavior, modifier)
+        return
+    }
     val navigation: @Composable () -> Unit = {
         if (back != null) {
-            if (AppUiTheme.policy.controls == AppControlFamily.Material3) MaterialBackButton(back)
-            else FuyaoToolbarAction(AppSymbol.Back, stringResource(R.string.fuyao_back), back)
+            when (AppUiTheme.policy.controls) {
+                AppControlFamily.Material3 -> MaterialBackButton(back)
+                AppControlFamily.Miuix -> MiuixBackButton(back)
+                else -> FuyaoToolbarAction(AppSymbol.Back, stringResource(R.string.fuyao_back), back)
+            }
         }
     }
     when (AppUiTheme.policy.controls) {
@@ -122,6 +130,7 @@ fun FuyaoSelectionBar(title: String, onClose: () -> Unit, actions: @Composable R
 }
 
 /** Pass the padding into the scrollable, keeping the viewport full height. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FuyaoScaffold(
     modifier: Modifier = Modifier,
@@ -130,18 +139,29 @@ fun FuyaoScaffold(
     bottomBar: (@Composable () -> Unit)? = null,
     content: @Composable (PaddingValues) -> Unit,
 ) {
+    val density = LocalDensity.current
+    val room = with(density) { LocalWindowInfo.current.containerSize.height.toDp() }
+    val flexible = AppUiTheme.style.effects && LocalAppMotionEnabled.current &&
+        room >= 480.dp * density.fontScale.coerceAtLeast(1f)
+    // Empty and contextual bars have zero travel. Only the title in this
+    // scaffold can activate its own scroll range.
+    val scroll = if (flexible) TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
+        rememberTopAppBarState(initialHeightOffsetLimit = 0f)) else null
+    val frame = if (scroll == null) modifier else modifier.nestedScroll(scroll.nestedScrollConnection)
     val dock = LocalDockHeight.current
     val background = LocalHoloWindowBackground.current
     val surface = if (background != null) Modifier.holoBackground(rememberLegacyDrawable(background))
         else Modifier.background(AppUiTheme.palette.background)
     var consumed by remember { mutableStateOf(WindowInsets(0)) }
     val remaining = insets.exclude(consumed)
-    SubcomposeLayout(modifier.fillMaxSize().eraSystemBars(insets).then(surface).onConsumedWindowInsetsChanged { consumed = it }) { constraints ->
+    SubcomposeLayout(frame.fillMaxSize().eraSystemBars(insets).then(surface).onConsumedWindowInsetsChanged { consumed = it }) { constraints ->
         val top = remaining.getTop(this)
         val left = remaining.getLeft(this, layoutDirection)
         val right = remaining.getRight(this, layoutDirection)
         val bar = subcompose("bar") {
-            Box(Modifier.fillMaxWidth().consumeWindowInsets(insets)) { topBar() }
+            CompositionLocalProvider(LocalTitleScroll provides scroll) {
+                Box(Modifier.fillMaxWidth().consumeWindowInsets(insets)) { topBar() }
+            }
         }.single().measure(constraints.copy(minWidth = 0, minHeight = 0,
             maxWidth = (constraints.maxWidth - left - right).coerceAtLeast(0)))
         val bottom = remaining.getBottom(this)
@@ -222,27 +242,15 @@ fun FuyaoPage(
     CompositionLocalProvider(LocalGlassButton provides null) { Column(viewport, content = content) }
 }
 
-/** InstallerX's scroll behavior drives one heading and the measured blur boundary. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SettingsScaffold(
     title: String, back: (() -> Unit)?, tabs: Boolean = false, safe: Boolean = true,
     actions: (@Composable RowScope.() -> Unit)? = null,
     content: @Composable (PaddingValues) -> Unit,
 ) {
-    val density = LocalDensity.current
-    val room = with(density) { LocalWindowInfo.current.containerSize.height.toDp() }
-    val flexible = !tabs && back != null && AppUiTheme.policy.controls == AppControlFamily.Material3 &&
-        LocalAppMotionEnabled.current && room >= 480.dp * density.fontScale.coerceAtLeast(1f)
-    val scroll = if (flexible) TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState()) else null
-    PageGlass(safe && back != null && !tabs && AppUiTheme.policy.controls == AppControlFamily.Material3) {
+    PageGlass(safe && back != null && !tabs) {
         FuyaoScaffold(
-            modifier = if (scroll == null) Modifier else Modifier.nestedScroll(scroll.nestedScrollConnection),
-            topBar = {
-                if (scroll != null && back != null) {
-                    SettingsTopBar(title, back, actions, scroll)
-                } else if (!tabs) FuyaoTopAppBar(title, back = back, actions = actions)
-            },
+            topBar = { if (!tabs) FuyaoTopAppBar(title, back = back, actions = actions) },
             content = content,
         )
     }

@@ -15,6 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.component.*
+import ing.fuyaoskyrocket.ui.app.FuyaoSettings
+import ing.fuyaoskyrocket.ui.app.SettingsItem
 import kotlinx.coroutines.launch
 
 internal class DemoState {
@@ -170,6 +172,22 @@ private fun SampleContent(id: String, state: DemoState) {
             "ChoicePreference" -> FuyaoChoicePreference(title, checked,
                 listOf(AppPreferenceOption(true, save), AppPreferenceOption(false, cancel)), { value, _ -> onChange(value) }, materialIcon = componentIcon(id))
             "StyleHost", "StylePreference" -> FuyaoInfoRow(title, "FuyaoStyleHost · FuyaoStylePreference")
+            "Settings" -> {
+                val context = LocalContext.current
+                val host = LocalAppearance.current
+                val store = remember(context, host.style) {
+                    context.getSharedPreferences("settings_demo_" + host.style.name, 0)
+                }
+                val catalog = remember(host.style) { ThemeCatalog(default = host.style) }
+                FuyaoSettings(store, modifier = Modifier.fillMaxWidth().height(480.dp)
+                    .consumeWindowInsets(WindowInsets.safeDrawing), catalog = catalog, defaults = host) {
+                    FuyaoSettingsPage(label("Sample settings", "设置示例")) {
+                        Personalization()
+                        Group(label("Startup", "启动"), SettingsItem.Splash, SettingsItem.Motion)
+                        Group("", SettingsItem.About)
+                    }
+                }
+            }
             "App", "Screen" -> FuyaoSettingsGroup(title) {
                 FuyaoSwitchPreference(label("Notifications", "通知"), checked, onChange, materialIcon = Icons.Filled.Notifications)
                 FuyaoTextPreference(label("Name", "名称"), state.draft) { state.draft = it }
