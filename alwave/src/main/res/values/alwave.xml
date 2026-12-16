@@ -1,0 +1,23 @@
+<resources>
+    <string name="wave_shape">Capsules</string>
+    <string name="wave_glow_hint">Use the audio spectrum to shift colors. Turn off to use the accent color.</string>
+    <string name="wave_auto">Fit band count to width</string>
+    <string name="wave_count">Frequency bands</string>
+    <string name="wave_thin">Hairline capsules</string>
+    <string name="wave_width">Width</string>
+    <string name="wave_gap">Spacing</string>
+    <string name="wave_height">Height</string>
+    <string name="wave_reach">Maximum height</string>
+    <string name="wave_expansion">Expansion</string>
+    <string name="wave_signal">Audio response</string>
+    <string name="wave_gain">Input gain</string>
+    <string name="wave_attack">Onset response</string>
+    <string name="wave_gate">Noise gate</string>
+    <string name="wave_motion">Motion</string>
+    <string name="wave_spring">Spring animation</string>
+    <string name="wave_response">Response time</string>
+    <string name="wave_damping">Damping</string>
+    <string name="wave_pause">Pause duration</string>
+    <string name="wave_pause_damping">Pause damping</string>
+    <string name="wave_reset">Reset spectrum</string>
+</resources>

@@ -328,7 +328,7 @@ internal val FuyaoStyle.sectionTitle: Int get() = when (this) {
 }
 
 @Composable
-internal fun ThemeCatalog.styleChoices(): List<AppPreferenceOption<FuyaoStyle>> {
+fun ThemeCatalog.styleChoices(): List<AppPreferenceOption<FuyaoStyle>> {
     val group = styles.size > 3 && styles.any { it.sectionTitle != styles.first().sectionTitle }
     return styles.map { AppPreferenceOption(it, it.label, section = if (group) stringResource(it.sectionTitle) else null) }
 }

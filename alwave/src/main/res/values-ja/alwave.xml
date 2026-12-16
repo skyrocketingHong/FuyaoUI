@@ -1,0 +1,23 @@
+<resources>
+    <string name="wave_shape">カプセル</string>
+    <string name="wave_glow_hint">音に合わせて色を変えます。オフではアクセントカラーを使います。</string>
+    <string name="wave_auto">幅に合わせて帯域数を調整</string>
+    <string name="wave_count">帯域数</string>
+    <string name="wave_thin">極細表示</string>
+    <string name="wave_width">幅</string>
+    <string name="wave_gap">間隔</string>
+    <string name="wave_height">高さ</string>
+    <string name="wave_reach">最大振幅</string>
+    <string name="wave_expansion">横方向の拡張</string>
+    <string name="wave_signal">音への反応</string>
+    <string name="wave_gain">入力ゲイン</string>
+    <string name="wave_attack">立ち上がり</string>
+    <string name="wave_gate">ノイズゲート</string>
+    <string name="wave_motion">モーション</string>
+    <string name="wave_spring">ばねアニメーション</string>
+    <string name="wave_response">応答時間</string>
+    <string name="wave_damping">減衰</string>
+    <string name="wave_pause">停止時間</string>
+    <string name="wave_pause_damping">停止時の減衰</string>
+    <string name="wave_reset">スペクトラムをリセット</string>
+</resources>

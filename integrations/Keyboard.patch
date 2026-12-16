@@ -13,17 +13,25 @@ diff --git a/settings.gradle.kts b/settings.gradle.kts
          google()
          mavenCentral()
      }
+@@ -21,5 +26,3 @@
+ include(":codegen")
+ include(":app")
+ include(":skins:core", ":skins:classic", ":skins:gboard-pro", ":skins:apple")
+-include(":alwave")
+-project(":alwave").projectDir = file("../AppleLikeWavesKotlin")
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
-@@ -187,6 +187,7 @@
+@@ -187,7 +187,8 @@
  }
 
  dependencies {
+-    implementation(project(":alwave"))
 +    implementation("ing.fuyaoskyrocket.ui:liquidglass:27.0.0")
-     implementation(project(":alwave"))
++    implementation("ing.fuyaoskyrocket.ui:alwave:27.0.0")
      implementation(project(":skins:core"))
      implementation(project(":skins:classic"))
+     implementation(project(":skins:gboard-pro"))
 diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
 --- a/app/src/main/AndroidManifest.xml
 +++ b/app/src/main/AndroidManifest.xml
@@ -3834,7 +3842,7 @@ new file mode 100644
 +                    "https://github.com/RobertPiers/gkme-controller-mouse/blob/main/docs/richtap-hd-vibration.md"),
 +            )),
 +        ),
-+        licenses = listOf(
++        licenses = ing.fuyaoskyrocket.ui.alwave.alWaveLicenses + listOf(
 +            License("SenseVoice", "FunASR", "voice/licenses/FunASR.txt"),
 +            License("ONNX Runtime", "MIT", "voice/licenses/ONNX-Runtime.txt"),
 +            License("ONNX Runtime", "NOTICE", "voice/licenses/ONNX-Notices.txt"),
@@ -3959,3 +3967,54 @@ diff --git a/app/src/main/res/values-ko/strings_settings.xml b/app/src/main/res/
      <string name="settings_engine_tools">입력 엔진 관리</string>
 +    <string name="keyboard_about_description">레이아웃을 조정하고 오프라인 음성 입력을 사용할 수 있는 Rime 키보드입니다.</string>
  </resources>
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/input/voice/SpectrumStyle.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/input/voice/SpectrumStyle.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/input/voice/SpectrumStyle.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/input/voice/SpectrumStyle.kt
+@@ -1,9 +1,8 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ package ing.fuyaoskyrocket.keyboard.input.voice
+
+-import ing.fuyaoskyrocket.alwave.geometry.CapsuleStyle
+ import ing.fuyaoskyrocket.alwave.view.CapsuleSpectrumView
+-import ing.fuyaoskyrocket.alwave.view.VoiceGlow
++import ing.fuyaoskyrocket.ui.alwave.ALWaveStyle
+ import ing.fuyaoskyrocket.keyboard.data.prefs.ManagedPreference
+ import ing.fuyaoskyrocket.keyboard.data.theme.Theme
+ import ing.fuyaoskyrocket.keyboard.input.KeyboardMotion
+@@ -13,16 +12,15 @@
+     val enabled: Boolean, val automatic: Boolean, val bands: Int, val width: Int, val gap: Int,
+     val height: Int, val gain: Int, val attack: Int, val gate: Int, val color: Boolean, val thin: Boolean
+ ) {
+-    val capsules get() = CapsuleStyle(if (thin) .5f else width.toFloat(), gap.toFloat())
++    val wave = ALWaveStyle(bands = bands, width = width, thin = thin, gap = gap, height = height,
++        gain = gain, attack = attack, gate = gate, glow = color)
++    val capsules get() = wave.capsules
+     fun count(widthDp: Float) = if (automatic) (widthDp / 18f).toInt().coerceIn(6, 36) else bands
+
+     fun applyTo(view: CapsuleSpectrumView, theme: Theme) {
+-        view.color = theme.keyTextColor
+-        if (!color) view.voiceGlow = null
+-        else if (view.voiceGlow?.dark != theme.isDark) view.voiceGlow = VoiceGlow(theme.isDark)
+-        view.style = capsules
+-        view.animationEnabled = KeyboardMotion.shouldAnimate()
+-        view.bandCount = count(view.width / view.resources.displayMetrics.density)
++        // Preserve the IME's denser automatic layout and its own skin.
++        wave.applyTo(view, count(view.width / view.resources.displayMetrics.density),
++            theme.isDark, theme.keyTextColor, KeyboardMotion.shouldAnimate())
+     }
+ }
+
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/input/voice/Microphone.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/input/voice/Microphone.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/input/voice/Microphone.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/input/voice/Microphone.kt
+@@ -206,9 +206,7 @@
+                 dsp.pushSamples(block.samples, 0, block.length)
+                 pipe.recycle(block)
+                 val settings = style
+-                dsp.inputGain = settings.gain / 100.0
+-                dsp.reactivity = settings.attack / 100.0
+-                dsp.noiseGateScale = settings.gate / 100.0
++                settings.wave.tune(dsp)
+                 val begin = now()
+                 dsp.step(dt, targets)
+                 trace.analysisNs += now() - begin

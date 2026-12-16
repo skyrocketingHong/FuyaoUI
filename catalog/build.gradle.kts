@@ -63,6 +63,7 @@ android {
 }
 dependencies {
     implementation(project(":liquidglass"))
+    implementation(project(":alwave"))
     implementation(libs.icons)
     implementation(libs.extended)
 }

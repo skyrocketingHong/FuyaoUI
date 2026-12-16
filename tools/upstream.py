@@ -19,7 +19,7 @@ from registry import ROOT, HOSTS, aliases, components, versions
 REPORT = ROOT / 'build/upstream'
 CATALOG = 'gradle/libs.versions.toml'
 LOCKS = ['settings-gradle.lockfile', 'catalog/gradle.lockfile', 'core/gradle.lockfile',
-         'ui/gradle.lockfile', 'navigation/liquidglass/gradle.lockfile']
+         'ui/gradle.lockfile', 'navigation/liquidglass/gradle.lockfile', 'alwave/gradle.lockfile']
 VERIFICATION = 'gradle/verification-metadata.xml'
 MANAGED = [CATALOG, *LOCKS, VERIFICATION, 'catalog/src/main/assets/components.json']
 VERSION = re.compile(r'(\d+(?:\.\d+){1,3})(?:-(alpha|beta|milestone|m|rc)(\d+))?', re.I)
@@ -65,7 +65,7 @@ def baseline():
     for file in sorted([ROOT / name for name in MANAGED] + [ROOT / 'registry/components.json',
                        ROOT/'gradle/wrapper/gradle-wrapper.properties', ROOT/'settings.gradle.kts', ROOT/'docs/上游版本快照.md',
                        ROOT/'tools/registry.py', ROOT/'tools/upstream.py', ROOT/'build.gradle.kts',
-                       *(ROOT / name / 'build.gradle.kts' for name in ('catalog', 'core', 'ui', 'navigation/liquidglass'))]):
+                       *(ROOT / name / 'build.gradle.kts' for name in ('catalog', 'core', 'ui', 'navigation/liquidglass', 'alwave'))]):
         digest.update(file.read_bytes())
     return digest.hexdigest()
 
@@ -246,10 +246,10 @@ def update(selections, apply, cross_major):
                 if line.startswith('sdk.dir='):
                     env['ANDROID_HOME'] = line.split('=', 1)[1]
         subprocess.run(['python3', 'tools/registry.py'], check=True, cwd=stage)
-        tasks = ['./gradlew', '--no-daemon', ':core:test', ':ui:test', ':liquidglass:test',
+        tasks = ['./gradlew', '--no-daemon', ':core:test', ':ui:test', ':liquidglass:test', ':alwave:test',
                  ':catalog:assembleRelease', ':catalog:lintRelease',
-                 ':core:lintRelease', ':ui:lintRelease', ':liquidglass:lintRelease',
-                 *(':' + m + ':publishReleasePublicationToStagingRepository' for m in ('core', 'ui', 'liquidglass'))]
+                 ':core:lintRelease', ':ui:lintRelease', ':liquidglass:lintRelease', ':alwave:lintRelease',
+                 *(':' + m + ':publishReleasePublicationToStagingRepository' for m in ('core', 'ui', 'liquidglass', 'alwave'))]
         subprocess.run(tasks + ['--write-locks', '--write-verification-metadata', 'sha256'], cwd=stage, env=env, check=True)
         known = hashes(ROOT/VERIFICATION)
         for key, value in hashes(stage/VERIFICATION).items():

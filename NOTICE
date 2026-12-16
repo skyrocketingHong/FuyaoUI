@@ -42,7 +42,7 @@ See LICENSES/MaterialKolor-LICENSE and LICENSES/MaterialColorUtilities-LICENSE.
 Photos glass controls now accept application settings for their existing
 dimensions, surface, optics and interaction parameters.
 
-The liquid glass defaults and edge lighting follow InstallerX-Revived at
+The liquid glass optics and edge lighting follow InstallerX-Revived at
 f1750a1cc1381dfa7b94af03fd746a097564227b, ui-core/src/main/java/com/rosan/installer/ui/core/effects/.
 FloatingBottomBar.kt (GPL-3.0-only, Copyright (C) 2025-2026 InstallerX Revived
 contributors) supplies the lighting in installerx/InstallerXLighting.kt.
@@ -136,3 +136,12 @@ The shared settings app bar adapts the Material 3 PreferredPage.kt and
 ThemeSettingsPage.kt from the InstallerX-Revived revision above. Blur toggle
 timing follows LibChecker view/app/BlurCoordinatorLayout.kt. FuyaoUI limits
 the effect to approved scroll viewports and leaves fixed content outside it.
+
+
+The optional alwave module includes the unmodified Kotlin analyzer, spring,
+geometry, View and Compose adapter of skyrocketingHong/AppleLikeWavesKotlin,
+revision b86fbe352684f90484d842d272a73d78c0f9739c. See alwave/upstream/LICENSE
+and alwave/upstream/THIRD_PARTY_NOTICES.md for apple-like-waves and Voice Glow.
+Both MIT notices are in the AAR and accessible in the consuming apps.
+The Catalog-only mono speech excerpt is from FuyaoKeyboard at
+6047cf9ab7ee3611302651ea152745a074ccec30. See catalog/src/main/assets/alwave/NOTICE.txt.

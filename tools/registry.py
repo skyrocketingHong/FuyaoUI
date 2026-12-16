@@ -8,7 +8,7 @@ import re
 import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULES = ['core/src/main', 'ui/src/main/kotlin', 'themes', 'rendering', 'navigation/src', 'navigation/liquidglass/src/main']
+MODULES = ['core/src/main', 'ui/src/main/kotlin', 'themes', 'rendering', 'navigation/src', 'navigation/liquidglass/src/main', 'alwave/src/main']
 HOSTS = ('Color', 'Locale', 'Photos', 'Keyboard')
 THEMES = ('eclair', 'froyo', 'gingerbread', 'honeycomb', 'icecreamsandwich', 'kitkat', 'lollipop',
           'material2', 'material3', 'expressive', 'miuix')
@@ -32,6 +32,8 @@ def versions():
 def aliases(key):
     if key in ('FuyaoApp', 'FuyaoSettings'):
         return ['activity', 'navigation', 'foundation', 'material3', 'materialKolor', 'miuix', 'preferences', 'icons', 'extended']
+    if key.startswith('FuyaoALWave'):
+        return ['foundation', 'material3']
     if key == 'FuyaoTheme':
         return ['foundation', 'material', 'material3', 'materialKolor', 'miuix']
     if key == 'FuyaoSplashScreen':
@@ -96,6 +98,9 @@ def generate(check):
         writer.writerow([row['group'], key, row['title'], *(row['hosts'][h] for h in HOSTS),
                          *row['themes'].values(), row['check']])
         coords = []
+        if key.startswith('FuyaoALWave'):
+            version = re.search(r'^fuyaoVersion=(.+)$', (ROOT / 'gradle.properties').read_text(), re.M)[1]
+            coords.append('ing.fuyaoskyrocket.ui:alwave:' + version)
         for alias in aliases(key):
             item = libs['libraries'][alias]
             ref = item.get('version', {}).get('ref', 'compose')

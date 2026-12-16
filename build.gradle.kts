@@ -37,6 +37,7 @@ fun registerAudit(name: String, tool: String, vararg options: String) = tasks.re
     commandLine("python3", "tools/$tool.py", *options)
 }
 registerAudit("verifyAssets", "assets")
+registerAudit("verifyALWave", "alwave")
 registerAudit("verifyComponents", "registry", "--check")
 registerAudit("generateComponents", "registry")
 

@@ -1,0 +1,4 @@
+The demonstration uses 6.8 seconds of the 1961 inaugural address by John F. Kennedy.
+US federal government work, public domain in the US (17 USC 105).
+Recording: https://github.com/ggml-org/whisper.cpp/blob/master/samples/jfk.wav
+Mono PCM16 at 16 kHz, from FuyaoKeyboard 6047cf9ab7ee3611302651ea152745a074ccec30.

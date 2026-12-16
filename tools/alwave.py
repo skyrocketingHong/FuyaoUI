@@ -1,0 +1,50 @@
+"""Reproduce the unmodified AppleLikeWavesKotlin snapshot from a local checkout."""
+import argparse
+import hashlib
+from pathlib import Path
+import subprocess
+
+from consumers import PINS, ROOT
+
+SOURCE = 'AppleLikeWavesKotlin'
+UPSTREAM = ROOT / 'alwave/upstream'
+SAMPLE = 'app/src/voice/assets/voice/jfk.pcm'
+AUDIO = ROOT / 'catalog/src/main/assets/alwave/jfk.pcm'
+MANIFEST = ROOT / 'alwave/sources.sha256'
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def snapshot():
+    files = sorted(p for p in UPSTREAM.rglob('*') if p.is_file())
+    if not files or not AUDIO.is_file():
+        raise ValueError('Missing ALWave checkout or Catalog audio')
+    return ''.join(f'{digest(p)}  {p.relative_to(ROOT).as_posix()}\n' for p in files + [AUDIO])
+
+
+def sync(sources):
+    def git(name, *args):
+        return subprocess.check_output(['git', '-C', sources / name, *args])
+    files = git(SOURCE, 'ls-tree', '-r', '--name-only', PINS[SOURCE], '--',
+                'src/main/kotlin', 'src/main/resources', 'LICENSE', 'THIRD_PARTY_NOTICES.md').decode().splitlines()
+    inputs = {UPSTREAM / f: git(SOURCE, 'show', PINS[SOURCE] + ':' + f) for f in files}
+    inputs[AUDIO] = git('Keyboard', 'show', PINS['Keyboard'] + ':' + SAMPLE)
+    if {p for p in UPSTREAM.rglob('*') if p.is_file()} - inputs.keys():
+        raise ValueError('Review stale or locally added files before importing the snapshot')
+    for path, data in inputs.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    MANIFEST.write_text(snapshot())
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--sync', type=Path, metavar='REPOSITORY_PARENT')
+    args = parser.parse_args()
+    if args.sync:
+        sync(args.sync)
+    if MANIFEST.read_text() != snapshot():
+        raise ValueError('ALWave snapshot changed. Sync the pinned sources instead of editing the copy.')
+    print('Verified ALWave sources, MIT notices and the Catalog PCM excerpt')

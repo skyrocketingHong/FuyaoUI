@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "FuyaoUI"
-include(":core", ":ui", ":liquidglass", ":catalog")
+include(":core", ":ui", ":liquidglass", ":alwave", ":catalog")
 project(":liquidglass").projectDir = file("navigation/liquidglass")

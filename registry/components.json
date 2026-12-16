@@ -124,6 +124,56 @@
     },
     "check": "状态栏和窗口标题栏取并集。年代主题的系统栏不透出正文，上下图标分别匹配背景。"
   },
+  "FuyaoALWave": {
+    "group": "音频",
+    "title": "ALWave 胶囊频谱",
+    "source": "FuyaoALWave",
+    "hosts": {
+      "Color": "·",
+      "Photos": "·",
+      "Keyboard": "SpectrumStyle、Microphone",
+      "Locale": "·"
+    },
+    "themes": {
+      "ECLAIR": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "FROYO": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "GINGERBREAD": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "HOLO_HONEYCOMB": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "HOLO_ICS": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "HOLO_KITKAT": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "MATERIAL_LOLLIPOP": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "MATERIAL_ROUNDED": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "MATERIAL_YOU": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "MATERIAL3_EXPRESSIVE": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "MIUIX": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱"
+    },
+    "check": "使用真实 PCM 验证 6 至 36 个频段、起音、增益、门限、暂停、弹簧、改色和复位。离页停止分析与采集，逐帧数据不触发页面重组。"
+  },
+  "FuyaoALWaveSettings": {
+    "group": "音频",
+    "title": "ALWave 频谱调节",
+    "source": "FuyaoALWaveSettings",
+    "hosts": {
+      "Color": "·",
+      "Photos": "·",
+      "Keyboard": "SpectrumStyle、Microphone",
+      "Locale": "·"
+    },
+    "themes": {
+      "ECLAIR": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "FROYO": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "GINGERBREAD": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "HOLO_HONEYCOMB": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "HOLO_ICS": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "HOLO_KITKAT": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "MATERIAL_LOLLIPOP": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "MATERIAL_ROUNDED": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "MATERIAL_YOU": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "MATERIAL3_EXPRESSIVE": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
+      "MIUIX": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱"
+    },
+    "check": "使用真实 PCM 验证 6 至 36 个频段、起音、增益、门限、暂停、弹簧、改色和复位。离页停止分析与采集，逐帧数据不触发页面重组。"
+  },
   "FuyaoText": {
     "group": "基础",
     "title": "语义文本",

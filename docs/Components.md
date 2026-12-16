@@ -7,6 +7,8 @@
 | [FuyaoAppearanceHost](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppearanceHost.kt) | `FuyaoAppearanceHost` | activity, foundation |
 | [FuyaoThemeReveal](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppearanceHost.kt) | `FuyaoThemeReveal` | foundation, material, material3, miuix |
 | [FuyaoSystemBars](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppearanceHost.kt) | `FuyaoSystemBars` | activity, foundation |
+| [FuyaoALWave](../alwave/src/main/kotlin/ing/fuyaoskyrocket/ui/alwave/ALWave.kt) | `FuyaoALWave` | foundation, material3 |
+| [FuyaoALWaveSettings](../alwave/src/main/kotlin/ing/fuyaoskyrocket/ui/alwave/Controls.kt) | `FuyaoALWaveSettings` | foundation, material3 |
 | [FuyaoText](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppText.kt) | `FuyaoText` | foundation, material, material3, miuix |
 | [FuyaoIcon](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppControls.kt) | `FuyaoIcon` | foundation, material, material3, miuix, icons, extended, miuixIcons |
 | [FuyaoSurface](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppSurfaces.kt) | `FuyaoSurface` | foundation, material, material3, miuix |

@@ -41,12 +41,14 @@ private fun readExamples(raw: String): List<Example> {
 }
 
 private val groupNames = mapOf(
-    "主题" to "Theme", "基础" to "Basics", "操作" to "Actions", "输入" to "Input",
+    "主题" to "Theme", "音频" to "Audio", "基础" to "Basics", "操作" to "Actions", "输入" to "Input",
     "页面" to "Pages", "导航" to "Navigation", "玻璃" to "Glass", "设置" to "Settings",
     "弹层" to "Overlays", "反馈" to "Feedback",
 )
 
-private fun Example.displayName(zh: Boolean): String = if (zh) title else
+private fun Example.displayName(zh: Boolean): String = if (zh) title
+    else if (id == "FuyaoALWave") "ALWave spectrum"
+    else if (id == "FuyaoALWaveSettings") "ALWave controls" else
     id.removePrefix("Fuyao").replace(Regex("(?<=[a-z])(?=[A-Z])"), " ")
 
 class MainActivity : FuyaoGlassActivity() {
@@ -107,24 +109,29 @@ class MainActivity : FuyaoGlassActivity() {
                     UiR.drawable.eclair_ic_menu_view),
             ),
             about = About(label("Explore Android components across eleven design styles.",
-                "在十一种 Android 设计风格中体验组件与交互。"), author = "扶摇skyrocketing"),
+                "在十一种 Android 设计风格中体验组件与交互。"), author = "扶摇skyrocketing",
+                licenses = ing.fuyaoskyrocket.ui.alwave.alWaveLicenses +
+                    License("ALWave", "PCM", "alwave/NOTICE.txt")),
             detail = { id ->
                 items.firstOrNull { it.id == id }?.let { example ->
-                    AppPage(id, example.displayName(zh), PageBody.Form(listOf(
-                        AppSection("", listOf(AppRow.Custom("example", safeUi = true) {
-                            if (id == "FuyaoSplashScreen" || id == "FuyaoLaunchChoice") {
-                                var duration by rememberSaveable { mutableIntStateOf(LaunchDuration.read(appearanceStore)) }
-                                FuyaoSettingsGroup("") { FuyaoLaunchChoice(duration) { duration = it } }
-                            } else Sample(id, sample)
-                        })),
-                    ), compareStyles = true, details = { preview ->
+                    val details: (ing.fuyaoskyrocket.ui.FuyaoStyle) -> List<AppRow.Info> = { preview ->
                         listOf(
                             AppRow.Info("source", source, example.path, technical = true, materialIcon = Icons.TwoTone.Code),
                             AppRow.Info("deps", dependencies, example.coordinates, technical = true, materialIcon = Icons.TwoTone.Layers),
                             AppRow.Info("target", target, example.themes.getValue(preview.name), materialIcon = Icons.TwoTone.Style),
                             AppRow.Info("manual", manual, example.check, materialIcon = Icons.AutoMirrored.TwoTone.FactCheck),
                         )
-                    }))
+                    }
+                    if (id == "FuyaoALWave" || id == "FuyaoALWaveSettings") {
+                        AppPage(id, example.displayName(zh), PageBody.Workspace { padding -> WaveDemo(padding, details) })
+                    } else AppPage(id, example.displayName(zh), PageBody.Form(listOf(
+                        AppSection("", listOf(AppRow.Custom("example", safeUi = true) {
+                            if (id == "FuyaoSplashScreen" || id == "FuyaoLaunchChoice") {
+                                var duration by rememberSaveable { mutableIntStateOf(LaunchDuration.read(appearanceStore)) }
+                                FuyaoSettingsGroup("") { FuyaoLaunchChoice(duration) { duration = it } }
+                            } else Sample(id, sample)
+                        })),
+                    ), compareStyles = true, details = details))
                 }
             },
         )
@@ -148,6 +155,10 @@ private fun previewControls(): PageBody.Form {
         if (vibration) label("Vibrate", "振动") else null,
     ).joinToString(" · ")
     return PageBody.Form(compareStyles = true, sections = listOf(
+        AppSection("ALWave", listOf(
+            AppRow.Link("open-wave", label("Spectrum and controls", "胶囊频谱与调节"), "FuyaoALWave",
+                label("Speech, sweep or live microphone", "语音片段、扫频信号或实时麦克风"), Icons.TwoTone.GraphicEq),
+        )),
         AppSection(label("Sample reminder", "提醒示例"), listOf(
             AppRow.Info("notification", if (details) label("Weekend walk", "周末徒步") else label("Upcoming event", "活动提醒"),
                 summary, materialIcon = Icons.TwoTone.NotificationsActive),

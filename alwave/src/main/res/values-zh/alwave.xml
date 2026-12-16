@@ -1,0 +1,23 @@
+<resources>
+    <string name="wave_shape">胶囊外观</string>
+    <string name="wave_glow_hint">颜色随频谱变化。关闭后使用主题色。</string>
+    <string name="wave_auto">按宽度自动分配频段</string>
+    <string name="wave_count">频段数量</string>
+    <string name="wave_thin">极细胶囊</string>
+    <string name="wave_width">胶囊宽度</string>
+    <string name="wave_gap">胶囊间距</string>
+    <string name="wave_height">频谱高度</string>
+    <string name="wave_reach">最大振幅</string>
+    <string name="wave_expansion">横向扩张</string>
+    <string name="wave_signal">声音响应</string>
+    <string name="wave_gain">输入增益</string>
+    <string name="wave_attack">起音响应</string>
+    <string name="wave_gate">噪声门限</string>
+    <string name="wave_motion">动效</string>
+    <string name="wave_spring">弹簧动画</string>
+    <string name="wave_response">响应时长</string>
+    <string name="wave_damping">阻尼</string>
+    <string name="wave_pause">收起时长</string>
+    <string name="wave_pause_damping">收起阻尼</string>
+    <string name="wave_reset">重置频谱</string>
+</resources>

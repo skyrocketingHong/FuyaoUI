@@ -62,8 +62,6 @@ def validate_classpaths(compile_graph, runtime_graph):
 
 
 def build(name, sources, directory, repo):
-    if name == 'Keyboard':
-        extract('AppleLikeWavesKotlin', directory, sources)
     project = extract(name, directory, sources)
     patch = ROOT / 'integrations' / (name + '.patch')
     env = {**os.environ, 'GIT_CEILING_DIRECTORIES': str(directory.resolve())}
@@ -82,7 +80,13 @@ def build(name, sources, directory, repo):
             subprocess.run([*args, ':app:dependencies', '--configuration', variant + scope + 'Classpath'],
                            cwd=project, stdout=stream, check=True, env=env)
         return report.read_text()
-    validate_classpaths(graph('Compile', 'compile-dependencies.txt'), graph('Runtime', 'dependencies.txt'))
+    compile_graph = graph('Compile', 'compile-dependencies.txt')
+    runtime_graph = graph('Runtime', 'dependencies.txt')
+    validate_classpaths(compile_graph, runtime_graph)
+    if ('ing.fuyaoskyrocket.ui:alwave:' in runtime_graph) != (name == 'Keyboard'):
+        raise ValueError('Only Keyboard should require the ALWave module')
+    if name == 'Keyboard' and 'project :alwave' in runtime_graph:
+        raise ValueError('The original project module must not be packaged alongside the FuyaoUI adapter')
     subprocess.run([*args, task], cwd=project, check=True, env=env)
     android = '{http://schemas.android.com/apk/res/android}'
     merged = project / 'app/build/intermediates/merged_manifest' / variant
