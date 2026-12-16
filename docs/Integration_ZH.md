@@ -12,22 +12,26 @@
 
 - **SDK 要求**：UI 模块需要 `compileSdk 37.2`（仅用 `core` 需 `37.0`）；所有库均声明 `minSdk 26`。
 
-将四个应用仓库与 FuyaoUI 放在同一父目录（或通过 `--sources <目录>` 指定）后执行联调：
+四个应用的接入代码由各自仓库维护。将 FuyaoUI、FuyaoLocale、FuyaoPhotos、FuyaoColorPicker 和 Keyboard 放在同一父目录。首次构建或更新公共库后，在 FuyaoUI 根目录生成本地制品。
 
 ```sh
 ./gradlew :core:publishReleasePublicationToStagingRepository :ui:publishReleasePublicationToStagingRepository :liquidglass:publishReleasePublicationToStagingRepository :alwave:publishReleasePublicationToStagingRepository
+```
+
+**供手机安装的 APK 请在应用主仓库构建。** 应用默认读取同级 `FuyaoUI/build/repository`，也可用 `-PfuyaoRepository=<仓库 URI>` 指定其他位置。Locale 和 Photos 使用各自的持久构建计数。覆盖前核对包名、签名和 ABI，确认版本码不低于当前安装。Keyboard 还需核对构建元数据中的源码提交。
+
+以下命令只做隔离验证。可用 `--sources <目录>` 指定仓库父目录，或用 `--repository <目录>` 指定本地 Maven 仓库。
+
+```sh
 python3 tools/consumers.py FuyaoLocale
 python3 tools/consumers.py FuyaoPhotos
 python3 tools/consumers.py FuyaoColorPicker
 python3 tools/consumers.py Keyboard
 ```
 
-[联调脚本](../tools/consumers.py)会完成以下工作：
+[联调脚本](../tools/consumers.py)直接检出或解包各应用已集成 FuyaoUI 的固定提交。更新接入代码后，将 `PINS` 中对应条目指向通过验证的应用提交。Keyboard 使用独立检出，以便元数据插件读取准确的 Git `HEAD`。ALWave 的源码和音频来源由 [tools/alwave.py](../tools/alwave.py) 独立固定。
 
-- 读取固定提交的 Git 快照（不含私有配置），在干净的 `build/consumers/<应用>` 目录内应用 [integrations/](../integrations) 补丁，核对编译与运行时的 miuix 模块版本、三个公共模块以及仅 Keyboard 引入的 `alwave`、Release 构建、入口主题、`minSdk`、应用语言清单与 APK 产物。
-- Keyboard 因元数据插件读取 Git `HEAD` 而使用独立本地检出（元数据记录基准提交，补丁作为附加输入）。
-- 补丁失败、依赖缺失、`minSdk` 变动或启动入口不符都会立即中止验证。
-- 原仓库、手机已装应用、构建计数和用户数据完全不受影响；放弃试跑只需删掉 `build/consumers/` 下对应目录。隔离构建可能从初始构建号起步并使用调试证书签名，切勿当作正式包分发。
+脚本核对 miuix 编译和运行时版本、三个公共制品、Keyboard 的 `alwave` 依赖、Release 构建、启动入口、最低 API、打包语言配置和 APK。生成的 `build/consumers/` 目录不含主仓库的私有签名和历史计数，直接安装可能导致降级或签名冲突。验证后可删除该次生成的目录。
 
 ### 四个应用的接入边界
 
@@ -42,7 +46,7 @@ python3 tools/consumers.py Keyboard
 
 - `FuyaoGlassNavigation` 统一提供顶部玻璃按钮与可选底栏（多页应用把同一份目的地列表传给导航和设置；单工作区应用只展示顶部开关）。
 - Locale 通过 `SettingsPages` 保留偏好提交与错误反馈；Photos 将设置路由并入现有导航图；Keyboard 在初始化前后都可嵌入 `FuyaoSettings`；Color 和 Catalog 直接使用整应用入口。四款应用与 Catalog 均支持完整 11 套主题。
-- 保持 miuix 编译与运行时版本一致（Locale 同步 UI/符号/模糊模块且 Kotlin 元数据仅放 KSP；Photos 在联调补丁中将 MaterialKolor 对齐到 `6.1.0`）。
+- 保持 miuix 编译与运行时版本一致（Locale 同步 UI/符号/模糊模块且 Kotlin 元数据仅放 KSP；Photos 将 MaterialKolor 对齐到 `6.1.0`）。
 - 如需在保留调试包名的前提下测试 Release 混淆优化，可对 Photos 或 Locale 执行 `-PfuyaoOptimizedPreview=true :app:assembleDebug`。手动安装前务必核对包名、ABI、签名和版本码，不要卸载覆盖用户数据。
 
 ## 共享控件与升级检查

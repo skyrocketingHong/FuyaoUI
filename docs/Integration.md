@@ -12,22 +12,26 @@ All four modules publish under group `ing.fuyaoskyrocket.ui` (`core`, `ui`, `liq
 
 - **SDK requirements**: `compileSdk 37.2` for UI modules (`37.0` for `core` alone); `minSdk 26` across all libraries.
 
-To run isolated consumer trials against the four sibling apps (place all four repos alongside FuyaoUI, or pass `--sources <dir>`):
+Each application owns its integration. Place FuyaoUI, FuyaoLocale, FuyaoPhotos, FuyaoColorPicker and Keyboard under the same parent. Run this command in FuyaoUI before the first app build and after updating the library.
 
 ```sh
 ./gradlew :core:publishReleasePublicationToStagingRepository :ui:publishReleasePublicationToStagingRepository :liquidglass:publishReleasePublicationToStagingRepository :alwave:publishReleasePublicationToStagingRepository
+```
+
+**Build APKs for device installation in the app’s primary checkout.** Apps default to the sibling `FuyaoUI/build/repository`. To supply another Maven location, pass `-PfuyaoRepository=<repository URI>`. Locale and Photos each maintain a persistent build counter. Verify the application ID, signing certificate and ABI before installing an update. The version code must equal or exceed the installed one. Also check Keyboard’s source commit in its build metadata.
+
+The following commands run isolated checks. Supply `--sources <dir>` to change the parent directory or `--repository <dir>` to test another local Maven repository.
+
+```sh
 python3 tools/consumers.py FuyaoLocale
 python3 tools/consumers.py FuyaoPhotos
 python3 tools/consumers.py FuyaoColorPicker
 python3 tools/consumers.py Keyboard
 ```
 
-What [tools/consumers.py](../tools/consumers.py) does:
+The [trial runner](../tools/consumers.py) reads pinned commits that already contain the integration. After validating changes in an app, update its entry in `PINS`. Keyboard uses a detached local checkout so the build metadata records its Git `HEAD`. The [ALWave source and audio revisions](../tools/alwave.py) are pinned separately.
 
-- Reads pinned Git snapshots (omitting private configs), applies [integrations/](../integrations) patches inside fresh `build/consumers/<app>` directories, and verifies miuix compile/runtime alignment, module coordinates (ensuring only Keyboard pulls `alwave`), Release builds, entry themes, `minSdk`, packaged language configs, and output APKs.
-- Keyboard uses a detached local checkout because its metadata plugin reads Git `HEAD` (recording the base commit; the patch is an additional input).
-- Any patch error, unresolved coordinate, `minSdk` drift, or mismatched launcher activity fails the run.
-- Source repos, installed apps, build counters, and user data stay untouched. Delete the generated directory under `build/consumers/` to discard a trial. Never ship trial APKs as production updates (they may reuse initial build counters and debug signing).
+The runner verifies compile and runtime miuix versions, the three common artifacts, Keyboard’s `alwave` dependency, Release builds, launcher themes, minimum SDK, packaged language configuration and APKs. Generated directories under `build/consumers/` omit the app’s private signing configuration and build counter. Installing these APKs can cause a downgrade or signature mismatch. Delete only the generated trial directory after validation.
 
 ### Four-App Integration Boundaries
 
@@ -42,7 +46,7 @@ Key host notes:
 
 - `FuyaoGlassNavigation` supplies top glass buttons and an optional dock (pass the exact same destination list to navigation and settings; single-workspace apps expose only the toolbar toggle).
 - Locale uses `SettingsPages` with its own preference commits/error handling; Photos installs settings routes into its graph; Keyboard embeds `FuyaoSettings` both before and after initialization; Color and Catalog use the full app entry point. All four apps and Catalog offer all 11 themes.
-- Keep miuix compile/runtime versions aligned (Locale pairs matching UI/symbol/blur artifacts with KSP-only Kotlin metadata; Photos aligns MaterialKolor to `6.1.0` inside its integration patch).
+- Keep miuix compile/runtime versions aligned (Locale pairs matching UI/symbol/blur artifacts with KSP-only Kotlin metadata; Photos aligns MaterialKolor to `6.1.0`).
 - To benchmark Photos or Locale with Release shrinking under the Debug package ID, run `-PfuyaoOptimizedPreview=true :app:assembleDebug`. Check package ID, ABI, signer, and versionCode before manual installs—never uninstall or downgrade over user data.
 
 ## Shared Controls & Upgrade Checks

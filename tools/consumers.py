@@ -1,4 +1,4 @@
-"""Compile integration patches against immutable snapshots, without changing host worktrees."""
+"""Check pinned consumer commits against local FuyaoUI artifacts without changing host worktrees."""
 import argparse
 import json
 import os
@@ -11,13 +11,12 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = {
-    'FuyaoLocale': 'd0131de63b573cdfca9f6a005fb36079742be432',
-    'FuyaoPhotos': '992387907eb9489810e5d38f01ad81c77e7c91b1',
-    'FuyaoColorPicker': '72691176fd382d16d47d0a6b313ccb0a3639c384',
-    'Keyboard': '6047cf9ab7ee3611302651ea152745a074ccec30',
-    'AppleLikeWavesKotlin': 'b86fbe352684f90484d842d272a73d78c0f9739c',
+    'FuyaoLocale': '06596de106e4e235c323538d7ab7ad630aaa8409',
+    'FuyaoPhotos': '16cd6860c7275d624be310b38aac941cc3214e16',
+    'FuyaoColorPicker': 'e9aa8dc68a91759506106342f083d4fc6b86e574',
+    'Keyboard': 'ea35be2f80ab05d29465b43d43341b5e70f79338',
 }
-CLIENTS = list(PINS)[:4]
+CLIENTS = tuple(PINS)
 ANDROID = '{http://schemas.android.com/apk/res/android}'
 
 
@@ -84,14 +83,11 @@ def validate_languages(manifest, packaged):
 
 def build(name, sources, directory, repo):
     project = extract(name, directory, sources)
-    patch = ROOT / 'integrations' / (name + '.patch')
     env = {**os.environ, 'GIT_CEILING_DIRECTORIES': str(directory.resolve())}
-    subprocess.run(['git', 'apply', '--no-index', '--whitespace=error', patch],
-                   cwd=project, check=True, env=env)
     if name == 'FuyaoPhotos':
         project /= 'android'
     if 'fuyaoRepository' not in (project / 'settings.gradle.kts').read_text():
-        raise ValueError('Patch was not applied')
+        raise ValueError(f'{name} does not accept the FuyaoUI repository override')
     variant = 'fuyaoLiteRelease' if name == 'Keyboard' else 'release'
     task = ':app:assemble' + variant[0].upper() + variant[1:]
     args = ['./gradlew', '-PfuyaoRepository=' + repo.resolve().as_uri(), '--no-daemon']
@@ -127,8 +123,9 @@ def build(name, sources, directory, repo):
             artifacts.append(metadata.parent / item['outputFile'])
     if not artifacts or not all(a.is_file() for a in artifacts):
         raise ValueError('Missing application output')
-    for path in artifacts:
-        print(path)
+    # Trial signing and build counters are private to this temporary checkout.
+    print(f'{name} {PINS[name][:12]}: checked {len(artifacts)} APK(s) for {variant}. '
+          'Build device updates in the app repository.')
 
 
 if __name__ == '__main__':

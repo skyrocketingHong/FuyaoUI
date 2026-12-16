@@ -223,7 +223,7 @@ Color 与 Photos 目前的最低系统为 API 26，Locale 为 API 33，Keyboard 
 <a id="migration"></a>
 ## 四、四个应用的接入方案
 
-四份 Android 接入补丁通过本地 Maven 制品调用公共页面和控件。Catalog 和四个应用均提供 11 套平级主题。各端最低安装版本保持不变。
+四个 Android 应用在各自主分支通过本地 Maven 制品调用公共页面和控件。Catalog 和四个应用均提供 11 套平级主题。各端最低安装版本保持不变。
 
 | 应用 | 入口与迁移重点 | 必须保留 |
 |---|---|---|
@@ -286,4 +286,4 @@ Catalog 应使用真实公共组件展示同一组页面，覆盖入口、长列
 | [FuyaoKeyboard](https://github.com/skyrocketingHong/FuyaoKeyboard) | `5b001bff` | `ui/compose/FuyaoKeyboardTheme.kt`、`SettingsScaffold.kt`、`ui/main/MainFragment.kt` |
 | [Material 3](https://developer.android.com/develop/ui/compose/designsystems/material3) 与 [miuix](https://github.com/compose-miuix-ui/miuix) | 以消费端实际解析版本为准 | 官方设计规范、发布版本源码、AAR 清单与编译平台声明 |
 
-以上提交为方案制定时的来源。当前联调以 [tools/consumers.py](tools/consumers.py) 固定的版本为准。库、Catalog 和四端试构建均有独立入口。正式迁移与旧实现清理须等待设备验收。
+以上提交为方案制定时的来源。当前联调以 [tools/consumers.py](tools/consumers.py) 固定的版本为准。应用接入代码由各仓库维护，库和 Catalog 在 FuyaoUI 内构建。隔离联调只验证依赖与编译，设备更新使用应用主仓库的签名及构建计数。

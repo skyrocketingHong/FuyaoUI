@@ -4,9 +4,12 @@ import hashlib
 from pathlib import Path
 import subprocess
 
-from consumers import PINS, ROOT
+ROOT = Path(__file__).resolve().parents[1]
 
+# Source and audio attribution stay fixed when consumer test revisions change.
 SOURCE = 'AppleLikeWavesKotlin'
+WAVE_REVISION = 'b86fbe352684f90484d842d272a73d78c0f9739c'
+SAMPLE_REVISION = '6047cf9ab7ee3611302651ea152745a074ccec30'
 UPSTREAM = ROOT / 'alwave/upstream'
 SAMPLE = 'app/src/voice/assets/voice/jfk.pcm'
 AUDIO = ROOT / 'catalog/src/main/assets/alwave/jfk.pcm'
@@ -27,10 +30,10 @@ def snapshot():
 def sync(sources):
     def git(name, *args):
         return subprocess.check_output(['git', '-C', sources / name, *args])
-    files = git(SOURCE, 'ls-tree', '-r', '--name-only', PINS[SOURCE], '--',
+    files = git(SOURCE, 'ls-tree', '-r', '--name-only', WAVE_REVISION, '--',
                 'src/main/kotlin', 'src/main/resources', 'LICENSE', 'THIRD_PARTY_NOTICES.md').decode().splitlines()
-    inputs = {UPSTREAM / f: git(SOURCE, 'show', PINS[SOURCE] + ':' + f) for f in files}
-    inputs[AUDIO] = git('Keyboard', 'show', PINS['Keyboard'] + ':' + SAMPLE)
+    inputs = {UPSTREAM / f: git(SOURCE, 'show', WAVE_REVISION + ':' + f) for f in files}
+    inputs[AUDIO] = git('Keyboard', 'show', SAMPLE_REVISION + ':' + SAMPLE)
     if {p for p in UPSTREAM.rglob('*') if p.is_file()} - inputs.keys():
         raise ValueError('Review stale or locally added files before importing the snapshot')
     for path, data in inputs.items():

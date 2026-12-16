@@ -74,7 +74,6 @@ See [docs/AppDesign.md](docs/AppDesign.md) for complete setup snippets and page 
 | `catalog/` | Interactive component browser, preview sandbox, and theme comparison app |
 | `registry/` | Single-source component registry (`components.json`) generating CSV & component indexes |
 | `tools/` | Registry, asset verification, ALWave sync, consumer trial runner, and upstream update scripts |
-| `integrations/` | Consumer integration patches for FuyaoLocale, FuyaoPhotos, FuyaoColorPicker, and Keyboard |
 | `skills/fuyao-app-ui/` | Cross-app Android and Apple UI design/integration skill and references |
 | `docs/` | Guides, generated component index, design mapping CSV, and upstream version snapshot |
 

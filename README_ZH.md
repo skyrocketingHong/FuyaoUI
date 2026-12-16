@@ -74,7 +74,6 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 | `catalog/` | 可交互组件浏览、预览沙盒与双栏主题对照应用 |
 | `registry/` | 组件注册表单一来源（`components.json`），用于生成映射 CSV 与双语组件索引 |
 | `tools/` | 注册表校验、资源核对、ALWave 同步、四端联调与上游版本检查脚本 |
-| `integrations/` | 面向 FuyaoLocale、FuyaoPhotos、FuyaoColorPicker 和 Keyboard 的联调补丁 |
 | `skills/fuyao-app-ui/` | 跨应用 Android 与 Apple 界面设计及接入规范技能 |
 | `docs/` | 接入文档、生成的组件索引、组件映射 CSV 与上游版本快照 |
 
