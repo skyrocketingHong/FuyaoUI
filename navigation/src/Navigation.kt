@@ -5,6 +5,10 @@ import androidx.compose.foundation.pager.PagerState
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import ing.fuyaoskyrocket.ui.app.*
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import android.os.Build
 import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
@@ -345,6 +349,34 @@ fun FuyaoTabs(
 }
 
 /**
+ * Mount at most one additional neighbour per idle frame. The caller opts in
+ * only for cheap, side-effect-free pages. Dropping the limit (e.g. opening a
+ * photo) takes effect immediately, even mid-gesture or in the background.
+ */
+@Composable
+private fun warmPageCount(state: PagerState, requested: Int): Int {
+    if (requested <= 0) return 0
+    val context = LocalContext.current
+    val lowRam = remember(context) {
+        context.getSystemService(android.app.ActivityManager::class.java)?.isLowRamDevice != false
+    }
+    if (lowRam) return 0
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val limit = minOf(requested, (state.pageCount - 1).coerceAtLeast(0))
+    var ready by remember(state, limit) { mutableIntStateOf(0) }
+    LaunchedEffect(lifecycle, state, limit) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (ready < limit) {
+                snapshotFlow { state.isScrollInProgress }.first { !it }
+                withFrameNanos { }
+                if (!state.isScrollInProgress) ready++
+            }
+        }
+    }
+    return ready
+}
+
+/**
  * Primary pages for a host with its own business graph. The pager is the only source of
  * selection. A non-null [intercept] owns tab requests while a draft needs confirmation.
  * Recording is opt-in. Media workspaces may register individual safe layers instead.
@@ -403,7 +435,7 @@ fun FuyaoNavigationHost(
     ) { capabilities ->
         HorizontalPager(
             state, Modifier.fillMaxSize(), key = { destinations[it].id }, userScrollEnabled = draggable,
-            beyondViewportPageCount = beyondViewportPageCount,
+            beyondViewportPageCount = warmPageCount(state, beyondViewportPageCount),
         ) { index ->
             val capture = safeToRecord(destinations[index].id)
             val fade = motion && animation == TabAnimation.Fade

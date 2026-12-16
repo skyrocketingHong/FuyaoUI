@@ -149,6 +149,8 @@ private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
             FuyaoNavigationHost(
                 destinations, pager, visible = !selecting, glassBar = glassBar,
                 userScrollEnabled = active && !selecting,
+                beyondViewportPageCount = if (spec.pages.all { it.body.safeToRecord } &&
+                    spec.settings.all { it.safeToRecord }) 1 else 0,
                 intercept = if (!active || discard != null) screen::request else null,
                 safeToRecord = { id -> roots[id]?.body?.safeToRecord ?: spec.settings.all { it.safeToRecord } },
                 onReselect = { id -> lists[id]?.let { scroll ->

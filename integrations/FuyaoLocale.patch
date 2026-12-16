@@ -2805,7 +2805,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/TopLevelPa
  import androidx.compose.foundation.pager.PagerState
  import androidx.compose.runtime.Composable
  import androidx.compose.runtime.CompositionLocalProvider
-@@ -11,159 +7,58 @@
+@@ -11,159 +7,60 @@
  import androidx.compose.runtime.SideEffect
  import androidx.compose.runtime.State
  import androidx.compose.runtime.getValue
@@ -2950,7 +2950,9 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/TopLevelPa
 +        FuyaoNavigationHost(destinations, state, visible = visible,
 +            userScrollEnabled = swipeEnabled && visible, glassBar = glass, useRail = useRail,
 +            onReselect = onReselect, intercept = onBlocked, safeToRecord = { true },
-+            beyondViewportPageCount = 1) { page, _ ->
++            // Only the four lightweight root pages. Each inactive page keeps
++            // its own capped lifecycle and cannot act on a back event.
++            beyondViewportPageCount = (destinations.size - 1).coerceIn(0, 3)) { page, _ ->
 +            val height = LocalDockHeight.current
 +            PagerPageLifecycle(active = page == active) {
 +                CompositionLocalProvider(
