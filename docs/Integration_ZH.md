@@ -56,6 +56,10 @@ python3 tools/consumers.py Keyboard
 - **ALWave**：使用固定 Kotlin 快照构建，普通消费端无需同级音频仓库；核对 Release 包只有显式引入方才打包分析器，录音权限由使用方声明。
 - **接口升级**：四个模块需保持同版本并重新编译消费端。`SettingsScope` 内部构造参数已变更，请经由 `FuyaoSettings` 或 `SettingsPages.rows(entry)` 获取；穷举枚举的 `when` 分支请补齐末尾新增的 `SettingsItem.Language` 与 `BackAnimation.Disabled`（旧项顺序不变）。
 
+## 年代资源
+
+公共资源位于 `ui/src/main/res`，应用直接引用 `ing.fuyaoskyrocket.ui.R`。运行 `python3 tools/assets.py` 核对清单和 2,682 份文件。原始目录、摘要、许可、命名空间调整和 XML 转换记录见[资源清单](assets/manifest.json)。`tools/import_android_theme.py` 按各年代的导入规格在 `build/theme-import` 复现上游素材，不覆盖运行时资源。历史导入基线由 `tools/assets.py` 固定，不随应用接入提交变化。
+
 <a id="app-language"></a>
 ## 本应用界面语言
 

@@ -56,6 +56,10 @@ Key host notes:
 - **ALWave**: Built from a pinned Kotlin snapshot with no sibling checkout required for normal builds. Confirm only explicit consumers bundle the analyzer and declare recording permissions.
 - **API compatibility**: Recompile consumers against matching versions of all four modules. Obtain `SettingsScope` via `FuyaoSettings` or `SettingsPages.rows(entry)` (internal constructor changed). Update exhaustive `when` branches for `SettingsItem.Language` and `BackAnimation.Disabled` (both appended at the end so existing ordinals stay stable).
 
+## Vintage resources
+
+Hosts reference `ing.fuyaoskyrocket.ui.R` for the shared files in `ui/src/main/res`. Run `python3 tools/assets.py` to verify all 2,682 files. The [manifest](assets/manifest.json) records origins, digests, licensing, namespace changes and XML conversions. The importer in `tools/import_android_theme.py` reproduces the source layouts under `build/theme-import` without changing runtime files. The historical import revision in `tools/assets.py` stays independent of the application revisions.
+
 <a id="app-language"></a>
 ## App Language
 
