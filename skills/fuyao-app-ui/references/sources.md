@@ -9,6 +9,8 @@
 - [Nagram dev](https://github.com/NextAlone/Nagram/tree/70d10087e76351371bb50fb1c7b4a080562b1049) 的 `ViewPagerFixed` 和 `CubicBezierInterpolator` 提供手动切页时长与缓动。拖动交由原生分页器，取消不确认。
 - [FlClash pre](https://github.com/concord-net/FlClash/tree/8cd5c451af22fc4293e435b0b262262211f93486) 的 `theme.dart`、`theme_preview.dart` 用于明暗分屏和配色预览。[Prism 导航](https://github.com/chen08209/prism_ui/blob/be311026e8951345a39a9152559aa924fd9dc021/lib/navigation_dock.dart) 提供释放速度预测、圆形按钮和宽幅预设的参考，`motion.dart` 提供分页淡换时长。长按外观沿用 InstallerX-Revived dev。
 - [LibChecker](https://github.com/LibChecker/LibChecker/tree/7fac009f96677b9e91588f7fbfad583ccbce3f21) 的 `FloatingNavigationBar`、`ListSearchDelegate`、`PreferenceItemView`、`ThemeTransitionController` 和 `BlurCoordinatorLayout` 分别提供拖动、空搜索结果、折叠与主题切换的参考。`ProgressiveBlurEffect.kt` 提供渐进模糊层。FuyaoUI 在状态栏上沿保留强模糊样本，禁止采集整窗图像。
+- [FuyaoLocale](https://github.com/skyrocketingHong/FuyaoLocale/tree/d0131de63b573cdfca9f6a005fb36079742be432) 的 `AppLanguagePreference`、`SystemLocale` 和 `LocaleBadge` 用于应用语言选择及地区标记。仅提取当前应用需要的能力，保留 AGPL-3.0-only 声明。
+- [AppleLikeWavesKotlin](https://github.com/skyrocketingHong/AppleLikeWavesKotlin/tree/b86fbe352684f90484d842d272a73d78c0f9739c) 是可选音频模块的 Kotlin 源码。通过 `tools/alwave.py` 校验固定快照，保留 apple-like-waves 和 Voice Glow 两份 MIT 声明。Catalog 音频示例的来源见 `catalog/src/main/assets/alwave/NOTICE.txt`。
 
 ## Android 多主题补充核对
 

@@ -12,11 +12,22 @@
 - 新应用继承 `FuyaoActivity` 或可选的 `FuyaoGlassActivity`，返回 `AppSpec`。已有 Activity 可调用 `FuyaoApp`，已有导航栈内优先用 `FuyaoScreen`，通过 `SettingsPages.install` 注册公共设置，按当前条目调用 `rows(entry)`。局部接入用 `FuyaoStyleHost` 与 `FuyaoStylePreference`，保留原业务栈和配色。不要让应用重复写样式监听、导航宿主、设置列表或关于页。
 - 独立设置用 `FuyaoSettings`。自定义根布局时调用 `Content()`、`Personalization()`、`Interaction()`、`Group()` 或 `Item()`。保持宿主的控制器、应用外观存储和提交事务。组件演示、对照和提醒预览不进入业务设置。把受多应用影响的修复落实到公共层和真实调用处。
 - 业务页声明 `AppPage`、`PageBody`、`AppSection`、`AppRow`、`AppAction`。目录、分页、表单、空态、加载、错误和确认由库绘制。宿主负责合法值、权限、草稿和结果。专用视口用 `PageBody.Workspace`，局部缺少的控件用 `AppRow.Custom`，默认不参与采样。
-- 单工作区使用顶栏设置入口，多个工作区把设置放在主导航末项。业务分组之后是个性化、交互与启动，最后是关于。个性化分设外观、设计风格、主题色。交互与启动提供动效、适用时的导航与玻璃调节、启动屏时长。关于读取真实应用图标、名称、版本、构建号和包名，按宿主提供的资料补充开发者、介绍、操作和开源许可。组件详情用 `PageBody.Form(compareStyles = true, details = …)`。样例按面板独立切换，选择器和实现信息沿用宿主风格。实现信息常显，设计目标跟随预览。演示启动时长用值和回调，不能写正式偏好。
-- 主页面使用同一个 `HorizontalPager`，以稳定 ID 恢复落定页，导航点击、正文横滑和玻璃拖动共享页坐标。点按使用 `LocalTabAnimation`，滑动 540 ms、淡化 220 ms，拖动逐帧跟随，落定后才确认选中。详情才进入返回栈，返回原 Tab 和滚动位置。多选、草稿确认及专用手势优先。嵌套筛选通过点按切换，不抢主页面横滑。检查快速反向、取消、RTL 和重建。
+- 单工作区使用顶栏设置入口，多个工作区把设置放在主导航末项。业务分组之后是个性化、交互与启动，最后是关于。个性化依次放界面语言、外观、设计风格、主题色。交互与启动提供动效、适用时的导航与玻璃调节、启动屏时长。关于读取真实应用图标、名称、版本、构建号和包名，按宿主提供的资料补充开发者、介绍、操作和开源许可。组件详情用 `PageBody.Form(compareStyles = true, details = …)`。样例按面板独立切换，选择器和实现信息沿用宿主风格。实现信息常显，设计目标跟随预览。演示启动时长用值和回调，不能写正式偏好。
+- 主页面使用同一个 `HorizontalPager`，以稳定 ID 恢复落定页，导航点击、正文横滑和玻璃拖动共享页坐标。点按使用 `LocalTabAnimation`，滑动 540 ms、淡化 220 ms，拖动逐帧跟随。触觉随有效点按和实际跨格，选中语义等落定后更新。详情才进入返回栈，返回原 Tab 和滚动位置。多选、草稿确认及专用手势优先。嵌套筛选通过点按切换，不抢主页面横滑。检查快速反向、取消、RTL 和重建。
 - 关于页采用 InstallerX-Revived dev 的 MD3 流动卡片、分段列表或 miuix 动态背景、滚动淡出与原生偏好组。经典到初代 Material 使用对应的图标行和连续列表，Material 2 使用居中标识和原生列表。保留宿主真实资料，检查减少动效和低版本回退。
 - 显示模式、主题色、色板、纯黑、动画、模糊、导航和风格遵循实际能力。普通、透明与玻璃使用一个选择入口。miuix 使用页面 surface 和分组 surfaceContainer，外距 12 dp，分组标题和正文内距 16 dp。自有 Scaffold 缺少 miuix 的弹层宿主时，用 `WindowDropdownPreference`，复核显示模式、筛选和风格均能打开并保存。
 - 以 FuyaoUI 仓库的 `docs/AppDesign_ZH.md` 和 `catalog/src/main/kotlin/MainActivity.kt` 为接入样例。核对实际依赖提供的 API，避免把 Catalog 的组件演示、测试数据或预览操作放入普通应用。
+
+<a id="integration-boundaries"></a>
+## 合并设置与公共组件
+
+- 新应用使用完整的 `ThemeCatalog()`，只用 `default` 选择启动风格。按年代在一个页面内列出全部 11 套。保留原始标识、草稿和宿主业务状态。导航图和分页状态独立于按主题替换的表面容器。跨 MD3、miuix 和年代主题往返时，核对路由、滚动位置、草稿和返回目标。没有图案的 Holo 操作用可读文字，空操作列表不显示菜单。
+- 界面语言用 `SettingsItem.Language` 或 `FuyaoAppLanguagePreference`，完整设置默认提供。只列宿主 `android:localeConfig` 声明的已交付语言。API 33 起使用 `LocaleManager.applicationLocales`。旧系统复用 `ing.fuyaoskyrocket.ui.LOCALES` 元数据和 `fuyaoLanguageContext()`。分包确保目标翻译可用。按本应用语言检查切换、重启和跟随系统，不修改系统、其他应用或输入方案。
+- 宿主已有语言切换事务时，用 `Content { … }` 传入带回调的同一选择器。窗口退出后只提交一次，取消、重选和预览不写入。保留原语言标记，别名只用于展示。跟随系统及已选项应在首屏，数字地区不绘制旗帜。检查键盘焦点、日夜配色与长文本。
+- 对照旧设置的存储键、读取方和生效范围。相同功能只留一个控件与提交路径，用旧值作迁移默认，不能在重组或预览时重写。应用主题与输入法皮肤分别标明作用对象。通过 `SettingsPages(motionOptions = …)` 把专用手势和动效放进同一页。关闭预测性返回不影响翻页或其他动效。
+- `About` 接收真实开发者、展示版本、项目源码及 `sections`。原有功能、须知、构建信息和致谢直接并入当前主题的关于页。禁止再跳到另一个关于页。项目许可、原生库、其他依赖和随包声明通过 `loadLibraries`、`LibraryNotice` 和 `License` 进入一个可检索目录。保留多许可证选择、正文和返回位置。不要把许可证号写成作者。
+- 先核对宿主的数据、回调与专用渲染，再选择公共控件。参数和色值用 `FuyaoValueTable`、`FuyaoValueSheet`、`FuyaoColorSample`，表单用 `FuyaoFormField`。宿主只做取色、单位和业务校验，保留焦点、键盘类型和未提交值。跨应用复用时检查旧页面及导入是否仍有入口。
+- 可选的 `alwave` 提供 `FuyaoALWave`、`ALWaveStyle` 和 `FuyaoALWaveSettings`。复用 AppleLikeWavesKotlin 的分析器、弹簧、Voice Glow 与原生 View。只保留一份算法和两份 MIT 声明。校验原始六组参考向量以及独立消费端。
 
 <a id="material-settings"></a>
 ## Material 3 设置

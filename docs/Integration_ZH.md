@@ -8,12 +8,12 @@
 
 ## 本地消费
 
-三个制品使用同一版本，组名为 `ing.fuyaoskyrocket.ui`，制品名分别为 `core`、`ui` 和 `liquidglass`。Gradle 仅配置了本地 `build/repository` 仓库。通过 Gradle 坐标接入，以便一并解析传递依赖、Compose BOM 和资源。单独复制一个 AAR 会缺少关联模块。UI 需要 37.2 编译平台，单独使用 core 只需 37.0，所有库的最低安装版本均为 API 26。
+四个制品使用同一版本，组名为 `ing.fuyaoskyrocket.ui`，制品名分别为 `core`、`ui`、`liquidglass` 和 `alwave`。Gradle 仅配置了本地 `build/repository` 仓库。通过 Gradle 坐标接入，以便一并解析传递依赖、Compose BOM 和资源。单独复制一个 AAR 会缺少关联模块。UI 需要 37.2 编译平台，单独使用 core 只需 37.0，所有库的最低安装版本均为 API 26。
 
-联调时，FuyaoUI、四个应用仓库和 AppleLikeWavesKotlin 放在同一父目录下。[联调脚本](../tools/consumers.py)固定了源码提交，也可通过 `--sources` 指定其他父目录。脚本读取 Git 快照，在独立目录应用[接入补丁](../integrations)，不复制私有配置，并核对编译和运行时的 miuix 模块版本、三个 FuyaoUI 制品、Release 构建、入口主题、最低 API 和产物。Keyboard 的构建插件会读取 Git HEAD，因此使用本地独立检出。构建元数据记录原始提交，补丁是另一项构建输入。
+联调时，将 FuyaoUI 和四个应用仓库放在同一父目录下。[联调脚本](../tools/consumers.py)固定了源码提交，也可通过 `--sources` 指定其他父目录。脚本读取 Git 快照，在独立目录应用[接入补丁](../integrations)，不复制私有配置，并核对编译和运行时的 miuix 模块版本、三个公共制品与 Keyboard 独用的音频模块、Release 构建、入口主题、最低 API、应用语言清单和产物。Keyboard 的构建插件会读取 Git HEAD，因此使用本地独立检出。构建元数据记录原始提交，补丁是另一项构建输入。
 
 ```sh
-./gradlew :core:publishReleasePublicationToStagingRepository :ui:publishReleasePublicationToStagingRepository :liquidglass:publishReleasePublicationToStagingRepository
+./gradlew :core:publishReleasePublicationToStagingRepository :ui:publishReleasePublicationToStagingRepository :liquidglass:publishReleasePublicationToStagingRepository :alwave:publishReleasePublicationToStagingRepository
 python3 tools/consumers.py FuyaoLocale
 python3 tools/consumers.py FuyaoPhotos
 python3 tools/consumers.py FuyaoColorPicker
@@ -29,9 +29,59 @@ python3 tools/consumers.py Keyboard
 | Color | `FuyaoGlassActivity` 生成设置、外观和关于。取色首页固定 48 dp 标题，九种色彩空间共用滑动标签、结果列表和照片信息面板。 | 保留取色算法、放大镜、图像视口、广色域及折叠布局。只滚动结果，无主底栏。 |
 | Keyboard | 桌面和输入法设置入口共用启动时长。首次安装、引导、设置目录、偏好、滑杆、单选、编辑窗口、预览标签和关于接入公共界面。 | 保留基于 Fragment 的业务路由、方案部署、剪贴板隐私、按键皮肤、语音和输入服务。应用导航不替换输入法系统栏。 |
 
-使用 `FuyaoGlassNavigation` 统一提供顶部玻璃按钮和可选底栏。多页应用将同一组真实目的地交给导航和设置。单页应用只显示顶部开关。Locale 使用 `SettingsPages` 保留宿主偏好提交和失败反馈。Photos 使用同一入口注册设置子页。Keyboard 在初始化前后均能使用 `FuyaoSettings`。Color 和 Catalog 使用整应用入口。除 Locale 和 Catalog 外，三个应用提供 Material You、Material 3 Expressive 和 miuix。
+使用 `FuyaoGlassNavigation` 统一提供顶部玻璃按钮和可选底栏。多页应用将同一组真实目的地交给导航和设置。单页应用只显示顶部开关。Locale 使用 `SettingsPages` 保留宿主偏好提交和失败反馈。Photos 使用同一入口注册设置子页。Keyboard 在初始化前后均能使用 `FuyaoSettings`。Color 和 Catalog 使用整应用入口。Catalog 与四个应用均使用完整的 11 套主题。键盘皮肤、照片渲染和系统服务保持独立。
 
 编译与运行时的 miuix 接口必须匹配。Locale 使用与库一致的 UI、符号图标和模糊模块。Hilt 的 Kotlin 元数据读取器只加入 KSP。Photos 的 MaterialKolor 与运行时对齐到 6.1.0。兼容性改动限定在接入补丁内。需要测试发布优化时，Photos 和 Locale 可用 `-PfuyaoOptimizedPreview=true :app:assembleDebug` 构建保留调试包名的优化预览。普通 Release 仍使用原始应用标识。手动安装前核对包名、ABI、签名和版本码，切勿靠卸载或降级覆盖既有数据。
+
+## 共享控件与回归
+
+- 应用提交业务状态和回调。表单用 `FuyaoFormField` 保留键盘类型和校验。短参数表用 `FuyaoValueTable`，独立面板用 `FuyaoValueSheet`。已有原生保存面板可以把 `FuyaoSheetViewport` 嵌进自己的生命周期。列表的 `contentPadding` 接收标题高度和末端避让，不在列表外再次留白。
+- 为应用保留一份 `About`。用 `version`、`projectUrl`、`sections` 提供真实资料，`licenses` 登记随包文件，`loadLibraries` 在打开时从本地解析原生库和依赖。检查搜索、分组、多许可选择和返回位置。专属手势与动效通过 `SettingsPages` 的 `motionOptions` 登记。
+- [ALWave](ALWave_ZH.md) 通过固定 Kotlin 快照构建，普通消费端不需要同级音频仓库。检查 Release 包只有显式引入该模块的客户端包含分析器，录音权限由使用方声明。
+
+接入时使用同一版本的制品，重新编译宿主。原有公开设置入口保留。`SettingsScope` 的内部构造参数已变化，请通过 `FuyaoSettings` 或 `SettingsPages.rows(entry)` 取得作用域。穷举枚举值的 `when` 表达式需处理 `SettingsItem.Language` 和 `BackAnimation.Disabled`。两项均追加在原列表末尾，旧项顺序保持不变。
+
+<a id="app-language"></a>
+## 本应用界面语言
+
+`FuyaoApp`、`FuyaoSettings` 和 `SettingsPages.rows(entry).Content()` 在个性化分组首项提供界面语言。单独放置时用 `Item(SettingsItem.Language)` 或 `FuyaoAppLanguagePreference()`，同一页面只放一处。可用语言不足两种时自动隐藏。只列宿主支持的语言，依赖库自带的翻译不扩展选项。
+
+在 `res/xml/locales_config.xml` 中列出随应用交付的语言。下例适用于已提供简体中文和英语的应用。
+
+```xml
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="zh-CN" />
+    <locale android:name="en" />
+</locale-config>
+```
+
+将以下属性和元数据合入已有的 `application` 节点。Android 13 及以上使用 `LocaleManager.applicationLocales`，跟随系统会清空当前应用的语言覆盖。Android 8 至 12L 通过元数据复用同一份清单。
+
+```xml
+<application xmlns:android="http://schemas.android.com/apk/res/android"
+    android:localeConfig="@xml/locales_config">
+    <meta-data android:name="ing.fuyaoskyrocket.ui.LOCALES"
+        android:resource="@xml/locales_config" />
+</application>
+```
+
+`FuyaoActivity` 和 `FuyaoGlassActivity` 已处理旧系统的界面上下文。其他宿主在每个使用这项偏好的 Activity 中接入以下方法。
+
+```kotlin
+import android.content.Context
+import androidx.activity.ComponentActivity
+import ing.fuyaoskyrocket.ui.component.fuyaoLanguageContext
+
+class HostActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase.fuyaoLanguageContext())
+    }
+}
+```
+
+Locale 用 `Content { FuyaoAppLanguagePreference(onSelected = commit) }` 保留已有的语言切换事务。`commit` 接收可空语言标记，面板退场后才调用，空值表示跟随系统。预览传入 `languages`、`selected` 和本地回调。设置只作用于宿主界面，保留 Locale 的系统语言管理、其他应用的偏好和 Keyboard 的输入方案。
+
+检查首次打开、取消、重选、切换、重启和恢复跟随系统。切换 MD3 和 miuix 时保持导航栈、当前页和滚动位置，避免把控制器放进随主题替换的容器。通过 App Bundle 分发时，确保切换前已安装目标翻译。若按语言拆包，需先提供下载流程，或在打包时关闭语言拆分。
 
 <a id="updates"></a>
 ## 依赖更新
@@ -61,6 +111,6 @@ python3 tools/test_upstream.py
 
 预览中切换风格并修改提醒样例，确认应用风格和启动屏时长不变。检查组件页的时长选择、实现信息及风格弹层末项。返回设置后连续打开外观、主题色、调节液态玻璃和关于。玻璃预览中切换色彩和网格，核对标题、栏位和背景边界。
 
-在组件长列表中从中段快速甩到首尾。离开边缘后再甩回，核对系统触觉开关、短页和连续顶住边界。打开设置逐行检查 MD3 图标与勾叉。切换动态配色、受限色板和七种返回动效，核对折叠标题、收起中途反向、未命中搜索提示与取消后状态。玻璃拖动跨标签时是轻触，松手后页面确认才反馈提交。
+在组件长列表中从中段快速甩到首尾。离开边缘后再甩回，核对系统触觉开关、短页和连续顶住边界。打开设置逐行检查 MD3 图标与勾叉。切换动态配色、受限色板和七种返回动效及关闭选项，核对折叠标题、收起中途反向、未命中搜索提示与取消后状态。分别测试有效点按、快速反向、短滑回弹、轻移未选中的玻璃标签及连续跨格。有效点按和跨格即时轻触，重选、位置恢复与动画结束不补震。选中语义在落定时更新。
 
 保留原应用提交。验收失败时丢弃联调副本，继续使用原依赖与导航，不清除未知偏好或用户草稿。
