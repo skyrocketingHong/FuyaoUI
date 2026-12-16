@@ -1,16 +1,18 @@
-# Integration and acceptance
+<p align="center">English | <a href="Integration_ZH.md">简体中文</a></p>
 
-[Overview](../README.md) · [中文](Integration_ZH.md) · [Component sources](Components.md)
+# Integration, Local Publishing, and Acceptance
 
-Use the [shared Android integration and acceptance rules](../skills/fuyao-app-ui/SKILL.md#android-contract) when adding or changing a consuming app. Verify each applicable behavior in the host page.
+Related: [Overview](../README.md) · [App Design & Page Rules](AppDesign.md) · [Component Index](Components.md)
 
-[Application integration and page placement](AppDesign.md)
+Follow the [shared Android integration contract](../skills/fuyao-app-ui/SKILL.md#android-contract) whenever adding or updating a consuming app, and verify each applicable behavior inside the real host screen.
 
-## Local consumption
+## Local Maven Publishing & Consumer Trials
 
-The group is `ing.fuyaoskyrocket.ui`. The four artifacts are `core`, `ui`, `liquidglass` and `alwave`, with matching versions. The bundled Gradle publications target only `build/repository`. Use the coordinates through Gradle so that transitive dependencies, the Compose BOM and resources resolve together. A single copied AAR is insufficient. Applications using UI need compile SDK 37.2. Core alone uses 37.0. All libraries declare min SDK 26.
+All four modules publish under group `ing.fuyaoskyrocket.ui` (`core`, `ui`, `liquidglass`, `alwave`) with matching versions into local `build/repository`. Always consume via Gradle coordinates so transitive dependencies, the Compose BOM, and Android resources resolve together—dropping in a standalone AAR will miss required modules.
 
-For the integration exercise, place the four original repositories under a shared parent with FuyaoUI. The [runner](../tools/consumers.py) pins the source revisions and accepts an alternate parent via `--sources`. It reads Git snapshots, omits private configuration and applies [the patches](../integrations) in fresh directories. It compares the miuix versions on both classpaths and checks the three shared artifacts and the Keyboard-only ALWave dependency. It also verifies the Release build, entry themes, minimum SDK, packaged language configuration and outputs. Keyboard needs a local detached checkout because its metadata plugin reads Git HEAD. Its metadata identifies the base revision. The patch is an additional input.
+- **SDK requirements**: `compileSdk 37.2` for UI modules (`37.0` for `core` alone); `minSdk 26` across all libraries.
+
+To run isolated consumer trials against the four sibling apps (place all four repos alongside FuyaoUI, or pass `--sources <dir>`):
 
 ```sh
 ./gradlew :core:publishReleasePublicationToStagingRepository :ui:publishReleasePublicationToStagingRepository :liquidglass:publishReleasePublicationToStagingRepository :alwave:publishReleasePublicationToStagingRepository
@@ -20,33 +22,42 @@ python3 tools/consumers.py FuyaoColorPicker
 python3 tools/consumers.py Keyboard
 ```
 
-The runner prints the working directory under `build/consumers`. Keep the dependency report and APK metadata together for inspection. A failed patch, unresolved coordinate, changed minimum SDK or wrong startup activity fails the run. Remove only the corresponding generated directory to discard a trial. The source repositories, installed apps, build counters and user data are untouched. Isolated builds may reuse initial build numbers and local debug certificates. Never distribute these APKs as production updates.
+What [tools/consumers.py](../tools/consumers.py) does:
 
-| Host | Integrated surfaces | Preserved responsibilities |
-|---|---|---|
-| Locale | Apps, system languages, configurations and settings share a pager and native tabs, dock or rail. All eleven styles use shared controls for search, lists, language rows, choices, About and navigation. | One controller, stable style IDs, appearance transactions, language drafts, privileged operations, tiles and attribution. |
-| Photos | Map, Cards, Metadata, Colors and Settings share the pager. Settings, lens screens, import cards, export quality and About use library controls. | Map retains its unavailable state. The host owns HDR, video, editing and export. Only explicit SDR layers are sampled. Full-screen photos and lens names retain shared elements. |
-| Color | `FuyaoGlassActivity` generates settings and About. A fixed 48 dp title, nine color-space tabs, scrollable results and the photo info sheet share the library. | Retain sampling, magnification, image bounds, wide gamut and fold geometry. Only results scroll. No primary dock. |
-| Keyboard | Launcher and IME settings share splash timing. First install, setup, preferences, range controls, dialogs, preview tabs and About use the library. | Fragment business routes, schema installation, clipboard privacy, keycap skins, voice and input service remain in the app. The IME system bar stays independent. |
+- Reads pinned Git snapshots (omitting private configs), applies [integrations/](../integrations) patches inside fresh `build/consumers/<app>` directories, and verifies miuix compile/runtime alignment, module coordinates (ensuring only Keyboard pulls `alwave`), Release builds, entry themes, `minSdk`, packaged language configs, and output APKs.
+- Keyboard uses a detached local checkout because its metadata plugin reads Git `HEAD` (recording the base commit; the patch is an additional input).
+- Any patch error, unresolved coordinate, `minSdk` drift, or mismatched launcher activity fails the run.
+- Source repos, installed apps, build counters, and user data stay untouched. Delete the generated directory under `build/consumers/` to discard a trial. Never ship trial APKs as production updates (they may reuse initial build counters and debug signing).
 
-`FuyaoGlassNavigation` supplies toolbar lenses and an optional dock. Pass the same real destinations to navigation and settings. Single-workspace apps expose only the toolbar switch. Locale uses `SettingsPages` with its own preference commits and error handling. Photos installs these destinations in its existing graph. Keyboard embeds `FuyaoSettings` before and after initialization. Color and Catalog use the application entry point. Catalog and all four apps offer all eleven themes. IME skins, photo rendering and system services stay independent.
+### Four-App Integration Boundaries
 
-Keep the miuix compile and runtime APIs aligned. Locale uses compatible UI, symbol and blur artifacts. Its Kotlin metadata reader belongs only to KSP. Photos uses MaterialKolor 6.1.0. These build changes live in the integration patches. To profile Photos or Locale with release optimizations and the debug identity, run `-PfuyaoOptimizedPreview=true :app:assembleDebug`. Regular Release retains the original application ID. Check package, ABI, signer and version code before installation. Keep the installed app and data intact on mismatch.
+| Host | Integrated via FuyaoUI | Kept in host |
+| --- | --- | --- |
+| **Locale** | Apps, System Languages, Configs, and Settings share one pager plus native tabs, dock, or rail across all 11 styles (search, lists, language rows, pickers, About, transitions). | Single controller, stable theme IDs, appearance transactions, language drafts, privileged operations, tiles, and attribution. |
+| **Photos** | Map, Cards, Metadata, Colors, and Settings share the pager; settings, lens pages, import cards, export quality, and About use library controls. | Map unavailable placeholder, HDR/video/editing/export ownership, explicit SDR-only sampling, and shared elements for full-screen photos and lens names. |
+| **Color** | `FuyaoGlassActivity` generates Settings and About; fixed 48 dp title, 9 color-space tabs, scrollable results, and photo info sheet use library components. | Color sampling, loupe, image viewport, wide gamut, and fold geometry; only results scroll; no primary dock. |
+| **Keyboard** | Launcher and IME settings share splash timing; first install, setup, preferences, sliders, dialogs, preview tabs, and About use library UI. | Fragment business routes, Rime deployment, clipboard privacy, keycap skins, voice input, and IME service; IME system bar stays independent. |
 
-## Shared controls and regression checks
+Key host notes:
 
-- Keep business state and callbacks in the host. Use `FuyaoFormField` for keyboard options and validation, `FuyaoValueTable` for short tables, and `FuyaoValueSheet` for standalone panels. A native save panel can host `FuyaoSheetViewport` while preserving its lifecycle. Pass the title height and bottom clearance to list content padding exactly once.
-- Bind a single `About` model. Use `version`, `projectUrl` and `sections` for the actual app information, `licenses` for bundled notices and `loadLibraries` for local native and dependency metadata. Check search, groups, multi-license choice and scroll restoration. Supply host gestures and effects through `SettingsPages.motionOptions`.
-- [ALWave](ALWave.md) uses a pinned Kotlin snapshot. No sibling audio checkout is required for normal consumption. Verify that only explicit consumers package the analyzer. The recording permission belongs to the recording host.
+- `FuyaoGlassNavigation` supplies top glass buttons and an optional dock (pass the exact same destination list to navigation and settings; single-workspace apps expose only the toolbar toggle).
+- Locale uses `SettingsPages` with its own preference commits/error handling; Photos installs settings routes into its graph; Keyboard embeds `FuyaoSettings` both before and after initialization; Color and Catalog use the full app entry point. All four apps and Catalog offer all 11 themes.
+- Keep miuix compile/runtime versions aligned (Locale pairs matching UI/symbol/blur artifacts with KSP-only Kotlin metadata; Photos aligns MaterialKolor to `6.1.0` inside its integration patch).
+- To benchmark Photos or Locale with Release shrinking under the Debug package ID, run `-PfuyaoOptimizedPreview=true :app:assembleDebug`. Check package ID, ABI, signer, and versionCode before manual installs—never uninstall or downgrade over user data.
 
-Recompile consumers against the same four-module release. Existing settings entry points remain available. Obtain `SettingsScope` through `FuyaoSettings` or `SettingsPages.rows(entry)`. Its internal constructor changed. Update exhaustive `when` expressions for `SettingsItem.Language` and `BackAnimation.Disabled`. Both values were appended so the old positions remain stable.
+## Shared Controls & Upgrade Checks
+
+- **Business controls**: Keep state and callbacks in the host. Use `FuyaoFormField` (keyboard options & validation), `FuyaoValueTable` (compact tables), `FuyaoValueSheet` (standalone panels), and `FuyaoSheetViewport` (inside native save sheets). Apply title height and bottom clearance to list `contentPadding` once.
+- **About & motion**: Bind one `About` model (`version`, `projectUrl`, `sections`, `licenses`, `loadLibraries`); check search, grouping, multi-license display, and scroll restoration. Pass host-specific gestures/effects through `SettingsPages.motionOptions`.
+- **ALWave**: Built from a pinned Kotlin snapshot with no sibling checkout required for normal builds. Confirm only explicit consumers bundle the analyzer and declare recording permissions.
+- **API compatibility**: Recompile consumers against matching versions of all four modules. Obtain `SettingsScope` via `FuyaoSettings` or `SettingsPages.rows(entry)` (internal constructor changed). Update exhaustive `when` branches for `SettingsItem.Language` and `BackAnimation.Disabled` (both appended at the end so existing ordinals stay stable).
 
 <a id="app-language"></a>
-## App language
+## App Language
 
-`FuyaoApp`, `FuyaoSettings` and `SettingsPages.rows(entry).Content()` put the language row first in Personalization. For a custom layout use either `Item(SettingsItem.Language)` or `FuyaoAppLanguagePreference()` once. Hosts with fewer than two declared languages hide the row. Dependency translations add no options.
+`FuyaoApp`, `FuyaoSettings`, and `SettingsPages.rows(entry).Content()` place **App language** first under Personalization. In custom layouts, add `Item(SettingsItem.Language)` or `FuyaoAppLanguagePreference()` once. The row hides automatically if the host declares fewer than two languages—translations from dependency libraries never add extra options.
 
-Declare shipped translations in `res/xml/locales_config.xml`. This example assumes Simplified Chinese and English resources.
+1. Declare shipped locales in `res/xml/locales_config.xml`:
 
 ```xml
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
@@ -55,7 +66,7 @@ Declare shipped translations in `res/xml/locales_config.xml`. This example assum
 </locale-config>
 ```
 
-Merge these attributes and metadata into the existing `application` element. Android 13 and later use `LocaleManager.applicationLocales`. Follow system clears this app’s override. Android 8 through 12L reuse the XML through metadata.
+2. Wire the config into `<application>` (Android 13+ uses `LocaleManager.applicationLocales`; Android 8–12L reads the same XML via metadata; selecting **Follow system** clears the override):
 
 ```xml
 <application xmlns:android="http://schemas.android.com/apk/res/android"
@@ -65,7 +76,7 @@ Merge these attributes and metadata into the existing `application` element. And
 </application>
 ```
 
-`FuyaoActivity` and `FuyaoGlassActivity` handle the legacy UI context. Other hosts apply the override in each activity that follows this setting.
+3. `FuyaoActivity` and `FuyaoGlassActivity` handle legacy UI context automatically. Other hosts must wrap each activity's base context:
 
 ```kotlin
 import android.content.Context
@@ -79,12 +90,12 @@ class HostActivity : ComponentActivity() {
 }
 ```
 
-Locale uses `Content { FuyaoAppLanguagePreference(onSelected = commit) }` to retain its language change transaction. The callback receives a nullable tag after dismissal. A null tag means Follow system. Previews supply `languages`, `selected` and a local callback. Keep system language management, other apps’ preferences and Keyboard input schemes independent.
-
-Test first open, cancel, reselect, change, restart and return to Follow system. Switch between MD3 and miuix without losing the route, current tab or scroll position. Keep controllers outside replaceable theme surfaces. When distributing an App Bundle, install the requested translations before switching. Provide on-demand delivery or disable language splitting.
+- Locale uses `Content { FuyaoAppLanguagePreference(onSelected = commit) }` to keep its commit transaction (`null` tag = Follow system; fires after dismissal). Previews pass `languages`, `selected`, and a local callback.
+- Keep system-wide language management, other apps' preferences, and Keyboard input schemas independent.
+- Test first open, cancel, reselect, switch, restart, and Follow system; verify switching between MD3 and miuix preserves route, active tab, and scroll position (keep controllers outside theme-replaced containers). For App Bundles, either disable language splits or install the requested language split before switching.
 
 <a id="updates"></a>
-## Dependency updates
+## Dependency Updates
 
 ```sh
 ./gradlew checkUpstream
@@ -93,24 +104,17 @@ Test first open, cancel, reselect, change, restart and return to Follow system. 
 python3 tools/test_upstream.py
 ```
 
-Checks write only generated files. `build/upstream/report.json` separates host declarations from local lock resolutions. `catalog/build/generated/updates/affected.txt` feeds the updates filter on the next Catalog build. The full check combines the [host snapshot](上游版本快照.md) with registered library, test and compiler coordinates. Select `hosts` or `transitive` for an additional report. Host-only entries are informational. A failed or offline check records the reason and last known result and cannot authorize an update. Rerun the relevant online check before selecting versions.
+- **Read-only checks**: `checkUpstream` writes only generated outputs—`build/upstream/report.json` (separating host declarations from lockfile resolutions) and `catalog/build/generated/updates/affected.txt` (used to filter affected components in Catalog). It combines [docs/上游版本快照.md](上游版本快照.md) with registered library, test, and compiler coordinates (`hosts` and `transitive` groups add extra detail; host-only rows are informational). Failed or offline runs preserve the reason and last known result and cannot authorize an update.
+- **Applying updates**: Run `./gradlew updateUpstream -Pversions=GROUP=VERSION` (comma-separated for multiple groups) using values from a fresh online check. By default this prints a dry-run diff. Add `-PapplyUpdate=true` to validate in a temporary copy and update only the version catalog, regenerated index, checksum metadata, and lockfiles (add `-PcrossMajor=true` for major bumps). Compose follows its BOM; miuix checks all registered artifacts. Always inspect dependency/API diffs and verify upstream provenance for any updated Gradle checksums.
+- **Rollback**: Failed validation leaves source files untouched. While `build/upstream` rollback state exists, `./gradlew rollbackUpstream` reverts the last applied update (refusing to overwrite newer manual edits). None of these tasks commit, push, or upload artifacts.
 
-Use `./gradlew updateUpstream -Pversions=GROUP=VERSION` with values from the most recent successful check. Separate multiple selections with commas. The default task prints a diff. Explicitly adding `-PapplyUpdate=true` validates a temporary tree and installs only the version catalog, regenerated index, checksum metadata and locks. Major changes also require `-PcrossMajor=true`. The Compose group follows the BOM. miuix checks all its registered artifacts. Inspect the dependency and public API differences before merging. New hashes generated by Gradle record observed bytes and still require provenance review.
+## Acceptance Checklist
 
-A failed validation leaves sources unchanged. `./gradlew rollbackUpstream` restores the last applied change while the rollback data in `build/upstream` still exists. The task refuses to overwrite later edits to affected files. No task commits, pushes or uploads artifacts.
+Build verification, device QA, and release publication are tracked separately (target specs live in [FuyaoUI设计与实施方案.md](../FuyaoUI设计与实施方案.md) and [docs/组件映射.csv](组件映射.csv)). Before shipping:
 
-## Acceptance
-
-Scroll high-contrast rows behind the status bar. The top pixel must retain the blurred backdrop. Check title spacing, toolbar actions, the area outside the dock, interrupted swipes, scale cancellation and the release phase.
-
-The [design](../FuyaoUI设计与实施方案.md) and [mapping](组件映射.csv) describe target behavior. Build evidence, interactive acceptance and publication are separate. Verify launch icons, day/night handoff and single intent processing on supported APIs, including API 26, 30, 31 and 33+. Check real text shaping, switch dragging, focus restoration, RTL, large fonts, folding features, rotation and motion reduction. Scroll each viewport in both directions and inspect the first and last rows. Exercise rapid dock reversal, rejected navigation, HDR isolation and export pixel equivalence. Compare startup, package size, memory and frame times on identical devices and ABIs before selecting a production package.
-
-In Catalog, open an example after scrolling and compare the same example across styles. Check the classic bottom selection panel, Holo contextual actions, KitKat dark action bar, Lollipop toolbar, Material 2 rows, Material You groups, Expressive segmented lists and native miuix preferences. Compare sheet and page insets separately. Switch the vintage font setting, inspect Latin text, digits and fallback glyphs, then restart. On supported systems drag back partway, cancel, then complete a second gesture. The current draft and the previous list position must survive.
-
-In Catalog, swipe across Components, Preview and Settings. Test quick reversal, cancellation and independent scroll positions. Inspect status and gesture regions and long titles in Appearance and About across themes. Check glass defaults, edits, comparison, reset, cancellation and restart restoration.
-
-Switch styles and edit the sample reminder in Preview. Confirm that the app style and splash duration stay unchanged. Inspect the component duration chooser, expanded details and final style option. Open Appearance, Accent color, Customize liquid glass and About in succession after returning to Settings. Compare the heading, dock and pattern alignment in Colors and Grid.
-
-Fling the long Components list from the middle to both edges. Leave an edge and return to it. Check system haptic settings, short pages and repeated edge contact. Inspect Material icons and switch glyphs in Settings. Switch dynamic color, restricted palettes and all seven back styles. Verify the collapsing title, interrupted disclosure, empty search feedback and state after cancellation. Test an accepted tap, quick reversal, a short swipe that snaps back, a slight drag starting on another glass tab and consecutive crossings. Ticks follow taps and crossings. Reselecting, restoring a page and finishing an animation are silent. Accessibility selection changes on settlement.
-
-Keep the original application revisions available. If acceptance fails, discard the trial and keep the previous dependencies and navigation. Never erase unknown preference values or user drafts during rollback.
+- **API & system coverage**: Check launch icons, day/night handoff, and single-intent handling on API 26, 30, 31, and 33+; verify real text shaping, switch dragging, focus restore, RTL, large fonts, folding screens, rotation, and reduced motion.
+- **Top edge & scrolling**: Scroll high-contrast rows behind the status bar and confirm the topmost pixel retains the blurred backdrop; check title spacing, toolbar buttons, area outside the dock, first/last row reachability, rapid dock reversal, HDR isolation, and export pixel equivalence.
+- **Catalog style matrix**: Open a scrolled component and compare across Classic bottom panel, Holo contextual bar, KitKat dark action bar, Lollipop toolbar, Material 2 rows, Material You groups, Expressive segmented lists, and native miuix preferences. Check vintage fonts (Latin, digits, CJK fallback, restart persistence) and predictive back (partial drag → cancel → complete drag preserves drafts and scroll position).
+- **Navigation, Preview & Glass**: Swipe across Components, Preview, and Settings (quick reversal, cancel, independent scroll positions); verify local style/reminder edits in Preview never mutate app style or splash duration; check glass defaults, edits, comparison, reset, cancel, and restart restore; verify heading/dock alignment in Colors and Grid previews.
+- **Haptics & feedback**: Fling the long Components list to both edges (and leave/return) checking system haptic settings and short-page silence; verify MD3 icons, switch glyphs, dynamic color, restricted palettes, all 7 back transitions + disabled mode, collapsing title, empty search feedback, and glass tab ticks (ticks on accepted taps and cell crossings only; silent on reselect, restore, and animation settle; accessibility selection updates on settle).
+- **Rollback safety**: Keep original host commits intact. If QA fails, discard the trial directory and stay on the previous dependencies—never wipe unknown preference values or user drafts.

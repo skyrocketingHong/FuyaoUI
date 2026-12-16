@@ -1,52 +1,50 @@
-# Application integration and page design
+<p align="center">English | <a href="AppDesign_ZH.md">简体中文</a></p>
 
-[Overview](../README.md) · [中文](AppDesign_ZH.md) · [Local artifacts and trials](Integration.md)
+# Application Integration and Page Design
 
-The host declares pages, data and event handlers. FuyaoUI assembles these into screens. Updating the shared library delivers the same common behavior to all apps using the entry point. Adding a dependency alone does not replace existing activities or screens.
+Related: [Overview](../README.md) · [Integration & Acceptance](Integration.md)
 
-## Where pages live
+Host apps declare their pages, data, and callbacks; FuyaoUI assembles the actual screens. Updating the shared library rolls out common UI improvements to every app using the entry point—adding the dependency alone never hijacks existing activities or screens.
 
-| Location | Default content and actions |
-|---|---|
-| Launch | The system starting window shows the application icon. A fresh launch opens the first business page. Restoration keeps the existing back stack. |
-| One business page | Settings is the last toolbar action, or an item in the classic title menu. There is no primary dock. |
-| Multiple business pages | Business destinations retain their declared order, followed by Settings. Vintage styles use tabs. Modern styles adapt between bottom navigation and a rail. |
-| Settings | Host groups come first, then Personalization, Interaction and startup, and About. Unavailable options retain their saved values. |
-| Settings → App language | First in Personalization. Offers Follow system and the [languages declared by this app](Integration.md#app-language). Changes only this app. |
-| Settings → Appearance | Display mode, pure black, vintage type and progressive top blur. Tap a thumbnail to choose a mode. Auto previews light and dark together. |
-| Settings → Design style | Installed styles are grouped on one page by Classic Android, Holo, Material Design, Material 3 and Xiaomi. IDs, sources and preferences stay flat. |
-| Settings → Accent color | Live colors, source, manual swatches, palettes and specification notes where supported. |
-| Settings → Navigation and motion | Modern apps with multiple destinations choose dock and back transitions here. Single destinations use Page motion. Vintage styles expose an animation switch. |
-| Settings → Customize liquid glass | Available with the glass module, an eligible theme and multiple business destinations. The preview has its own selection, so taps and drags stay in the editor. |
-| Settings → Splash screen duration | Defaults to 800 ms. Options are 0, 300, 500, 800, 1000, 1500, 2000 and 3000 ms. The minimum applies to the next new launch. Zero removes the hold. |
-| Settings → About → Open source licenses | The library reads the app icon, name, version, build number and package. Supply optional description, author, actions and license assets. |
-| Details | List and settings links open a child page. Primary navigation hides. Keep one title, Back and relevant actions. Component examples and expanded implementation details occupy distinct sections. |
+## Page Placement & Built-in Screens
 
-## Navigation and themes
+| Location | Default content and behavior |
+| --- | --- |
+| **Launch** | System splash shows the app icon; a fresh launch opens the first business page; process restoration keeps the existing back stack. |
+| **Single business page** | Settings sits as the final toolbar action (or title-menu item in vintage styles); no primary dock is shown. |
+| **Multiple business pages** | Business destinations appear in declared order, with Settings last. Vintage styles use top tabs; modern styles switch between bottom navigation and a rail. |
+| **Settings** | Host sections first, followed by **Personalization**, **Interaction and startup**, and **About**. Unavailable options preserve their saved values. |
+| **Settings → App language** | First row in Personalization; lists **Follow system** plus [host-declared languages](Integration.md#app-language). Affects only this app. |
+| **Settings → Appearance** | Display mode (tappable thumbnails; Auto previews light and dark together), pure black, vintage fonts, and progressive top blur. |
+| **Settings → Design style** | All installed styles on one flat page grouped by Classic Android, Holo, Material Design, Material 3, and Xiaomi; IDs, sources, and preferences stay flat. |
+| **Settings → Accent color** | Live swatches, wallpaper/manual source, palettes, and color-specification notes where supported. |
+| **Settings → Navigation and motion** | Dock style and back transitions for multi-destination modern apps (**Page motion** for single-destination apps; single animation toggle for vintage styles). |
+| **Settings → Customize liquid glass** | Shown when `liquidglass` is included on an eligible theme with multiple destinations. Uses its own preview selection so taps and drags stay inside the editor. |
+| **Settings → Splash screen duration** | Defaults to `800 ms` (`0`, `300`, `500`, `800`, `1000`, `1500`, `2000`, `3000 ms`). Applies to the next cold launch; `0` disables the hold. |
+| **Settings → About → Open source licenses** | Automatically reads app icon, name, version, build number, and package; host supplies optional description, author, actions, and license files. |
+| **Details** | Opened from lists or settings rows; hides primary navigation and keeps one title, Back, and relevant actions. Component examples and expanded implementation notes sit in distinct sections. |
 
-Use all eleven styles from `ThemeCatalog()` by default. Pass only `default` to change the initial style. Give each preference a single control and commit path. Keep interface styles separate from IME skins. Back motion can be disabled independently. Use the app palette and test text with opposite system and app modes. Supply text for vintage actions without glyphs and omit empty menus.
+## Navigation, Themes, and Material 3 Settings
 
-Use `FuyaoScrollableSheet` for scrolling sheets. Bind `FuyaoScrollEdge` to the actual page, sheet or pane viewport. Backgrounds reach the screen edge. Reserve the measured gesture, dock and IME clearance inside the scrolling content. Value tables accept formatted text and values. Keep keyboards, photos and spectra fixed above scrolling controls. Exclude media, exports and private editors from sampling.
+### Pager, Themes, and About
 
-Primary pages share one horizontal pager. Taps on top tabs, the dock or rail and horizontal swipes select the same pages, including Settings. Taps use a 540 ms slide or a 220 ms fade. Drags follow input directly. The glass lens and body share a page position until release. Cancellation restores the original page. An accepted tap ticks immediately. A content swipe or glass drag ticks on each crossing, including a quick flick into the next cell. Accessibility selection updates when the page settles. Reselection, restoration and animation completion are silent. Each page retains search, filters and scroll position. Details push a new entry. Back restores the previous tab without replaying tab history. Close selection before leaving. For an unsaved draft, tap the destination and confirm. Nested filters on a primary page use taps so the content swipe still changes the primary page.
+- **Theme defaults**: Expose all 11 styles via `ThemeCatalog()` (pass `default` only to pick the initial style). Keep one control and commit path per preference, keep app styles separate from IME skins, allow disabling back motion independently, test opposite system/app dark modes, provide labels for vintage actions without icons, and omit empty menus.
+- **Sheets and insets**: Use `FuyaoScrollableSheet` for scrolling sheets and bind `FuyaoScrollEdge` to the actual scrolling viewport. Let backgrounds reach screen edges while putting gesture, dock, and IME padding inside scrolling content. Keep keyboards, photos, and audio spectra fixed above scrolling controls, and exclude media, exports, and private editors from backdrop sampling.
+- **Horizontal pager**: Primary pages (including Settings) share one horizontal pager driven by taps (540 ms slide or 220 ms fade) and direct horizontal swipes/glass drags. Glass lens and body track the same page coordinate until release; canceling restores the original page. Accepted taps tick immediately; content swipes and glass drags tick once per cell crossing (including a quick flick); reselection, restore, and animation end stay silent, and accessibility selection updates on settle. Each page retains search, filters, and scroll position; Back from a detail screen returns to its tab without replaying tab history. Exit selection before leaving, confirm unsaved drafts by tapping a destination, and keep nested filters tap-only so horizontal swipes still switch primary pages.
+- **Vintage system bars (Android 2–9)**: Status and navigation areas keep opaque surfaces (including side bars in landscape and detail views without a dock): light gray status bar on 2.0/2.2, black on 2.3–4.4, deep primary on 5.0, and deep primary/dark surface on 9 with matching bottom bar. Android 5 and 9 provide 18 fixed accents plus default; modern styles keep independent blur and navigation settings.
+- **About screen**: [About.kt](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/About.kt) adapts [InstallerX-Revived dev](https://github.com/wxxsfxyzm/InstallerX-Revived/tree/f1750a1cc1381dfa7b94af03fd746a097564227b). MD3 and Expressive use a collapsing title, fluid identity card, and segmented rows; miuix uses a dynamic background, scroll-fading header, and native preference groups (reduced motion keeps text visible; unsupported shaders fall back to theme surfaces). Classic/Holo/Lollipop use era title bars and continuous lists; Material 2 uses a centered header and native list. Pass only real host data and actions.
 
-Android 2 through 9 styles cover the status and navigation regions, including side navigation in landscape and details without a dock. Android 2.0 and 2.2 use a light gray status strip, 2.3 through 4.4 use black, Android 5 uses the deep primary tone and Android 9 uses the deep primary or dark surface and extends the navigation surface to the bottom. Android 5 and 9 offer 18 fixed accent families plus the default. Modern themes keep independent progressive blur and navigation settings.
+### Material 3 Settings Geometry & Icons
 
-The [About screen](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/About.kt) adapts [InstallerX-Revived dev](https://github.com/wxxsfxyzm/InstallerX-Revived/tree/f1750a1cc1381dfa7b94af03fd746a097564227b). MD3 and Expressive use a collapsing title, a fluid identity card and segmented rows. Miuix combines a dynamic background, a scroll-driven identity fade and native preference groups. Reduced motion keeps the information visible. Unsupported shaders fall back to the theme surface. Classic, Holo and early Material use their own title bars, icon rows and continuous lists. Material 2 uses a centered identity and native list. Supply only real host data and actions.
+- Every primary and detail screen owns a single semantic title with consistent weight: `48 dp` collapsed / `64 dp` expanded on single-line MD3 roots (actions on the same row), moving into the `56 dp` Back row on detail screens. Long titles expand cleanly; short windows, large font scales, or reduced motion switch to a compact bar.
+- Groups use `16 dp` outer margins/corners and `5 dp` inner connection corners; headings align with leading icons (`4 dp` + `4 dp` above, `10 dp` below). Pages use `surfaceContainer`, rows use `surfaceBright`. Tapping a row, tapping a switch, or releasing a drag commits once; canceling or restoring never commits.
+- Built-in pages include icons ([CatalogIcons.kt](../catalog/src/main/kotlin/CatalogIcons.kt)). Pass an optional `ImageVector` via `materialIcon` on `AppEntry`, `AppRow` variants, or low-level rows (`FuyaoSwitchPreference`, `FuyaoChoicePreference`, `FuyaoNavigationPreference`, `FuyaoListRow`). Decorative icons omit accessibility labels, other themes keep native controls, and omitted icons reserve no blank slot.
 
-### Material 3 settings
+## Minimal New-App Integration
 
-Components, Preview, Settings and business pages each have one title. Root actions occupy the same row. A single-line Material 3 root measures 48 dp collapsed and 64 dp expanded. On a detail screen the title moves into the 56 dp Back row. Measure long labels and keep one semantic heading and one weight throughout. Use a compact bar for short windows, limited room at large font scales and reduced motion. Groups use 16 dp margins and outer corners with 5 dp connections. The group and heading each add 4 dp above the label, with 10 dp below. Align headings to leading icons. Pages use `surfaceContainer` and rows use `surfaceBright`. A row tap, switch tap or drag release submits once. Cancellation and restoration do not submit changes.
+New apps extend `FuyaoActivity` (or `FuyaoGlassActivity` for glass). Existing activities can call `FuyaoApp` in Compose with an app-specific preference store and `AppSpec`, embed `FuyaoScreen` inside `FuyaoTheme` to keep an existing nav graph, or use `FuyaoStyleHost` + `FuyaoStylePreference` for style selection alone. Always keep one navigation and inset owner per page.
 
-Built-in pages supply icons. [Catalog entries](../catalog/src/main/kotlin/CatalogIcons.kt) resolve icons by stable ID. Pass an optional `ImageVector` as `materialIcon` to `AppEntry` or to toggle, choice, check, radio, field, slider, info and link rows in `AppRow`. Decorative icons have no separate accessibility label. Other themes keep their native controls. Omitted icons reserve no space. The same parameter is available on `FuyaoSwitchPreference`, `FuyaoChoicePreference`, `FuyaoNavigationPreference` and `FuyaoListRow`.
-
-## Integration
-
-**New apps** extend `FuyaoActivity` or `FuyaoGlassActivity` for glass. Existing activities can call `FuyaoApp` inside Compose with an app-specific preference store and an `AppSpec`. To preserve an existing graph, place `FuyaoScreen` inside `FuyaoTheme` and supply open and back handlers. For style selection alone use `FuyaoStyleHost` and `FuyaoStylePreference` to keep host colors and preference ownership. Use one navigation and inset owner per page.
-
-First stage a Maven repository as described in [local consumption](Integration.md). Set the Gradle property `fuyaoRepository` to its URI. The following single-module example uses the plain library without extra glass, navigation or Material dependencies. Merge the corresponding plugin and repository declarations into an existing project. The strings illustrate the API. Localize production labels.
-
-A fresh sample uses the same Gradle heap as Catalog to accommodate Release shrinking. Existing projects can keep their working configuration.
+First publish the local Maven repo (see [Integration.md](Integration.md)) and pass `-PfuyaoRepository=<uri>`. The single-module starter below needs only `ing.fuyaoskyrocket.ui:ui:27.0.0` (replace example strings with localized resources in production; fresh samples match Catalog's 3 GB Gradle heap for Release shrinking):
 
 `gradle.properties`
 
@@ -160,11 +158,11 @@ class MainActivity : FuyaoActivity() {
 }
 ```
 
-Supply your own launch icon for `@drawable/app_icon`. The base activity installs the system splash once before `super.onCreate` and uses a monotonic deadline. Configuration recreation and restoration skip the hold. Existing activities calling Compose directly retain their own splash setup, edge-to-edge behavior, bar contrast and `adjustResize`. The example keeps the tips preference only across UI restoration. Persist business preferences in the host.
+Supply your own `@drawable/app_icon`. `FuyaoActivity` installs the system splash once before `super.onCreate` with a monotonic timer and skips the hold on rotation/restoration. Activities calling Compose directly keep their own splash, edge-to-edge, bar contrast, and `adjustResize` setup, and should persist business settings in host storage.
 
-## Settings in an existing navigation graph
+## Embedding Settings in an Existing Navigation Graph
 
-Register the shared pages with the existing controller. Bind rows to their originating back stack entry so a precomposed page cannot receive stale taps. This example uses `liquidglass`. Omit `destinations` for one workspace. Apps with their own appearance transaction can pass a commit callback and publish values after persistence.
+Register shared pages inside your existing `NavController` and bind rows to their `NavBackStackEntry` so precomposed screens cannot receive stale taps (example uses `liquidglass`; omit `destinations` for single-workspace apps):
 
 ```kotlin
 import android.content.SharedPreferences
@@ -192,44 +190,38 @@ fun Preferences(store: SharedPreferences, catalog: ThemeCatalog, destinations: L
 }
 ```
 
-For an independent screen call `FuyaoSettings(store, onBack = close)`. In a custom root, use `Content()` for the full set, `Personalization()` and `Interaction()` for default groups, or `Group(title, …)` and `Item(SettingsItem.About)` for placement. Put the wrapper outside the scroll container. Use the same store, catalog and defaults for screens and settings. Saved glass values, exit direction and `LocalTabAnimation` update together.
+- For a standalone screen call `FuyaoSettings(store, onBack = close)`. Inside a custom settings root, compose `Content()`, `Personalization()`, `Interaction()`, `Group(title, …)`, or `Item(SettingsItem.About)` outside the scroll container. Share one store, catalog, and default set across screens so glass settings, exit direction, and `LocalTabAnimation` stay synchronized.
+- `FuyaoNavigationHost(destinations, state = pager, …)` manages taps, swipes, glass drags, and rails; pass `intercept` to guard unsaved drafts and approve safe sampling targets explicitly via `safeToRecord` (whole-page recording is off by default). Secondary tabs use `FuyaoTabs` and `FuyaoPager`.
 
-`FuyaoNavigationHost(destinations, state = pager, …)` handles taps, swipes, glass drags and rails. Use `intercept` to let the host guard drafts. Whole-page recording is off by default. Approve safe pages explicitly with `safeToRecord`. Secondary tabs use `FuyaoTabs` and `FuyaoPager`. An external router can supply `selected`, `onNavigate` and an optional continuous `page` value.
+### Single Title & Scroll Edge
 
-### One title and one scroll edge
+- `FuyaoScaffold` measures system bars and `FuyaoTopAppBar`; pass its padding into `FuyaoPage` or `FuyaoLazyPage` once (custom lists apply `Modifier.FuyaoScrollEdge(padding.calculateTopPadding(), state)` on the same viewport).
+- Top blur extends behind the status bar to the top pixel, fades out over `32 dp` below the bar, stays active mid-list, and clears at scroll top. Titles, actions, and fixed previews always remain sharp.
+- Glass toolbar buttons come from `FuyaoGlassActivity`, `FuyaoGlassNavigation`, or `LocalGlassButtonFactory` (`rememberGlassButtonEffect()`). `FuyaoToolbarAction` gives a `44 dp` lens a `48 dp` touch target. Single-workspace apps can toggle toolbar glass under **Page motion**. Never sample original HDR photos, cameras, video, exports, private editors, or independent viewports.
 
-`FuyaoScaffold` measures the system edges and `FuyaoTopAppBar`. Apply the returned padding inside `FuyaoPage` or `FuyaoLazyPage`. Custom lists use `Modifier.FuyaoScrollEdge(padding.calculateTopPadding(), state)` on the same viewport. Avoid a second status inset. Blur reaches the top pixel behind the status bar and fades into the content within 32 dp below the toolbar. Keep it while stationary mid-list and clear it at the start. Titles, actions and fixed previews stay sharp.
+## Page Models & Interaction Rules
 
-`FuyaoGlassActivity` supplies glass buttons. Existing hosts can use `FuyaoGlassNavigation` or supply `rememberGlassButtonEffect()` through `LocalGlassButtonFactory`. `FuyaoToolbarAction` gives a 44 dp lens a 48 dp touch target. Single-workspace apps can enable toolbar glass in Page motion. Disable sampling for originals, cameras, exports, private editors or multiple independent viewports. Color uses a fixed 48 dp title and image. Only the results scroll.
+- **Page bodies**: [Model.kt](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/Model.kt) provides `Directory`, `Form`, tabs, loading, empty, error, and `Workspace` views. Keep page/row/entry IDs stable and unique; detail factories must stay pure (no network/mutation side effects).
+- **Side-by-side comparison**: `PageBody.Form(compareStyles = true, details = …)` isolates the preview style per pane—only the example receives the local theme while controls, titles, and expanded details stay in the host theme.
+- **Sheets, sliders & forms**: Choice sheets scroll to the bottom edge with gesture inset in trailing padding; slider text aligns on baseline with at least a `48 dp` touch track; scrolling text clips out of the title area when blur is disabled. `AppRow` delegates validation/persistence to the host, preserves invalid drafts during editing, and pairs destructive/dirty actions with confirmations and `discard`.
+- **Haptics & search**: `FuyaoPage`, `FuyaoLazyPage`, scrollable choice sheets, and stateful `FuyaoScrollEdge` overloads call `scrollEndHaptic()` on fling to either edge (silent when holding an edge, on short pages, or on restore; miuix uses single-layer rebound). MD3 and miuix search fire empty-result feedback once per new empty query while focused in the foreground (pass `resultsEmpty` to `FuyaoSearchField` when managing results externally; keep off while loading).
+- **Back & workspaces**: Unwind IME, overlays, and selection before popping a page; predictive back previews the previous route and preserves drafts on cancel. `PageBody.Workspace` and `AppRow.Custom` disable sampling by default—only verified SDR controls may pass `safeUi = true`.
+- **Theme layout specifics**: Vintage styles use authentic assets and continuous lists; miuix uses `surface` backgrounds, `surfaceContainer` groups, `12 dp` outer gutters, and `16 dp` title/row insets. Two-pane layouts deduct physical screen edges once.
 
-## Pages and interaction
+## Appearance, Back Motion, and Liquid Glass Tuning
 
-- The [page model](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/Model.kt) provides directories, grouped forms, tabs, loading, empty, error and workspace views. Page, row and directory entry IDs must be stable and unique within their scope. The library manages query, filters, selection and reselect-to-top. Detail factories describe content without starting requests or submitting changes.
-- `PageBody.Form(compareStyles = true, details = …)` saves a separate style for each pane. Only the example receives the local theme. The chooser, title and expanded details keep the host style. The design target follows the pane. The Catalog duration demo uses a local value, while Settings persists the app value.
-- Choice lists scroll to the bottom edge with the gesture inset inside their trailing padding. Align sheet titles, headings and choices. Align slider text on the baseline and center the track in a separate touch slot of at least 48 dp. Clip scrolling text out of the title area when blur or sampling is unavailable.
-- Use `AppRow` for switches, checkboxes, radios, choices, fields, sliders, information, links and buttons. The host supplies values and validates and persists changes. Immediate preferences need no extra save. Keep intermediate input and validation feedback while editing. Provide confirmation for destructive actions and a `discard` action for dirty pages.
-- `FuyaoPage`, `FuyaoLazyPage` and scrollable choice sheets call `scrollEndHaptic()` on the scroll owner. A fling to either end follows system haptic settings. Holding an edge, a short page or position restoration needs no extra vibration. Miuix uses a single rebound effect. The `FuyaoScrollEdge` overloads taking a `ScrollState` or `LazyListState` include haptics. Hosts supplying only a distance lambda own haptics.
-- Material 3 and miuix search give feedback once per new empty query result while focused and in the foreground. Hosts managing their own results can pass `resultsEmpty` to `FuyaoSearchField` for the current query. Leave it off during loading.
-- Unwind the IME, overlays and selection before leaving the page. Predictive back previews the previous entry. Cancellation preserves drafts. Restoration and submission have separate owners. Reduced motion preserves navigation and saving.
-- `PageBody.Workspace` provides an independent viewport for sampling or media tools. Apply its measured padding once. Use `AppRow.Custom` for missing local controls. Both are excluded from sampling by default. Only explicitly safe SDR controls may set `safeUi = true`. Never register HDR, video, camera or export surfaces.
-- The same task can use vintage, Material or miuix layouts. Vintage pages use original assets and continuous lists. Miuix uses surface for the page and surfaceContainer for groups, 12 dp outer gutters and matching 16 dp title and row insets. Search, preference rows and overlays own their internal margins. Two panes share physical edges once. Keep vertical and IME padding inside scrolling content.
-
-## Appearance and glass controls
-
-Display mode is independent of style. Material 3 accepts six-digit RGB seeds and standard, medium and high contrast. Wallpaper mode retains the previous manual seed. Choosing a preset clears the override. Material 3 can follow wallpaper colors on Android 12+. Turning off dynamic color restores the last manual selection, using indigo on first use. There are 18 manual colors. Material 3 swatches preview the active palette and display mode. Icons show real foreground and background pairs. Miuix exposes palettes after selecting wallpaper or a preset. Pure black applies only in dark mode.
+- **Color & contrast**: Display mode is independent of style; pure black applies only in dark mode. MD3 supports 6-digit RGB hex seeds, standard/medium/high contrast, 18 manual colors, and Android 12+ wallpaper colors (disabling dynamic color restores the last manual seed, defaulting to indigo; choosing a preset clears custom hex). Miuix reveals palettes after picking wallpaper or a preset.
 
 | Palette | Supported specifications |
-|---|---|
+| --- | --- |
 | Tonal, Vibrant, Expressive, Neutral | 2021, 2025 |
 | Monochrome, Rainbow, Fruit Salad, Fidelity, Content | 2021 |
 | CMF | 2026 |
 
-The initial specification remains 2021 to preserve existing colors. Single-spec palettes explain the restriction and retain the preferred spec for compatible palettes. Review any exhaustive `when` expressions over `Palette` in consuming code.
+The default specification stays `2021` to preserve existing colors; single-spec palettes display the reason and preserve your preferred spec for compatible palettes (review any exhaustive `when` over `Palette` in host code).
 
-Navigation and motion or Page motion offers miuix, Android, Scale, Classic, Parallax, Crossfade and Lift on Material 3, Expressive and miuix. Android 14+ drives the real back stack. Scale rounds the page around the touch height and dims the previous page by 50%. Cancellation restores the page. Release reserves a 200 ms exit, following the gesture or a chosen direction. Disabling motion makes switching immediate. Return a host transform from the `FuyaoNavHost` transition callback for a shared element, or `null` to use the library transition.
+- **Back transitions**: On MD3, Expressive, and miuix, users can pick **miuix**, **Android**, **Scale**, **Classic**, **Parallax**, **Crossfade**, **Lift**, or disable back motion. Android 14+ drives the real back stack; **Scale** rounds around touch height, dims the previous page by 50%, restores on cancel, and exits over `200 ms` on release. Custom shared elements can return a transition from `FuyaoNavHost` or `null` to keep the library default.
+- **Bar modes**: One chooser selects Standard, Transparent (independent clipped blur and opacity), or Liquid Glass. Insufficient space, missing safe layers, or unsupported hardware automatically fall back to the standard bar; turning off top blur leaves dock blur intact.
+- **Liquid glass editor**: [GlassEditor.kt](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/GlassEditor.kt) ships four presets—**Balanced** (default: InstallerX-Revived dev optics + Locale geometry), **Clear**, **Frosted**, and **Wide crystal**. Balanced defaults: `65 dp` capsule height, `4 dp` inset, `16 dp` side margins (`0` fits tabs evenly at `>= 76 dp` each), `0 dp` extra vertical margin, `40%` surface opacity, `4 dp` blur, `24 dp` base refraction height/amount, `10 dp`/`14 dp` pressed indicator refraction with `0.5` dispersion, and lens growth from `57 dp` to `79 dp` magnifying icons/text by `20%`. Users can tune all **19 parameters** ([GlassStyle.kt](../core/src/main/kotlin/ing/fuyaoskyrocket/ui/GlassStyle.kt)), crossfade the fixed preview between colors and grid without shifting the list, compare against defaults, copy parameters, reset, or apply (leaving unsaved edits prompts confirmation).
 
-A single chooser controls standard, transparent and liquid glass navigation. The transparent bar has independent blur and opacity. Its blur is clipped to the bar bounds. Insufficient space, missing safe layers or unsupported hardware restore ordinary navigation. Disabling top blur preserves the separately configured dock blur in the full app.
-
-The [glass editor](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/GlassEditor.kt) includes Balanced (default), Clear, Frosted and Wide crystal presets. Balanced combines InstallerX-Revived dev optics with Locale geometry. The 65 dp capsule has a 4 dp inset, 16 dp side margins and zero additional vertical spacing outside the system safe area. Setting the side margins to zero fits equal tabs to the widest label with a minimum of 76 dp per tab. Surface opacity is 40%, blur is 4 dp and the lens uses 24 dp for both height and amount. The pressed indicator uses 10 dp and 14 dp respectively with 0.5 dispersion. The default lens grows from 57 to 79 dp and refracts icons and text magnified by 20%. The fixed preview card crossfades between colors and a grid. Align the heading with the group headings. Extend the pattern behind the gesture handle. Changing the bar geometry must not resize the preview or move the list. Adjust 19 parameters including lens growth, icon and label magnification, height, indicator inset, side and vertical margins, surface opacity, blur, refraction width and amount, vibrancy, indicator opacity, pressed refraction width and amount, highlight, shadow, inner shadow, stretch and dispersion. Saved parameters take precedence. Compare with the defaults without losing edits. Copy parameters or reset the draft. Apply saves and enables glass. Leaving a modified draft requires confirmation. See the [parameter definitions](../core/src/main/kotlin/ing/fuyaoskyrocket/ui/GlassStyle.kt) and editor for units, bounds and defaults.
-
-[Catalog](../catalog/src/main/kotlin/MainActivity.kt) and the [four host trials](Integration.md) exercise complete and gradual integration. Verify themes, font scaling, RTL, launch timing, back cancellation, transparent and glass navigation, the display mode chooser and media isolation on devices before release. See [NOTICE](../NOTICE) for source and license details.
+See [Catalog](../catalog/src/main/kotlin/MainActivity.kt), [Integration.md](Integration.md), and [NOTICE](../NOTICE) for full examples, trials, and licensing details.
