@@ -17,8 +17,14 @@ class PageTransitionsTest {
             assertEquals(EnterTransition.None, still.restore)
             assertEquals(ExitTransition.None, still.dismiss)
             val active = pageTransitions(FuyaoStyle.MATERIAL_YOU, animation, true, rtl, 96)
-            assertNotEquals(EnterTransition.None, active.restore)
-            assertNotEquals(ExitTransition.None, active.dismiss)
+            assertNotEquals(EnterTransition.None, active.enter)
+            if (animation == BackAnimation.Disabled) {
+                assertEquals(EnterTransition.None, active.restore)
+                assertEquals(ExitTransition.None, active.dismiss)
+            } else {
+                assertNotEquals(EnterTransition.None, active.restore)
+                assertNotEquals(ExitTransition.None, active.dismiss)
+            }
         }
     }
 

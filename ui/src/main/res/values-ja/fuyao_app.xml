@@ -123,6 +123,7 @@
         <item>視差スライド</item>
         <item>クロスフェード</item>
         <item>上下移動</item>
+        <item>オフ</item>
     </string-array>
     <string name="fuyao_expanded">展開済み</string>
     <string name="fuyao_collapsed">折りたたみ済み</string>
@@ -184,6 +185,7 @@
         <item>両ページを横方向に少しずらします。</item>
         <item>横移動せずにページがフェードします。</item>
         <item>現在のページが下に移動し、前のページが現れます。</item>
+        <item>すぐに前の画面に戻ります。ほかのアニメーションは有効です。</item>
     </string-array>
     <string name="fuyao_glass_growth">押したときのレンズの高さ増加</string>
     <string name="fuyao_glass_magnification">アイコンと文字の拡大</string>

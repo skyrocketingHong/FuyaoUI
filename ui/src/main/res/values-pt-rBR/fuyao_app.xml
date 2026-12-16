@@ -123,6 +123,7 @@
         <item>Paralaxe</item>
         <item>Dissolução</item>
         <item>Elevação</item>
+        <item>Desativado</item>
     </string-array>
     <string name="fuyao_expanded">Expandido</string>
     <string name="fuyao_collapsed">Recolhido</string>
@@ -184,6 +185,7 @@
         <item>Desloca levemente as duas páginas na horizontal.</item>
         <item>Alterna a opacidade das páginas sem deslizamento.</item>
         <item>A página atual desce e revela a anterior.</item>
+        <item>Volte imediatamente sem desativar as outras animações.</item>
     </string-array>
     <string name="fuyao_glass_growth">Aumento da altura da lente</string>
     <string name="fuyao_glass_magnification">Ampliação de ícones e texto</string>

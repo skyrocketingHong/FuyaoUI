@@ -47,10 +47,13 @@ class SettingsScope internal constructor(
                 { navigate(StylesRoute) }, value.style.label, Icons.TwoTone.Style)
             SettingsItem.Color -> FuyaoNavigationPreference(stringResource(R.string.fuyao_accent),
                 { navigate(ColorsRoute) }, accentSummary(value), Icons.TwoTone.ColorLens)
-            SettingsItem.Motion -> if (value.style.effects) {
+            SettingsItem.Motion -> if (value.style.effects || binding.motionOptions.isNotEmpty()) {
                 val title = if (multiple) R.string.fuyao_navigation_motion else R.string.fuyao_motion_only
-                val motion = if (!value.motion) stringResource(R.string.fuyao_motion_disabled)
-                    else stringArrayResource(R.array.fuyao_back_animations)[value.backAnimation.ordinal]
+                val motion = when {
+                    !value.motion -> stringResource(R.string.fuyao_motion_disabled)
+                    !value.style.effects -> stringResource(R.string.fuyao_motion_enabled)
+                    else -> stringArrayResource(R.array.fuyao_back_animations)[value.backAnimation.ordinal]
+                }
                 FuyaoNavigationPreference(stringResource(title), { navigate(MotionRoute) }, motion, Icons.TwoTone.Animation)
             } else MotionChoice(value, binding.change)
             SettingsItem.Glass -> FuyaoNavigationPreference(stringResource(R.string.fuyao_glass_editor),
@@ -156,6 +159,7 @@ fun FuyaoSettings(
 internal class SettingsBinding(
     val store: SharedPreferences, val catalog: ThemeCatalog, val value: Appearance,
     val change: (Appearance) -> Unit, val glassBar: GlassBar?, val saveGlass: (GlassStyle) -> Unit,
+    val motionOptions: List<AppSection> = emptyList(),
 )
 
 @Composable
@@ -181,7 +185,10 @@ internal fun SettingsEnvironment(
  * Bind settings to a host-owned controller and appearance transaction. Install once in
  * the existing graph, then place rows from [rows] in any of its destinations. The
  * host keeps its own Back stack, authorization, persistence and focus restoration.
+ * [motionOptions] adds host gestures and effects to the existing motion page. A link
+ * in these sections targets a shared settings destination.
  */
+@OptIn(ExperimentalVersionOverloading::class)
 class SettingsPages(
     private val controller: NavHostController,
     store: SharedPreferences,
@@ -191,11 +198,12 @@ class SettingsPages(
     private val destinations: List<Destination> = emptyList(),
     glassBar: GlassBar? = null,
     private val about: About = About(),
+    @param:IntroducedAt("27.0.0") motionOptions: List<AppSection> = emptyList(),
 ) {
-    private val binding = SettingsBinding(store, catalog, appearance, onChange, glassBar) { style ->
+    private val binding = SettingsBinding(store, catalog, appearance, onChange, glassBar, { style ->
         style.save(store)
         onChange(appearance.copy(glass = true, transparentBar = false))
-    }
+    }, motionOptions)
 
     private fun request(entry: NavBackStackEntry, route: String) {
         if (entry !== controller.currentBackStackEntry) return
@@ -223,7 +231,7 @@ internal fun NavGraphBuilder.settingsDestinations(
         ColorSettings(value, binding.catalog, binding.store, binding.change) { request(entry, Back) }
     }
     fuyaoPage(prefix + MotionRoute) { entry ->
-        MotionSettings(binding, destinations) { request(entry, Back) }
+        MotionSettings(binding, destinations, { request(entry, it) }) { request(entry, Back) }
     }
     fuyaoPage(prefix + GlassRoute) { entry ->
         if (destinations.size > 1 && binding.glassBar != null && value.style.effects) {

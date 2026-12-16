@@ -1254,7 +1254,6 @@ new file mode 100644
 +/** Legacy workspace preferences are fallbacks until the user changes the corresponding shared setting. */
 +internal fun WorkspaceSettings.appearanceDefaults() = Appearance(
 +    mode = DisplayMode.valueOf(appearance.name), systemFont = false, pureBlack = pureBlackTheme,
-+    motion = predictiveBackStyle != PredictiveBackStyle.NONE,
 +    glass = glassNavigation, blur = blurNavigation, transparentBar = blurNavigation && !glassNavigation,
 +    accent = if (dynamicTheme) Accent.Default else Accent.Indigo,
 +    customSeed = if (dynamicTheme) null else themeSeed.toInt(),
@@ -1276,6 +1275,7 @@ new file mode 100644
 +        ThemeContrast.HIGH -> ColorContrast.High
 +    },
 +    backAnimation = when (predictiveBackStyle) {
++        PredictiveBackStyle.NONE -> BackAnimation.Disabled
 +        PredictiveBackStyle.SCALE -> BackAnimation.Scale
 +        PredictiveBackStyle.SLIDE -> BackAnimation.Parallax
 +        else -> BackAnimation.Android

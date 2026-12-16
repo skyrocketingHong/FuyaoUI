@@ -101,15 +101,16 @@ internal fun ColorSettings(
 }
 
 @Composable
-internal fun MotionSettings(binding: SettingsBinding, destinations: List<Destination>, back: () -> Unit) {
+internal fun MotionSettings(binding: SettingsBinding, destinations: List<Destination>,
+                            open: (String) -> Unit, back: () -> Unit) {
     val value = binding.value
     val change = binding.change
     val multiple = destinations.size > 1
     val heading = if (multiple) R.string.fuyao_navigation_motion else R.string.fuyao_motion_only
-    SettingsPage(stringResource(heading), back) {
+    SettingsPage(stringResource(heading), back, safe = binding.motionOptions.all { it.safeToRecord }) {
         FuyaoSettingsGroup(stringResource(R.string.fuyao_transitions)) {
             MotionChoice(value, change)
-            DisclosureContent(value.motion) {
+            DisclosureContent(value.motion && value.style.effects) {
                 val names = stringArrayResource(R.array.fuyao_back_animations)
                 val hints = stringArrayResource(R.array.fuyao_transition_hints)
                 val title = stringResource(if (Build.VERSION.SDK_INT >= 34) R.string.fuyao_predictive_animation
@@ -127,6 +128,8 @@ internal fun MotionSettings(binding: SettingsBinding, destinations: List<Destina
                 }
             }
         }
+        Sections(binding.motionOptions, open)
+        if (!value.style.effects) return@SettingsPage
         if (!multiple && LocalGlassButtonFactory.current != null &&
             Build.VERSION.SDK_INT >= 33 && androidx.compose.ui.platform.LocalView.current.isHardwareAccelerated) {
             FuyaoSettingsGroup("") {

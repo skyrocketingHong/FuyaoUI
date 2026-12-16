@@ -2514,13 +2514,14 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/AppU
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/AppTheme.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/AppTheme.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/AppTheme.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/AppTheme.kt
-@@ -2,6 +2,15 @@
+@@ -2,6 +2,16 @@
 
  import androidx.compose.foundation.isSystemInDarkTheme
  import androidx.compose.runtime.Composable
 +import androidx.compose.runtime.remember
 +import androidx.compose.ui.platform.LocalContext
 +import ing.fuyaoskyrocket.ui.Appearance
++import ing.fuyaoskyrocket.ui.BackAnimation
 +import ing.fuyaoskyrocket.ui.FuyaoStyle
 +import ing.fuyaoskyrocket.ui.FuyaoAppearanceHost
 +import ing.fuyaoskyrocket.ui.FuyaoTheme
@@ -2530,7 +2531,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/AppT
  import androidx.compose.runtime.CompositionLocalProvider
  import androidx.compose.runtime.getValue
  import androidx.lifecycle.compose.collectAsStateWithLifecycle
-@@ -9,8 +18,6 @@
+@@ -9,8 +19,6 @@
  import androidx.compose.runtime.staticCompositionLocalOf
  import ing.fuyaoskyrocket.applocale.ui.designsystem.holo.HoloAppTheme
  import ing.fuyaoskyrocket.applocale.ui.designsystem.kitkat.KitKatAppTheme
@@ -2539,7 +2540,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/AppT
 
  /**
   * Non-null while the Liquid Glass navigation bar preference is enabled and supported:
-@@ -52,18 +59,42 @@
+@@ -52,18 +60,46 @@
          LocalUserPreferences provides preferences,
          LocalAppMotionEnabled provides (systemMotionEnabled && preferences.animationsEnabled),
      ) {
@@ -2557,15 +2558,19 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/AppT
 +            // Respect the committed transaction and isolated gallery previews during hand-off.
 +            val resolved = saved.copy(style = FuyaoStyle.valueOf(style.name),
 +                mode = DisplayMode.valueOf(AppThemePreferences.colorMode.name),
-+                motion = preferences.animationsEnabled, systemFont = preferences.systemFontForRetro)
++                motion = preferences.animationsEnabled, systemFont = preferences.systemFontForRetro,
++                backAnimation = if (preferences.predictiveBackAnimations) saved.backAnimation else BackAnimation.Disabled)
 +            val requestedDark = when (resolved.mode) {
 +                DisplayMode.LIGHT -> false
 +                DisplayMode.DARK -> true
 +                DisplayMode.SYSTEM -> isSystemInDarkTheme()
 +            }
 +            if (resolved == saved && requestedDark == darkTheme) provideRoles()
-+            else FuyaoTheme(resolved.copy(mode = if (darkTheme) DisplayMode.DARK else DisplayMode.LIGHT),
-+                content = provideRoles)
++            else {
++                val effective = if (requestedDark == darkTheme) resolved else
++                    resolved.copy(mode = if (darkTheme) DisplayMode.DARK else DisplayMode.LIGHT)
++                FuyaoTheme(effective, content = provideRoles)
++            }
 +        }
 +    }
 +    // Only the remaining vintage menus and nine-patches need host-specific drawable locals.
@@ -3226,7 +3231,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/AppC
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation.kt
-@@ -1,6 +1,24 @@
+@@ -1,6 +1,26 @@
  package ing.fuyaoskyrocket.applocale.ui.screen
 
  import android.net.Uri
@@ -3237,6 +3242,8 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
 +import androidx.compose.material.icons.twotone.*
 +import ing.fuyaoskyrocket.ui.Destination
 +import ing.fuyaoskyrocket.ui.LocalAppearance
++import ing.fuyaoskyrocket.ui.BackAnimation
++import ing.fuyaoskyrocket.applocale.ui.screen.settings.localeMotionOptions
 +import ing.fuyaoskyrocket.ui.ThemeCatalog
 +import ing.fuyaoskyrocket.applocale.ui.screen.about.localeAbout
 +import ing.fuyaoskyrocket.ui.app.LocalTabAnimation
@@ -3251,7 +3258,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
  import androidx.activity.compose.BackHandler
  import androidx.compose.animation.SharedTransitionLayout
  import androidx.compose.foundation.layout.Box
-@@ -19,17 +37,13 @@
+@@ -19,17 +39,13 @@
  import ing.fuyaoskyrocket.applocale.ui.designsystem.motion.LocalIdentityRoute
  import androidx.compose.animation.EnterTransition
  import androidx.compose.animation.ExitTransition
@@ -3269,7 +3276,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
  import androidx.compose.foundation.layout.fillMaxSize
  import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
  import androidx.compose.runtime.Composable
-@@ -49,7 +63,6 @@
+@@ -49,7 +65,6 @@
  import ing.fuyaoskyrocket.applocale.data.preferences.AppUserPreferences
  import ing.fuyaoskyrocket.applocale.ui.designsystem.LocalUserPreferences
  import androidx.navigation.NavType
@@ -3277,7 +3284,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
  import androidx.navigation.compose.composable
  import androidx.navigation.compose.currentBackStackEntryAsState
  import androidx.navigation.compose.rememberNavController
-@@ -57,16 +70,12 @@
+@@ -57,16 +72,12 @@
  import androidx.lifecycle.Lifecycle
  import androidx.window.core.layout.WindowSizeClass
  import ing.fuyaoskyrocket.applocale.ui.appinfo.AppInfoScreen
@@ -3294,7 +3301,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
  import ing.fuyaoskyrocket.applocale.ui.main.LargeHomeScreen
  import ing.fuyaoskyrocket.applocale.ui.main.MainScreen
  import ing.fuyaoskyrocket.applocale.ui.screen.settings.SettingsPaneState
-@@ -173,15 +182,13 @@
+@@ -173,15 +184,13 @@
          }
      }
 
@@ -3311,7 +3318,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
          configurationDraftExitGuard.requestExit {
              if (navController.currentDestination?.route != Destinations.HOME) {
                  navController.navigate(Destinations.HOME) {
-@@ -190,7 +197,7 @@
+@@ -190,7 +199,7 @@
                  }
              }
              navigationScope.launch(start = CoroutineStart.UNDISPATCHED) {
@@ -3320,7 +3327,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
                  else pagerState.scrollToPage(page)
              }
          }
-@@ -230,72 +237,21 @@
+@@ -230,72 +239,21 @@
          LocalTopLevelNavigation provides topLevelNavigation,
          LocalConfigurationDraftExitGuard provides configurationDraftExitGuard,
      ) {
@@ -3408,7 +3415,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
          }
      }
  }
-@@ -308,21 +264,10 @@
+@@ -308,21 +266,10 @@
          (to == category && index && from == Destinations.HOME)
  }
 
@@ -3433,19 +3440,21 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
      navController: androidx.navigation.NavHostController,
      isCompact: Boolean,
      useWideLayout: Boolean,
-@@ -340,11 +285,6 @@
+@@ -339,12 +286,7 @@
+     modifier: Modifier = Modifier,
  ) {
      val appMotionEnabled = LocalAppMotionEnabled.current
-     val motion = appMotionEnabled && LocalUserPreferences.current.predictiveBackAnimations
+-    val motion = appMotionEnabled && LocalUserPreferences.current.predictiveBackAnimations
 -    val detailRoutes = setOf(
 -        "${Destinations.APP_INFO}/{app_id}",
 -        "${Destinations.CONFIGURATION_DETAIL}/{configuration_id}",
 -        "${Destinations.SETTINGS_CATEGORY}/{category}",
 -    )
++    val motion = appMotionEnabled
      val settingsIndex = rememberLazyListState()
      val settingsPane = remember(settingsIndex) { SettingsPaneState(settingsIndex) }
      val settingsRoute = "${Destinations.SETTINGS_CATEGORY}/{category}"
-@@ -373,42 +313,60 @@
+@@ -373,42 +315,63 @@
          !isCompact -> 300
          else -> 450
      }
@@ -3486,6 +3495,9 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
 +        if (next.blur != current.blur) request?.requestMoreBlur(next.blur)
 +        if (next.systemFont != current.systemFont) AppUserPreferences.set(BooleanPreference.SystemFontForRetro, next.systemFont)
 +        if (next.motion != current.motion) AppUserPreferences.set(BooleanPreference.AnimationsEnabled, next.motion)
++        if (next.backAnimation != current.backAnimation) {
++            AppUserPreferences.set(BooleanPreference.PredictiveBackAnimations, next.backAnimation != BackAnimation.Disabled)
++        }
 +        val extra = next.copy(style = current.style, mode = current.mode, glass = current.glass,
 +            blur = current.blur, motion = current.motion, systemFont = current.systemFont)
 +        if (extra != current) catalog.save(store, current, extra)
@@ -3493,7 +3505,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
 +        if (next.blur != current.blur && !store.contains("transparent_navigation")) {
 +            store.edit().putBoolean("transparent_navigation", next.transparentBar).apply()
 +        }
-+    }, destinations, glass, about)
++    }, destinations, glass, about, motionOptions = localeMotionOptions())
      SharedTransitionLayout(modifier.clipToBounds()) {
          val identityLayout = this
 -        NavHost(
@@ -3536,7 +3548,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
                  val homeVisibility = this
                  val focusPackage by homeEntry.savedStateHandle.getStateFlow<String?>("row.focus", null).collectAsState()
                  val focusReturn = remember(focusPackage) {
-@@ -430,8 +388,14 @@
+@@ -430,8 +393,14 @@
                          Modifier.identityPage(homeVisibility, identityPair, detail = false, identityMillis) else Modifier,
                      state = pagerState,
                      swipeEnabled = swipeEnabled,
@@ -3553,7 +3565,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
                  ) { page ->
                      when (topLevelRoutes[page]) {
                          Destinations.HOME -> {
-@@ -520,6 +484,7 @@
+@@ -520,6 +489,7 @@
                          }
                          Destinations.SETTINGS -> {
                              SettingsScreen(
@@ -3561,7 +3573,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
                                  pane = settingsPane,
                                  shared = identityLayout,
                                  route = homeVisibility,
-@@ -531,13 +496,14 @@
+@@ -531,13 +501,14 @@
                  }
              }
 
@@ -3577,7 +3589,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
                      category = category,
                      pane = settingsPane,
                      shared = identityLayout,
-@@ -552,13 +518,13 @@
+@@ -552,13 +523,13 @@
                  )
              }
 
@@ -3593,7 +3605,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
                  // Round-8 038: a completed live edit REPLACES this route with the
                  // derived configuration instead of stacking a second detail on
                  // top, and hands the edited row's package to the new page as its
-@@ -584,11 +550,11 @@
+@@ -584,11 +555,11 @@
                  )
              }
 
@@ -3666,7 +3678,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/S
                      state = indexState,
                      padding = padding,
                      selectedCategory = selectedCategory.takeIf { wide },
-@@ -116,20 +123,11 @@
+@@ -116,18 +123,8 @@
              }
              val detail: @Composable (SettingsCategory, Modifier) -> Unit = { selected, modifier ->
                  SettingsPageList(contentState, padding, modifier) {
@@ -3685,13 +3697,9 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/S
 +                    if (wide && category == null) item("title") {
 +                        ing.fuyaoskyrocket.ui.component.FuyaoSectionHeading(stringResource(selected.title))
                      }
--                    settingsSection(selected)
-+                    if (selected == SettingsCategory.Appearance) item("appearance") { sharedSettings.Personalization() }
-+                    else settingsSection(selected)
+                     settingsSection(selected)
                  }
-             }
-             when {
-@@ -167,6 +165,7 @@
+@@ -167,6 +164,7 @@
 
  @Composable
  private fun SettingsIndex(
@@ -3699,7 +3707,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/S
      state: LazyListState,
      padding: PaddingValues,
      selectedCategory: SettingsCategory?,
-@@ -175,40 +174,46 @@
+@@ -175,40 +173,43 @@
      modifier: Modifier,
  ) {
      SettingsPageList(state, padding, modifier) {
@@ -3710,8 +3718,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/S
 -        }
          item("categories", contentType = "category_index") {
              val categories: @Composable () -> Unit = {
--                SettingsCategory.entries.forEach { option ->
-+                SettingsCategory.entries.filterNot { it == SettingsCategory.Appearance }.forEach { option ->
+                 SettingsCategory.entries.forEach { option ->
                      val focus = remember(option) { FocusRequester() }
                      if (option == restoreFocus) LaunchedEffect(focus) { focus.requestFocus() }
 -                    val summary = when {
@@ -3727,9 +3734,6 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/S
 +                            SettingsCategory.Languages -> Icons.TwoTone.Translate
 +                            SettingsCategory.LanguageGuard -> Icons.TwoTone.Shield
 +                            SettingsCategory.AppList -> Icons.TwoTone.Apps
-+                            SettingsCategory.Motion -> Icons.TwoTone.AutoAwesome
-+                            SettingsCategory.Navigation -> Icons.TwoTone.Swipe
-+                            SettingsCategory.Appearance -> Icons.TwoTone.Info
 +                        }
 +                        androidx.compose.foundation.layout.Box(Modifier.focusRequester(focus)) {
 +                            ing.fuyaoskyrocket.ui.component.FuyaoNavigationPreference(
@@ -3761,7 +3765,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/S
          }
      }
  }
-@@ -222,14 +227,12 @@
+@@ -222,14 +223,12 @@
  ) {
      LazyColumn(
          state = state,
@@ -3782,7 +3786,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/S
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/SettingsSection.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/SettingsSection.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/SettingsSection.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/SettingsSection.kt
-@@ -3,28 +3,18 @@
+@@ -3,28 +3,23 @@
  import androidx.compose.foundation.layout.Arrangement
  import androidx.compose.foundation.layout.Column
  import androidx.compose.foundation.layout.ColumnScope
@@ -3790,6 +3794,11 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/S
  import androidx.compose.foundation.layout.fillMaxWidth
  import androidx.compose.foundation.lazy.LazyListScope
  import androidx.compose.runtime.Composable
++import androidx.compose.material.icons.Icons
++import androidx.compose.material.icons.twotone.*
++import androidx.compose.ui.graphics.vector.ImageVector
++import ing.fuyaoskyrocket.ui.app.AppRow
++import ing.fuyaoskyrocket.ui.app.AppSection
  import androidx.compose.ui.Modifier
 -import androidx.compose.ui.platform.LocalContext
  import androidx.compose.ui.res.stringResource
@@ -3811,28 +3820,58 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/S
 
  internal fun LazyListScope.settingsSection(category: SettingsCategory) {
      when (category) {
-@@ -43,11 +33,8 @@
+@@ -43,27 +38,30 @@
                  UserPreference(BooleanPreference.ShowAppTypes, R.string.settings_app_types, R.string.settings_app_types_summary)
              }
          }
 -        SettingsCategory.Appearance -> preferenceItem { AppearancePreferences() }
-+        SettingsCategory.Appearance -> Unit // Installed by the host settings graph.
-         SettingsCategory.Motion -> preferenceItem {
+-        SettingsCategory.Motion -> preferenceItem {
 -            PreferenceGroup {
 -                UserPreference(BooleanPreference.AnimationsEnabled, R.string.settings_animations, R.string.settings_animations_summary)
 -            }
-             val enabled = LocalUserPreferences.current.animationsEnabled
-             PreferenceGroup {
-                 UserPreference(BooleanPreference.ThemeRevealAnimation, R.string.settings_theme_reveal, R.string.settings_theme_reveal_summary, enabled)
-@@ -62,7 +49,6 @@
-                 UserPreference(BooleanPreference.RememberLastPage, R.string.settings_remember_page, R.string.settings_remember_page_summary)
-             }
+-            val enabled = LocalUserPreferences.current.animationsEnabled
+-            PreferenceGroup {
+-                UserPreference(BooleanPreference.ThemeRevealAnimation, R.string.settings_theme_reveal, R.string.settings_theme_reveal_summary, enabled)
+-                UserPreference(BooleanPreference.ParticleEffects, R.string.settings_particles, R.string.settings_particles_summary, enabled)
+-                UserPreference(BooleanPreference.PredictiveBackAnimations, R.string.settings_predictive_back, R.string.settings_predictive_back_summary, enabled)
+-            }
++    }
++}
++
++@Composable
++internal fun localeMotionOptions(): List<AppSection> {
++    val user = LocalUserPreferences.current
++    @Composable
++    fun option(setting: BooleanPreference, title: Int, hint: Int, icon: ImageVector, enabled: Boolean = true) =
++        AppRow.Toggle(setting.name, stringResource(title), user.value(setting), stringResource(hint), enabled, icon) {
++            AppUserPreferences.set(setting, it)
          }
+-        SettingsCategory.Navigation -> preferenceItem {
+-            PreferenceGroup {
+-                UserPreference(BooleanPreference.SwipeBetweenPages, R.string.settings_swipe_pages, R.string.settings_swipe_pages_summary)
+-                UserPreference(BooleanPreference.DoubleTapToTop, R.string.settings_double_tap, R.string.settings_double_tap_summary)
+-                UserPreference(BooleanPreference.RememberLastPage, R.string.settings_remember_page, R.string.settings_remember_page_summary)
+-            }
+-        }
 -        SettingsCategory.About -> aboutItems()
-     }
+-    }
++    return listOf(
++        AppSection(stringResource(R.string.fuyao_locale_effects_label), listOf(
++            option(BooleanPreference.ThemeRevealAnimation, R.string.settings_theme_reveal, R.string.settings_theme_reveal_summary,
++                Icons.TwoTone.AutoAwesome, user.animationsEnabled),
++            option(BooleanPreference.ParticleEffects, R.string.settings_particles, R.string.settings_particles_summary,
++                Icons.TwoTone.Grain, user.animationsEnabled),
++        )),
++        AppSection(stringResource(R.string.fuyao_locale_gestures_label), listOf(
++            option(BooleanPreference.SwipeBetweenPages, R.string.settings_swipe_pages, R.string.settings_swipe_pages_summary, Icons.TwoTone.Swipe),
++            option(BooleanPreference.DoubleTapToTop, R.string.settings_double_tap, R.string.settings_double_tap_summary, Icons.TwoTone.VerticalAlignTop),
++            option(BooleanPreference.RememberLastPage, R.string.settings_remember_page, R.string.settings_remember_page_summary, Icons.TwoTone.History),
++        )),
++    )
  }
 
-@@ -76,40 +62,7 @@
+ private fun LazyListScope.preferenceItem(content: @Composable () -> Unit) {
+@@ -76,40 +74,7 @@
 
  @Composable
  private fun PreferenceGroup(content: @Composable ColumnScope.() -> Unit) {
@@ -4755,70 +4794,61 @@ diff --git a/app/src/main/res/values/fuyao_navigation.xml b/app/src/main/res/val
 new file mode 100644
 --- /dev/null
 +++ b/app/src/main/res/values/fuyao_navigation.xml
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,7 @@
 +<resources>
 +    <string name="fuyao_locale_dock_apps">Apps</string>
 +    <string name="fuyao_locale_dock_system">System</string>
 +    <string name="fuyao_locale_dock_profiles">Profiles</string>
 +    <string name="fuyao_locale_effects_label">Visual effects</string>
-+    <string name="fuyao_locale_effects_summary">Theme transitions, deletion effects and back gestures</string>
 +    <string name="fuyao_locale_gestures_label">Page gestures</string>
-+    <string name="fuyao_locale_gestures_summary">Swipe, double-tap and startup page</string>
 +</resources>
 diff --git a/app/src/main/res/values-zh-rCN/fuyao_navigation.xml b/app/src/main/res/values-zh-rCN/fuyao_navigation.xml
 new file mode 100644
 --- /dev/null
 +++ b/app/src/main/res/values-zh-rCN/fuyao_navigation.xml
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,7 @@
 +<resources>
 +    <string name="fuyao_locale_dock_apps">应用</string>
 +    <string name="fuyao_locale_dock_system">系统</string>
 +    <string name="fuyao_locale_dock_profiles">配置</string>
 +    <string name="fuyao_locale_effects_label">视觉效果</string>
-+    <string name="fuyao_locale_effects_summary">主题展开、删除粒子和返回预览</string>
 +    <string name="fuyao_locale_gestures_label">页面手势</string>
-+    <string name="fuyao_locale_gestures_summary">左右滑动、双击回顶和启动页面</string>
 +</resources>
 diff --git a/app/src/main/res/values-ja/fuyao_navigation.xml b/app/src/main/res/values-ja/fuyao_navigation.xml
 new file mode 100644
 --- /dev/null
 +++ b/app/src/main/res/values-ja/fuyao_navigation.xml
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,7 @@
 +<resources>
 +    <string name="fuyao_locale_dock_apps">アプリ</string>
 +    <string name="fuyao_locale_dock_system">システム</string>
 +    <string name="fuyao_locale_dock_profiles">設定一覧</string>
 +    <string name="fuyao_locale_effects_label">視覚効果</string>
-+    <string name="fuyao_locale_effects_summary">テーマ切替、削除エフェクト、戻るジェスチャー</string>
 +    <string name="fuyao_locale_gestures_label">ページ操作</string>
-+    <string name="fuyao_locale_gestures_summary">スワイプ、ダブルタップ、起動ページ</string>
 +</resources>
 diff --git a/app/src/main/res/values-pt-rBR/fuyao_navigation.xml b/app/src/main/res/values-pt-rBR/fuyao_navigation.xml
 new file mode 100644
 --- /dev/null
 +++ b/app/src/main/res/values-pt-rBR/fuyao_navigation.xml
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,7 @@
 +<resources>
 +    <string name="fuyao_locale_dock_apps">Apps</string>
 +    <string name="fuyao_locale_dock_system">Sistema</string>
 +    <string name="fuyao_locale_dock_profiles">Perfis</string>
 +    <string name="fuyao_locale_effects_label">Efeitos visuais</string>
-+    <string name="fuyao_locale_effects_summary">Transição de tema, efeitos de exclusão e prévia de voltar</string>
 +    <string name="fuyao_locale_gestures_label">Gestos</string>
-+    <string name="fuyao_locale_gestures_summary">Deslizar, toque duplo e página inicial</string>
 +</resources>
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/SettingsCategory.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/SettingsCategory.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/SettingsCategory.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/SettingsCategory.kt
-@@ -13,7 +13,6 @@
+@@ -12,8 +12,4 @@
+     Languages(R.string.settings_language_display, R.string.settings_languages_description, AppSymbol.Info),
      LanguageGuard(R.string.locale_guard_title, R.string.settings_guard_description, AppSymbol.Pin),
      AppList(R.string.settings_app_list, R.string.settings_list_description, AppSymbol.Menu),
-     Appearance(R.string.settings_appearance, R.string.settings_appearance_description, AppSymbol.Settings),
+-    Appearance(R.string.settings_appearance, R.string.settings_appearance_description, AppSymbol.Settings),
 -    Motion(R.string.settings_motion, R.string.settings_motion_description, AppSymbol.Refresh),
 -    Navigation(R.string.settings_navigation, R.string.settings_navigation_description, AppSymbol.Forward),
 -    About(R.string.about, R.string.about_summary, AppSymbol.Info),
-+    Motion(R.string.fuyao_locale_effects_label, R.string.fuyao_locale_effects_summary, AppSymbol.Refresh),
-+    Navigation(R.string.fuyao_locale_gestures_label, R.string.fuyao_locale_gestures_summary, AppSymbol.Forward),
  }
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/component/AppOverlays.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/component/AppOverlays.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/component/AppOverlays.kt
@@ -8252,3 +8282,51 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/main/LargeHomeScr
 -        AppPageHeading(title = stringResource(R.string.select_an_app_description))
 -    }
 -}
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -278,7 +278,7 @@
+     <string name="settings_region_flags">Show regional flags</string>
+     <string name="settings_region_flags_summary">Use regional flags for language variants. Turn off to show region or script codes.</string>
+     <string name="settings_swipe_pages">Swipe between pages</string>
+-    <string name="settings_swipe_pages_summary">Swipe page content left or right to switch between app languages, system languages, configurations, settings, and about.</string>
++    <string name="settings_swipe_pages_summary">Swipe left or right to switch between Apps, System, Profiles and Settings.</string>
+     <string name="settings_double_tap">Double-tap to scroll to top</string>
+     <string name="settings_double_tap_summary">Double-tap the current navigation tab to return to the top of its page.</string>
+     <string name="settings_remember_page">Remember last page</string>
+diff --git a/app/src/main/res/values-zh-rCN/strings.xml b/app/src/main/res/values-zh-rCN/strings.xml
+--- a/app/src/main/res/values-zh-rCN/strings.xml
++++ b/app/src/main/res/values-zh-rCN/strings.xml
+@@ -254,7 +254,7 @@
+     <string name="settings_region_flags">显示地区旗帜</string>
+     <string name="settings_region_flags_summary">语言变体使用地区旗帜；关闭后显示地区或文字代码。</string>
+     <string name="settings_swipe_pages">横滑切换页面</string>
+-    <string name="settings_swipe_pages_summary">左右滑动页面内容，切换应用、系统语言、配置、设置和关于。</string>
++    <string name="settings_swipe_pages_summary">左右滑动可切换应用、系统语言、配置和设置。</string>
+     <string name="settings_double_tap">双击标签回到顶部</string>
+     <string name="settings_double_tap_summary">双击当前导航标签，回到该页顶部。</string>
+     <string name="settings_remember_page">记住上次页面</string>
+diff --git a/app/src/main/res/values-ja/strings.xml b/app/src/main/res/values-ja/strings.xml
+--- a/app/src/main/res/values-ja/strings.xml
++++ b/app/src/main/res/values-ja/strings.xml
+@@ -254,7 +254,7 @@
+     <string name="settings_region_flags">地域の旗を表示</string>
+     <string name="settings_region_flags_summary">言語の地域別候補に旗を表示します。オフにすると地域や文字のコードを表示します。</string>
+     <string name="settings_swipe_pages">スワイプで画面を切り替える</string>
+-    <string name="settings_swipe_pages_summary">画面の内容を左右にスワイプすると、アプリ言語、システム言語、構成、設定、アプリ情報を切り替えられます。</string>
++    <string name="settings_swipe_pages_summary">左右にスワイプすると、アプリ、システム言語、構成、設定を切り替えられます。</string>
+     <string name="settings_double_tap">ダブルタップで先頭に戻る</string>
+     <string name="settings_double_tap_summary">現在のナビゲーションタブをダブルタップすると、その画面の先頭に戻ります。</string>
+     <string name="settings_remember_page">前回の画面を記憶</string>
+diff --git a/app/src/main/res/values-pt-rBR/strings.xml b/app/src/main/res/values-pt-rBR/strings.xml
+--- a/app/src/main/res/values-pt-rBR/strings.xml
++++ b/app/src/main/res/values-pt-rBR/strings.xml
+@@ -254,7 +254,7 @@
+     <string name="settings_region_flags">Mostrar bandeiras regionais</string>
+     <string name="settings_region_flags_summary">Usa bandeiras para variantes de idioma. Desative para mostrar códigos de região ou escrita.</string>
+     <string name="settings_swipe_pages">Deslizar entre páginas</string>
+-    <string name="settings_swipe_pages_summary">Deslize o conteúdo para os lados para alternar entre idiomas de apps, idiomas do sistema, configurações, ajustes e sobre.</string>
++    <string name="settings_swipe_pages_summary">Deslize para alternar entre apps, idiomas do sistema, perfis e ajustes.</string>
+     <string name="settings_double_tap">Tocar duas vezes para ir ao topo</string>
+     <string name="settings_double_tap_summary">Toque duas vezes na aba atual para voltar ao início da página.</string>
+     <string name="settings_remember_page">Lembrar última página</string>

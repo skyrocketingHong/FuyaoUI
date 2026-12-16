@@ -22,6 +22,10 @@ import ing.fuyaoskyrocket.ui.component.MiniControls
 @Composable
 internal fun BackPreview(style: FuyaoStyle, animation: BackAnimation) {
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    if (animation == BackAnimation.Disabled) {
+        MiniControls()
+        return
+    }
     if (animation == BackAnimation.Scale) {
         Box(Modifier.fillMaxSize()) {
             MiniControls(alternate = true)

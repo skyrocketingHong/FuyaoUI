@@ -41,6 +41,10 @@ internal fun pageTransitions(
     style: FuyaoStyle, animation: BackAnimation, motion: Boolean, rtl: Boolean, drift: Int,
 ): PageTransitions {
     if (!motion) return PageTransitions()
+    if (animation == BackAnimation.Disabled) {
+        val forward = pageTransitions(style, BackAnimation.Miuix, true, rtl, drift)
+        return PageTransitions(forward.enter, forward.exit)
+    }
     val sign = if (rtl) -1 else 1
     if (!style.effects) return PageTransitions(
         slideInHorizontally(tween(280)) { sign * it },

@@ -123,6 +123,7 @@
         <item>Parallax</item>
         <item>Crossfade</item>
         <item>Lift</item>
+        <item>Off</item>
     </string-array>
     <string name="fuyao_expanded">Expanded</string>
     <string name="fuyao_collapsed">Collapsed</string>
@@ -184,6 +185,7 @@
         <item>Moves both pages with a short horizontal offset.</item>
         <item>Fades between pages without sliding.</item>
         <item>Lowers the current page to reveal the one underneath.</item>
+        <item>Return immediately. Other app animations stay enabled.</item>
     </string-array>
     <string name="fuyao_glass_growth">Lens height increase</string>
     <string name="fuyao_glass_magnification">Icon and label magnification</string>

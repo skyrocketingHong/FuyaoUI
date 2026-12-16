@@ -123,6 +123,7 @@
         <item>视差滑动</item>
         <item>交叉淡化</item>
         <item>纵向升降</item>
+        <item>关闭</item>
     </string-array>
     <string name="fuyao_expanded">已展开</string>
     <string name="fuyao_collapsed">已收起</string>
@@ -184,6 +185,7 @@
         <item>两页沿水平方向小幅错开。</item>
         <item>页面交替淡入淡出，不产生横向位移。</item>
         <item>当前页面向下退场，露出下方页面。</item>
+        <item>直接返回上一页，其他动效保持开启。</item>
     </string-array>
     <string name="fuyao_glass_growth">按压镜片增高</string>
     <string name="fuyao_glass_magnification">图标与文字放大</string>
