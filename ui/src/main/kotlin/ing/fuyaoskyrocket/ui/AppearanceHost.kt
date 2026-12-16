@@ -88,7 +88,7 @@ fun FuyaoStyleHost(
     val context = LocalContext.current
     val store = remember(context) { context.getSharedPreferences("app_theme", 0) }
     val catalog = remember(defaultStyle) {
-        ThemeCatalog(listOf(FuyaoStyle.MATERIAL_YOU, FuyaoStyle.MIUIX), defaultStyle)
+        ThemeCatalog(default = defaultStyle)
     }
     StoredAppearance(store, catalog, Appearance()) { value, change ->
         val choose: (FuyaoStyle) -> Unit = { change(value.copy(style = it)) }

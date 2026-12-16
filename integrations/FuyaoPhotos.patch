@@ -1149,15 +1149,13 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/theme/Pho
 new file mode 100644
 --- /dev/null
 +++ b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/theme/PhotoPreferences.kt
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,37 @@
 +package ing.fuyaoskyrocket.photoinfo.ui.theme
 +
 +import ing.fuyaoskyrocket.photoinfo.domain.model.*
 +import ing.fuyaoskyrocket.ui.*
 +
-+internal val photoThemes = ThemeCatalog(listOf(
-+    FuyaoStyle.MATERIAL_YOU, FuyaoStyle.MATERIAL3_EXPRESSIVE, FuyaoStyle.MIUIX,
-+))
++internal val photoThemes = ThemeCatalog()
 +
 +/** Legacy workspace preferences are fallbacks until the user changes the corresponding shared setting. */
 +internal fun WorkspaceSettings.appearanceDefaults() = Appearance(

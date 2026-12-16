@@ -43,10 +43,10 @@
     "title": "应用主题",
     "source": "FuyaoTheme",
     "hosts": {
-      "Color": "FuyaoColorTheme",
+      "Color": "FuyaoGlassActivity",
       "Locale": "AppTheme、AppThemeProvider",
-      "Photos": "PhotoInfoTheme",
-      "Keyboard": "FuyaoKeyboardTheme"
+      "Photos": "FuyaoAppearanceHost",
+      "Keyboard": "SettingsTheme"
     },
     "themes": {
       "ECLAIR": "EclairAppTheme / ECLAIR",
@@ -61,7 +61,7 @@
       "MATERIAL3_EXPRESSIVE": "MaterialExpressiveTheme",
       "MIUIX": "MiuixTheme"
     },
-    "check": "切换风格时保留路由、已选项和草稿。核对各年代的栏位、分组和选择行为"
+    "check": "五个应用都能切换 11 套风格。保留路由、已选项和草稿，核对栏位、分组和日夜文字对比度。"
   },
   {
     "id": "FuyaoAppearanceHost",
@@ -3069,19 +3069,19 @@
       "Locale": "·"
     },
     "themes": {
-      "ECLAIR": "保留原偏好，按宿主范围回退",
-      "FROYO": "保留原偏好，按宿主范围回退",
-      "GINGERBREAD": "保留原偏好，按宿主范围回退",
-      "HOLO_HONEYCOMB": "保留原偏好，按宿主范围回退",
-      "HOLO_ICS": "保留原偏好，按宿主范围回退",
-      "HOLO_KITKAT": "保留原偏好，按宿主范围回退",
-      "MATERIAL_LOLLIPOP": "保留原偏好，按宿主范围回退",
-      "MATERIAL_ROUNDED": "保留原偏好，按宿主范围回退",
-      "MATERIAL_YOU": "既有应用：既有应用外观接入",
-      "MATERIAL3_EXPRESSIVE": "保留原偏好，按宿主范围回退",
-      "MIUIX": "既有应用：既有应用外观接入"
+      "ECLAIR": "按年代分组，保留风格标识和偏好",
+      "FROYO": "按年代分组，保留风格标识和偏好",
+      "GINGERBREAD": "按年代分组，保留风格标识和偏好",
+      "HOLO_HONEYCOMB": "按年代分组，保留风格标识和偏好",
+      "HOLO_ICS": "按年代分组，保留风格标识和偏好",
+      "HOLO_KITKAT": "按年代分组，保留风格标识和偏好",
+      "MATERIAL_LOLLIPOP": "按年代分组，保留风格标识和偏好",
+      "MATERIAL_ROUNDED": "按年代分组，保留风格标识和偏好",
+      "MATERIAL_YOU": "按年代分组，保留风格标识和偏好",
+      "MATERIAL3_EXPRESSIVE": "按年代分组，保留风格标识和偏好",
+      "MIUIX": "按年代分组，保留风格标识和偏好"
     },
-    "check": "保留宿主已有导航、模式和配色，系统设置与应用调用使用同一份风格偏好。"
+    "check": "默认开放全部风格，保留宿主导航、显示模式和偏好。应用与系统日夜模式相反时复查文字、图标和弹窗。"
   },
   {
     "id": "FuyaoStylePreference",
@@ -3106,17 +3106,17 @@
       "Locale": "·"
     },
     "themes": {
-      "ECLAIR": "保留原偏好，按宿主范围回退",
-      "FROYO": "保留原偏好，按宿主范围回退",
-      "GINGERBREAD": "保留原偏好，按宿主范围回退",
-      "HOLO_HONEYCOMB": "保留原偏好，按宿主范围回退",
-      "HOLO_ICS": "保留原偏好，按宿主范围回退",
-      "HOLO_KITKAT": "保留原偏好，按宿主范围回退",
-      "MATERIAL_LOLLIPOP": "保留原偏好，按宿主范围回退",
-      "MATERIAL_ROUNDED": "保留原偏好，按宿主范围回退",
-      "MATERIAL_YOU": "既有应用：应用风格设置行",
-      "MATERIAL3_EXPRESSIVE": "保留原偏好，按宿主范围回退",
-      "MIUIX": "既有应用：应用风格设置行"
+      "ECLAIR": "按年代分组，保留风格标识和偏好",
+      "FROYO": "按年代分组，保留风格标识和偏好",
+      "GINGERBREAD": "按年代分组，保留风格标识和偏好",
+      "HOLO_HONEYCOMB": "按年代分组，保留风格标识和偏好",
+      "HOLO_ICS": "按年代分组，保留风格标识和偏好",
+      "HOLO_KITKAT": "按年代分组，保留风格标识和偏好",
+      "MATERIAL_LOLLIPOP": "按年代分组，保留风格标识和偏好",
+      "MATERIAL_ROUNDED": "按年代分组，保留风格标识和偏好",
+      "MATERIAL_YOU": "按年代分组，保留风格标识和偏好",
+      "MATERIAL3_EXPRESSIVE": "按年代分组，保留风格标识和偏好",
+      "MIUIX": "按年代分组，保留风格标识和偏好"
     },
     "check": "按已接入的风格分组，一次点按选中。稳定 ID 和偏好保留，不重建业务状态。"
   },

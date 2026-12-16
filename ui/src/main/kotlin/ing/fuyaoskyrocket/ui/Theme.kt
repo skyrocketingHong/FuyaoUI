@@ -1,7 +1,12 @@
 package ing.fuyaoskyrocket.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.runtime.*
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.eclair.EclairAppTheme
@@ -32,7 +37,14 @@ internal fun DisplayMode.isDark(): Boolean = when (this) {
 fun FuyaoTheme(appearance: Appearance, materialColors: androidx.compose.material3.ColorScheme? = null, content: @Composable () -> Unit) {
     val dark = appearance.mode.isDark()
     val stableContent = rememberUpdatedState(content)
-    val body = remember { movableContentOf { stableContent.value() } }
+    val page = remember { movableContentOf { stableContent.value() } }
+    // Native controls are rendered by their own backend. A workspace can also host
+    // Material fields, dialogs or custom content reading the ambient foreground.
+    // Keep that content inside the same movable group across style changes.
+    val body: @Composable () -> Unit = {
+        if (AppUiTheme.policy.controls == AppControlFamily.Material3) page()
+        else WorkspaceColors(dark, page)
+    }
     CompositionLocalProvider(
         LocalAppearance provides appearance,
         LocalAppMotionEnabled provides (appearance.motion && rememberSystemMotionEnabled()),
@@ -50,5 +62,33 @@ fun FuyaoTheme(appearance: Appearance, materialColors: androidx.compose.material
             FuyaoStyle.MATERIAL3_EXPRESSIVE -> MaterialAppTheme(dark, expressive = true, colors = materialColors, content = body)
             FuyaoStyle.MIUIX -> MiuixAppTheme(dark, body)
         }
+    }
+}
+
+@Composable
+private fun WorkspaceColors(dark: Boolean, content: @Composable () -> Unit) {
+    val palette = AppUiTheme.palette
+    val indication = LocalIndication.current
+    val colors = remember(dark, palette) {
+        val base = if (dark) darkColorScheme() else lightColorScheme()
+        with(palette) {
+            val panel = secondarySurface.compositeOver(background)
+            base.copy(
+                background = background, onBackground = foreground,
+                surface = surface.compositeOver(background), onSurface = surfaceContent,
+                surfaceVariant = panel, onSurfaceVariant = muted,
+                surfaceContainerLowest = background, surfaceContainerLow = panel,
+                surfaceContainer = panel, surfaceContainerHigh = panel, surfaceContainerHighest = panel,
+                primary = accent, onPrimary = onAccent, surfaceTint = accent,
+                primaryContainer = selected.compositeOver(background), onPrimaryContainer = onSelected,
+                secondaryContainer = selected.compositeOver(background), onSecondaryContainer = onSelected,
+                outlineVariant = divider,
+            )
+        }
+    }
+    MaterialTheme(colorScheme = colors) {
+        // Preserve the era's pressed state and ripple.
+        CompositionLocalProvider(LocalIndication provides indication,
+            LocalContentColor provides palette.foreground, content = content)
     }
 }
