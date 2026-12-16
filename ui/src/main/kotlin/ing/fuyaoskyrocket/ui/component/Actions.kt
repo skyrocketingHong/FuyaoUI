@@ -124,6 +124,7 @@ fun FuyaoReorderRow(title: String, handle: String, up: String, down: String,
 
 @Composable
 fun FuyaoPager(state: PagerState, onSettled: (Int) -> Unit, content: @Composable (Int) -> Unit) {
+    ing.fuyaoskyrocket.ui.app.FollowTabDrag(state)
     val callback by rememberUpdatedState(onSettled)
     LaunchedEffect(state) {
         var last = state.settledPage

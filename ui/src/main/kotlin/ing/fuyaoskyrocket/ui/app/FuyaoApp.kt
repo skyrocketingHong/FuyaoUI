@@ -19,8 +19,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -101,7 +100,7 @@ private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
     val motion = LocalAppMotionEnabled.current
     val effect = if (appearance.style.effects) LocalTabAnimation.current else TabAnimation.Slide
     val activity = LocalActivity.current
-    val feedback = LocalHapticFeedback.current
+    val view = LocalView.current
     val activeDetail = entry?.arguments?.getString("id")
     val current = if (route == MainRoute) root else activeDetail?.let(spec.detail)
     // A pending discard belongs to one draft and one set of possible destinations.
@@ -112,14 +111,10 @@ private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
             if (controller.previousBackStackEntry != null) controller.popBackStack() else activity?.finish()
         } else if (target in ids) {
             val index = ids.indexOf(target)
-            val previous = pager.settledPage
-            scope.launch {
+            if (pager.targetPage != index) view.tabTick()
+            scope.launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
                 if (motion) pager.animateScrollToPage(index, animationSpec = effect.spec)
                 else pager.scrollToPage(index)
-                // A preempted, refused or cancelled request never confirms an uncommitted tab.
-                if (index != previous && pager.settledPage == index && controller.currentBackStackEntry == entry) {
-                    feedback.performHapticFeedback(HapticFeedbackType.Confirm)
-                }
             }
         } else if (target != route) {
             controller.navigate(target) { launchSingleTop = !target.startsWith("detail/") }

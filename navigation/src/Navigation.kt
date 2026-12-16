@@ -2,7 +2,6 @@ package ing.fuyaoskyrocket.ui
 
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import ing.fuyaoskyrocket.ui.app.*
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
@@ -312,6 +311,13 @@ fun FuyaoTabs(
     titles: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier,
 ) {
     require(selected in titles.indices)
+    val view = LocalView.current
+    val select: (Int) -> Unit = { index ->
+        if (index in titles.indices && index != selected) {
+            view.tabTick()
+            onSelect(index)
+        }
+    }
     when (AppUiTheme.policy.controls) {
         AppControlFamily.Material3 -> androidx.compose.material3.SecondaryScrollableTabRow(
             selectedTabIndex = selected, modifier = modifier.fillMaxWidth(),
@@ -319,7 +325,7 @@ fun FuyaoTabs(
         ) {
             titles.forEachIndexed { index, title ->
                 androidx.compose.material3.Tab(
-                    selected = selected == index, onClick = { if (selected != index) onSelect(index) },
+                    selected = selected == index, onClick = { select(index) },
                     text = { FuyaoText(title, maxLines = 1, style = AppUiTheme.textStyles.label,
                         color = if (index == selected) AppUiTheme.palette.accent else AppUiTheme.palette.muted) },
                 )
@@ -334,7 +340,7 @@ fun FuyaoTabs(
                 with(density) { (widest.toDp() + 28.dp).coerceAtLeast(72.dp) }
             }
             top.yukonga.miuix.kmp.basic.TabRow(
-                tabs = titles, selectedTabIndex = selected, onTabSelected = onSelect,
+                tabs = titles, selectedTabIndex = selected, onTabSelected = select,
                 modifier = modifier.fillMaxWidth().padding(vertical = 4.dp), minWidth = minimum,
                 maxWidth = maxOf(minimum, 192.dp), height = 40.dp * density.fontScale.coerceAtLeast(1f),
             )
@@ -342,7 +348,7 @@ fun FuyaoTabs(
         else -> Row(modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             titles.forEachIndexed { index, title ->
-                FuyaoFilterChip(selected == index, { onSelect(index) }, title)
+                FuyaoFilterChip(selected == index, { select(index) }, title)
             }
         }
     }
@@ -401,7 +407,8 @@ fun FuyaoNavigationHost(
     require(destinations.isNotEmpty() && destinations.size == state.pageCount)
     val motion = LocalAppMotionEnabled.current
     val animation = if (AppUiTheme.style.effects) LocalTabAnimation.current else TabAnimation.Slide
-    val feedback = LocalHapticFeedback.current
+    val view = LocalView.current
+    FollowTabDrag(state)
     val draggable = userScrollEnabled && intercept == null && destinations.all { it.enabled }
     val scope = key(state) { rememberCoroutineScope() }
     val drag = remember(state, motion, animation) { DockDrag(state, scope, motion, animation) }
@@ -414,12 +421,13 @@ fun FuyaoNavigationHost(
         onNavigate = intercept ?: { id ->
             val index = destinations.indexOfFirst { it.id == id }
             val settling = drag.finish(index)
-            scope.launch {
-                if (settling != null) settling.join()
-                else if (motion) state.animateScrollToPage(index, animationSpec = animation.spec)
-                else state.scrollToPage(index)
-                if (selected != id && state.settledPage == index) {
-                    feedback.performHapticFeedback(HapticFeedbackType.Confirm)
+            // The glass drag already reports crossings in pointer coordinates.
+            // For a tap give feedback in the same input dispatch as the page request.
+            if (settling == null && (!state.isScrollInProgress || state.targetPage != index)) {
+                view.tabTick()
+                scope.launch(start = kotlinx.coroutines.CoroutineStart.UNDISPATCHED) {
+                    if (motion) state.animateScrollToPage(index, animationSpec = animation.spec)
+                    else state.scrollToPage(index)
                 }
             }
             Unit

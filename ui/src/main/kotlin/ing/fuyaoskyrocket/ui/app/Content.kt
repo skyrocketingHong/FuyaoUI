@@ -212,6 +212,7 @@ internal fun TabPanels(body: PageBody.Tabs, padding: PaddingValues, open: (Strin
             }
         }, Modifier.padding(horizontal = inset, vertical = 8.dp))
         // Nested horizontal pagers would consume a swipe intended for the next primary destination.
+        FollowTabDrag(pages)
         HorizontalPager(state = pages, userScrollEnabled = swipeEnabled) { page ->
             val panel = body.panels[page]
             val fade = motion && AppUiTheme.style.effects && animation == TabAnimation.Fade

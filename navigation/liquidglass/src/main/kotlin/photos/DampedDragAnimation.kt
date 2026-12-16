@@ -170,7 +170,11 @@ internal class DampedDragAnimation(
         val travel = (limitedVelocity * ProjectionSeconds).coerceIn(-.5f, .5f)
         val index = (dragPosition + travel).roundToInt().coerceIn(0, lastIndex)
         // A disabled item or a refused route must settle back to the committed tab.
-        if (index != selection()) onSelect(index)
+        if (index != selection()) {
+            // A quick fling can select the next tab before the finger crosses its midpoint.
+            if (index != dragPosition.roundToInt() && onPreview != null) onCrossTab()
+            onSelect(index)
+        }
         settleTo(selection(), limitedVelocity)
     }
 
