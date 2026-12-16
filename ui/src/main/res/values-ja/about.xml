@@ -1,4 +1,13 @@
 <resources>
     <string name="fuyao_about_info">アプリ情報</string>
     <string name="fuyao_license_summary">このアプリで使用しているライブラリのライセンスと通知を表示します。</string>
+    <string name="fuyao_project_source">プロジェクトのソース</string>
+    <string name="fuyao_open_link_error">リンクを開けません</string>
+    <string name="fuyao_search_licenses">ライブラリとライセンスを検索</string>
+    <string name="fuyao_notices">ライセンスと通知</string>
+    <string name="fuyao_library_error">ライブラリ一覧を読み込めません。</string>
+    <string name="fuyao_library_retry">再試行</string>
+    <string name="fuyao_credits">謝辞</string>
+    <string name="fuyao_project_license">プロジェクトのライセンス</string>
+    <string name="fuyao_build_info">ビルド情報</string>
 </resources>

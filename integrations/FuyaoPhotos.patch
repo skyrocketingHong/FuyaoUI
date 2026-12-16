@@ -2012,7 +2012,7 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/SettingsS
  import androidx.compose.foundation.layout.*
  import androidx.compose.foundation.text.KeyboardOptions
  import androidx.compose.material3.*
-@@ -23,42 +18,53 @@
+@@ -23,42 +18,60 @@
  import androidx.compose.runtime.saveable.rememberSaveable
  import androidx.compose.ui.Alignment
  import androidx.compose.ui.Modifier
@@ -2042,7 +2042,8 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/SettingsS
 -
 -private enum class SettingsCategory(@StringRes val label: Int, @StringRes val description: Int, @DrawableRes val icon: Int) {
 +import androidx.compose.ui.graphics.vector.ImageVector
-+import androidx.compose.ui.platform.LocalUriHandler
++import ing.fuyaoskyrocket.photoinfo.BuildConfig
++import ing.fuyaoskyrocket.ui.R as UiR
 +import androidx.compose.ui.res.vectorResource
 +import ing.fuyaoskyrocket.ui.AppUiTheme
 +import ing.fuyaoskyrocket.ui.app.*
@@ -2052,15 +2053,21 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/SettingsS
 +
 +@Composable
 +internal fun photoAbout(): About {
-+    val links = LocalUriHandler.current
 +    val project = "https://github.com/skyrocketingHong/FuyaoPhotos"
++    val license = stringResource(UiR.string.fuyao_project_license)
 +    return About(
-+        description = stringResource(R.string.about_features) + "\n" + stringResource(R.string.about_colors_credit),
-+        author = stringResource(R.string.about_credit),
-+        actions = listOf(
-+            AppAction("GitHub", AppSymbol.Info) { links.openUri(project) },
-+            AppAction("AGPL-3.0-only", AppSymbol.Info) { links.openUri("$project/blob/main/LICENSE") },
-+        ),
++        description = stringResource(R.string.about_features),
++        author = "扶摇skyrocketing",
++        version = stringResource(R.string.about_version, BuildConfig.MARKETING_VERSION,
++            BuildConfig.BUILD_NUMBER, BuildConfig.BUILD_TYPE),
++        projectUrl = project,
++        sections = listOf(AppSection(stringResource(UiR.string.fuyao_credits), listOf(
++            AppRow.Link("color", "Fuyao Color", "https://github.com/skyrocketingHong/FuyaoColorPicker",
++                stringResource(R.string.about_colors_credit)),
++        ))),
++        loadLibraries = { listOf(
++            LibraryNotice("Fuyao Photos", license, licenses = mapOf("AGPL-3.0-only" to "$project/blob/main/LICENSE")),
++        ) },
 +    )
 +}
 +
@@ -2082,7 +2089,7 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/SettingsS
      onUpdate:((EditorSettings)->EditorSettings)->Unit,onApplyAuthor:()->Unit) {
      var author by rememberSaveable { mutableStateOf(settings.defaultAuthor) }
      var mainFocal by rememberSaveable { mutableStateOf(settings.fallbackMainFocal) }
-@@ -71,31 +77,13 @@
+@@ -71,31 +84,13 @@
      val sharing = workspace.sharing
      val validMainFocal = settings.copy(fallbackMainFocal = mainFocal).validFocal
      var selectedCategory by rememberSaveable { mutableStateOf(SettingsCategory.CARDS) }
@@ -2117,7 +2124,7 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/SettingsS
                  SettingsChoiceRow(stringResource(R.string.workspace_startup), startPage,
                      StartPage.entries.associateWith { stringResource(when(it) {
                          StartPage.MAP -> R.string.photo_map_title; StartPage.EDITOR -> R.string.photo_cards_title
-@@ -116,7 +104,7 @@
+@@ -116,7 +111,7 @@
                  Column {
                  PhotoFeature.entries.forEach { feature ->
                      val selected = feature in workspace.sharedFeatures
@@ -2126,7 +2133,7 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/SettingsS
                          onValueChange={ checked -> if (canEdit()) onUpdate {
                              it.copy(workspace = it.workspace.copy(sharedFeatures = if (checked)
                                  it.workspace.sharedFeatures + feature else it.workspace.sharedFeatures - feature))
-@@ -126,73 +114,59 @@
+@@ -126,73 +121,59 @@
                              PhotoFeature.CARDS -> R.string.photo_cards_title; PhotoFeature.METADATA -> R.string.photo_metadata_title
                              PhotoFeature.COLORS -> R.string.colors_title
                          }), Modifier.weight(1f))
@@ -2250,7 +2257,7 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/SettingsS
                      label={ Text(stringResource(R.string.main_focal)) },
                      placeholder={ Text(stringResource(R.string.focal_example)) },singleLine=true,
                      keyboardOptions=KeyboardOptions(keyboardType=KeyboardType.Decimal),
-@@ -202,91 +176,36 @@
+@@ -202,91 +183,36 @@
          }
      }
 
@@ -2604,3 +2611,34 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/features/col
              PhotoColorInfoContent(info, hdrDisplayEnabled)
          }
      }
+diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/AboutContent.kt b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/AboutContent.kt
+deleted file mode 100644
+--- a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/AboutContent.kt
++++ /dev/null
+@@ -1,26 +0,0 @@
+-package ing.fuyaoskyrocket.photoinfo.ui.components
+-
+-import androidx.compose.foundation.layout.*
+-import androidx.compose.material3.*
+-import androidx.compose.runtime.Composable
+-import androidx.compose.ui.res.stringResource
+-import androidx.compose.ui.platform.LocalUriHandler
+-import androidx.compose.ui.unit.dp
+-import ing.fuyaoskyrocket.photoinfo.BuildConfig
+-import ing.fuyaoskyrocket.photoinfo.R
+-
+-@OptIn(ExperimentalLayoutApi::class)
+-@Composable
+-fun AboutContent() {
+-    val links = LocalUriHandler.current
+-    Column(verticalArrangement=Arrangement.spacedBy(12.dp)) {
+-        Text(stringResource(R.string.about_version,BuildConfig.MARKETING_VERSION,BuildConfig.BUILD_NUMBER,BuildConfig.BUILD_TYPE),style=MaterialTheme.typography.titleSmall)
+-        Text(stringResource(R.string.about_features),style=MaterialTheme.typography.bodyMedium)
+-        Text(stringResource(R.string.about_credit) + "\n" + stringResource(R.string.about_colors_credit),
+-            style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+-        FlowRow(horizontalArrangement=Arrangement.spacedBy(12.dp)) {
+-            TextButton({ links.openUri("https://github.com/skyrocketingHong/FuyaoPhotos") }) { Text("GitHub") }
+-            TextButton({ links.openUri("https://github.com/skyrocketingHong/FuyaoPhotos/blob/main/LICENSE") }) { Text("AGPL-3.0-only") }
+-        }
+-    }
+-}

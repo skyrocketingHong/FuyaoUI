@@ -26,6 +26,7 @@ enum class SettingsItem { Appearance, Style, Color, Motion, Glass, Splash, About
 class SettingsScope internal constructor(
     private val binding: SettingsBinding,
     private val multiple: Boolean,
+    private val version: String?,
     private val navigate: (String) -> Unit,
 ) {
     fun available(item: SettingsItem): Boolean = when (item) {
@@ -56,7 +57,7 @@ class SettingsScope internal constructor(
                 { navigate(GlassRoute) }, stringResource(R.string.fuyao_glass_hint), Icons.TwoTone.WaterDrop)
             SettingsItem.Splash -> FuyaoLaunchChoice(binding.store)
             SettingsItem.About -> FuyaoNavigationPreference(stringResource(R.string.fuyao_about),
-                { navigate(AboutRoute) }, appVersion(), Icons.TwoTone.Info)
+                { navigate(AboutRoute) }, version ?: appVersion(), Icons.TwoTone.Info)
             SettingsItem.Licenses -> FuyaoNavigationPreference(stringResource(R.string.fuyao_licenses),
                 { navigate(LicenseRoute) }, materialIcon = Icons.TwoTone.Copyright)
         }
@@ -139,7 +140,7 @@ fun FuyaoSettings(
                     } else controller.navigate(target) { launchSingleTop = true }
                 }
                 fuyaoPage(SettingsRoute) { entry ->
-                    val scope = SettingsScope(latest, hasNavigation, entry::request)
+                    val scope = SettingsScope(latest, hasNavigation, about.version, entry::request)
                     val custom = currentRoot
                     if (custom == null) {
                         SettingsPage(stringResource(R.string.fuyao_settings),
@@ -202,7 +203,7 @@ class SettingsPages(
         else controller.navigate("fuyaoui/$route") { launchSingleTop = true }
     }
 
-    fun rows(entry: NavBackStackEntry) = SettingsScope(binding, destinations.size > 1) { request(entry, it) }
+    fun rows(entry: NavBackStackEntry) = SettingsScope(binding, destinations.size > 1, about.version) { request(entry, it) }
 
     fun install(graph: NavGraphBuilder) {
         graph.settingsDestinations(binding, destinations, about, "fuyaoui/", ::request)
@@ -232,5 +233,15 @@ internal fun NavGraphBuilder.settingsDestinations(
     fuyaoPage(prefix + AboutRoute) { entry ->
         AboutScreen(about, { request(entry, Back) }) { request(entry, LicenseRoute) }
     }
-    fuyaoPage(prefix + LicenseRoute) { entry -> Licenses(about.licenses) { request(entry, Back) } }
+    fuyaoPage(prefix + LicenseRoute) { entry ->
+        Licenses(about, { request(entry, Back) }) { file ->
+            request(entry, "$LicenseRoute/" + android.net.Uri.encode(file.asset))
+        }
+    }
+    fuyaoPage(prefix + "$LicenseRoute/{asset}") { entry ->
+        // A route may select an advertised notice, never an arbitrary asset path.
+        val item = notices(about).firstOrNull { it.asset == entry.arguments?.getString("asset") }
+        if (item == null) MissingPage { request(entry, Back) }
+        else LicenseText(item) { request(entry, Back) }
+    }
 }

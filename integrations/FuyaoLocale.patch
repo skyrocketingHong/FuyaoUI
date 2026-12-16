@@ -3223,7 +3223,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/AppC
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation.kt
-@@ -1,6 +1,25 @@
+@@ -1,6 +1,24 @@
  package ing.fuyaoskyrocket.applocale.ui.screen
 
  import android.net.Uri
@@ -3235,8 +3235,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
 +import ing.fuyaoskyrocket.ui.Destination
 +import ing.fuyaoskyrocket.ui.LocalAppearance
 +import ing.fuyaoskyrocket.ui.ThemeCatalog
-+import ing.fuyaoskyrocket.ui.app.About
-+import ing.fuyaoskyrocket.ui.app.AppAction
++import ing.fuyaoskyrocket.applocale.ui.screen.about.localeAbout
 +import ing.fuyaoskyrocket.ui.app.LocalTabAnimation
 +import ing.fuyaoskyrocket.ui.app.SettingsPages
 +import ing.fuyaoskyrocket.ui.app.fuyaoPage
@@ -3249,7 +3248,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
  import androidx.activity.compose.BackHandler
  import androidx.compose.animation.SharedTransitionLayout
  import androidx.compose.foundation.layout.Box
-@@ -19,17 +38,13 @@
+@@ -19,17 +37,13 @@
  import ing.fuyaoskyrocket.applocale.ui.designsystem.motion.LocalIdentityRoute
  import androidx.compose.animation.EnterTransition
  import androidx.compose.animation.ExitTransition
@@ -3267,7 +3266,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
  import androidx.compose.foundation.layout.fillMaxSize
  import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
  import androidx.compose.runtime.Composable
-@@ -49,7 +64,6 @@
+@@ -49,7 +63,6 @@
  import ing.fuyaoskyrocket.applocale.data.preferences.AppUserPreferences
  import ing.fuyaoskyrocket.applocale.ui.designsystem.LocalUserPreferences
  import androidx.navigation.NavType
@@ -3275,7 +3274,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
  import androidx.navigation.compose.composable
  import androidx.navigation.compose.currentBackStackEntryAsState
  import androidx.navigation.compose.rememberNavController
-@@ -57,16 +71,12 @@
+@@ -57,16 +70,12 @@
  import androidx.lifecycle.Lifecycle
  import androidx.window.core.layout.WindowSizeClass
  import ing.fuyaoskyrocket.applocale.ui.appinfo.AppInfoScreen
@@ -3292,7 +3291,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
  import ing.fuyaoskyrocket.applocale.ui.main.LargeHomeScreen
  import ing.fuyaoskyrocket.applocale.ui.main.MainScreen
  import ing.fuyaoskyrocket.applocale.ui.screen.settings.SettingsPaneState
-@@ -173,15 +183,13 @@
+@@ -173,15 +182,13 @@
          }
      }
 
@@ -3309,7 +3308,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
          configurationDraftExitGuard.requestExit {
              if (navController.currentDestination?.route != Destinations.HOME) {
                  navController.navigate(Destinations.HOME) {
-@@ -190,7 +198,7 @@
+@@ -190,7 +197,7 @@
                  }
              }
              navigationScope.launch(start = CoroutineStart.UNDISPATCHED) {
@@ -3318,7 +3317,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
                  else pagerState.scrollToPage(page)
              }
          }
-@@ -230,72 +238,21 @@
+@@ -230,72 +237,21 @@
          LocalTopLevelNavigation provides topLevelNavigation,
          LocalConfigurationDraftExitGuard provides configurationDraftExitGuard,
      ) {
@@ -3406,7 +3405,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
          }
      }
  }
-@@ -308,21 +265,10 @@
+@@ -308,21 +264,10 @@
          (to == category && index && from == Destinations.HOME)
  }
 
@@ -3431,7 +3430,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
      navController: androidx.navigation.NavHostController,
      isCompact: Boolean,
      useWideLayout: Boolean,
-@@ -340,11 +286,6 @@
+@@ -340,11 +285,6 @@
  ) {
      val appMotionEnabled = LocalAppMotionEnabled.current
      val motion = appMotionEnabled && LocalUserPreferences.current.predictiveBackAnimations
@@ -3443,7 +3442,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
      val settingsIndex = rememberLazyListState()
      val settingsPane = remember(settingsIndex) { SettingsPaneState(settingsIndex) }
      val settingsRoute = "${Destinations.SETTINGS_CATEGORY}/{category}"
-@@ -373,42 +314,64 @@
+@@ -373,42 +313,60 @@
          !isCompact -> 300
          else -> 450
      }
@@ -3475,11 +3474,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
 +    val request = LocalAppearanceRequester.current
 +    val catalog = remember { ThemeCatalog() }
 +    val user = LocalUserPreferences.current
-+    val about = About(description = stringResource(R.string.about_summary), actions = listOf(
-+        AppAction(stringResource(R.string.about_credits_and_references), ing.fuyaoskyrocket.ui.component.AppSymbol.Info) {
-+            navController.navigate("${Destinations.SETTINGS_CATEGORY}/${SettingsCategory.About.name}") { launchSingleTop = true }
-+        },
-+    ))
++    val about = localeAbout()
 +    val shared = SettingsPages(navController, store, catalog, current, { next ->
 +        // Keep locale/appearance hand-offs and their failure recovery in the existing transaction.
 +        if (next.style != current.style) request?.requestTheme(AppThemeStyle.valueOf(next.style.name))
@@ -3538,7 +3533,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
                  val homeVisibility = this
                  val focusPackage by homeEntry.savedStateHandle.getStateFlow<String?>("row.focus", null).collectAsState()
                  val focusReturn = remember(focusPackage) {
-@@ -430,8 +393,14 @@
+@@ -430,8 +388,14 @@
                          Modifier.identityPage(homeVisibility, identityPair, detail = false, identityMillis) else Modifier,
                      state = pagerState,
                      swipeEnabled = swipeEnabled,
@@ -3555,7 +3550,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
                  ) { page ->
                      when (topLevelRoutes[page]) {
                          Destinations.HOME -> {
-@@ -520,6 +489,7 @@
+@@ -520,6 +484,7 @@
                          }
                          Destinations.SETTINGS -> {
                              SettingsScreen(
@@ -3563,7 +3558,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
                                  pane = settingsPane,
                                  shared = identityLayout,
                                  route = homeVisibility,
-@@ -531,13 +501,14 @@
+@@ -531,13 +496,14 @@
                  }
              }
 
@@ -3579,7 +3574,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
                      category = category,
                      pane = settingsPane,
                      shared = identityLayout,
-@@ -552,13 +523,13 @@
+@@ -552,13 +518,13 @@
                  )
              }
 
@@ -3595,7 +3590,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
                  // Round-8 038: a completed live edit REPLACES this route with the
                  // derived configuration instead of stacking a second detail on
                  // top, and hands the edited row's package to the new page as its
-@@ -584,11 +555,11 @@
+@@ -584,11 +550,11 @@
                  )
              }
 
@@ -3713,7 +3708,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/S
          item("categories", contentType = "category_index") {
              val categories: @Composable () -> Unit = {
 -                SettingsCategory.entries.forEach { option ->
-+                SettingsCategory.entries.filterNot { it == SettingsCategory.Appearance || it == SettingsCategory.About }.forEach { option ->
++                SettingsCategory.entries.filterNot { it == SettingsCategory.Appearance }.forEach { option ->
                      val focus = remember(option) { FocusRequester() }
                      if (option == restoreFocus) LaunchedEffect(focus) { focus.requestFocus() }
 -                    val summary = when {
@@ -3731,7 +3726,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/S
 +                            SettingsCategory.AppList -> Icons.TwoTone.Apps
 +                            SettingsCategory.Motion -> Icons.TwoTone.AutoAwesome
 +                            SettingsCategory.Navigation -> Icons.TwoTone.Swipe
-+                            SettingsCategory.Appearance, SettingsCategory.About -> Icons.TwoTone.Info
++                            SettingsCategory.Appearance -> Icons.TwoTone.Info
 +                        }
 +                        androidx.compose.foundation.layout.Box(Modifier.focusRequester(focus)) {
 +                            ing.fuyaoskyrocket.ui.component.FuyaoNavigationPreference(
@@ -3784,7 +3779,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/S
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/SettingsSection.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/SettingsSection.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/SettingsSection.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/SettingsSection.kt
-@@ -3,27 +3,18 @@
+@@ -3,28 +3,18 @@
  import androidx.compose.foundation.layout.Arrangement
  import androidx.compose.foundation.layout.Column
  import androidx.compose.foundation.layout.ColumnScope
@@ -3809,10 +3804,11 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/S
 -import ing.fuyaoskyrocket.applocale.ui.designsystem.isEffectRenderingSupported
  import ing.fuyaoskyrocket.applocale.ui.designsystem.component.AppBooleanPreference
 -import ing.fuyaoskyrocket.applocale.ui.designsystem.component.AppFormSection
- import ing.fuyaoskyrocket.applocale.ui.screen.about.aboutItems
+-import ing.fuyaoskyrocket.applocale.ui.screen.about.aboutItems
 
  internal fun LazyListScope.settingsSection(category: SettingsCategory) {
-@@ -43,11 +34,8 @@
+     when (category) {
+@@ -43,11 +33,8 @@
                  UserPreference(BooleanPreference.ShowAppTypes, R.string.settings_app_types, R.string.settings_app_types_summary)
              }
          }
@@ -3825,7 +3821,15 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/S
              val enabled = LocalUserPreferences.current.animationsEnabled
              PreferenceGroup {
                  UserPreference(BooleanPreference.ThemeRevealAnimation, R.string.settings_theme_reveal, R.string.settings_theme_reveal_summary, enabled)
-@@ -76,40 +64,7 @@
+@@ -62,7 +49,6 @@
+                 UserPreference(BooleanPreference.RememberLastPage, R.string.settings_remember_page, R.string.settings_remember_page_summary)
+             }
+         }
+-        SettingsCategory.About -> aboutItems()
+     }
+ }
+
+@@ -76,40 +62,7 @@
 
  @Composable
  private fun PreferenceGroup(content: @Composable ColumnScope.() -> Unit) {
@@ -4692,15 +4696,15 @@ new file mode 100644
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/SettingsCategory.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/SettingsCategory.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/SettingsCategory.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/settings/SettingsCategory.kt
-@@ -13,7 +13,7 @@
+@@ -13,7 +13,6 @@
      LanguageGuard(R.string.locale_guard_title, R.string.settings_guard_description, AppSymbol.Pin),
      AppList(R.string.settings_app_list, R.string.settings_list_description, AppSymbol.Menu),
      Appearance(R.string.settings_appearance, R.string.settings_appearance_description, AppSymbol.Settings),
 -    Motion(R.string.settings_motion, R.string.settings_motion_description, AppSymbol.Refresh),
 -    Navigation(R.string.settings_navigation, R.string.settings_navigation_description, AppSymbol.Forward),
+-    About(R.string.about, R.string.about_summary, AppSymbol.Info),
 +    Motion(R.string.fuyao_locale_effects_label, R.string.fuyao_locale_effects_summary, AppSymbol.Refresh),
 +    Navigation(R.string.fuyao_locale_gestures_label, R.string.fuyao_locale_gestures_summary, AppSymbol.Forward),
-     About(R.string.about, R.string.about_summary, AppSymbol.Info),
  }
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/component/AppOverlays.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/component/AppOverlays.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/component/AppOverlays.kt
@@ -7712,3 +7716,276 @@ diff --git a/app/src/test/java/ing/fuyaoskyrocket/applocale/data/repository/Conf
      fun pendingRecoveryCompletesTheSaveWhenTheLanguageStillMatches() {
          val snapshot = SavedLocaleConfiguration(
              id = "op-recover",
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/about/AboutScreen.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/about/AboutScreen.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/about/AboutScreen.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/about/AboutScreen.kt
+@@ -1,37 +1,12 @@
+ package ing.fuyaoskyrocket.applocale.ui.screen.about
+
+-import androidx.compose.foundation.layout.Arrangement
+-import androidx.compose.foundation.layout.Column
+-import androidx.compose.foundation.layout.ColumnScope
+-import androidx.compose.foundation.layout.Row
+-import androidx.compose.foundation.layout.fillMaxWidth
+-import androidx.compose.foundation.layout.fillMaxWidth
+-import androidx.compose.foundation.layout.padding
+-import androidx.compose.foundation.layout.size
+-import androidx.compose.foundation.lazy.LazyListScope
+-import androidx.compose.material.icons.Icons
+-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+ import androidx.compose.runtime.Composable
+-import androidx.compose.runtime.remember
+-import androidx.compose.ui.Alignment
+-import androidx.compose.ui.Modifier
+-import androidx.compose.ui.platform.LocalContext
+-import androidx.compose.ui.platform.LocalUriHandler
+ import androidx.compose.ui.res.stringResource
+-import androidx.compose.ui.semantics.heading
+-import androidx.compose.ui.semantics.semantics
+-import dagger.hilt.android.EntryPointAccessors
+ import ing.fuyaoskyrocket.applocale.BuildConfig
+ import ing.fuyaoskyrocket.applocale.R
+-import ing.fuyaoskyrocket.applocale.di.AppEntryPoint
+-import ing.fuyaoskyrocket.applocale.ui.components.AppIcon
+-import ing.fuyaoskyrocket.applocale.ui.designsystem.AppSpacing
+-import ing.fuyaoskyrocket.applocale.ui.designsystem.AppUiTheme
+-import ing.fuyaoskyrocket.applocale.ui.designsystem.component.AppIcon as AppVectorIcon
+-import ing.fuyaoskyrocket.applocale.ui.designsystem.component.AppInfoSection
+-import ing.fuyaoskyrocket.applocale.ui.designsystem.component.AppInfoSectionDivider
+-import ing.fuyaoskyrocket.applocale.ui.designsystem.component.AppSettingsRow
+-import ing.fuyaoskyrocket.applocale.ui.designsystem.component.AppText
++import ing.fuyaoskyrocket.ui.app.About
++import ing.fuyaoskyrocket.ui.app.AppRow
++import ing.fuyaoskyrocket.ui.app.AppSection
+
+ private const val PROJECT_REPOSITORY_URL =
+     "https://github.com/skyrocketingHong/FuyaoLocale"
+@@ -44,195 +19,41 @@
+ private const val MIUIX_URL =
+     "https://github.com/compose-miuix-ui/miuix"
+
+-internal fun LazyListScope.aboutItems() {
+-    item(key = "identity", contentType = "identity") {
+-        val context = LocalContext.current
+-        val appIconLoader = remember(context.applicationContext) {
+-            EntryPointAccessors.fromApplication(
+-                context.applicationContext,
+-                AppEntryPoint::class.java,
+-            ).appIconLoader()
+-        }
+-        Row(
+-            modifier = Modifier.fillMaxWidth(),
+-            horizontalArrangement = Arrangement.spacedBy(AppUiTheme.spacing.heroPadding),
+-            verticalAlignment = Alignment.CenterVertically,
+-        ) {
+-            AppIcon(
+-                packageName = context.packageName,
+-                iconLoader = appIconLoader,
+-                modifier = Modifier.size(AppUiTheme.icons.heroSize),
+-            )
+-            Column(
+-                modifier = Modifier.weight(1f),
+-                verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+-            ) {
+-                AppText(
+-                    text = stringResource(R.string.app_name),
+-                    style = AppUiTheme.textStyles.itemTitle,
+-                )
+-                AppText(
+-                    text = stringResource(
+-                        R.string.version,
+-                        BuildConfig.MARKETING_VERSION,
+-                        BuildConfig.BUILD_NUMBER,
+-                    ),
+-                    style = AppUiTheme.textStyles.label,
+-                    color = AppUiTheme.palette.muted,
+-                )
+-            }
+-        }
+-    }
++@Composable
++internal fun localeAbout(): About {
++    @Composable
++    fun feature(id: String, title: Int, summary: Int) =
++        AppRow.Info(id, stringResource(title), stringResource(summary))
+
+-    item(key = "features", contentType = "section") {
+-        AboutSection(
+-            title = stringResource(R.string.about_features),
+-        ) {
+-            AboutFeature(
+-                R.string.about_feature_per_app,
+-                R.string.about_feature_per_app_summary,
+-            )
+-            AboutFeature(
+-                R.string.about_feature_system_languages,
+-                R.string.about_feature_system_languages_summary,
+-            )
+-            AboutFeature(
+-                R.string.about_feature_batch,
+-                R.string.about_feature_batch_summary,
+-            )
+-        }
+-    }
++    @Composable
++    fun reference(url: String, name: Int, summary: Int) =
++        AppRow.Link(url, stringResource(name), url, stringResource(summary))
+
+-    item(key = "requirements", contentType = "section") {
+-        val context = LocalContext.current
+-        AboutSection(
+-            title = stringResource(R.string.about_requirements),
+-        ) {
+-            AboutBody(
+-                text = listOf(
+-                    R.string.about_requirement_android,
+-                    R.string.about_requirement_shizuku,
+-                    R.string.about_usage_note,
+-                ).joinToString("\n\n") { context.getString(it) },
+-            )
+-        }
+-    }
+-
+-    item(key = "regional_display_statement", contentType = "section") {
+-        AboutSection(
+-            title = stringResource(R.string.about_regional_display_statement),
+-        ) {
+-            AboutBody(stringResource(R.string.about_regional_display_statement_body))
+-        }
+-    }
+-
+-    item(key = "project_boundary", contentType = "divider") {
+-        AppInfoSectionDivider()
+-    }
+-
+-    item(key = "this_project", contentType = "section") {
+-        val uriHandler = LocalUriHandler.current
+-        AboutSection(
+-            title = stringResource(R.string.about_this_project),
+-        ) {
+-            RepositoryListItem(
+-                title = stringResource(R.string.project_repository),
+-                summary = stringResource(R.string.project_repository_summary),
+-                onClick = { uriHandler.openUri(PROJECT_REPOSITORY_URL) },
+-            )
+-            AboutBody(stringResource(R.string.about_license))
+-        }
+-    }
+-
+-    item(key = "credits_and_references", contentType = "section") {
+-        val uriHandler = LocalUriHandler.current
+-        AboutSection(
+-            title = stringResource(R.string.about_credits_and_references),
+-        ) {
+-            RepositoryListItem(
+-                title = stringResource(R.string.credit_liquidglass),
+-                summary = stringResource(R.string.credit_liquidglass_summary),
+-                onClick = { uriHandler.openUri(LIQUID_GLASS_URL) },
+-            )
+-            RepositoryListItem(
+-                title = stringResource(R.string.credit_miuix),
+-                summary = stringResource(R.string.credit_miuix_summary),
+-                onClick = { uriHandler.openUri(MIUIX_URL) },
+-            )
+-            RepositoryListItem(
+-                title = stringResource(R.string.original_project),
+-                summary = stringResource(R.string.original_project_summary),
+-                onClick = { uriHandler.openUri(ORIGINAL_PROJECT_URL) },
+-            )
+-            RepositoryListItem(
+-                title = stringResource(R.string.credit_multilocale),
+-                summary = stringResource(R.string.credit_multilocale_summary),
+-                onClick = { uriHandler.openUri(MULTILOCALE_URL) },
+-            )
+-            AboutBody(stringResource(R.string.about_credits))
+-        }
+-    }
+-}
+-
+-@Composable
+-private fun AboutSection(title: String, content: @Composable ColumnScope.() -> Unit) {
+-    AppInfoSection(title = title, content = content)
+-}
+-
+-@Composable
+-private fun AboutBody(text: String) {
+-    AppText(
+-        text = text,
+-        style = AppUiTheme.textStyles.body,
+-        color = AppUiTheme.palette.muted,
+-        modifier = Modifier.padding(
+-            horizontal = AppUiTheme.spacing.contentInset,
+-            vertical = AppSpacing.sm,
++    return About(
++        description = stringResource(R.string.about_summary),
++        author = "扶摇skyrocketing",
++        version = stringResource(R.string.version, BuildConfig.MARKETING_VERSION, BuildConfig.BUILD_NUMBER),
++        projectUrl = PROJECT_REPOSITORY_URL,
++        sections = listOf(
++            AppSection(stringResource(R.string.about_features), listOf(
++                feature("apps", R.string.about_feature_per_app, R.string.about_feature_per_app_summary),
++                feature("system", R.string.about_feature_system_languages, R.string.about_feature_system_languages_summary),
++                feature("profiles", R.string.about_feature_batch, R.string.about_feature_batch_summary),
++            )),
++            AppSection(stringResource(R.string.about_usage_notes), listOf(
++                AppRow.Info("requirements", stringResource(R.string.about_requirements),
++                    listOf(stringResource(R.string.about_requirement_android), stringResource(R.string.about_requirement_shizuku),
++                        stringResource(R.string.about_usage_note)).joinToString("\n")),
++                feature("region", R.string.about_regional_display_statement, R.string.about_regional_display_statement_body),
++            )),
++            AppSection(stringResource(R.string.about_credits_and_references), listOf(
++                feature("license", R.string.about_this_project, R.string.about_license),
++                feature("credits", R.string.about_reference_projects, R.string.about_credits),
++                reference(LIQUID_GLASS_URL, R.string.credit_liquidglass, R.string.credit_liquidglass_summary),
++                reference(MIUIX_URL, R.string.credit_miuix, R.string.credit_miuix_summary),
++                reference(ORIGINAL_PROJECT_URL, R.string.original_project, R.string.original_project_summary),
++                reference(MULTILOCALE_URL, R.string.credit_multilocale, R.string.credit_multilocale_summary),
++            )),
+         ),
+     )
+ }
+-
+-@Composable
+-private fun AboutFeature(title: Int, summary: Int) {
+-    Column(
+-        modifier = Modifier.padding(
+-            horizontal = AppUiTheme.spacing.contentInset,
+-            vertical = AppSpacing.sm,
+-        ),
+-        verticalArrangement = Arrangement.spacedBy(AppSpacing.xs),
+-    ) {
+-        AppText(
+-            text = stringResource(title),
+-            style = AppUiTheme.textStyles.itemTitle,
+-        )
+-        AppText(
+-            text = stringResource(summary),
+-            style = AppUiTheme.textStyles.body,
+-            color = AppUiTheme.palette.muted,
+-        )
+-    }
+-}
+-
+-@Composable
+-private fun RepositoryListItem(
+-    title: String,
+-    summary: String,
+-    onClick: () -> Unit,
+-) {
+-    AppSettingsRow(
+-        title = title,
+-        summary = summary,
+-        titleMaxLines = Int.MAX_VALUE,
+-        summaryMaxLines = Int.MAX_VALUE,
+-        onClick = onClick,
+-        trailing = {
+-            // No miuix open-externally glyph; the project vector is drawn by the
+-            // backend icon control (asset exception).
+-            AppVectorIcon(
+-                imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
+-                contentDescription = null,
+-                tint = AppUiTheme.palette.muted,
+-            )
+-        },
+-    )
+-}

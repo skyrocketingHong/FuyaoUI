@@ -1754,10 +1754,10 @@
     "title": "关于",
     "source": "FuyaoAboutPage",
     "hosts": {
-      "Color": "AboutDialog",
-      "Locale": "·",
-      "Photos": "AboutContent",
-      "Keyboard": "AboutFragment"
+      "Color": "colorPickerApp",
+      "Locale": "localeAbout",
+      "Photos": "photoAbout",
+      "Keyboard": "keyboardAbout"
     },
     "themes": {
       "ECLAIR": "经典标题条、图标与连续信息行",
@@ -1772,17 +1772,17 @@
       "MATERIAL3_EXPRESSIVE": "InstallerX 流动卡片和 Expressive 分段列表",
       "MIUIX": "InstallerX 动态背景、分段淡出和原生偏好组"
     },
-    "check": "从设置末项进入，使用宿主图标、名称、版本和可选作者。检查滚动、减少动态效果、年代控件及开源许可入口。"
+    "check": "每个应用只有一个关于页，版本、开发者、项目源码、特有说明与致谢各归其位。核对分段、滚动、减少动效及年代控件。"
   },
   "FuyaoLicensePage": {
     "group": "设置",
     "title": "许可清单",
     "source": "FuyaoLicensePage",
     "hosts": {
-      "Color": "·",
-      "Locale": "·",
-      "Photos": "·",
-      "Keyboard": "LicensesFragment、License"
+      "Color": "Fuyao Color、Color Picker",
+      "Locale": "Fuyao Locale、NOTICE",
+      "Photos": "Fuyao Photos",
+      "Keyboard": "原生库、第三方依赖、语音许可"
     },
     "themes": {
       "ECLAIR": "共享：可检索列表",
@@ -1797,7 +1797,7 @@
       "MATERIAL3_EXPRESSIVE": "共享：可检索列表",
       "MIUIX": "共享：可检索列表"
     },
-    "check": "保留许可原文、上游名称和来源"
+    "check": "单一开源许可入口，分组标题、库名、版本和协议视觉对齐。检查搜索、多许可选择、原文加载、返回位置和长列表性能。"
   },
   "FuyaoAppearancePage": {
     "group": "设置",

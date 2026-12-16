@@ -8,18 +8,13 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.component.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import java.io.IOException
 
 @Composable
 internal fun SettingsPage(
@@ -47,7 +42,7 @@ internal fun AppSettings(
 ) {
     SettingsPage(stringResource(R.string.fuyao_settings), back, tabs, spec.settings.all { it.safeToRecord }) {
         Sections(spec.settings, open)
-        SettingsScope(binding, spec.hasPrimaryNavigation, navigate).Content()
+        SettingsScope(binding, spec.hasPrimaryNavigation, spec.about.version, navigate).Content()
     }
 }
 
@@ -187,45 +182,6 @@ private fun NavigationControls(
             ParameterSlider(stringResource(R.string.fuyao_glass_opacity), value.barOpacity, 10..100, "%",
                 materialIcon = Icons.TwoTone.Opacity) {
                 if (selected == 1) change(value.copy(barOpacity = it))
-            }
-        }
-    }
-}
-
-@Composable
-internal fun Licenses(extra: List<License>, back: () -> Unit) {
-    val items = remember(extra) {
-        extra + listOf(
-            License("FuyaoUI", "NOTICE", "fuyaoui/NOTICE"),
-            License("Fuyao Locale", "AGPL-3.0-only", "fuyaoui/FuyaoLocale-AGPL-3.0.txt"),
-            License("Fuyao Locale", "NOTICE", "fuyaoui/FuyaoLocale-NOTICE"),
-            License("AndroidX · AOSP · LibChecker · Kyant", "Apache-2.0", "fuyaoui/Apache-2.0.txt"),
-            License("MaterialKolor", "MIT", "fuyaoui/MaterialKolor-LICENSE"),
-            License("Material Color Utilities", "Apache-2.0", "fuyaoui/MaterialColorUtilities-LICENSE"),
-            License("InstallerX Revived", "GPL-3.0-only", "fuyaoui/InstallerX-Revived-GPL-3.0.txt"),
-        )
-    }
-    var selected by rememberSaveable { mutableStateOf<String?>(null) }
-    val item = items.firstOrNull { it.asset == selected }
-    val close: () -> Unit = { if (selected == null) back() else selected = null }
-    FuyaoBackHandler(item != null, close)
-    key(item?.asset) {
-        SettingsPage(item?.name ?: stringResource(R.string.fuyao_licenses), close) {
-            if (item == null) {
-                FuyaoSettingsGroup("") {
-                    items.forEach { file -> FuyaoNavigationPreference(file.name, { selected = file.asset }, file.source,
-                        materialIcon = Icons.TwoTone.Copyright) }
-                }
-            } else {
-                val context = LocalContext.current
-                val error = stringResource(R.string.fuyao_license_error)
-                val text by produceState<String?>(null, item.asset) {
-                    value = withContext(Dispatchers.IO) {
-                        try { context.assets.open(item.asset).bufferedReader().use { it.readText() } }
-                        catch (_: IOException) { error }
-                    }
-                }
-                text?.let { FuyaoInfoRow(item.source, it) } ?: FuyaoCircularProgress()
             }
         }
     }

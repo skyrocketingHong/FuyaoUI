@@ -31,6 +31,18 @@ class About(
     val author: String? = null,
     val actions: List<AppAction> = emptyList(),
     val licenses: List<License> = emptyList(),
+    @param:IntroducedAt("27.0.0") val version: String? = null,
+    @param:IntroducedAt("27.0.0") val projectUrl: String? = null,
+    /** Additional content below the identity. Links in this context are HTTPS project links. */
+    @param:IntroducedAt("27.0.0") val sections: List<AppSection> = emptyList(),
+    /** Read bundled metadata on the IO dispatcher only when the license directory is opened. */
+    @param:IntroducedAt("27.0.0") val loadLibraries: (() -> List<LibraryNotice>)? = null,
+)
+
+/** An artifact can have multiple SPDX licenses. A missing URL keeps its attribution visible. */
+data class LibraryNotice(
+    val name: String, val group: String, val version: String? = null,
+    val licenses: Map<String, String?> = emptyMap(),
 )
 
 data class License(val name: String, val source: String, val asset: String)

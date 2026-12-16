@@ -10,6 +10,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Article
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.*
@@ -59,7 +60,7 @@ internal fun appVersion(): String {
 internal fun AboutScreen(about: About, back: () -> Unit, licenses: () -> Unit) {
     val context = LocalContext.current
     val pm = context.packageManager
-    val version = appVersion()
+    val version = about.version ?: appVersion()
     val icon = remember(context) { pm.getApplicationIcon(context.applicationInfo).toBitmap(256, 256).asImageBitmap() }
     val app = Identity(pm.getApplicationLabel(context.applicationInfo).toString(), version,
         stringResource(R.string.fuyao_licenses), licenses, about, icon, context.packageName)
@@ -68,7 +69,7 @@ internal fun AboutScreen(about: About, back: () -> Unit, licenses: () -> Unit) {
         AppControlFamily.Material3 -> MaterialAbout(app, title, back)
         AppControlFamily.Miuix -> MiuixAbout(app, title, back)
         else -> FuyaoScaffold(topBar = { FuyaoTopAppBar(title, back = back) }) { padding ->
-            Centered { FuyaoPage(padding = padding) { AboutContent(app) } }
+            Centered { FuyaoPage(padding = padding, safe = about.sections.all { it.safeToRecord }) { AboutContent(app) } }
         }
     }
 }
@@ -111,9 +112,9 @@ private fun AboutContent(app: Identity) {
 
 @Composable
 private fun MaterialAbout(app: Identity, title: String, back: () -> Unit) {
-    SettingsScaffold(title, back) { padding ->
+    SettingsScaffold(title, back, safe = app.about.sections.all { it.safeToRecord }) { padding ->
         Centered {
-            FuyaoLazyPage(padding = padding) {
+            FuyaoLazyPage(padding = padding, safe = app.about.sections.all { it.safeToRecord }) {
                 item { FluidStatusCard(app) }
                 item { AboutRows(app) }
             }
@@ -166,7 +167,7 @@ private fun MiuixAbout(app: Identity, title: String, back: () -> Unit) {
             }
         }
     }
-    SettingsScaffold(title, back) { padding ->
+    SettingsScaffold(title, back, safe = app.about.sections.all { it.safeToRecord }) { padding ->
         MiuixAboutBackground(progress)
         Centered {
             BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -174,7 +175,7 @@ private fun MiuixAbout(app: Identity, title: String, back: () -> Unit) {
                     .coerceAtLeast(0.dp)
                 val short = room < 440.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
                 val pin = !short && LocalAppMotionEnabled.current && height <= with(LocalDensity.current) { room.roundToPx() }
-                FuyaoLazyPage(state = list, padding = padding) {
+                FuyaoLazyPage(state = list, padding = padding, safe = app.about.sections.all { it.safeToRecord }) {
                     item {
                         MiuixIdentity(app, Modifier.onSizeChanged { height = it.height }
                             .graphicsLayer { if (pin) translationY = list.firstVisibleItemScrollOffset.toFloat() }
@@ -223,10 +224,24 @@ private fun MiuixIdentity(app: Identity, modifier: Modifier, progress: () -> Flo
 
 @Composable
 private fun AboutRows(app: Identity) {
+    val open = rememberProjectLink()
+    val repository = stringResource(R.string.fuyao_project_source)
+    val actions = buildList {
+        app.about.projectUrl?.let { url ->
+            add(AppAction(repository, image = Icons.AutoMirrored.Outlined.OpenInNew) { open(url) })
+        }
+        addAll(app.about.actions)
+        add(AppAction(app.license, AppSymbol.Info, Icons.AutoMirrored.Outlined.Article, run = app.openLicense))
+    }
+    AppInformation(app, actions)
+    Sections(app.about.sections, open)
+}
+
+@Composable
+private fun AppInformation(app: Identity, actions: List<AppAction>) {
     val title = stringResource(R.string.fuyao_about_info)
     val family = AppUiTheme.policy.controls
     val author = app.about.author
-    val actions = app.about.actions + AppAction(app.license, AppSymbol.Info, Icons.AutoMirrored.Outlined.Article, run = app.openLicense)
     val summary = if (app.packageName != null) stringResource(R.string.fuyao_license_summary) else null
     if (family == AppControlFamily.Material3) {
         val colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceBright)

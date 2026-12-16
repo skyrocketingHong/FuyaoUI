@@ -113,22 +113,20 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainActivity.
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/FuyaoKeyboardTheme.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/FuyaoKeyboardTheme.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/FuyaoKeyboardTheme.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/FuyaoKeyboardTheme.kt
-@@ -5,6 +5,14 @@
+@@ -5,6 +5,12 @@
 
  package ing.fuyaoskyrocket.keyboard.ui.compose
 
 +import androidx.activity.compose.LocalActivity
-+import androidx.compose.ui.res.stringResource
 +import ing.fuyaoskyrocket.ui.*
 +import ing.fuyaoskyrocket.ui.app.*
 +import ing.fuyaoskyrocket.ui.glass.FuyaoGlassNavigation
-+import ing.fuyaoskyrocket.keyboard.R
-+import ing.fuyaoskyrocket.keyboard.utils.Const
++import ing.fuyaoskyrocket.keyboard.ui.main.keyboardAbout
 +import ing.fuyaoskyrocket.ui.FuyaoStyle
  import androidx.compose.foundation.isSystemInDarkTheme
  import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
  import androidx.compose.material3.MaterialTheme
-@@ -60,6 +68,33 @@
+@@ -60,6 +66,29 @@
      }
  }
 
@@ -150,13 +148,9 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/FuyaoKeybo
 +
 +/** The installation form and an initialized keyboard expose the same settings. */
 +@Composable
-+internal fun KeyboardPreferences(
-+    actions: List<AppAction> = emptyList(),
-+    root: @Composable SettingsScope.() -> Unit,
-+) {
-+    val about = About(description = stringResource(R.string.about_librime_use), author = Const.licenseSpdxId,
-+        actions = actions)
-+    FuyaoSettings(settingsStore(), catalog = settingsCatalog, defaults = defaults, about = about, root = root)
++internal fun KeyboardPreferences(root: @Composable SettingsScope.() -> Unit) {
++    FuyaoSettings(settingsStore(), catalog = settingsCatalog, defaults = defaults,
++        about = keyboardAbout(), root = root)
 +}
 +
  private fun Colors.withReadableRoles(): Colors {
@@ -813,22 +807,23 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/them
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.kt
-@@ -4,8 +4,12 @@
+@@ -4,9 +4,12 @@
   */
  package ing.fuyaoskyrocket.keyboard.ui.main
 
 -import androidx.compose.foundation.layout.size
 -import androidx.compose.ui.Modifier
+-import androidx.compose.ui.unit.dp
 +import ing.fuyaoskyrocket.keyboard.ui.compose.KeyboardPreferences
-+import ing.fuyaoskyrocket.ui.app.AppAction
++import ing.fuyaoskyrocket.ui.app.SettingsItem
 +import ing.fuyaoskyrocket.ui.component.FuyaoNavigationPreference
-+import ing.fuyaoskyrocket.ui.component.AppSymbol
++import ing.fuyaoskyrocket.ui.component.FuyaoSettingsGroup
 +import androidx.compose.ui.graphics.vector.ImageVector
 +import androidx.compose.ui.res.vectorResource
- import androidx.compose.ui.unit.dp
 
  import android.content.ActivityNotFoundException
-@@ -15,7 +19,6 @@
+ import android.content.Intent
+@@ -15,21 +18,16 @@
  import androidx.annotation.DrawableRes
  import androidx.annotation.StringRes
  import androidx.compose.runtime.Composable
@@ -836,7 +831,11 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.
  import androidx.compose.ui.res.stringResource
  import ing.fuyaoskyrocket.keyboard.R
  import ing.fuyaoskyrocket.keyboard.data.prefs.SettingsGroup
-@@ -27,9 +30,6 @@
+ import ing.fuyaoskyrocket.keyboard.data.prefs.rememberPreferenceRevision
+ import ing.fuyaoskyrocket.keyboard.data.theme.ThemeManager
+ import ing.fuyaoskyrocket.keyboard.ui.compose.ComposeFragment
+-import ing.fuyaoskyrocket.keyboard.ui.compose.SectionHeader
+ import ing.fuyaoskyrocket.keyboard.ui.compose.SettingsScreen
  import ing.fuyaoskyrocket.keyboard.ui.main.settings.SettingsRoute
  import ing.fuyaoskyrocket.keyboard.utils.navigateWithAnim
  import ing.fuyaoskyrocket.keyboard.utils.toast
@@ -846,31 +845,64 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.
 
  class MainFragment : ComposeFragment(R.string.app_name) {
 
-@@ -38,7 +38,12 @@
+@@ -38,29 +36,34 @@
          val theme = ThemeManager.prefs
          rememberPreferenceRevision(theme)
          val style = stringResource(theme.skin.getValue().stringRes)
 -        SettingsScreen {
-+        KeyboardPreferences(listOf(
-+            AppAction(stringResource(R.string.about_projects), AppSymbol.Info) { navigateWithAnim(SettingsRoute.About) },
-+            AppAction(stringResource(R.string.open_source_licenses), AppSymbol.Forward) { navigateWithAnim(SettingsRoute.License) },
-+        )) {
+-            SettingsGroup {
+-                Destination(R.string.rime_title, R.drawable.ic_status_rime, SettingsRoute.Rime,
+-                    stringResource(R.string.settings_rime_summary))
+-                Destination(R.string.rime_backup_title, R.drawable.ic_baseline_settings_backup_restore_24,
+-                    SettingsRoute.RimeBackup)
+-            }
+-            SectionHeader(stringResource(R.string.settings_group_keyboard))
+-            SettingsGroup {
+-                Destination(R.string.keyboard_settings, R.drawable.gb_key_keyboard, SettingsRoute.VirtualKeyboard, style)
+-                Destination(R.string.typing_settings, R.drawable.gb_key_cursor, SettingsRoute.Typing)
+-                Destination(R.string.voice_input_title, R.drawable.gb_key_mic, SettingsRoute.Voice)
+-                Destination(R.string.emoji_and_symbols, R.drawable.gb_key_emoji, SettingsRoute.Symbol)
+-                Destination(R.string.clipboard, R.drawable.gb_key_clipboard, SettingsRoute.Clipboard)
+-            }
+-            SectionHeader(stringResource(R.string.settings_group_app))
+-            SettingsGroup {
+-                Destination(R.string.settings_app_language, R.drawable.gb_key_globe) {
+-                    openLanguageSettings()
++        KeyboardPreferences {
 +            val shared = this
 +            SettingsScreen {
-             SettingsGroup {
-                 Destination(R.string.rime_title, R.drawable.ic_status_rime, SettingsRoute.Rime,
-                     stringResource(R.string.settings_rime_summary))
-@@ -60,7 +65,8 @@
++                SettingsGroup {
++                    Destination(R.string.rime_title, R.drawable.ic_status_rime, SettingsRoute.Rime,
++                        stringResource(R.string.settings_rime_summary))
++                    Destination(R.string.rime_backup_title, R.drawable.ic_baseline_settings_backup_restore_24,
++                        SettingsRoute.RimeBackup)
                  }
-                 Destination(R.string.settings_data_and_advanced, R.drawable.ic_baseline_tune_24, SettingsRoute.Advanced)
-                 Destination(R.string.developer, R.drawable.gb_key_settings, SettingsRoute.Developer)
+-                Destination(R.string.settings_data_and_advanced, R.drawable.ic_baseline_tune_24, SettingsRoute.Advanced)
+-                Destination(R.string.developer, R.drawable.gb_key_settings, SettingsRoute.Developer)
 -                Destination(R.string.about, R.drawable.gb_key_info, SettingsRoute.About)
-+            }
-+            shared.Content()
++                FuyaoSettingsGroup(stringResource(R.string.settings_group_keyboard)) {
++                    Destination(R.string.keyboard_settings, R.drawable.gb_key_keyboard, SettingsRoute.VirtualKeyboard, style)
++                    Destination(R.string.typing_settings, R.drawable.gb_key_cursor, SettingsRoute.Typing)
++                    Destination(R.string.voice_input_title, R.drawable.gb_key_mic, SettingsRoute.Voice)
++                    Destination(R.string.emoji_and_symbols, R.drawable.gb_key_emoji, SettingsRoute.Symbol)
++                    Destination(R.string.clipboard, R.drawable.gb_key_clipboard, SettingsRoute.Clipboard)
++                }
++                FuyaoSettingsGroup(stringResource(R.string.settings_group_app)) {
++                    Destination(R.string.settings_app_language, R.drawable.gb_key_globe) { openLanguageSettings() }
++                    shared.Item(SettingsItem.Appearance)
++                    shared.Item(SettingsItem.Style)
++                    shared.Item(SettingsItem.Color)
++                }
++                shared.Interaction()
++                FuyaoSettingsGroup("") {
++                    Destination(R.string.settings_data_and_advanced, R.drawable.ic_baseline_tune_24, SettingsRoute.Advanced)
++                    Destination(R.string.developer, R.drawable.gb_key_settings, SettingsRoute.Developer)
++                    shared.Item(SettingsItem.About)
++                }
              }
          }
      }
-@@ -80,10 +86,9 @@
+@@ -80,10 +83,9 @@
          summary: String? = null,
          onClick: () -> Unit
      ) {
@@ -1683,37 +1715,83 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/beha
          if (avoid) {
              slider(R.string.bottom_inset_offset, if (landscape) bottomInsetOffsetLandscape else bottomInsetOffset,
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/AboutFragment.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/AboutFragment.kt
+deleted file mode 100644
 --- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/AboutFragment.kt
-+++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/AboutFragment.kt
-@@ -4,6 +4,7 @@
-  */
- package ing.fuyaoskyrocket.keyboard.ui.main
-
-+import ing.fuyaoskyrocket.ui.component.FuyaoPreference
- import android.content.Intent
- import android.net.Uri
- import androidx.compose.runtime.Composable
-@@ -21,7 +22,6 @@
- import ing.fuyaoskyrocket.keyboard.utils.formatDateTime
- import ing.fuyaoskyrocket.keyboard.utils.navigateWithAnim
- import ing.fuyaoskyrocket.keyboard.utils.toast
++++ /dev/null
+@@ -1,73 +0,0 @@
+-/*
+- * SPDX-License-Identifier: LGPL-2.1-or-later
+- * SPDX-FileCopyrightText: Copyright 2021-2025 Fcitx5 for Android Contributors
+- */
+-package ing.fuyaoskyrocket.keyboard.ui.main
+-
+-import android.content.Intent
+-import android.net.Uri
+-import androidx.compose.runtime.Composable
+-import androidx.compose.ui.res.stringResource
+-import ing.fuyaoskyrocket.keyboard.BuildConfig
+-import ing.fuyaoskyrocket.keyboard.R
+-import ing.fuyaoskyrocket.keyboard.data.prefs.SettingsAction
+-import ing.fuyaoskyrocket.keyboard.data.prefs.SettingsGroup
+-import ing.fuyaoskyrocket.keyboard.data.theme.GboardProSpec
+-import ing.fuyaoskyrocket.keyboard.ui.compose.ComposeFragment
+-import ing.fuyaoskyrocket.keyboard.ui.compose.SectionHeader
+-import ing.fuyaoskyrocket.keyboard.ui.compose.SettingsScreen
+-import ing.fuyaoskyrocket.keyboard.ui.main.settings.SettingsRoute
+-import ing.fuyaoskyrocket.keyboard.utils.Const
+-import ing.fuyaoskyrocket.keyboard.utils.formatDateTime
+-import ing.fuyaoskyrocket.keyboard.utils.navigateWithAnim
+-import ing.fuyaoskyrocket.keyboard.utils.toast
 -import top.yukonga.miuix.kmp.basic.BasicComponent
-
- class AboutFragment : ComposeFragment(R.string.about) {
-     @Composable
-@@ -53,9 +53,9 @@
-             }
-             SectionHeader(stringResource(R.string.version))
-             SettingsGroup {
+-
+-class AboutFragment : ComposeFragment(R.string.about) {
+-    @Composable
+-    override fun Content() {
+-        SettingsScreen {
+-            SettingsGroup {
+-                SettingsAction(
+-                    R.string.open_source_licenses,
+-                    stringResource(R.string.licenses_of_third_party_libraries)
+-                ) { navigateWithAnim(SettingsRoute.License) }
+-                SettingsAction(R.string.license, Const.licenseSpdxId) { openLink(Const.licenseUrl) }
+-            }
+-            SectionHeader(stringResource(R.string.about_projects))
+-            SettingsGroup {
+-                Project(R.string.about_librime, R.string.about_librime_use, "1.16.1",
+-                    "https://github.com/rime/librime")
+-                Project(R.string.about_fcitx, R.string.about_fcitx_use, "0f4ef1d5", Const.upstreamRepo)
+-                Project(R.string.about_fuyaorime, R.string.about_fuyaorime_use,
+-                    url = "https://github.com/skyrocketingHong/FuyaoRime")
+-                Project(R.string.keyboard_skin_material, R.string.about_gboard_pro_use,
+-                    "${GboardProSpec.REVISION.take(8)}  GPL-3.0",
+-                    "https://github.com/smartworldarafath/Gboard_Pro/tree/${GboardProSpec.REVISION}")
+-                Project(R.string.about_gboard, R.string.about_gboard_use, "18.8.3",
+-                    "https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin")
+-                Project(R.string.about_miuix, R.string.about_miuix_use, BuildConfig.MIUIX_VERSION,
+-                    "https://github.com/compose-miuix-ui/miuix")
+-                Project(R.string.about_richtap, R.string.about_richtap_use,
+-                    url = "https://github.com/RobertPiers/gkme-controller-mouse/blob/main/docs/richtap-hd-vibration.md")
+-            }
+-            SectionHeader(stringResource(R.string.version))
+-            SettingsGroup {
 -                BasicComponent(title = stringResource(R.string.current_version), summary = Const.versionName)
 -                BasicComponent(title = stringResource(R.string.build_git_hash), summary = BuildConfig.BUILD_GIT_HASH)
 -                BasicComponent(title = stringResource(R.string.build_time), summary = formatDateTime(BuildConfig.BUILD_TIME))
-+                FuyaoPreference(title = stringResource(R.string.current_version), summary = Const.versionName)
-+                FuyaoPreference(title = stringResource(R.string.build_git_hash), summary = BuildConfig.BUILD_GIT_HASH)
-+                FuyaoPreference(title = stringResource(R.string.build_time), summary = formatDateTime(BuildConfig.BUILD_TIME))
-             }
-         }
-     }
+-            }
+-        }
+-    }
+-
+-    @Composable
+-    private fun Project(title: Int, description: Int, version: String? = null, url: String) {
+-        val details = listOfNotNull(version, stringResource(description)).joinToString("\n")
+-        SettingsAction(title, details) { openLink(url) }
+-    }
+-
+-    private fun openLink(url: String) {
+-        runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+-            .onFailure { requireContext().toast(it) }
+-    }
+-}
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/DeveloperFragment.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/DeveloperFragment.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/DeveloperFragment.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/DeveloperFragment.kt
@@ -1743,64 +1821,147 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/DeveloperFrag
              DialogButtons(stringResource(title), true, { confirming = false },
                  destructive = title != R.string.restart_rime_instance) {
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/LicensesFragment.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/LicensesFragment.kt
+deleted file mode 100644
 --- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/LicensesFragment.kt
-+++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/LicensesFragment.kt
-@@ -4,6 +4,7 @@
-  */
- package ing.fuyaoskyrocket.keyboard.ui.main
-
-+import ing.fuyaoskyrocket.ui.component.*
- import android.content.Intent
- import android.net.Uri
- import androidx.compose.foundation.layout.*
-@@ -40,10 +41,7 @@
- import ing.fuyaoskyrocket.keyboard.utils.toast
- import kotlinx.coroutines.Dispatchers
- import kotlinx.coroutines.withContext
++++ /dev/null
+@@ -1,137 +0,0 @@
+-/*
+- * SPDX-License-Identifier: LGPL-2.1-or-later
+- * SPDX-FileCopyrightText: Copyright 2021-2023 Fcitx5 for Android Contributors
+- */
+-package ing.fuyaoskyrocket.keyboard.ui.main
+-
+-import android.content.Intent
+-import android.net.Uri
+-import androidx.compose.foundation.layout.*
+-import androidx.compose.foundation.layout.Box
+-import androidx.compose.foundation.layout.Column
+-import androidx.compose.foundation.layout.fillMaxSize
+-import androidx.compose.foundation.layout.fillMaxWidth
+-import androidx.compose.foundation.layout.heightIn
+-import androidx.compose.foundation.lazy.LazyColumn
+-import androidx.compose.foundation.lazy.rememberLazyListState
+-import androidx.compose.foundation.rememberScrollState
+-import androidx.compose.foundation.verticalScroll
+-import androidx.compose.runtime.Composable
+-import androidx.compose.runtime.getValue
+-import androidx.compose.runtime.mutableStateOf
+-import androidx.compose.runtime.produceState
+-import androidx.compose.runtime.remember
+-import androidx.compose.runtime.saveable.rememberSaveable
+-import androidx.compose.runtime.setValue
+-import androidx.compose.ui.Alignment
+-import androidx.compose.ui.Modifier
+-import androidx.compose.ui.res.stringResource
+-import androidx.compose.ui.unit.dp
+-import com.mikepenz.aboutlibraries.Libs
+-import com.mikepenz.aboutlibraries.entity.License
+-import ing.fuyaoskyrocket.keyboard.R
+-import ing.fuyaoskyrocket.keyboard.data.prefs.SettingsGroup
+-import ing.fuyaoskyrocket.keyboard.ui.compose.ComposeFragment
+-import ing.fuyaoskyrocket.keyboard.ui.compose.NoteText
+-import ing.fuyaoskyrocket.keyboard.ui.compose.ProgressRow
+-import ing.fuyaoskyrocket.keyboard.ui.compose.SectionHeader
+-import ing.fuyaoskyrocket.keyboard.ui.compose.SettingsScaffold
+-import ing.fuyaoskyrocket.keyboard.ui.compose.settingsScroll
+-import ing.fuyaoskyrocket.keyboard.utils.toast
+-import kotlinx.coroutines.Dispatchers
+-import kotlinx.coroutines.withContext
 -import top.yukonga.miuix.kmp.basic.BasicComponent
- import top.yukonga.miuix.kmp.basic.TextButton
+-import top.yukonga.miuix.kmp.basic.TextButton
 -import top.yukonga.miuix.kmp.preference.ArrowPreference
 -import top.yukonga.miuix.kmp.window.WindowDialog
-
- class LicensesFragment : ComposeFragment(R.string.license) {
-     @Composable
-@@ -88,9 +86,9 @@
-                                                 .takeIf { it.isNotBlank() }).joinToString("\n")
-                                         }
-                                         if (links.isEmpty()) {
+-
+-class LicensesFragment : ComposeFragment(R.string.license) {
+-    @Composable
+-    override fun Content() {
+-        val rawResources = resources
+-        val result by produceState<Result<Libs>?>(null, rawResources) {
+-            value = withContext(Dispatchers.IO) {
+-                runCatching {
+-                    val data = rawResources.openRawResource(R.raw.aboutlibraries)
+-                        .bufferedReader().use { it.readText() }
+-                    Libs.Builder().withJson(data).build()
+-                }
+-            }
+-        }
+-        val libraries = result?.getOrNull()?.libraries
+-        val sorted = remember(libraries) {
+-            libraries.orEmpty().sortedWith(compareBy({ it.tag != "native" }, { it.uniqueId.lowercase() }))
+-        }
+-        var choosing by rememberSaveable { mutableStateOf<String?>(null) }
+-        var visible by rememberSaveable { mutableStateOf(false) }
+-        val list = rememberLazyListState()
+-        SettingsScaffold(scrollState = list) { insets ->
+-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+-                LazyColumn(
+-                    state = list,
+-                    modifier = Modifier.fillMaxSize().settingsScroll(),
+-                    overscrollEffect = null,
+-                    contentPadding = insets
+-                ) {
+-                    item { Spacer(Modifier.height(8.dp)) }
+-                    when {
+-                        result == null -> item { ProgressRow(stringResource(R.string.loading)) }
+-                        libraries == null -> item { NoteText(stringResource(R.string._not_available_)) }
+-                        else -> sorted.groupBy { it.tag == "native" }.forEach { (native, entries) ->
+-                            item {
+-                                SectionHeader(stringResource(if (native) R.string.library_native else R.string.library_third_party))
+-                                SettingsGroup {
+-                                    entries.forEach { entry ->
+-                                        val links = remember(entry) { entry.licenses.filter { !it.url.isNullOrBlank() } }
+-                                        val summary = remember(entry) {
+-                                            listOfNotNull(entry.artifactVersion, entry.licenses.joinToString { it.spdxId ?: it.name }
+-                                                .takeIf { it.isNotBlank() }).joinToString("\n")
+-                                        }
+-                                        if (links.isEmpty()) {
 -                                            BasicComponent(title = entry.uniqueId, summary = summary)
-+                                            FuyaoPreference(title = entry.uniqueId, summary = summary)
-                                         } else {
+-                                        } else {
 -                                            ArrowPreference(title = entry.uniqueId, summary = summary, onClick = {
-+                                            FuyaoNavigationPreference(title = entry.uniqueId, summary = summary, onOpen = {
-                                                 if (links.size == 1) showLicense(links.first()) else {
-                                                     choosing = entry.uniqueId
-                                                     visible = true
-@@ -106,7 +104,7 @@
-             }
-         }
-         val selected = choosing?.let { id -> sorted.firstOrNull { it.uniqueId == id } }
+-                                                if (links.size == 1) showLicense(links.first()) else {
+-                                                    choosing = entry.uniqueId
+-                                                    visible = true
+-                                                }
+-                                            })
+-                                        }
+-                                    }
+-                                }
+-                            }
+-                        }
+-                    }
+-                }
+-            }
+-        }
+-        val selected = choosing?.let { id -> sorted.firstOrNull { it.uniqueId == id } }
 -        WindowDialog(
-+        FuyaoDialog(
-             show = visible && selected != null,
-             title = selected?.uniqueId,
-             onDismissRequest = { visible = false },
-@@ -114,10 +112,11 @@
-         ) {
-             Column(Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState())) {
-                 selected?.licenses?.forEach { license ->
+-            show = visible && selected != null,
+-            title = selected?.uniqueId,
+-            onDismissRequest = { visible = false },
+-            onDismissFinished = { if (!visible) choosing = null }
+-        ) {
+-            Column(Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState())) {
+-                selected?.licenses?.forEach { license ->
 -                    ArrowPreference(
 -                        title = license.spdxId ?: license.name,
 -                        enabled = !license.url.isNullOrBlank(),
 -                        onClick = {
-+                    val name = license.spdxId ?: license.name
-+                    if (license.url.isNullOrBlank()) FuyaoPreference(name)
-+                    else FuyaoNavigationPreference(
-+                        title = name,
-+                        onOpen = {
-                             visible = false
-                             showLicense(license)
-                         }
+-                            visible = false
+-                            showLicense(license)
+-                        }
+-                    )
+-                }
+-            }
+-            TextButton(stringResource(android.R.string.cancel), onClick = { visible = false },
+-                modifier = Modifier.fillMaxWidth())
+-        }
+-    }
+-
+-    private fun showLicense(license: License) {
+-        val url = license.url?.takeIf { it.isNotBlank() } ?: return
+-        runCatching { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+-            .onFailure { requireContext().toast(it) }
+-    }
+-}
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/behavior/AdvancedSettingsFragment.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/behavior/AdvancedSettingsFragment.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/behavior/AdvancedSettingsFragment.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/behavior/AdvancedSettingsFragment.kt
@@ -3604,3 +3765,197 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/beha
              }
          }
      }
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/KeyboardAbout.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/KeyboardAbout.kt
+new file mode 100644
+--- /dev/null
++++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/KeyboardAbout.kt
+@@ -0,0 +1,82 @@
++/*
++ * SPDX-License-Identifier: LGPL-2.1-or-later
++ * SPDX-FileCopyrightText: Copyright 2021-2025 Fcitx5 for Android Contributors
++ */
++/*
++ * SPDX-License-Identifier: LGPL-2.1-or-later
++ * SPDX-FileCopyrightText: Copyright 2021-2023 Fcitx5 for Android Contributors
++ */
++package ing.fuyaoskyrocket.keyboard.ui.main
++
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.remember
++import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.res.stringResource
++import com.mikepenz.aboutlibraries.Libs
++import ing.fuyaoskyrocket.keyboard.BuildConfig
++import ing.fuyaoskyrocket.keyboard.R
++import ing.fuyaoskyrocket.keyboard.data.theme.GboardProSpec
++import ing.fuyaoskyrocket.keyboard.utils.Const
++import ing.fuyaoskyrocket.keyboard.utils.formatDateTime
++import ing.fuyaoskyrocket.ui.R as UiR
++import ing.fuyaoskyrocket.ui.app.About
++import ing.fuyaoskyrocket.ui.app.AppRow
++import ing.fuyaoskyrocket.ui.app.AppSection
++import ing.fuyaoskyrocket.ui.app.LibraryNotice
++import ing.fuyaoskyrocket.ui.app.License
++
++@Composable
++internal fun keyboardAbout(): About {
++    val resources = LocalContext.current.resources
++    val app = stringResource(R.string.app_name)
++    val project = stringResource(UiR.string.fuyao_project_license)
++    val native = stringResource(R.string.library_native)
++    val thirdParty = stringResource(R.string.library_third_party)
++    val buildTime = remember(resources.configuration.locales) { formatDateTime(BuildConfig.BUILD_TIME) }
++    @Composable
++    fun reference(name: Int, description: Int, url: String, version: String? = null): AppRow.Link {
++        val summary = listOfNotNull(version, stringResource(description)).joinToString("\n")
++        return AppRow.Link(url, stringResource(name), url, summary)
++    }
++    return About(
++        description = stringResource(R.string.keyboard_about_description),
++        author = "扶摇skyrocketing",
++        projectUrl = "https://github.com/skyrocketingHong/FuyaoKeyboard",
++        sections = listOf(
++            AppSection(stringResource(UiR.string.fuyao_build_info), listOf(
++                AppRow.Info("commit", stringResource(R.string.build_git_hash), BuildConfig.BUILD_GIT_HASH, true),
++                AppRow.Info("date", stringResource(R.string.build_time), buildTime, true),
++            )),
++            AppSection(stringResource(R.string.about_projects), listOf(
++                reference(R.string.about_librime, R.string.about_librime_use, "https://github.com/rime/librime", "1.16.1"),
++                reference(R.string.about_fcitx, R.string.about_fcitx_use, Const.upstreamRepo, "0f4ef1d5"),
++                reference(R.string.about_fuyaorime, R.string.about_fuyaorime_use, "https://github.com/skyrocketingHong/FuyaoRime"),
++                reference(R.string.keyboard_skin_material, R.string.about_gboard_pro_use,
++                    "https://github.com/smartworldarafath/Gboard_Pro/tree/${GboardProSpec.REVISION}",
++                    "${GboardProSpec.REVISION.take(8)}  GPL-3.0"),
++                reference(R.string.about_gboard, R.string.about_gboard_use,
++                    "https://play.google.com/store/apps/details?id=com.google.android.inputmethod.latin", "18.8.3"),
++                reference(R.string.about_miuix, R.string.about_miuix_use,
++                    "https://github.com/compose-miuix-ui/miuix", BuildConfig.MIUIX_VERSION),
++                reference(R.string.about_richtap, R.string.about_richtap_use,
++                    "https://github.com/RobertPiers/gkme-controller-mouse/blob/main/docs/richtap-hd-vibration.md"),
++            )),
++        ),
++        licenses = listOf(
++            License("SenseVoice", "FunASR", "voice/licenses/FunASR.txt"),
++            License("ONNX Runtime", "MIT", "voice/licenses/ONNX-Runtime.txt"),
++            License("ONNX Runtime", "NOTICE", "voice/licenses/ONNX-Notices.txt"),
++            License("Silero VAD", "MIT", "voice/licenses/Silero.txt"),
++            License("sherpa-onnx", "Apache-2.0", "voice/licenses/sherpa-onnx.txt"),
++        ),
++        loadLibraries = {
++            val json = resources.openRawResource(R.raw.aboutlibraries).bufferedReader().use { it.readText() }
++            val entries = Libs.Builder().withJson(json).build().libraries
++            listOf(LibraryNotice(app, project, licenses = mapOf(Const.licenseSpdxId to Const.licenseUrl))) +
++                entries.sortedWith(compareBy({ it.tag != "native" }, { it.uniqueId.lowercase() })).map { entry ->
++                    LibraryNotice(entry.uniqueId, if (entry.tag == "native") native else thirdParty,
++                        entry.artifactVersion, entry.licenses.associate { (it.spdxId ?: it.name) to it.url })
++                }
++        },
++    )
++}
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/SettingsRoute.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/SettingsRoute.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/SettingsRoute.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/SettingsRoute.kt
+@@ -15,9 +15,7 @@
+ import androidx.navigation.fragment.fragment
+ import kotlinx.parcelize.Parcelize
+ import kotlinx.serialization.Serializable
+-import ing.fuyaoskyrocket.keyboard.ui.main.AboutFragment
+ import ing.fuyaoskyrocket.keyboard.ui.main.DeveloperFragment
+-import ing.fuyaoskyrocket.keyboard.ui.main.LicensesFragment
+ import ing.fuyaoskyrocket.keyboard.ui.main.MainFragment
+ import ing.fuyaoskyrocket.keyboard.ui.main.settings.behavior.AdvancedSettingsFragment
+ import ing.fuyaoskyrocket.keyboard.ui.main.settings.behavior.ClipboardSettingsFragment
+@@ -82,12 +80,6 @@
+     @Serializable
+     data object Developer : SettingsRoute()
+
+-    @Serializable
+-    data object License : SettingsRoute()
+-
+-    @Serializable
+-    data object About : SettingsRoute()
+-
+     /* ========== Rime ========== */
+
+     @Serializable
+@@ -134,8 +126,6 @@
+             fragment<SymbolSettingsFragment, Symbol> {}
+             fragment<AdvancedSettingsFragment, Advanced> {}
+             fragment<DeveloperFragment, Developer> {}
+-            fragment<LicensesFragment, License> {}
+-            fragment<AboutFragment, About> {}
+
+             /* ========== Rime ========== */
+
+diff --git a/app/src/main/res/values/strings_settings.xml b/app/src/main/res/values/strings_settings.xml
+--- a/app/src/main/res/values/strings_settings.xml
++++ b/app/src/main/res/values/strings_settings.xml
+@@ -7,4 +7,5 @@
+     <string name="settings_app_language_unavailable">The Android app language settings are unavailable.</string>
+     <string name="settings_data_and_advanced">Data and advanced settings</string>
+     <string name="settings_engine_tools">Engine maintenance</string>
++    <string name="keyboard_about_description">A Rime keyboard with configurable layouts and offline dictation.</string>
+ </resources>
+diff --git a/app/src/main/res/values-zh-rCN/strings_settings.xml b/app/src/main/res/values-zh-rCN/strings_settings.xml
+--- a/app/src/main/res/values-zh-rCN/strings_settings.xml
++++ b/app/src/main/res/values-zh-rCN/strings_settings.xml
+@@ -7,4 +7,5 @@
+     <string name="settings_app_language_unavailable">系统未提供应用语言设置。</string>
+     <string name="settings_data_and_advanced">数据与高级设置</string>
+     <string name="settings_engine_tools">引擎维护</string>
++    <string name="keyboard_about_description">使用 Rime 方案输入，支持自定义键盘布局和离线听写。</string>
+ </resources>
+diff --git a/app/src/main/res/values-zh-rTW/strings_settings.xml b/app/src/main/res/values-zh-rTW/strings_settings.xml
+--- a/app/src/main/res/values-zh-rTW/strings_settings.xml
++++ b/app/src/main/res/values-zh-rTW/strings_settings.xml
+@@ -7,4 +7,5 @@
+     <string name="settings_app_language_unavailable">系統未提供應用程式語言設定。</string>
+     <string name="settings_data_and_advanced">資料與進階設定</string>
+     <string name="settings_engine_tools">引擎維護</string>
++    <string name="keyboard_about_description">使用 Rime 方案輸入，支援自訂鍵盤配置和離線聽寫。</string>
+ </resources>
+diff --git a/app/src/main/res/values-de/strings_settings.xml b/app/src/main/res/values-de/strings_settings.xml
+--- a/app/src/main/res/values-de/strings_settings.xml
++++ b/app/src/main/res/values-de/strings_settings.xml
+@@ -7,4 +7,5 @@
+     <string name="settings_app_language_unavailable">Die App-Spracheinstellungen von Android sind nicht verfügbar.</string>
+     <string name="settings_data_and_advanced">Daten und erweiterte Einstellungen</string>
+     <string name="settings_engine_tools">Wartung der Eingabe-Engine</string>
++    <string name="keyboard_about_description">Eine Rime-Tastatur mit anpassbaren Layouts und Offline-Diktat.</string>
+ </resources>
+diff --git a/app/src/main/res/values-ja/strings_settings.xml b/app/src/main/res/values-ja/strings_settings.xml
+--- a/app/src/main/res/values-ja/strings_settings.xml
++++ b/app/src/main/res/values-ja/strings_settings.xml
+@@ -7,4 +7,5 @@
+     <string name="settings_app_language_unavailable">Android のアプリ言語設定を開けません。</string>
+     <string name="settings_data_and_advanced">データと詳細設定</string>
+     <string name="settings_engine_tools">入力エンジンの管理</string>
++    <string name="keyboard_about_description">配列のカスタマイズとオフライン音声入力に対応した Rime キーボード。</string>
+ </resources>
+diff --git a/app/src/main/res/values-es/strings_settings.xml b/app/src/main/res/values-es/strings_settings.xml
+--- a/app/src/main/res/values-es/strings_settings.xml
++++ b/app/src/main/res/values-es/strings_settings.xml
+@@ -7,4 +7,5 @@
+     <string name="settings_app_language_unavailable">Los ajustes de idioma de la aplicación no están disponibles.</string>
+     <string name="settings_data_and_advanced">Datos y ajustes avanzados</string>
+     <string name="settings_engine_tools">Mantenimiento del motor de entrada</string>
++    <string name="keyboard_about_description">Teclado Rime con diseños configurables y dictado sin conexión.</string>
+ </resources>
+diff --git a/app/src/main/res/values-ru/strings_settings.xml b/app/src/main/res/values-ru/strings_settings.xml
+--- a/app/src/main/res/values-ru/strings_settings.xml
++++ b/app/src/main/res/values-ru/strings_settings.xml
+@@ -7,4 +7,5 @@
+     <string name="settings_app_language_unavailable">Настройки языка приложения в Android недоступны.</string>
+     <string name="settings_data_and_advanced">Данные и расширенные настройки</string>
+     <string name="settings_engine_tools">Обслуживание движка ввода</string>
++    <string name="keyboard_about_description">Клавиатура Rime с настраиваемыми раскладками и офлайн-диктовкой.</string>
+ </resources>
+diff --git a/app/src/main/res/values-ko/strings_settings.xml b/app/src/main/res/values-ko/strings_settings.xml
+--- a/app/src/main/res/values-ko/strings_settings.xml
++++ b/app/src/main/res/values-ko/strings_settings.xml
+@@ -7,4 +7,5 @@
+     <string name="settings_app_language_unavailable">Android 앱 언어 설정을 열 수 없습니다.</string>
+     <string name="settings_data_and_advanced">데이터 및 고급 설정</string>
+     <string name="settings_engine_tools">입력 엔진 관리</string>
++    <string name="keyboard_about_description">레이아웃을 조정하고 오프라인 음성 입력을 사용할 수 있는 Rime 키보드입니다.</string>
+ </resources>
