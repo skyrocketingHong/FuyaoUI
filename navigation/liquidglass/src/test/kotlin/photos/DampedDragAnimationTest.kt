@@ -43,6 +43,47 @@ class DampedDragAnimationTest {
         }
     }
 
+    @Test fun aPressOnAnotherCellTicksOnlyOnceWhenItBecomesADrag() {
+        with(Gesture()) {
+            bar.beginDrag()
+            bar.cancelDrag()
+            assertEquals(0, ticks)
+            bar.beginDrag(touched = 2)
+            bar.dragBy(-4f)
+            assertEquals(1, ticks)
+            bar.dragBy(-16f)
+            bar.finishDrag(0f)
+            assertEquals(listOf(2), requests)
+            assertEquals(1, ticks)
+            scope.cancel()
+        }
+    }
+
+    @Test fun quickFlingTicksAtProjectionAndReturningAcrossTheSameCellTicksImmediately() {
+        with(Gesture()) {
+            bar.beginDrag()
+            bar.dragBy(32f)
+            assertEquals(0, ticks)
+            bar.finishDrag(3f)
+            assertEquals(listOf(1), requests)
+            assertEquals(1, ticks)
+            page = 1f
+            selected = 1
+            bar.select(1)
+            frame(0)
+            frame(700)
+            bar.beginDrag()
+            bar.dragBy(61f)
+            assertEquals(2, ticks)
+            bar.dragBy(-35f)
+            assertEquals(3, ticks)
+            bar.finishDrag(0f)
+            assertEquals(listOf(1), requests)
+            assertEquals(3, ticks)
+            scope.cancel()
+        }
+    }
+
     @Test fun releaseTracksThePagerWithoutJumpingToTheOldSelection() {
         with(Gesture()) {
             bar.beginDrag()

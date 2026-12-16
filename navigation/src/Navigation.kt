@@ -183,8 +183,12 @@ fun FuyaoNavigationHost(
                 // During a swipe the committed tab can still be the origin. Tapping it
                 // reverses the motion instead of treating the gesture as a double tap.
                 val returning = page?.invoke()?.let { it.isFinite() && it != index.toFloat() } == true
-                if (id != selected || returning) latestRequest(id)
-                else if (prior?.first == id && now - prior.second <= tapTimeout) latestReselect?.invoke(id)
+                if (id != selected || returning) {
+                    // A controlled bar without a pager has no page animation to observe.
+                    // Its glass renderer distinguishes taps from drag releases itself.
+                    if (page == null && form != NavigationForm.Glass) view.tabTick()
+                    latestRequest(id)
+                } else if (prior?.first == id && now - prior.second <= tapTimeout) latestReselect?.invoke(id)
                 lastTap = id to now
             }
         }, onReselect, labelStyle, glassWidth)

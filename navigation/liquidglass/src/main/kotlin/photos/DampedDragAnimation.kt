@@ -50,6 +50,7 @@ internal class DampedDragAnimation(
     private var targetIndex = initialIndex
     private var dragging by androidx.compose.runtime.mutableStateOf(false)
     private var dragPosition = initialIndex.toFloat()
+    private var feedbackIndex = initialIndex
     private val direction = if (isLtr) 1f else -1f
     private val lastPosition = lastIndex.toFloat()
 
@@ -146,6 +147,9 @@ internal class DampedDragAnimation(
 
     fun beginDrag(touched: Int? = null) {
         settleJob?.cancel()
+        // The lens can already be over the pressed tab before touch slop is
+        // crossed. Start feedback at the page the user is actually leaving.
+        feedbackIndex = pageValue()?.roundToInt() ?: selection()
         animatedValue = value
         pagerOffset = 0f
         dragging = true
@@ -155,12 +159,18 @@ internal class DampedDragAnimation(
     }
 
     fun dragBy(delta: Float) {
-        val previous = dragPosition.roundToInt().coerceIn(0, lastIndex)
         dragPosition = (dragPosition + delta * direction / tabWidth).coerceIn(0f, lastPosition)
-        if (dragPosition.roundToInt().coerceIn(0, lastIndex) != previous) onCrossTab()
+        followTab(dragPosition.roundToInt())
         if (animationsEnabled) panelTravel += delta
         animatedValue = dragPosition
         onPreview?.invoke(animatedValue)
+    }
+
+    private fun followTab(index: Int) {
+        if (index == feedbackIndex) return
+        feedbackIndex = index
+        // A guarded pager with no live preview owns feedback on acceptance.
+        if (onPreview != null || pageValue() == null) onCrossTab()
     }
 
     fun finishDrag(releaseVelocity: Float) {
@@ -172,7 +182,7 @@ internal class DampedDragAnimation(
         // A disabled item or a refused route must settle back to the committed tab.
         if (index != selection()) {
             // A quick fling can select the next tab before the finger crosses its midpoint.
-            if (index != dragPosition.roundToInt() && onPreview != null) onCrossTab()
+            followTab(index)
             onSelect(index)
         }
         settleTo(selection(), limitedVelocity)

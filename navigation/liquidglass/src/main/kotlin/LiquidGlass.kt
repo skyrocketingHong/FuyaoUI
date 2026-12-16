@@ -1,6 +1,7 @@
 package ing.fuyaoskyrocket.ui.glass
 
 import android.os.Build
+import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
@@ -48,6 +49,7 @@ fun rememberGlassBar(): GlassBar? {
 fun FuyaoLiquidGlassBar(state: NavigationItems, background: DockBackground) {
     val selected = state.items.indexOfFirst { it.id == state.selected }
     if (selected < 0) return
+    val view = LocalView.current
     val source = remember(background) { SafeBackdrop(background) }
     val palette = AppUiTheme.palette
     val style = LocalGlassStyle.current ?: GlassStyle.Default
@@ -78,7 +80,13 @@ fun FuyaoLiquidGlassBar(state: NavigationItems, background: DockBackground) {
                         val visible = !LocalLiquidBottomTabVisualCopy.current
                         val ink = if (item.enabled) palette.surfaceContent.copy(alpha = if (visible) .86f else 1f) else palette.muted
                         LiquidBottomTab(
-                            onClick = { state.request(item.id) },
+                            onClick = {
+                                // This path is only a tap. Drag releases use onTabSelected above.
+                                if (state.page == null && item.id != state.selected && view.hasWindowFocus()) {
+                                    view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                                }
+                                state.request(item.id)
+                            },
                             selected = item.id == state.selected,
                             enabled = state.active && item.enabled,
                             modifier = if (visible) state.itemModifier(item) else Modifier,
