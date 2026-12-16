@@ -131,6 +131,15 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/MainActivity.kt b/ap
  import com.topjohnwu.superuser.Shell
  import com.topjohnwu.superuser.ipc.RootService
  import dagger.hilt.android.AndroidEntryPoint
+@@ -30,7 +30,7 @@
+ import ing.fuyaoskyrocket.applocale.ui.designsystem.AppAppearanceHost
+ import ing.fuyaoskyrocket.applocale.ui.designsystem.AppAppearanceTransitionViewModel
+ import ing.fuyaoskyrocket.applocale.ui.designsystem.AppUiTheme
+-import ing.fuyaoskyrocket.applocale.ui.designsystem.component.AppSurface
++import ing.fuyaoskyrocket.ui.component.FuyaoSurface
+ import ing.fuyaoskyrocket.applocale.ui.screen.Navigation
+ import javax.inject.Inject
+
 @@ -164,6 +164,8 @@
      }
 
@@ -140,6 +149,51 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/MainActivity.kt b/ap
          super.onCreate(savedInstanceState)
          pendingTargetPackage = if (savedInstanceState != null) {
              savedInstanceState.getString(PENDING_TARGET_PACKAGE)
+@@ -174,28 +176,27 @@
+         Shizuku.addRequestPermissionResultListener(requestPermissionResultListener)
+         refreshShizukuPermissionState()
+         setContent {
+-            // Single movable runtime tree: its composition identity survives the
+-            // theme-provider switch inside the appearance host.
++            // The surface is theme-specific. Keep only the runtime graph in the
++            // movable subtree so swapping surface families cannot recreate its stack.
+             val runtimeContent = remember {
+                 movableContentOf {
+-                    AppSurface(
+-                        modifier = Modifier.fillMaxSize(),
+-                        shape = RectangleShape,
+-                        color = AppUiTheme.palette.background,
+-                        contentColor = AppUiTheme.palette.foreground,
+-                    ) {
+-                        Navigation(
+-                            hasGrantedShizukuPermission = hasGrantedShizukuPermission,
+-                            onRequestShizukuPermission = { requestShizukuPermission() },
+-                            onOpenShizuku = ::openShizuku,
+-                            pendingAppPackage = pendingTargetPackage,
+-                            onAppPackageConsumed = { pendingTargetPackage = null },
+-                        )
+-                    }
++                    Navigation(
++                        hasGrantedShizukuPermission = hasGrantedShizukuPermission,
++                        onRequestShizukuPermission = { requestShizukuPermission() },
++                        onOpenShizuku = ::openShizuku,
++                        pendingAppPackage = pendingTargetPackage,
++                        onAppPackageConsumed = { pendingTargetPackage = null },
++                    )
+                 }
+             }
+             AppAppearanceHost(viewModel = appearanceViewModel) {
+-                runtimeContent()
++                FuyaoSurface(
++                    modifier = Modifier.fillMaxSize(),
++                    shape = RectangleShape,
++                    color = AppUiTheme.palette.background,
++                    contentColor = AppUiTheme.palette.foreground,
++                    content = runtimeContent,
++                )
+             }
+         }
+
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/components/AppThemePreference.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/components/AppThemePreference.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/components/AppThemePreference.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/components/AppThemePreference.kt
