@@ -1,0 +1,34 @@
+"""Publishing must include exactly the two signed types; unsigned builds stay separate."""
+from pathlib import Path
+import os
+import unittest
+from unittest.mock import patch
+
+from android_ci import APPLICATIONS, collect, variants
+
+
+class ArtifactPolicyTest(unittest.TestCase):
+    def test_both_signing_types_have_their_own_identity(self):
+        for repo in APPLICATIONS:
+            signed = list(variants(repo, 'both'))
+            self.assertEqual(len(signed), 8 if repo == 'FuyaoKeyboard' else 2)
+            self.assertEqual({row[0] for row in signed}, {'release', 'debug'})
+            for kind, flavor, name, app_id in signed:
+                self.assertEqual(app_id.endswith('.debug'), kind == 'debug')
+                self.assertNotIn('unsigned', app_id)
+                self.assertEqual(app_id.startswith('com.baidu.input_mi'), flavor.startswith('miui'))
+            self.assertEqual(len(list(variants(repo, 'all'))), 2 * len(signed))
+
+    @patch.dict(os.environ, {'ANDROID_HOME': '/sdk'}, clear=True)
+    def test_tag_rejects_partial_and_unsigned_builds_before_opening_files(self):
+        for mode in ['debug', 'release', 'debugUnsigned', 'releaseUnsigned', 'all']:
+            with self.assertRaisesRegex(ValueError, 'Invalid Release request'):
+                collect(Path('unused'), 'FuyaoUI', mode, Path('unused'), 'v27.0.0')
+
+    @patch.dict(os.environ, {'ANDROID_HOME': '/sdk'}, clear=True)
+    def test_missing_or_reused_release_key_is_not_accepted(self):
+        with self.assertRaisesRegex(ValueError, 'fingerprint'):
+            collect(Path('unused'), 'FuyaoUI', 'both', Path('unused'))
+        os.environ.update(RELEASE_CERT_SHA256='aa' * 32, DEBUG_CERT_SHA256='AA' * 32)
+        with self.assertRaisesRegex(ValueError, 'must differ'):
+            collect(Path('unused'), 'FuyaoUI', 'both', Path('unused'))

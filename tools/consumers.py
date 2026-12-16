@@ -100,6 +100,8 @@ def build(name, sources, directory, repo):
     compile_graph = graph('Compile', 'compile-dependencies.txt')
     runtime_graph = graph('Runtime', 'dependencies.txt')
     validate_classpaths(compile_graph, runtime_graph)
+    if 'ing.fuyaoskyrocket.ui:diagnostics:' in runtime_graph:
+        raise ValueError('Release contains debug diagnostics')
     if ('ing.fuyaoskyrocket.ui:alwave:' in runtime_graph) != (name == 'Keyboard'):
         raise ValueError('Only Keyboard should require the ALWave module')
     if name == 'Keyboard' and 'project :alwave' in runtime_graph:
@@ -121,7 +123,7 @@ def build(name, sources, directory, repo):
     for metadata in (project / 'app/build/outputs/apk').rglob('output-metadata.json'):
         for item in json.loads(metadata.read_bytes())['elements']:
             artifacts.append(metadata.parent / item['outputFile'])
-    if not artifacts or not all(a.is_file() for a in artifacts):
+    if len(artifacts) != 5 or not all(a.is_file() for a in artifacts):
         raise ValueError('Missing application output')
     # Trial signing and build counters are private to this temporary checkout.
     print(f'{name} {PINS[name][:12]}: checked {len(artifacts)} APK(s) for {variant}. '
