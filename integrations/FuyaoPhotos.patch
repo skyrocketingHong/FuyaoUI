@@ -48,10 +48,12 @@ diff --git a/android/app/build.gradle.kts b/android/app/build.gradle.kts
      // Android's snapshot DOM on the host, using a JDK 17-compatible runtime.
      // This isolated test configuration is never packaged in the application.
      add(androidDomRuntime.name, "org.robolectric:android-all:14-robolectric-10818077") { isTransitive = false }
-@@ -240,7 +249,7 @@
+@@ -238,9 +247,7 @@
+     implementation("androidx.compose.ui:ui-graphics")
+     implementation("androidx.compose.foundation:foundation")
      implementation("androidx.compose.material3:material3")
-     implementation("io.github.kyant0:backdrop:1.0.6")
-     implementation("io.github.kyant0:shapes:1.2.0")
+-    implementation("io.github.kyant0:backdrop:1.0.6")
+-    implementation("io.github.kyant0:shapes:1.2.0")
 -    implementation("com.materialkolor:material-color-utilities:5.0.1")
 +    implementation("com.materialkolor:material-color-utilities:6.1.0")
      testImplementation("junit:junit:4.13.2")
@@ -1226,19 +1228,56 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/EditorScr
      }
  }
 diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/NavigationBackdrop.kt b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/NavigationBackdrop.kt
+deleted file mode 100644
 --- a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/NavigationBackdrop.kt
-+++ b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/NavigationBackdrop.kt
-@@ -1,5 +1,6 @@
- package ing.fuyaoskyrocket.photoinfo.ui.components
-
-+import ing.fuyaoskyrocket.ui.FuyaoNavigationBackdrop
- import android.os.Build
- import androidx.compose.material3.MaterialTheme
- import androidx.compose.runtime.*
-@@ -44,12 +45,5 @@
-
- @Composable
- fun Modifier.navigationBackdropSource(priority: Int = 1): Modifier {
++++ /dev/null
+@@ -1,55 +0,0 @@
+-package ing.fuyaoskyrocket.photoinfo.ui.components
+-
+-import android.os.Build
+-import androidx.compose.material3.MaterialTheme
+-import androidx.compose.runtime.*
+-import androidx.compose.ui.Modifier
+-import androidx.compose.ui.graphics.Color
+-import androidx.compose.ui.graphics.GraphicsLayerScope
+-import androidx.compose.ui.graphics.drawscope.DrawScope
+-import androidx.compose.ui.layout.LayoutCoordinates
+-import androidx.compose.ui.unit.Density
+-import com.kyant.backdrop.Backdrop
+-import com.kyant.backdrop.backdrops.LayerBackdrop
+-import com.kyant.backdrop.backdrops.layerBackdrop
+-import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+-
+-val LocalNavigationBackdrop = staticCompositionLocalOf<NavigationBackdrop?> { null }
+-
+-/** Records only explicitly registered SDR backgrounds and controls, never the HDR viewport. */
+-@Stable
+-class NavigationBackdrop internal constructor(val enabled: Boolean, surface: Color) : Backdrop {
+-    internal var surface by mutableStateOf(surface)
+-    internal data class Source(val priority: Int, val order: Long)
+-    internal val sources = mutableStateMapOf<LayerBackdrop, Source>()
+-    internal var nextOrder = 0L
+-    override val isCoordinatesDependent = true
+-
+-    override fun DrawScope.drawBackdrop(density: Density, coordinates: LayoutCoordinates?, layerBlock: (GraphicsLayerScope.() -> Unit)?) {
+-        drawRect(surface)
+-        sources.entries.sortedWith(compareBy({ it.value.priority }, { it.value.order })).forEach { (source, _) ->
+-            with(source) { drawBackdrop(density, coordinates, layerBlock) }
+-        }
+-    }
+-}
+-
+-@Composable
+-fun rememberNavigationBackdrop(enabled: Boolean = true): NavigationBackdrop {
+-    val available = enabled && Build.VERSION.SDK_INT >= 31
+-    val surface = MaterialTheme.colorScheme.surface
+-    val backdrop = remember(available) { NavigationBackdrop(available, surface) }
+-    SideEffect { backdrop.surface = surface }
+-    return backdrop
+-}
+-
+-@Composable
+-fun Modifier.navigationBackdropSource(priority: Int = 1): Modifier {
 -    val owner = LocalNavigationBackdrop.current ?: return this
 -    if (!owner.enabled) return this
 -    val layer = rememberLayerBackdrop()
@@ -1247,8 +1286,7 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/component
 -        onDispose { owner.sources.remove(layer) }
 -    }
 -    return layerBackdrop(layer)
-+    return FuyaoNavigationBackdrop(priority)
- }
+-}
 diff --git a/android/gradle/wrapper/gradle-wrapper.properties b/android/gradle/wrapper/gradle-wrapper.properties
 --- a/android/gradle/wrapper/gradle-wrapper.properties
 +++ b/android/gradle/wrapper/gradle-wrapper.properties
@@ -1523,7 +1561,7 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/designsys
 +import ing.fuyaoskyrocket.ui.component.FuyaoPage
 +import ing.fuyaoskyrocket.ui.component.FuyaoLazyPage
 +import ing.fuyaoskyrocket.ui.component.FuyaoText
-+import ing.fuyaoskyrocket.photoinfo.ui.components.navigationBackdropSource
++import ing.fuyaoskyrocket.ui.FuyaoNavigationBackdrop
  import androidx.compose.foundation.Canvas
  import androidx.compose.foundation.layout.*
 -import androidx.compose.foundation.lazy.LazyColumn
@@ -1614,7 +1652,7 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/designsys
 -                .padding(start = horizontalPadding, end = horizontalPadding,
 -                    top = topInset + FuyaoSpacing.content, bottom = bottomInset + FuyaoSpacing.content),
 -                verticalArrangement = Arrangement.spacedBy(FuyaoSpacing.content), content = content)
-+        FuyaoPage(Modifier.widthIn(max = FuyaoLayout.readable).navigationBackdropSource(),
++        FuyaoPage(Modifier.widthIn(max = FuyaoLayout.readable).FuyaoNavigationBackdrop(),
 +            padding = PaddingValues(start = horizontalPadding, end = horizontalPadding, top = topInset,
 +                bottom = bottom + FuyaoSpacing.content)) {
 +            Column(verticalArrangement = Arrangement.spacedBy(FuyaoSpacing.content), content = content)
@@ -1635,7 +1673,7 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/designsys
 -            verticalArrangement = Arrangement.spacedBy(FuyaoSpacing.content), content = content)
 -    }
 +    val bottom = maxOf(WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding(), LocalBottomNavigationInset.current)
-+    FuyaoLazyPage(modifier.navigationBackdropSource(), padding = PaddingValues(
++    FuyaoLazyPage(modifier.FuyaoNavigationBackdrop(), padding = PaddingValues(
 +        start = FuyaoSpacing.content, end = FuyaoSpacing.content, top = topInset,
 +        bottom = bottom + FuyaoSpacing.content), content = content)
  }
@@ -1669,7 +1707,7 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/designsys
 -                        top = barArea, bottom = bottomInset + FuyaoSpacing.content),
 -                    verticalArrangement = Arrangement.spacedBy(FuyaoSpacing.content), content = content)
 -            }
-+            FuyaoLazyPage(Modifier.navigationBackdropSource(), state = scroll,
++            FuyaoLazyPage(Modifier.FuyaoNavigationBackdrop(), state = scroll,
 +                padding = PaddingValues(start = FuyaoSpacing.content, end = FuyaoSpacing.content,
 +                    top = barArea, bottom = bottomInset + FuyaoSpacing.content), content = content)
              if (bar != null) {
@@ -3403,7 +3441,15 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/component
 diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/PhotoAmbientBackdrop.kt b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/PhotoAmbientBackdrop.kt
 --- a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/PhotoAmbientBackdrop.kt
 +++ b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/PhotoAmbientBackdrop.kt
-@@ -10,12 +10,18 @@
+@@ -1,6 +1,7 @@
+ package ing.fuyaoskyrocket.photoinfo.ui.components
+
+ import android.graphics.Bitmap
++import ing.fuyaoskyrocket.ui.FuyaoNavigationBackdrop
+ import android.graphics.Canvas
+ import android.graphics.Paint
+ import android.graphics.Rect
+@@ -10,12 +11,18 @@
  import androidx.compose.foundation.layout.Box
  import androidx.compose.foundation.layout.fillMaxSize
  import androidx.compose.runtime.Composable
@@ -3423,7 +3469,7 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/component
  import androidx.compose.ui.graphics.BlendMode
  import androidx.compose.ui.graphics.Brush
  import androidx.compose.ui.graphics.Color
-@@ -29,38 +35,65 @@
+@@ -29,38 +36,65 @@
  import kotlin.math.max
  import kotlin.math.roundToInt
 
@@ -3486,11 +3532,12 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/component
 +    val source = LocalEditorAmbient.current
 +    val scaled = if (source?.source === bitmap) source.sample.value else remember(bitmap) { ambientCopy(bitmap) }
 +    if (scaled == null) {
-+        Box(modifier.navigationBackdropSource(priority = 0))
++        Box(modifier.FuyaoNavigationBackdrop(priority = 0))
 +        return
      }
      val surface = MaterialTheme.colorScheme.surface
-     Box(modifier.navigationBackdropSource(priority = 0).clipToBounds()
+-    Box(modifier.navigationBackdropSource(priority = 0).clipToBounds()
++    Box(modifier.FuyaoNavigationBackdrop(priority = 0).clipToBounds()
          .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
 -        .drawWithContent {
 -            drawContent()
@@ -3513,3 +3560,913 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/component
          }) {
          Image(scaled.asImageBitmap(), null, Modifier.fillMaxSize().blur(44.dp),
              contentScale = ContentScale.Crop)
+diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/GlassNavigationSurface.kt b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/GlassNavigationSurface.kt
+deleted file mode 100644
+--- a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/GlassNavigationSurface.kt
++++ /dev/null
+@@ -1,131 +0,0 @@
+-package ing.fuyaoskyrocket.photoinfo.ui.components
+-
+-import android.os.Build
+-import androidx.annotation.DrawableRes
+-import androidx.annotation.StringRes
+-import androidx.compose.animation.core.animateFloatAsState
+-import androidx.compose.animation.core.snap
+-import androidx.compose.animation.core.tween
+-import androidx.compose.foundation.background
+-import androidx.compose.foundation.layout.*
+-import androidx.compose.foundation.selection.selectableGroup
+-import androidx.compose.material3.*
+-import androidx.compose.runtime.Composable
+-import androidx.compose.runtime.getValue
+-import androidx.compose.runtime.mutableStateMapOf
+-import androidx.compose.runtime.mutableStateOf
+-import androidx.compose.runtime.remember
+-import androidx.compose.runtime.setValue
+-import androidx.compose.ui.Alignment
+-import androidx.compose.ui.Modifier
+-import androidx.compose.ui.draw.drawBehind
+-import androidx.compose.ui.geometry.CornerRadius
+-import androidx.compose.ui.geometry.Offset
+-import androidx.compose.ui.geometry.Size
+-import androidx.compose.ui.geometry.lerp
+-import androidx.compose.ui.graphics.Color
+-import androidx.compose.ui.graphics.RectangleShape
+-import androidx.compose.ui.layout.onGloballyPositioned
+-import androidx.compose.ui.layout.positionInRoot
+-import androidx.compose.ui.platform.LocalDensity
+-import androidx.compose.ui.res.painterResource
+-import androidx.compose.ui.res.stringResource
+-import androidx.compose.ui.text.style.TextAlign
+-import androidx.compose.ui.unit.dp
+-import com.kyant.backdrop.Backdrop
+-import com.kyant.backdrop.drawBackdrop
+-import com.kyant.backdrop.effects.blur
+-import ing.fuyaoskyrocket.photoinfo.domain.model.WorkspaceSettings
+-import ing.fuyaoskyrocket.photoinfo.domain.motion.PhotoMotionTokens
+-import ing.fuyaoskyrocket.photoinfo.ui.components.liquid.LiquidBottomTab
+-import ing.fuyaoskyrocket.photoinfo.ui.components.liquid.LiquidBottomTabs
+-import ing.fuyaoskyrocket.photoinfo.ui.designsystem.TabTravelEasing
+-import ing.fuyaoskyrocket.photoinfo.ui.theme.LocalPhotoMotionEnabled
+-import kotlin.math.floor
+-import kotlin.math.sin
+-import kotlin.math.PI
+-
+-internal data class NavigationDestination(@StringRes val label: Int, @DrawableRes val icon: Int)
+-
+-@Composable
+-internal fun FuyaoBottomNavigation(
+-    backdrop: Backdrop,
+-    settings: WorkspaceSettings,
+-    selectedIndex: Int,
+-    items: List<NavigationDestination>,
+-    enabled: Boolean = true,
+-    onSelect: (Int) -> Unit,
+-) {
+-    val glass = settings.glassNavigation && Build.VERSION.SDK_INT >= 33 && LocalDensity.current.fontScale <= 1.4f
+-    if (glass) {
+-        Box(Modifier.fillMaxWidth()
+-            .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)))
+-            .padding(horizontal = 20.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
+-            LiquidBottomTabs(selectedIndex, onSelect, backdrop, items.size,
+-                Modifier.widthIn(max = 600.dp).fillMaxWidth().selectableGroup(), settings.blurNavigation, enabled) {
+-                items.forEachIndexed { index, item ->
+-                    LiquidBottomTab(onClick = { onSelect(index) }, selected = selectedIndex == index, enabled = enabled) {
+-                        Icon(painterResource(item.icon), null, Modifier.size(24.dp))
+-                        Text(stringResource(item.label), style = MaterialTheme.typography.labelSmall,
+-                            textAlign = TextAlign.Center)
+-                    }
+-                }
+-            }
+-        }
+-    } else {
+-        val surface = MaterialTheme.colorScheme.surfaceContainerLow
+-        val blurActive = settings.blurNavigation && Build.VERSION.SDK_INT >= 31
+-        val material = if (blurActive) Modifier.drawBackdrop(
+-            backdrop = backdrop,
+-            shape = { RectangleShape },
+-            effects = { blur(24.dp.toPx()) },
+-            highlight = null,
+-            shadow = null,
+-            onDrawSurface = { drawRect(surface.copy(alpha = .72f)) },
+-        ) else Modifier.background(surface)
+-        FuyaoNavigationIndicator(selectedIndex, MaterialTheme.colorScheme.secondaryContainer, material) { track ->
+-            NavigationBar(containerColor = Color.Transparent, contentColor = contentColorFor(surface), tonalElevation = 0.dp) {
+-                items.forEachIndexed { index, item ->
+-                    NavigationBarItem(selectedIndex == index, onClick = { onSelect(index) }, enabled = enabled,
+-                        colors = NavigationBarItemDefaults.colors(indicatorColor = Color.Transparent),
+-                        icon = { Icon(painterResource(item.icon), null, Modifier.size(24.dp).then(track(index))) },
+-                        label = { Text(stringResource(item.label), textAlign = TextAlign.Center) })
+-                }
+-            }
+-        }
+-    }
+-}
+-
+-@Composable
+-internal fun FuyaoNavigationIndicator(
+-    selectedIndex: Int,
+-    color: Color,
+-    modifier: Modifier = Modifier,
+-    vertical: Boolean = false,
+-    content: @Composable ((Int) -> Modifier) -> Unit,
+-) {
+-    val motion = LocalPhotoMotionEnabled.current
+-    val centers = remember { mutableStateMapOf<Int, Offset>() }
+-    var origin by remember { mutableStateOf(Offset.Unspecified) }
+-    val position by animateFloatAsState(selectedIndex.toFloat(),
+-        if (motion) tween(PhotoMotionTokens.tabMillis, easing = TabTravelEasing) else snap(), label = "navigation indicator")
+-    Box(modifier.onGloballyPositioned { origin = it.positionInRoot() }.drawBehind {
+-        if (origin == Offset.Unspecified) return@drawBehind
+-        val current = if (motion) position else selectedIndex.toFloat()
+-        val first = floor(current).toInt()
+-        val fraction = current - first
+-        val target = centers[selectedIndex] ?: return@drawBehind
+-        val center = lerp(centers[first] ?: target, centers[first + 1] ?: target, fraction) - origin
+-        val stretch = sin(PI * fraction).toFloat()
+-        val width = 56.dp.toPx() * (1f + if (vertical) -.15f * stretch else .25f * stretch)
+-        val height = 32.dp.toPx() * (1f + if (vertical) .25f * stretch else -.15f * stretch)
+-        drawRoundRect(color, center - Offset(width / 2, height / 2), Size(width, height),
+-            CornerRadius(minOf(width, height) / 2))
+-    }) {
+-        content { index ->
+-            Modifier.onGloballyPositioned { coordinates ->
+-                centers[index] = coordinates.positionInRoot() + Offset(coordinates.size.width / 2f, coordinates.size.height / 2f)
+-            }
+-        }
+-    }
+-}
+diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/liquid/DampedDragAnimation.kt b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/liquid/DampedDragAnimation.kt
+deleted file mode 100644
+--- a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/liquid/DampedDragAnimation.kt
++++ /dev/null
+@@ -1,185 +0,0 @@
+-// SPDX-License-Identifier: Apache-2.0
+-// Adapted from Kyant0/AndroidLiquidGlass 1.0.6; see assets/licenses.
+-package ing.fuyaoskyrocket.photoinfo.ui.components.liquid
+-
+-import androidx.compose.animation.core.Animatable
+-import androidx.compose.animation.core.animate
+-import androidx.compose.animation.core.spring
+-import androidx.compose.foundation.gestures.awaitEachGesture
+-import androidx.compose.foundation.gestures.awaitFirstDown
+-import androidx.compose.foundation.gestures.awaitHorizontalDragOrCancellation
+-import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
+-import androidx.compose.runtime.getValue
+-import androidx.compose.runtime.mutableFloatStateOf
+-import androidx.compose.runtime.setValue
+-import androidx.compose.ui.Modifier
+-import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
+-import androidx.compose.ui.input.pointer.pointerInput
+-import androidx.compose.ui.input.pointer.positionChange
+-import androidx.compose.ui.input.pointer.util.VelocityTracker
+-import kotlinx.coroutines.CoroutineScope
+-import kotlinx.coroutines.Job
+-import kotlinx.coroutines.launch
+-import kotlin.math.abs
+-import kotlin.math.roundToInt
+-
+-internal class DampedDragAnimation(
+-    private val scope: CoroutineScope,
+-    initialIndex: Int,
+-    private val lastIndex: Int,
+-    private val tabWidth: Float,
+-    private val inset: Float,
+-    private val isLtr: Boolean,
+-    private val animationsEnabled: Boolean,
+-    private val selection: () -> Int,
+-    private val onSelect: (Int) -> Unit,
+-) {
+-    private val effectProgress = Animatable(0f)
+-    private val effectScaleX = Animatable(1f)
+-    private val effectScaleY = Animatable(1f)
+-    private var settleJob: Job? = null
+-    private var effectJob: Job? = null
+-    private var targetIndex = initialIndex
+-    private var dragging = false
+-    private var dragPosition = initialIndex.toFloat()
+-    private val direction = if (isLtr) 1f else -1f
+-    private val lastPosition = lastIndex.toFloat()
+-
+-    var value by mutableFloatStateOf(initialIndex.toFloat())
+-        private set
+-    var velocity by mutableFloatStateOf(0f)
+-        private set
+-    val pressProgress: Float get() = effectProgress.value
+-    val scaleX: Float get() = effectScaleX.value
+-    val scaleY: Float get() = effectScaleY.value
+-
+-    val modifier: Modifier = Modifier.pointerInput(this) {
+-        awaitEachGesture {
+-            val down = awaitFirstDown(requireUnconsumed = false)
+-            val logicalX = if (isLtr) down.position.x else size.width - down.position.x
+-            val capsuleStart = inset + value * tabWidth
+-            if (tabWidth <= 0f || logicalX !in capsuleStart..(capsuleStart + tabWidth) ||
+-                down.position.y !in inset..(size.height - inset)
+-            ) {
+-                return@awaitEachGesture
+-            }
+-
+-            val tracker = VelocityTracker()
+-            tracker.addPosition(down.uptimeMillis, down.position)
+-            var overSlop = 0f
+-            val start = awaitHorizontalTouchSlopOrCancellation(down.id) { change, delta ->
+-                overSlop = delta
+-                change.consume()
+-            } ?: return@awaitEachGesture
+-            tracker.addPosition(start.uptimeMillis, start.position)
+-
+-            beginDrag()
+-            try {
+-                dragBy(overSlop)
+-                var pointer = start.id
+-                while (dragging) {
+-                    val change = awaitHorizontalDragOrCancellation(pointer) ?: break
+-                    if (!dragging) break
+-                    if (change.id != pointer) tracker.resetTracking()
+-                    tracker.addPosition(change.uptimeMillis, change.position)
+-                    if (change.changedToUpIgnoreConsumed()) {
+-                        finishDrag(tracker.calculateVelocity().x * direction / tabWidth)
+-                        break
+-                    }
+-                    dragBy(change.positionChange().x)
+-                    change.consume()
+-                    pointer = change.id
+-                }
+-            } finally {
+-                if (dragging) {
+-                    dragging = false
+-                    settleTo(selection(), 0f)
+-                }
+-            }
+-        }
+-    }
+-
+-    fun select(index: Int) {
+-        if (index == targetIndex) return
+-        dragging = false
+-        settleTo(index, velocity, pressOnStart = true)
+-    }
+-
+-    fun dispose() {
+-        dragging = false
+-        settleJob?.cancel()
+-        effectJob?.cancel()
+-    }
+-
+-    private fun beginDrag() {
+-        settleJob?.cancel()
+-        dragging = true
+-        velocity = 0f
+-        val edge = value.coerceIn(0f, lastPosition)
+-        val resisted = value - edge
+-        // Recover the uncompressed position so a grab during rebound stays at the current frame.
+-        dragPosition = edge + resisted / (1f - abs(resisted) / EdgeTravel)
+-        animateEffects(1f, .82f)
+-    }
+-
+-    private fun dragBy(delta: Float) {
+-        dragPosition += delta * direction / tabWidth
+-        if (animationsEnabled) {
+-            val edge = dragPosition.coerceIn(0f, lastPosition)
+-            val overshoot = dragPosition - edge
+-            value = edge + overshoot / (1f + abs(overshoot) / EdgeTravel)
+-        }
+-    }
+-
+-    private fun finishDrag(releaseVelocity: Float) {
+-        dragging = false
+-        val limitedVelocity = if (releaseVelocity.isFinite()) {
+-            releaseVelocity.coerceIn(-MaxSettleVelocity, MaxSettleVelocity)
+-        } else 0f
+-        val travel = (limitedVelocity * ProjectionSeconds).coerceIn(-.5f, .5f)
+-        val index = (dragPosition + travel).roundToInt().coerceIn(0, lastIndex)
+-        settleTo(index, limitedVelocity)
+-        if (index != selection()) onSelect(index)
+-    }
+-
+-    private fun settleTo(index: Int, releaseVelocity: Float, pressOnStart: Boolean = false) {
+-        targetIndex = index
+-        settleJob?.cancel()
+-        if (!animationsEnabled) {
+-            value = index.toFloat()
+-            return
+-        }
+-        if (pressOnStart) animateEffects(1f, 78f / 56f) else animateEffects(0f, 1f)
+-        settleJob = scope.launch {
+-            animate(
+-                initialValue = value,
+-                targetValue = index.toFloat(),
+-                initialVelocity = releaseVelocity,
+-                animationSpec = spring(dampingRatio = 1f, stiffness = 1000f, visibilityThreshold = .001f),
+-            ) { frame, speed ->
+-                value = frame.coerceIn(-MaxDisplayedOvershoot, lastPosition + MaxDisplayedOvershoot)
+-                velocity = speed
+-            }
+-            value = index.toFloat()
+-            velocity = 0f
+-            if (pressOnStart) animateEffects(0f, 1f)
+-        }
+-    }
+-
+-    private fun animateEffects(progress: Float, scale: Float) {
+-        if (!animationsEnabled) return
+-        effectJob?.cancel()
+-        effectJob = scope.launch {
+-            launch { effectProgress.animateTo(progress, spring(1f, 1000f)) }
+-            launch { effectScaleX.animateTo(scale, spring(.6f, 250f)) }
+-            launch { effectScaleY.animateTo(scale, spring(.7f, 250f)) }
+-        }
+-    }
+-
+-    private companion object {
+-        const val EdgeTravel = .24f
+-        const val MaxDisplayedOvershoot = EdgeTravel * .95f
+-        const val MaxSettleVelocity = 12f
+-        const val ProjectionSeconds = .15f
+-    }
+-}
+diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/liquid/DragGestureInspector.kt b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/liquid/DragGestureInspector.kt
+deleted file mode 100644
+--- a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/liquid/DragGestureInspector.kt
++++ /dev/null
+@@ -1,87 +0,0 @@
+-// SPDX-License-Identifier: Apache-2.0
+-// Adapted from Kyant0/AndroidLiquidGlass 1.0.6; see assets/licenses.
+-package ing.fuyaoskyrocket.photoinfo.ui.components.liquid
+-
+-import androidx.compose.foundation.gestures.awaitEachGesture
+-import androidx.compose.foundation.gestures.awaitFirstDown
+-import androidx.compose.ui.geometry.Offset
+-import androidx.compose.ui.input.pointer.AwaitPointerEventScope
+-import androidx.compose.ui.input.pointer.PointerEventPass
+-import androidx.compose.ui.input.pointer.PointerId
+-import androidx.compose.ui.input.pointer.PointerInputChange
+-import androidx.compose.ui.input.pointer.PointerInputScope
+-import androidx.compose.ui.input.pointer.changedToUpIgnoreConsumed
+-import androidx.compose.ui.input.pointer.positionChange
+-import androidx.compose.ui.util.fastFirstOrNull
+-
+-suspend fun PointerInputScope.inspectDragGestures(
+-    onDragStart: (down: PointerInputChange) -> Unit = {},
+-    onDragEnd: (change: PointerInputChange) -> Unit = {},
+-    onDragCancel: () -> Unit = {},
+-    onDrag: (change: PointerInputChange, dragAmount: Offset) -> Unit
+-) {
+-    awaitEachGesture {
+-        val initialDown = awaitFirstDown(false, PointerEventPass.Initial)
+-
+-        val down = awaitFirstDown(false)
+-        val drag = initialDown
+-
+-        onDragStart(down)
+-        onDrag(drag, Offset.Zero)
+-        val upEvent =
+-            drag(
+-                pointerId = drag.id,
+-                onDrag = { onDrag(it, it.positionChange()) }
+-            )
+-        if (upEvent == null) {
+-            onDragCancel()
+-        } else {
+-            onDragEnd(upEvent)
+-        }
+-    }
+-}
+-
+-private suspend inline fun AwaitPointerEventScope.drag(
+-    pointerId: PointerId,
+-    onDrag: (PointerInputChange) -> Unit
+-): PointerInputChange? {
+-    val isPointerUp = currentEvent.changes.fastFirstOrNull { it.id == pointerId }?.pressed != true
+-    if (isPointerUp) {
+-        return null
+-    }
+-    var pointer = pointerId
+-    while (true) {
+-        val change = awaitDragOrUp(pointer) ?: return null
+-        if (change.isConsumed) {
+-            return null
+-        }
+-        if (change.changedToUpIgnoreConsumed()) {
+-            return change
+-        }
+-        onDrag(change)
+-        pointer = change.id
+-    }
+-}
+-
+-private suspend inline fun AwaitPointerEventScope.awaitDragOrUp(
+-    pointerId: PointerId
+-): PointerInputChange? {
+-    var pointer = pointerId
+-    while (true) {
+-        val event = awaitPointerEvent()
+-        val dragEvent = event.changes.fastFirstOrNull { it.id == pointer } ?: return null
+-        if (dragEvent.changedToUpIgnoreConsumed()) {
+-            val otherDown = event.changes.fastFirstOrNull { it.pressed }
+-            if (otherDown == null) {
+-                return dragEvent
+-            } else {
+-                pointer = otherDown.id
+-            }
+-        } else {
+-            val hasDragged = dragEvent.previousPosition != dragEvent.position
+-            if (hasDragged) {
+-                return dragEvent
+-            }
+-        }
+-    }
+-}
+diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/liquid/InteractiveHighlight.kt b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/liquid/InteractiveHighlight.kt
+deleted file mode 100644
+--- a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/liquid/InteractiveHighlight.kt
++++ /dev/null
+@@ -1,123 +0,0 @@
+-// SPDX-License-Identifier: Apache-2.0
+-// Adapted from Kyant0/AndroidLiquidGlass 1.0.6; see assets/licenses.
+-package ing.fuyaoskyrocket.photoinfo.ui.components.liquid
+-
+-import android.graphics.RuntimeShader
+-import android.os.Build
+-import androidx.compose.animation.core.Animatable
+-import androidx.compose.animation.core.VectorConverter
+-import androidx.compose.animation.core.VisibilityThreshold
+-import androidx.compose.animation.core.spring
+-import androidx.compose.ui.Modifier
+-import androidx.compose.ui.draw.drawWithContent
+-import androidx.compose.ui.geometry.Offset
+-import androidx.compose.ui.geometry.Size
+-import androidx.compose.ui.graphics.BlendMode
+-import androidx.compose.ui.graphics.Color
+-import androidx.compose.ui.graphics.ShaderBrush
+-import androidx.compose.ui.graphics.toArgb
+-import androidx.compose.ui.input.pointer.pointerInput
+-import androidx.compose.ui.util.fastCoerceIn
+-import kotlinx.coroutines.CoroutineScope
+-import kotlinx.coroutines.launch
+-
+-class InteractiveHighlight(
+-    val animationScope: CoroutineScope,
+-    val position: (size: Size, offset: Offset) -> Offset = { _, offset -> offset }
+-) {
+-
+-    private val pressProgressAnimationSpec =
+-        spring(0.5f, 300f, 0.001f)
+-    private val positionAnimationSpec =
+-        spring(0.5f, 300f, Offset.VisibilityThreshold)
+-
+-    private val pressProgressAnimation =
+-        Animatable(0f, 0.001f)
+-    private val positionAnimation =
+-        Animatable(Offset.Zero, Offset.VectorConverter, Offset.VisibilityThreshold)
+-
+-    private var startPosition = Offset.Zero
+-    val pressProgress: Float get() = pressProgressAnimation.value
+-    val offset: Offset get() = positionAnimation.value - startPosition
+-
+-    private val shader =
+-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+-            RuntimeShader(
+-                """
+-uniform float2 size;
+-layout(color) uniform half4 color;
+-uniform float radius;
+-uniform float2 position;
+-
+-half4 main(float2 coord) {
+-    float dist = distance(coord, position);
+-    float intensity = smoothstep(radius, radius * 0.5, dist);
+-    return color * intensity;
+-}"""
+-            )
+-        } else {
+-            null
+-        }
+-
+-    val modifier: Modifier =
+-        Modifier.drawWithContent {
+-            val progress = pressProgressAnimation.value
+-            if (progress > 0f) {
+-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && shader != null) {
+-                    drawRect(
+-                        Color.White.copy(0.08f * progress),
+-                        blendMode = BlendMode.Plus
+-                    )
+-                    shader.apply {
+-                        val position = position(size, positionAnimation.value)
+-                        setFloatUniform("size", size.width, size.height)
+-                        setColorUniform("color", Color.White.copy(0.15f * progress).toArgb())
+-                        setFloatUniform("radius", size.minDimension * 1.5f)
+-                        setFloatUniform(
+-                            "position",
+-                            position.x.fastCoerceIn(0f, size.width),
+-                            position.y.fastCoerceIn(0f, size.height)
+-                        )
+-                    }
+-                    drawRect(
+-                        ShaderBrush(shader),
+-                        blendMode = BlendMode.Plus
+-                    )
+-                } else {
+-                    drawRect(
+-                        Color.White.copy(0.25f * progress),
+-                        blendMode = BlendMode.Plus
+-                    )
+-                }
+-            }
+-
+-            drawContent()
+-        }
+-
+-    val gestureModifier: Modifier =
+-        Modifier.pointerInput(this) {
+-            inspectDragGestures(
+-                onDragStart = { down ->
+-                    startPosition = down.position
+-                    animationScope.launch {
+-                        launch { pressProgressAnimation.animateTo(1f, pressProgressAnimationSpec) }
+-                        launch { positionAnimation.snapTo(startPosition) }
+-                    }
+-                },
+-                onDragEnd = {
+-                    animationScope.launch {
+-                        launch { pressProgressAnimation.animateTo(0f, pressProgressAnimationSpec) }
+-                        launch { positionAnimation.animateTo(startPosition, positionAnimationSpec) }
+-                    }
+-                },
+-                onDragCancel = {
+-                    animationScope.launch {
+-                        launch { pressProgressAnimation.animateTo(0f, pressProgressAnimationSpec) }
+-                        launch { positionAnimation.animateTo(startPosition, positionAnimationSpec) }
+-                    }
+-                }
+-            ) { change, _ ->
+-                animationScope.launch { positionAnimation.snapTo(change.position) }
+-            }
+-        }
+-}
+diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/liquid/LiquidBottomTab.kt b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/liquid/LiquidBottomTab.kt
+deleted file mode 100644
+--- a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/liquid/LiquidBottomTab.kt
++++ /dev/null
+@@ -1,67 +0,0 @@
+-// SPDX-License-Identifier: Apache-2.0
+-// Adapted from Kyant0/AndroidLiquidGlass 1.0.6; see assets/licenses.
+-package ing.fuyaoskyrocket.photoinfo.ui.components.liquid
+-
+-import androidx.compose.foundation.selection.selectable
+-import androidx.compose.foundation.border
+-import androidx.compose.foundation.interaction.MutableInteractionSource
+-import androidx.compose.foundation.interaction.collectIsFocusedAsState
+-import androidx.compose.foundation.layout.Arrangement
+-import androidx.compose.foundation.layout.Column
+-import androidx.compose.foundation.layout.ColumnScope
+-import androidx.compose.foundation.layout.RowScope
+-import androidx.compose.foundation.layout.fillMaxHeight
+-import androidx.compose.material3.MaterialTheme
+-import androidx.compose.runtime.Composable
+-import androidx.compose.runtime.getValue
+-import androidx.compose.runtime.remember
+-import androidx.compose.runtime.staticCompositionLocalOf
+-import androidx.compose.ui.Alignment
+-import androidx.compose.ui.Modifier
+-import androidx.compose.ui.draw.clip
+-import androidx.compose.ui.graphics.graphicsLayer
+-import androidx.compose.ui.semantics.Role
+-import androidx.compose.ui.unit.dp
+-import com.kyant.shapes.Capsule
+-
+-internal val LocalLiquidBottomTabScale =
+-    staticCompositionLocalOf { { 1f } }
+-internal val LocalLiquidBottomTabVisualCopy = staticCompositionLocalOf { false }
+-
+-@Composable
+-fun RowScope.LiquidBottomTab(
+-    onClick: () -> Unit,
+-    selected: Boolean,
+-    enabled: Boolean = true,
+-    modifier: Modifier = Modifier,
+-    content: @Composable ColumnScope.() -> Unit
+-) {
+-    val scale = LocalLiquidBottomTabScale.current
+-    val inputModifier = if (LocalLiquidBottomTabVisualCopy.current) Modifier else {
+-        val interactionSource = remember { MutableInteractionSource() }
+-        val focused by interactionSource.collectIsFocusedAsState()
+-        Modifier.selectable(
+-            selected = selected,
+-            interactionSource = interactionSource,
+-            indication = null,
+-            enabled = enabled,
+-            role = Role.Tab,
+-            onClick = onClick,
+-        ).then(if (focused) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, Capsule()) else Modifier)
+-    }
+-    Column(
+-        modifier
+-            .clip(Capsule())
+-            .then(inputModifier)
+-            .fillMaxHeight()
+-            .weight(1f)
+-            .graphicsLayer {
+-                val scale = scale()
+-                scaleX = scale
+-                scaleY = scale
+-            },
+-        verticalArrangement = Arrangement.spacedBy(2f.dp, Alignment.CenterVertically),
+-        horizontalAlignment = Alignment.CenterHorizontally,
+-        content = content
+-    )
+-}
+diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/liquid/LiquidBottomTabs.kt b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/liquid/LiquidBottomTabs.kt
+deleted file mode 100644
+--- a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/liquid/LiquidBottomTabs.kt
++++ /dev/null
+@@ -1,239 +0,0 @@
+-// SPDX-License-Identifier: Apache-2.0
+-// Adapted from Kyant0/AndroidLiquidGlass 1.0.6 (896a94a), with themed colors,
+-// cancellable selection and reduced-motion support. See assets/licenses.
+-package ing.fuyaoskyrocket.photoinfo.ui.components.liquid
+-
+-import androidx.compose.material3.MaterialTheme
+-import androidx.compose.runtime.rememberUpdatedState
+-import androidx.compose.ui.graphics.luminance
+-import ing.fuyaoskyrocket.photoinfo.ui.theme.LocalPhotoMotionEnabled
+-import androidx.compose.foundation.layout.Box
+-import androidx.compose.foundation.layout.BoxWithConstraints
+-import androidx.compose.foundation.layout.Row
+-import androidx.compose.foundation.layout.RowScope
+-import androidx.compose.foundation.layout.fillMaxWidth
+-import androidx.compose.foundation.layout.height
+-import androidx.compose.foundation.layout.padding
+-import androidx.compose.runtime.Composable
+-import androidx.compose.runtime.CompositionLocalProvider
+-import androidx.compose.runtime.DisposableEffect
+-import androidx.compose.runtime.LaunchedEffect
+-import androidx.compose.runtime.getValue
+-import androidx.compose.runtime.remember
+-import androidx.compose.runtime.rememberCoroutineScope
+-import androidx.compose.ui.Alignment
+-import androidx.compose.ui.Modifier
+-import androidx.compose.ui.draw.alpha
+-import androidx.compose.ui.geometry.Offset
+-import androidx.compose.ui.graphics.Color
+-import androidx.compose.ui.graphics.ColorFilter
+-import androidx.compose.ui.graphics.graphicsLayer
+-import androidx.compose.ui.platform.LocalDensity
+-import androidx.compose.ui.platform.LocalLayoutDirection
+-import androidx.compose.ui.semantics.clearAndSetSemantics
+-import androidx.compose.ui.unit.LayoutDirection
+-import androidx.compose.ui.unit.dp
+-import androidx.compose.ui.util.fastCoerceIn
+-import androidx.compose.ui.util.lerp
+-import com.kyant.backdrop.Backdrop
+-import com.kyant.backdrop.backdrops.layerBackdrop
+-import com.kyant.backdrop.backdrops.rememberCombinedBackdrop
+-import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+-import com.kyant.backdrop.drawBackdrop
+-import com.kyant.backdrop.effects.blur
+-import com.kyant.backdrop.effects.lens
+-import com.kyant.backdrop.effects.vibrancy
+-import com.kyant.backdrop.highlight.Highlight
+-import com.kyant.backdrop.shadow.InnerShadow
+-import com.kyant.backdrop.shadow.Shadow
+-import com.kyant.shapes.Capsule
+-
+-@Composable
+-fun LiquidBottomTabs(
+-    selectedTabIndex: Int,
+-    onTabSelected: (index: Int) -> Unit,
+-    backdrop: Backdrop,
+-    tabsCount: Int,
+-    modifier: Modifier = Modifier,
+-    blurEnabled: Boolean = true,
+-    enabled: Boolean = true,
+-    content: @Composable RowScope.() -> Unit
+-) {
+-    val motion = LocalPhotoMotionEnabled.current
+-    val isLightTheme = MaterialTheme.colorScheme.surface.luminance() > .5f
+-    val accentColor = MaterialTheme.colorScheme.primary
+-    val containerColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = .68f)
+-    val onSelected by rememberUpdatedState(onTabSelected)
+-    val selection by rememberUpdatedState(selectedTabIndex)
+-
+-    val tabsBackdrop = rememberLayerBackdrop()
+-
+-    BoxWithConstraints(
+-        modifier,
+-        contentAlignment = Alignment.CenterStart
+-    ) {
+-        val density = LocalDensity.current
+-        val horizontalInset = with(density) { 4.dp.toPx() }
+-        val tabWidth = (constraints.maxWidth.toFloat() - horizontalInset * 2f) / tabsCount
+-
+-        val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
+-        val animationScope = rememberCoroutineScope()
+-        val dampedDragAnimation = remember(animationScope, motion, horizontalInset, isLtr, tabWidth, tabsCount) {
+-            DampedDragAnimation(
+-                scope = animationScope,
+-                initialIndex = selectedTabIndex,
+-                lastIndex = tabsCount - 1,
+-                tabWidth = tabWidth,
+-                inset = horizontalInset,
+-                isLtr = isLtr,
+-                animationsEnabled = motion,
+-                selection = { selection },
+-                onSelect = { onSelected(it) },
+-            )
+-        }
+-        LaunchedEffect(selectedTabIndex, dampedDragAnimation) {
+-            dampedDragAnimation.select(selectedTabIndex)
+-        }
+-        DisposableEffect(dampedDragAnimation) {
+-            onDispose { dampedDragAnimation.dispose() }
+-        }
+-
+-        val interactiveHighlight = remember(animationScope, isLtr, tabWidth, dampedDragAnimation) {
+-            InteractiveHighlight(
+-                animationScope = animationScope,
+-                position = { size, offset ->
+-                    Offset(
+-                        if (isLtr) horizontalInset + (dampedDragAnimation.value + 0.5f) * tabWidth
+-                        else size.width - horizontalInset - (dampedDragAnimation.value + 0.5f) * tabWidth,
+-                        size.height / 2f
+-                    )
+-                }
+-            )
+-        }
+-
+-        // The drag uses the stationary bar coordinate space, independent of the glass layer.
+-        Box(
+-            Modifier.fillMaxWidth().then(if (enabled) dampedDragAnimation.modifier else Modifier),
+-            contentAlignment = Alignment.CenterStart,
+-        ) {
+-            Row(
+-                Modifier
+-                    .drawBackdrop(
+-                        backdrop = backdrop,
+-                        shape = { Capsule() },
+-                        effects = {
+-                            vibrancy()
+-                            if (blurEnabled) blur(8f.dp.toPx())
+-                            lens(24f.dp.toPx(), 24f.dp.toPx())
+-                        },
+-                        layerBlock = {
+-                            val progress = dampedDragAnimation.pressProgress
+-                            val scale = lerp(1f, 1f + 16f.dp.toPx() / size.width, progress)
+-                            scaleX = scale
+-                            scaleY = scale
+-                        },
+-                        onDrawSurface = { drawRect(containerColor) }
+-                    )
+-                    .then(if (motion) interactiveHighlight.modifier else Modifier)
+-                    .height(64f.dp)
+-                    .fillMaxWidth()
+-                    .padding(4f.dp),
+-                verticalAlignment = Alignment.CenterVertically,
+-                content = content
+-            )
+-
+-            CompositionLocalProvider(
+-                LocalLiquidBottomTabVisualCopy provides true,
+-                LocalLiquidBottomTabScale provides {
+-                    lerp(1f, 1.2f, dampedDragAnimation.pressProgress)
+-                }
+-            ) {
+-                Row(
+-                    Modifier
+-                        .clearAndSetSemantics {}
+-                        .alpha(0f)
+-                        .layerBackdrop(tabsBackdrop)
+-                        .drawBackdrop(
+-                            backdrop = backdrop,
+-                            shape = { Capsule() },
+-                            effects = {
+-                                val progress = dampedDragAnimation.pressProgress
+-                                vibrancy()
+-                                if (blurEnabled) blur(8f.dp.toPx())
+-                                lens(
+-                                    24f.dp.toPx() * progress,
+-                                    24f.dp.toPx() * progress
+-                                )
+-                            },
+-                            highlight = {
+-                                val progress = dampedDragAnimation.pressProgress
+-                                Highlight.Default.copy(alpha = progress)
+-                            },
+-                            onDrawSurface = { drawRect(containerColor) }
+-                        )
+-                        .then(if (motion) interactiveHighlight.modifier else Modifier)
+-                        .height(56f.dp)
+-                        .fillMaxWidth()
+-                        .padding(horizontal = 4f.dp)
+-                        .graphicsLayer(colorFilter = ColorFilter.tint(accentColor)),
+-                    verticalAlignment = Alignment.CenterVertically,
+-                    content = content
+-                )
+-            }
+-
+-            Box(
+-                Modifier
+-                    .padding(horizontal = 4f.dp)
+-                    .graphicsLayer {
+-                        translationX = dampedDragAnimation.value * tabWidth * if (isLtr) 1f else -1f
+-                    }
+-                    .then(if (enabled && motion) interactiveHighlight.gestureModifier else Modifier)
+-                    .drawBackdrop(
+-                        backdrop = rememberCombinedBackdrop(backdrop, tabsBackdrop),
+-                        shape = { Capsule() },
+-                        effects = {
+-                            val progress = dampedDragAnimation.pressProgress
+-                            lens(
+-                                10f.dp.toPx() * progress,
+-                                14f.dp.toPx() * progress,
+-                                chromaticAberration = true
+-                            )
+-                        },
+-                        highlight = {
+-                            val progress = dampedDragAnimation.pressProgress
+-                            Highlight.Default.copy(alpha = progress)
+-                        },
+-                        shadow = {
+-                            val progress = dampedDragAnimation.pressProgress
+-                            Shadow(alpha = progress)
+-                        },
+-                        innerShadow = {
+-                            val progress = dampedDragAnimation.pressProgress
+-                            InnerShadow(
+-                                radius = 8f.dp * progress,
+-                                alpha = progress
+-                            )
+-                        },
+-                        layerBlock = {
+-                            scaleX = dampedDragAnimation.scaleX
+-                            scaleY = dampedDragAnimation.scaleY
+-                            val velocity = dampedDragAnimation.velocity / 10f
+-                            scaleX /= 1f - (velocity * 0.75f).fastCoerceIn(-0.2f, 0.2f)
+-                            scaleY *= 1f - (velocity * 0.25f).fastCoerceIn(-0.2f, 0.2f)
+-                        },
+-                        onDrawSurface = {
+-                            val progress = dampedDragAnimation.pressProgress
+-                            drawRect(
+-                                if (isLightTheme) Color.Black.copy(0.1f)
+-                                else Color.White.copy(0.1f),
+-                                alpha = 1f - progress
+-                            )
+-                            drawRect(Color.Black.copy(alpha = 0.03f * progress))
+-                        }
+-                    )
+-                    .height(56f.dp)
+-                    .fillMaxWidth(1f / tabsCount)
+-            )
+-        }
+-    }
+-}
+diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/NavigationMotion.kt b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/NavigationMotion.kt
+--- a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/NavigationMotion.kt
++++ b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/ui/components/NavigationMotion.kt
+@@ -5,44 +5,7 @@
+ import androidx.compose.animation.core.tween
+ import androidx.compose.ui.layout.LayoutCoordinates
+ import androidx.compose.ui.layout.boundsInWindow
+-import androidx.compose.ui.unit.IntOffset
+-import ing.fuyaoskyrocket.photoinfo.domain.model.PredictiveBackStyle
+ import ing.fuyaoskyrocket.photoinfo.domain.motion.PhotoMotionTokens
+-import ing.fuyaoskyrocket.photoinfo.ui.designsystem.TabTravelEasing
+-
+-/** NavHost seeks these transitions with the framework back gesture and restores them on cancellation. */
+-internal fun navigationEnter(style: PredictiveBackStyle, motion: Boolean, pop: Boolean = false): EnterTransition {
+-    if (!motion || style == PredictiveBackStyle.NONE) return EnterTransition.None
+-    val spec = tween<Float>(PhotoMotionTokens.containerMillis)
+-    return when (style) {
+-        PredictiveBackStyle.SYSTEM -> fadeIn(tween(PhotoMotionTokens.controlMillis))
+-        PredictiveBackStyle.SLIDE -> slideInHorizontally(tween(PhotoMotionTokens.containerMillis)) { if (pop) -it / 4 else it } + fadeIn(spec)
+-        PredictiveBackStyle.SCALE -> scaleIn(spec, initialScale = if (pop) .94f else .88f) + fadeIn(spec)
+-        PredictiveBackStyle.NONE -> EnterTransition.None
+-    }
+-}
+-
+-internal fun navigationExit(style: PredictiveBackStyle, motion: Boolean, pop: Boolean = false): ExitTransition {
+-    if (!motion || style == PredictiveBackStyle.NONE) return ExitTransition.None
+-    val spec = tween<Float>(PhotoMotionTokens.containerMillis)
+-    return when (style) {
+-        PredictiveBackStyle.SYSTEM -> fadeOut(tween(PhotoMotionTokens.controlMillis))
+-        PredictiveBackStyle.SLIDE -> slideOutHorizontally(tween(PhotoMotionTokens.containerMillis)) { if (pop) it else -it / 4 } + fadeOut(spec)
+-        PredictiveBackStyle.SCALE -> scaleOut(spec, targetScale = if (pop) .88f else 1.04f) + fadeOut(spec)
+-        PredictiveBackStyle.NONE -> ExitTransition.None
+-    }
+-}
+-
+-internal fun rootPageEnter(direction: Int, vertical: Boolean, motion: Boolean): EnterTransition {
+-    if (!motion) return fadeIn(tween(PhotoMotionTokens.reducedFadeMillis))
+-    return slideIn(tween(PhotoMotionTokens.tabMillis, easing = TabTravelEasing)) { size ->
+-        if (vertical) IntOffset(0, size.height / 12 * direction)
+-        else IntOffset(size.width / 12 * direction, 0)
+-    } + fadeIn(tween(PhotoMotionTokens.tabMillis / 2, PhotoMotionTokens.tabMillis / 2))
+-}
+-
+-internal fun rootPageExit(motion: Boolean): ExitTransition =
+-    fadeOut(tween(if (motion) PhotoMotionTokens.tabMillis * 3 / 10 else PhotoMotionTokens.reducedFadeMillis))
+
+ internal val FullscreenPhotoBounds = BoundsTransform { _, _ ->
+     tween(PhotoMotionTokens.fullscreenMillis, easing = CubicBezierEasing(.32f, .72f, 0f, 1f))
