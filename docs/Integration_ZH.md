@@ -46,19 +46,49 @@ python3 tools/consumers.py Keyboard
 
 - `FuyaoGlassNavigation` 统一提供顶部玻璃按钮与可选底栏（多页应用把同一份目的地列表传给导航和设置；单工作区应用只展示顶部开关）。
 - Locale 通过 `SettingsPages` 保留偏好提交与错误反馈；Photos 将设置路由并入现有导航图；Keyboard 在初始化前后都可嵌入 `FuyaoSettings`；Color 和 Catalog 直接使用整应用入口。四款应用与 Catalog 均支持完整 11 套主题。
-- 保持 miuix 编译与运行时版本一致（Locale 同步 UI/符号/模糊模块且 Kotlin 元数据仅放 KSP；Photos 将 MaterialKolor 对齐到 `6.1.0`）。
+- 保持 miuix 编译与运行时版本一致（Locale 同步 UI/符号/模糊模块且 Kotlin 元数据仅放 KSP；Photos 通过公共主题使用 MaterialKolor）。
 - 如需在保留调试包名的前提下测试 Release 混淆优化，可对 Photos 或 Locale 执行 `-PfuyaoOptimizedPreview=true :app:assembleDebug`。手动安装前务必核对包名、ABI、签名和版本码，不要卸载覆盖用户数据。
 
 ## 共享控件与升级检查
 
 - **业务控件**：状态与回调留在宿主。表单用 `FuyaoFormField`（保留键盘类型与校验），短表用 `FuyaoValueTable`，独立面板用 `FuyaoValueSheet`，原生保存弹窗内可嵌 `FuyaoSheetViewport`。标题高度与底部避让只传给列表 `contentPadding` 一次。
-- **关于与动效**：绑定单一 `About` 模型（`version`、`projectUrl`、`sections`、`licenses`、`loadLibraries`），核对搜索、分组、多许可选择与滚动恢复；宿主专属手势与动效通过 `SettingsPages.motionOptions` 传入。
+- **关于与动效**：绑定单一 `About` 模型（`version`、`projectUrl`、`features`、`usage`、`buildInfo`、`credits`、`sections`、`licenses`、`loadLibraries`），核对搜索、分组、多许可选择与滚动恢复；宿主专属手势与动效通过 `SettingsPages.motionOptions` 传入。
 - **ALWave**：使用固定 Kotlin 快照构建，普通消费端无需同级音频仓库；核对 Release 包只有显式引入方才打包分析器，录音权限由使用方声明。
 - **接口升级**：四个模块需保持同版本并重新编译消费端。`SettingsScope` 内部构造参数已变更，请经由 `FuyaoSettings` 或 `SettingsPages.rows(entry)` 获取；穷举枚举的 `when` 分支请补齐末尾新增的 `SettingsItem.Language` 与 `BackAnimation.Disabled`（旧项顺序不变）。
 
 ## 年代资源
 
 公共资源位于 `ui/src/main/res`，应用直接引用 `ing.fuyaoskyrocket.ui.R`。运行 `python3 tools/assets.py` 核对清单和 2,682 份文件。原始目录、摘要、许可、命名空间调整和 XML 转换记录见[资源清单](assets/manifest.json)。`tools/import_android_theme.py` 按各年代的导入规格在 `build/theme-import` 复现上游素材，不覆盖运行时资源。历史导入基线由 `tools/assets.py` 固定，不随应用接入提交变化。
+
+<a id="packaging"></a>
+## 打包与发布
+
+本地发布 `core` 时会同时生成共享打包插件和 `diagnostics` 调试库。复制本地仓库时保留整个 `build/repository`。应用通过 `ing.fuyaoskyrocket.ui.apk` 插件生成四种 ABI 和一个全架构包。按对应目录的 `output-metadata.json` 选包，同一轮构建中的架构和变体共用一次编号。已有历史编号时，保留各主仓库的 `.build-counter`。在全新机器上可用 `-PfuyaoBuildFloor=<最小序号>` 接续已用序号，不能回拨计数。
+
+| 类型 | 包名后缀 | 签名与用途 |
+|---|---|---|
+| release | 无 | 发布证书，正式版 |
+| debug | .debug | 独立开发证书，右上角显示 DEBUG |
+| releaseUnsigned | .unsigned | 未签名，供自行签署 |
+| debugUnsigned | .debug.unsigned | 未签名，签署后有调试能力 |
+
+在 Catalog 工程根目录运行 `./gradlew :catalog:assembleRelease :catalog:assembleDebug`，两类各生成 5 个 APK。额外构建未签名包时追加 `:catalog:assembleReleaseUnsigned :catalog:assembleDebugUnsigned`。本地缺少项目签名时的开发证书回退只供测试。Debug 依赖单独声明，正式版不含调试组件。调试版的主进程发生未捕获异常时，独立进程弹出可复制的错误报告。后台禁止弹窗时，下一次打开应用再显示。只保存一条有长度上限的异常类型与栈帧，不读取输入、录音或异常消息。显示后删除临时文件。
+
+### GitHub Actions
+
+应用工作流固定调用 FuyaoUI 的同一提交，调用方需要对库仓库有读取权限。普通提交和 PR 不触发发布。手动运行可选 `both`（默认）、四种单独类型或 `all`，只保留工作流产物。推送与产品版本一致的 `vY.M.P` 标签时，发布附件包含签名 Release、签名 Debug 及 `SHA256SUMS`。未签名包不进入 Release。Keyboard 另保留维护者签署的发布草稿和源码提交、原生组件与附件摘要复核。
+
+为每个应用仓库分别配置下面两套身份。不要提交密钥文件，也不要在构建日志输出凭据。
+
+| GitHub 配置 | 正式版 | 调试版 |
+|---|---|---|
+| Secret，Base64 密钥库 | RELEASE_KEYSTORE_BASE64 | DEBUG_KEYSTORE_BASE64 |
+| Secret，密钥库密码 | RELEASE_STORE_PASSWORD | DEBUG_STORE_PASSWORD |
+| Secret，别名 | RELEASE_KEY_ALIAS | DEBUG_KEY_ALIAS |
+| Secret，私钥密码 | RELEASE_KEY_PASSWORD | DEBUG_KEY_PASSWORD |
+| Variable，证书 SHA-256 | RELEASE_CERT_SHA256 | DEBUG_CERT_SHA256 |
+
+CI 在编译结束后按包分别签名，并检查真实清单、证书、ABI、调试组件和 16 KB 对齐。证书缺失、指纹不符或两套身份相同时停止交付。工作流使用仓库变量 `ANDROID_BUILD_BASE` 加运行号作为构建序号下限。首次配置或更换工作流时，按已发布和本地已分配的最高序号设定该变量，检查覆盖安装兼容性。
 
 <a id="app-language"></a>
 ## 本应用界面语言
@@ -112,13 +142,13 @@ class HostActivity : ComponentActivity() {
 python3 tools/test_upstream.py
 ```
 
-- **只读检查**：`checkUpstream` 只写入生成目录——`build/upstream/report.json`（区分宿主声明与锁文件解析值）和 `catalog/build/generated/updates/affected.txt`（供 Catalog 筛选受影响组件）。全量检查汇总[宿主快照](上游版本快照.md)及已登记的库、测试和编译器坐标（`hosts` 和 `transitive` 可查看补充报告，宿主专用项仅跟踪）。离线或查询失败会记录原因与上次结果，不能作为升版依据。
+- **只读检查**：`checkUpstream` 只写入生成目录——`build/upstream/report.json`（区分宿主声明与锁文件解析值）和 `catalog/build/generated/updates/affected.txt`（供 Catalog 筛选受影响组件）。全量检查汇总[宿主依赖记录](../registry/host-dependencies.json)及已登记的库、测试和编译器坐标（`hosts` 和 `transitive` 可查看补充报告，宿主专用项仅跟踪）。离线或查询失败会记录原因与上次结果，不能作为升版依据。
 - **执行更新**：使用最近一次在线检查的结果运行 `./gradlew updateUpstream -Pversions=GROUP=VERSION`（多组用半角逗号分隔）。默认仅输出差异预览；显式附加 `-PapplyUpdate=true` 后才会在临时副本中验证并只写回版本目录、生成索引、校验元数据与锁文件（跨主版本需加 `-PcrossMajor=true`）。Compose 跟随 BOM，miuix 逐项校验已登记制品；合并前务必核对依赖与公开 API 变化，并复核 Gradle 新生成摘要的上游来源。
 - **安全回退**：验证失败不会改动源码。只要 `build/upstream` 中的回退记录还在，执行 `./gradlew rollbackUpstream` 即可恢复上次更新（若受影响文件已有后续手动改动，脚本会自动停止避免覆盖）。所有任务都不会自动提交、推送或上传制品。
 
 ## 真机验收清单
 
-构建检查、真机交互验收与对外发布分开记录（目标规范见[设计与实施方案](../FuyaoUI设计与实施方案.md)与[组件映射表](组件映射.csv)）。发版前重点核对：
+构建检查、真机交互验收与对外发布分开记录（目标规范见[页面规范](AppDesign_ZH.md)与[组件映射表](组件映射.csv)）。发版前重点核对：
 
 - **系统与基础适配**：覆盖 API 26、30、31、33+，核对启动图标、日夜切换、单次外部 Intent、文字排布、开关拖动、焦点恢复、RTL、大字号、折叠屏、横竖屏旋转与减少动效。
 - **顶部边缘与滚动**：将高对比列表滚到状态栏下方，确认最顶行像素仍呈模糊背景；检查标题留白、顶栏按钮、底栏外侧、首尾项可达性、底栏快速反向、HDR 采样隔离与导出像素一致。

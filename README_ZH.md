@@ -24,7 +24,7 @@ FuyaoUI 为扶摇系列 Android 应用提供统一组件层、整应用骨架、
 ## 主要特性
 
 - **11 套平级主题**：包含 Android 2.0 Eclair、2.2 Froyo、2.3 Gingerbread、3.0 Honeycomb、4.0 Ice Cream Sandwich、4.4 KitKat、5.0 Material Design、9 Material Design 2、12 Material You、16 Material 3 Expressive 和 miuix，同页直选、主题标识稳定，并保留对应年代的原版资源与字体。
-- **统一应用骨架与公共页面**：内置分页与非分页导航、完整设置页（外观、应用内语言切换、主题色与色板、7 种返回转场、启动屏时长）、关于页、可检索的开源许可页、参数表和表单控件。
+- **统一应用骨架与公共页面**：内置分页与非分页导航、完整设置页（外观、应用内语言切换、主题色与色板、7 种返回转场、启动屏时长）、关于页、可检索的许可与致谢页、参数表和表单控件。
 - **顶部渐进式模糊与液态玻璃**：Android 13+ 使用基于 LibChecker 的顶部渐进模糊（Android 12 提供分层回退）；`liquidglass` 模块提供顶部玻璃按钮、液态玻璃底栏及 19 项参数的实时玻璃调节页（API 33+，仅采样显式登记的安全 SDR 层）。
 - **ALWave 胶囊频谱**：独立 `alwave` 模块提供 Kotlin 胶囊频谱视图与调参界面，库本身不声明录音权限。
 - **交互式 Catalog**：支持按用途或标识搜索 103 类组件（[组件索引](docs/Components_ZH.md)），在示例页独立切换预览风格而不改动应用偏好，支持编辑样例和双栏对比。
@@ -44,10 +44,12 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 
 构建产物：
 
-- 四个库模块的 AAR 位于各模块的 `build/outputs/aar/` 目录
-- Catalog 安装包位于 `catalog/build/outputs/apk/release/catalog-release.apk`
+- 库模块的 AAR 位于各模块的 `build/outputs/aar/` 目录
+- Catalog 安装包位于 `catalog/build/outputs/apk/release/`
 
 未配置私钥时，本地 Release 默认使用 Android 调试证书签名。如需私有签名，可将 [signing.properties.example](signing.properties.example) 复制为已忽略的 `signing.properties` 并填写全部四项。未签名变体使用独立包名；覆盖安装本地版本时需保持证书一致。
+
+按 `output-metadata.json` 选择 ABI。签名、四种构建类型、Debug 角标与报错弹窗、GitHub Release 见[打包说明](docs/Integration_ZH.md#packaging)。
 
 ## 快速接入
 
@@ -73,9 +75,10 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 | `rendering/` | 公共 Drawable、九宫格、年代窗口、字体与测量工具 |
 | `catalog/` | 可交互组件浏览、预览沙盒与双栏主题对照应用 |
 | `registry/` | 组件注册表单一来源（`components.json`），用于生成映射 CSV 与双语组件索引 |
+| `apk/`、`diagnostics/` | 共享 APK 打包插件、仅调试版启用的角标和异常报告 |
 | `tools/` | 注册表校验、资源核对、ALWave 同步、四端联调与上游版本检查脚本 |
 | `skills/fuyao-app-ui/` | 跨应用 Android 与 Apple 界面设计及接入规范技能 |
-| `docs/` | 接入文档、生成的组件索引、组件映射 CSV 与上游版本快照 |
+| `docs/` | 接入文档、生成的组件索引、组件映射 CSV 与来源清单 |
 
 ## 日常维护
 
@@ -89,11 +92,10 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 - [接入与验收](docs/Integration_ZH.md)：本地 Maven 制品、四端联调、[应用内语言配置](docs/Integration_ZH.md#app-language)、[依赖更新](docs/Integration_ZH.md#updates)与真机验收清单
 - [ALWave 胶囊频谱](docs/ALWave_ZH.md)：频谱控件接入、线程约定与上游同步
 - [组件索引](docs/Components_ZH.md)与[组件映射表](docs/组件映射.csv)：103 类组件及行为的源码入口与 11 套主题映射
-- [设计与实施方案](FuyaoUI设计与实施方案.md) · [上游同步与组件映射方案](FuyaoUI上游同步与组件映射方案.md) · [上游版本快照](docs/上游版本快照.md)
 
 ## 来源与许可
 
-详见 [NOTICE](NOTICE)、[LICENSES/](LICENSES)与[设计与实施方案](FuyaoUI设计与实施方案.md)。移植自 FuyaoLocale 的代码保留 `AGPL-3.0-only`；AOSP 资源、字体、SDK 资源与玻璃着色器保留各自原始声明；LibChecker 渐进模糊与交互反馈保留 `Apache-2.0`；InstallerX-Revived 的设置、配色、动效、关于页和玻璃光效按对应源文件保留 `GPL-3.0-only` 或 `Apache-2.0`。对外分发构建制品前请复核全部适用许可条款。
+详见 [NOTICE](NOTICE)、[LICENSES/](LICENSES)与[资源清单](docs/assets/manifest.json)。移植自 FuyaoLocale 的代码保留 `AGPL-3.0-only`；AOSP 资源、字体、SDK 资源与玻璃着色器保留各自原始声明；LibChecker 渐进模糊与交互反馈保留 `Apache-2.0`；InstallerX-Revived 的设置、配色、动效、关于页和玻璃光效按对应源文件保留 `GPL-3.0-only` 或 `Apache-2.0`。对外分发构建制品前请复核全部适用许可条款。
 
 ## AI 辅助开发
 

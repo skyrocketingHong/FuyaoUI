@@ -1,0 +1,523 @@
+{
+  "androidx.activity:activity-compose": [
+    "dl.google.com",
+    {
+      "Color": "1.11.0",
+      "Keyboard": "1.13.0",
+      "Locale": "1.13.0",
+      "Photos": "1.11.0"
+    }
+  ],
+  "androidx.activity:activity-ktx": [
+    "dl.google.com",
+    {
+      "Keyboard": "1.13.0"
+    }
+  ],
+  "androidx.appcompat:appcompat": [
+    "dl.google.com",
+    {
+      "Keyboard": "1.7.1"
+    }
+  ],
+  "androidx.autofill:autofill": [
+    "dl.google.com",
+    {
+      "Keyboard": "1.3.0"
+    }
+  ],
+  "androidx.compose.foundation:foundation": [
+    "dl.google.com",
+    {
+      "Keyboard": "1.13.1",
+      "Photos": "1.11.4"
+    }
+  ],
+  "androidx.compose.material3.adaptive:adaptive": [
+    "dl.google.com",
+    {
+      "Locale": "1.2.0"
+    }
+  ],
+  "androidx.compose.material3:material3": [
+    "dl.google.com",
+    {
+      "Color": "1.4.0",
+      "Keyboard": "1.5.0",
+      "Locale": "1.5.0-alpha27",
+      "Photos": "1.4.0"
+    }
+  ],
+  "androidx.compose.material3:material3-window-size-class": [
+    "dl.google.com",
+    {
+      "Color": "1.4.0"
+    }
+  ],
+  "androidx.compose.material:material": [
+    "dl.google.com",
+    {
+      "Locale": "1.11.4"
+    }
+  ],
+  "androidx.compose.material:material-icons-core": [
+    "dl.google.com",
+    {
+      "Keyboard": "1.7.8"
+    }
+  ],
+  "androidx.compose.material:material-icons-extended": [
+    "dl.google.com",
+    {
+      "Locale": "1.7.8"
+    }
+  ],
+  "androidx.compose.ui:ui": [
+    "dl.google.com",
+    {
+      "Color": "1.11.4",
+      "Keyboard": "1.13.1",
+      "Locale": "1.11.4",
+      "Photos": "1.11.4"
+    }
+  ],
+  "androidx.compose.ui:ui-graphics": [
+    "dl.google.com",
+    {
+      "Color": "1.11.4",
+      "Locale": "1.11.4",
+      "Photos": "1.11.4"
+    }
+  ],
+  "androidx.compose.ui:ui-tooling-preview": [
+    "dl.google.com",
+    {
+      "Locale": "1.11.4"
+    }
+  ],
+  "androidx.compose:compose-bom": [
+    "dl.google.com",
+    {
+      "Color": "2026.06.01",
+      "Keyboard": "2026.12.00",
+      "Locale": "2026.06.01",
+      "Photos": "2026.06.01"
+    }
+  ],
+  "androidx.constraintlayout:constraintlayout": [
+    "dl.google.com",
+    {
+      "Keyboard": "2.2.2"
+    }
+  ],
+  "androidx.coordinatorlayout:coordinatorlayout": [
+    "dl.google.com",
+    {
+      "Keyboard": "1.3.0"
+    }
+  ],
+  "androidx.core:core-ktx": [
+    "dl.google.com",
+    {
+      "Color": "1.16.0",
+      "Keyboard": "1.18.0",
+      "Locale": "1.16.0",
+      "Photos": "1.16.0"
+    }
+  ],
+  "androidx.exifinterface:exifinterface": [
+    "dl.google.com",
+    {
+      "Photos": "1.4.2"
+    }
+  ],
+  "androidx.fragment:fragment-ktx": [
+    "dl.google.com",
+    {
+      "Keyboard": "1.9.1"
+    }
+  ],
+  "androidx.heifwriter:heifwriter": [
+    "dl.google.com",
+    {
+      "Photos": "1.2.0-beta01"
+    }
+  ],
+  "androidx.hilt:hilt-navigation-compose": [
+    "dl.google.com",
+    {
+      "Locale": "1.3.0"
+    }
+  ],
+  "androidx.lifecycle:lifecycle-common-java8": [
+    "dl.google.com",
+    {
+      "Keyboard": "2.11.1"
+    }
+  ],
+  "androidx.lifecycle:lifecycle-livedata-ktx": [
+    "dl.google.com",
+    {
+      "Keyboard": "2.11.1"
+    }
+  ],
+  "androidx.lifecycle:lifecycle-runtime-compose": [
+    "dl.google.com",
+    {
+      "Keyboard": "2.11.1",
+      "Locale": "2.11.0",
+      "Photos": "2.11.0"
+    }
+  ],
+  "androidx.lifecycle:lifecycle-runtime-ktx": [
+    "dl.google.com",
+    {
+      "Keyboard": "2.11.1",
+      "Locale": "2.11.0"
+    }
+  ],
+  "androidx.lifecycle:lifecycle-service": [
+    "dl.google.com",
+    {
+      "Keyboard": "2.11.1"
+    }
+  ],
+  "androidx.lifecycle:lifecycle-viewmodel-compose": [
+    "dl.google.com",
+    {
+      "Color": "2.11.0",
+      "Keyboard": "2.11.1",
+      "Photos": "2.11.0"
+    }
+  ],
+  "androidx.lifecycle:lifecycle-viewmodel-ktx": [
+    "dl.google.com",
+    {
+      "Keyboard": "2.11.1"
+    }
+  ],
+  "androidx.navigation:navigation-compose": [
+    "dl.google.com",
+    {
+      "Locale": "2.9.8",
+      "Photos": "2.9.8"
+    }
+  ],
+  "androidx.navigation:navigation-fragment-ktx": [
+    "dl.google.com",
+    {
+      "Keyboard": "2.9.8"
+    }
+  ],
+  "androidx.navigation:navigation-ui-ktx": [
+    "dl.google.com",
+    {
+      "Keyboard": "2.9.8"
+    }
+  ],
+  "androidx.paging:paging-runtime-ktx": [
+    "dl.google.com",
+    {
+      "Keyboard": "3.5.3"
+    }
+  ],
+  "androidx.recyclerview:recyclerview": [
+    "dl.google.com",
+    {
+      "Keyboard": "1.4.0"
+    }
+  ],
+  "androidx.room:room-compiler": [
+    "dl.google.com",
+    {
+      "Keyboard": "2.8.5"
+    }
+  ],
+  "androidx.room:room-ktx": [
+    "dl.google.com",
+    {
+      "Keyboard": "2.8.5"
+    }
+  ],
+  "androidx.room:room-paging": [
+    "dl.google.com",
+    {
+      "Keyboard": "2.8.5"
+    }
+  ],
+  "androidx.room:room-runtime": [
+    "dl.google.com",
+    {
+      "Keyboard": "2.8.5"
+    }
+  ],
+  "androidx.startup:startup-runtime": [
+    "dl.google.com",
+    {
+      "Keyboard": "1.2.0"
+    }
+  ],
+  "androidx.window:window": [
+    "dl.google.com",
+    {
+      "Color": "1.3.0",
+      "Photos": "1.5.1"
+    }
+  ],
+  "com.android.tools.build:gradle": [
+    "dl.google.com",
+    {
+      "Color": "9.2.1",
+      "Keyboard": "9.5.3",
+      "Locale": "9.2.1",
+      "Photos": "9.2.1"
+    }
+  ],
+  "com.github.topjohnwu.libsu:core": [
+    "jitpack.io",
+    {
+      "Locale": "6.0.0"
+    }
+  ],
+  "com.github.topjohnwu.libsu:service": [
+    "jitpack.io",
+    {
+      "Locale": "6.0.0"
+    }
+  ],
+  "com.google.android.flexbox:flexbox": [
+    "dl.google.com",
+    {
+      "Keyboard": "3.0.0"
+    }
+  ],
+  "com.google.android.material:material": [
+    "dl.google.com",
+    {
+      "Keyboard": "1.14.0",
+      "Locale": "1.13.0"
+    }
+  ],
+  "com.google.dagger:hilt-android": [
+    "repo.maven.apache.org",
+    {
+      "Locale": "2.60.1"
+    }
+  ],
+  "com.google.dagger:hilt-android-compiler": [
+    "repo.maven.apache.org",
+    {
+      "Locale": "2.60.1"
+    }
+  ],
+  "com.google.devtools.ksp:symbol-processing-api": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "2.3.13",
+      "Locale": "2.3.10"
+    }
+  ],
+  "com.jakewharton.timber:timber": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "5.0.1"
+    }
+  ],
+  "com.louiscad.splitties:splitties-bitflags": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "3.0.0"
+    }
+  ],
+  "com.louiscad.splitties:splitties-dimensions": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "3.0.0"
+    }
+  ],
+  "com.louiscad.splitties:splitties-resources": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "3.0.0"
+    }
+  ],
+  "com.louiscad.splitties:splitties-views-dsl": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "3.0.0"
+    }
+  ],
+  "com.louiscad.splitties:splitties-views-dsl-appcompat": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "3.0.0"
+    }
+  ],
+  "com.louiscad.splitties:splitties-views-dsl-constraintlayout": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "3.0.0"
+    }
+  ],
+  "com.louiscad.splitties:splitties-views-dsl-coordinatorlayout": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "3.0.0"
+    }
+  ],
+  "com.louiscad.splitties:splitties-views-dsl-recyclerview": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "3.0.0"
+    }
+  ],
+  "com.louiscad.splitties:splitties-views-recyclerview": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "3.0.0"
+    }
+  ],
+  "com.materialkolor:material-color-utilities": [
+    "repo.maven.apache.org",
+    {
+      "Photos": "5.0.1"
+    }
+  ],
+  "com.mikepenz:aboutlibraries-core": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "14.2.1"
+    }
+  ],
+  "com.vanniktech:android-image-cropper": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "4.7.0"
+    }
+  ],
+  "dev.rikka.shizuku:api": [
+    "repo.maven.apache.org",
+    {
+      "Locale": "13.1.5"
+    }
+  ],
+  "dev.rikka.shizuku:provider": [
+    "repo.maven.apache.org",
+    {
+      "Locale": "13.1.5"
+    }
+  ],
+  "io.arrow-kt:arrow-core": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "2.3.0.1"
+    }
+  ],
+  "io.arrow-kt:arrow-functions": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "2.3.0.1"
+    }
+  ],
+  "io.github.kyant0:backdrop": [
+    "repo.maven.apache.org",
+    {
+      "Photos": "1.0.6"
+    }
+  ],
+  "io.github.kyant0:shapes": [
+    "repo.maven.apache.org",
+    {
+      "Photos": "1.2.0"
+    }
+  ],
+  "org.apache.commons:commons-compress": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "1.28.0"
+    }
+  ],
+  "org.jetbrains.kotlin:kotlin-gradle-plugin": [
+    "repo.maven.apache.org",
+    {
+      "Color": "2.4.10",
+      "Keyboard": "2.4.21",
+      "Locale": "2.4.10",
+      "Photos": "2.4.10"
+    }
+  ],
+  "org.jetbrains.kotlinx:kotlinx-coroutines-android": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "1.11.0"
+    }
+  ],
+  "org.jetbrains.kotlinx:kotlinx-serialization-json": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "1.11.0"
+    }
+  ],
+  "org.lsposed.hiddenapibypass:hiddenapibypass": [
+    "repo.maven.apache.org",
+    {
+      "Locale": "4.3"
+    }
+  ],
+  "org.mechdancer:dependency": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "0.1.2"
+    }
+  ],
+  "top.yukonga.miuix.kmp:miuix-blur-android": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "0.9.5-rc06",
+      "Locale": "0.9.3"
+    }
+  ],
+  "top.yukonga.miuix.kmp:miuix-glass-android": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "0.9.5-rc06"
+    }
+  ],
+  "top.yukonga.miuix.kmp:miuix-icons-android": [
+    "repo.maven.apache.org",
+    {
+      "Locale": "0.9.3"
+    }
+  ],
+  "top.yukonga.miuix.kmp:miuix-icons-symbol-android": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "0.9.5-rc06"
+    }
+  ],
+  "top.yukonga.miuix.kmp:miuix-material-android": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "0.9.5-rc06"
+    }
+  ],
+  "top.yukonga.miuix.kmp:miuix-preference-android": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "0.9.5-rc06"
+    }
+  ],
+  "top.yukonga.miuix.kmp:miuix-shader-android": [
+    "repo.maven.apache.org",
+    {
+      "Locale": "0.9.3"
+    }
+  ],
+  "top.yukonga.miuix.kmp:miuix-ui-android": [
+    "repo.maven.apache.org",
+    {
+      "Keyboard": "0.9.5-rc06",
+      "Locale": "0.9.3"
+    }
+  ]
+}

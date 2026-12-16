@@ -8,7 +8,7 @@ Follow the [shared Android integration contract](../skills/fuyao-app-ui/SKILL.md
 
 ## Local Maven Publishing & Consumer Trials
 
-All four modules publish under group `ing.fuyaoskyrocket.ui` (`core`, `ui`, `liquidglass`, `alwave`) with matching versions into local `build/repository`. Always consume via Gradle coordinates so transitive dependencies, the Compose BOM, and Android resources resolve together—dropping in a standalone AAR will miss required modules.
+The four UI modules publish under group `ing.fuyaoskyrocket.ui` (`core`, `ui`, `liquidglass`, `alwave`) with matching versions into local `build/repository`. Always consume via Gradle coordinates so transitive dependencies, the Compose BOM, and Android resources resolve together—dropping in a standalone AAR will miss required modules.
 
 - **SDK requirements**: `compileSdk 37.2` for UI modules (`37.0` for `core` alone); `minSdk 26` across all libraries.
 
@@ -46,19 +46,49 @@ Key host notes:
 
 - `FuyaoGlassNavigation` supplies top glass buttons and an optional dock (pass the exact same destination list to navigation and settings; single-workspace apps expose only the toolbar toggle).
 - Locale uses `SettingsPages` with its own preference commits/error handling; Photos installs settings routes into its graph; Keyboard embeds `FuyaoSettings` both before and after initialization; Color and Catalog use the full app entry point. All four apps and Catalog offer all 11 themes.
-- Keep miuix compile/runtime versions aligned (Locale pairs matching UI/symbol/blur artifacts with KSP-only Kotlin metadata; Photos aligns MaterialKolor to `6.1.0`).
+- Keep miuix compile/runtime versions aligned (Locale pairs matching UI/symbol/blur artifacts with KSP-only Kotlin metadata; Photos uses the shared MaterialKolor palette).
 - To benchmark Photos or Locale with Release shrinking under the Debug package ID, run `-PfuyaoOptimizedPreview=true :app:assembleDebug`. Check package ID, ABI, signer, and versionCode before manual installs—never uninstall or downgrade over user data.
 
 ## Shared Controls & Upgrade Checks
 
 - **Business controls**: Keep state and callbacks in the host. Use `FuyaoFormField` (keyboard options & validation), `FuyaoValueTable` (compact tables), `FuyaoValueSheet` (standalone panels), and `FuyaoSheetViewport` (inside native save sheets). Apply title height and bottom clearance to list `contentPadding` once.
-- **About & motion**: Bind one `About` model (`version`, `projectUrl`, `sections`, `licenses`, `loadLibraries`); check search, grouping, multi-license display, and scroll restoration. Pass host-specific gestures/effects through `SettingsPages.motionOptions`.
+- **About & motion**: Bind one `About` model (`version`, `projectUrl`, `features`, `usage`, `buildInfo`, `credits`, `sections`, `licenses`, `loadLibraries`); check search, grouping, multi-license display, and scroll restoration. Pass host-specific gestures/effects through `SettingsPages.motionOptions`.
 - **ALWave**: Built from a pinned Kotlin snapshot with no sibling checkout required for normal builds. Confirm only explicit consumers bundle the analyzer and declare recording permissions.
 - **API compatibility**: Recompile consumers against matching versions of all four modules. Obtain `SettingsScope` via `FuyaoSettings` or `SettingsPages.rows(entry)` (internal constructor changed). Update exhaustive `when` branches for `SettingsItem.Language` and `BackAnimation.Disabled` (both appended at the end so existing ordinals stay stable).
 
 ## Vintage resources
 
 Hosts reference `ing.fuyaoskyrocket.ui.R` for the shared files in `ui/src/main/res`. Run `python3 tools/assets.py` to verify all 2,682 files. The [manifest](assets/manifest.json) records origins, digests, licensing, namespace changes and XML conversions. The importer in `tools/import_android_theme.py` reproduces the source layouts under `build/theme-import` without changing runtime files. The historical import revision in `tools/assets.py` stays independent of the application revisions.
+
+<a id="packaging"></a>
+## Packaging and releases
+
+Publishing `core` also stages the APK plugin and the `diagnostics` library. Distribute the entire `build/repository` directory. The `ing.fuyaoskyrocket.ui.apk` plugin builds four ABI splits and a universal APK. Select files from `output-metadata.json`. All outputs in one invocation share one reservation. Preserve each main checkout’s `.build-counter`. On a fresh machine use `-PfuyaoBuildFloor=<minimum sequence>` to continue above previous builds.
+
+| Type | Package suffix | Signing and purpose |
+|---|---|---|
+| release | None | Release key, production |
+| debug | .debug | Separate development key, DEBUG ribbon |
+| releaseUnsigned | .unsigned | Unsigned, for independent signing |
+| debugUnsigned | .debug.unsigned | Unsigned, debug features after signing |
+
+Run `./gradlew :catalog:assembleRelease :catalog:assembleDebug` from the root to build five APKs per type. Append `:catalog:assembleReleaseUnsigned :catalog:assembleDebugUnsigned` to include unsigned variants. The local development signing fallback is for testing only. The debug dependency stays out of Release. Uncaught main-process errors open a copyable dialog in a separate process. If Android blocks a background launch, the dialog appears on the next launch. One bounded record contains exception types and stack frames, excluding input, audio and exception messages. The temporary file is deleted after display.
+
+### GitHub Actions
+
+The app workflows call a pinned FuyaoUI revision and require access to the library repository. Ordinary commits and pull requests do not trigger publishing. Manual runs offer `both` (default), any of the four types, or `all` as workflow artifacts only. A matching `vY.M.P` tag publishes signed Release and Debug APKs and `SHA256SUMS`. Unsigned builds never enter GitHub Releases. Keyboard retains the maintainer-signed draft gate with commit, native library and digest checks.
+
+Configure two identities per application repository. Keep keys out of Git and credentials out of logs.
+
+| GitHub setting | Release | Debug |
+|---|---|---|
+| Secret, Base64 keystore | RELEASE_KEYSTORE_BASE64 | DEBUG_KEYSTORE_BASE64 |
+| Secret, store password | RELEASE_STORE_PASSWORD | DEBUG_STORE_PASSWORD |
+| Secret, alias | RELEASE_KEY_ALIAS | DEBUG_KEY_ALIAS |
+| Secret, private key password | RELEASE_KEY_PASSWORD | DEBUG_KEY_PASSWORD |
+| Variable, certificate SHA-256 | RELEASE_CERT_SHA256 | DEBUG_CERT_SHA256 |
+
+CI signs after compilation and checks the manifest, certificate, ABI set, debug components and 16 KB alignment. Missing credentials, unexpected fingerprints and identical keys stop delivery. Set the `ANDROID_BUILD_BASE` repository variable to the highest allocated sequence before starting or replacing a workflow. The run number is added to that base to set a build floor. Verify update compatibility with existing installations.
 
 <a id="app-language"></a>
 ## App Language
@@ -112,13 +142,13 @@ class HostActivity : ComponentActivity() {
 python3 tools/test_upstream.py
 ```
 
-- **Read-only checks**: `checkUpstream` writes only generated outputs—`build/upstream/report.json` (separating host declarations from lockfile resolutions) and `catalog/build/generated/updates/affected.txt` (used to filter affected components in Catalog). It combines [docs/上游版本快照.md](上游版本快照.md) with registered library, test, and compiler coordinates (`hosts` and `transitive` groups add extra detail; host-only rows are informational). Failed or offline runs preserve the reason and last known result and cannot authorize an update.
+- **Read-only checks**: `checkUpstream` writes only generated outputs—`build/upstream/report.json` (separating host declarations from lockfile resolutions) and `catalog/build/generated/updates/affected.txt` (used to filter affected components in Catalog). It combines [host dependency records](../registry/host-dependencies.json) with registered library, test, and compiler coordinates (`hosts` and `transitive` groups add extra detail; host-only rows are informational). Failed or offline runs preserve the reason and last known result and cannot authorize an update.
 - **Applying updates**: Run `./gradlew updateUpstream -Pversions=GROUP=VERSION` (comma-separated for multiple groups) using values from a fresh online check. By default this prints a dry-run diff. Add `-PapplyUpdate=true` to validate in a temporary copy and update only the version catalog, regenerated index, checksum metadata, and lockfiles (add `-PcrossMajor=true` for major bumps). Compose follows its BOM; miuix checks all registered artifacts. Always inspect dependency/API diffs and verify upstream provenance for any updated Gradle checksums.
 - **Rollback**: Failed validation leaves source files untouched. While `build/upstream` rollback state exists, `./gradlew rollbackUpstream` reverts the last applied update (refusing to overwrite newer manual edits). None of these tasks commit, push, or upload artifacts.
 
 ## Acceptance Checklist
 
-Build verification, device QA, and release publication are tracked separately (target specs live in [FuyaoUI设计与实施方案.md](../FuyaoUI设计与实施方案.md) and [docs/组件映射.csv](组件映射.csv)). Before shipping:
+Build verification, device QA, and release publication are tracked separately (target specs live in [AppDesign.md](AppDesign.md) and [docs/组件映射.csv](组件映射.csv)). Before shipping:
 
 - **API & system coverage**: Check launch icons, day/night handoff, and single-intent handling on API 26, 30, 31, and 33+; verify real text shaping, switch dragging, focus restore, RTL, large fonts, folding screens, rotation, and reduced motion.
 - **Top edge & scrolling**: Scroll high-contrast rows behind the status bar and confirm the topmost pixel retains the blurred backdrop; check title spacing, toolbar buttons, area outside the dock, first/last row reachability, rapid dock reversal, HDR isolation, and export pixel equivalence.

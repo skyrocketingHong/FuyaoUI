@@ -19,7 +19,7 @@ from registry import ROOT, HOSTS, aliases, components, versions
 REPORT = ROOT / 'build/upstream'
 CATALOG = 'gradle/libs.versions.toml'
 LOCKS = ['settings-gradle.lockfile', 'catalog/gradle.lockfile', 'core/gradle.lockfile',
-         'ui/gradle.lockfile', 'navigation/liquidglass/gradle.lockfile', 'alwave/gradle.lockfile']
+         'ui/gradle.lockfile', 'navigation/liquidglass/gradle.lockfile', 'alwave/gradle.lockfile', 'diagnostics/gradle.lockfile']
 VERIFICATION = 'gradle/verification-metadata.xml'
 MANAGED = [CATALOG, *LOCKS, VERIFICATION, 'catalog/src/main/assets/components.json']
 VERSION = re.compile(r'(\d+(?:\.\d+){1,3})(?:-(alpha|beta|milestone|m|rc)(\d+))?', re.I)
@@ -50,22 +50,22 @@ def inventory():
 def host_inventory():
     # Only the fixed, documented public Maven endpoints. No URLs from app builds.
     result = {}
-    for line in (ROOT / 'docs/上游版本快照.md').read_text().splitlines():
-        fields = [v.strip() for v in line.split('|')]
-        if len(fields) != 9:
-            continue
-        link = re.fullmatch(r'\[([a-zA-Z0-9_.-]+:[a-zA-Z0-9_.-]+)\]\(https://(dl.google.com|repo.maven.apache.org|jitpack.io)/[^)]+\)', fields[1])
-        if link:
-            result[link[1]] = (link[2], {h: v.rstrip('¹') for h, v in zip(HOSTS, fields[2:6]) if v != '·'})
+    for coordinate, (server, versions) in json.loads((ROOT / 'registry/host-dependencies.json').read_text()).items():
+        if (not re.fullmatch(r'[a-zA-Z0-9_.-]+:[a-zA-Z0-9_.-]+', coordinate)
+                or server not in {'dl.google.com', 'repo.maven.apache.org', 'jitpack.io'}
+                or not versions or not set(versions).issubset(HOSTS)):
+            raise ValueError('Invalid host dependency record')
+        result[coordinate] = (server, versions)
     return result
 
 
 def baseline():
     digest = hashlib.sha256()
     for file in sorted([ROOT / name for name in MANAGED] + [ROOT / 'registry/components.json',
-                       ROOT/'gradle/wrapper/gradle-wrapper.properties', ROOT/'settings.gradle.kts', ROOT/'docs/上游版本快照.md',
+                       ROOT/'gradle/wrapper/gradle-wrapper.properties', ROOT/'settings.gradle.kts', ROOT/'registry/host-dependencies.json',
                        ROOT/'tools/registry.py', ROOT/'tools/upstream.py', ROOT/'build.gradle.kts',
-                       *(ROOT / name / 'build.gradle.kts' for name in ('catalog', 'core', 'ui', 'navigation/liquidglass', 'alwave'))]):
+                       ROOT/'apk/build.gradle', ROOT/'apk/settings.gradle', *(ROOT/'apk/src').rglob('*.groovy'),
+                       *(ROOT / name / 'build.gradle.kts' for name in ('catalog', 'core', 'ui', 'navigation/liquidglass', 'alwave', 'diagnostics'))]):
         digest.update(file.read_bytes())
     return digest.hexdigest()
 
@@ -246,7 +246,7 @@ def update(selections, apply, cross_major):
                 if line.startswith('sdk.dir='):
                     env['ANDROID_HOME'] = line.split('=', 1)[1]
         subprocess.run(['python3', 'tools/registry.py'], check=True, cwd=stage)
-        tasks = ['./gradlew', '--no-daemon', ':core:test', ':ui:test', ':liquidglass:test', ':alwave:test',
+        tasks = ['./gradlew', '--no-daemon', ':core:test', ':ui:test', ':liquidglass:test', ':alwave:test', ':diagnostics:lintRelease',
                  ':catalog:assembleRelease', ':catalog:lintRelease',
                  ':core:lintRelease', ':ui:lintRelease', ':liquidglass:lintRelease', ':alwave:lintRelease',
                  *(':' + m + ':publishReleasePublicationToStagingRepository' for m in ('core', 'ui', 'liquidglass', 'alwave'))]

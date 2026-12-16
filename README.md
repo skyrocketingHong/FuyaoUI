@@ -44,10 +44,12 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 
 Outputs:
 
-- Four module AARs under each module's `build/outputs/aar/` directory
-- Catalog APK at `catalog/build/outputs/apk/release/catalog-release.apk`
+- Library AARs under each module's `build/outputs/aar/` directory
+- Catalog APK at `catalog/build/outputs/apk/release/`
 
 Local Release builds fall back to the Android debug certificate when no private keystore is configured. To sign with a private key, copy [signing.properties.example](signing.properties.example) to gitignored `signing.properties` and fill in all four values. Unsigned variants use a separate application ID; keep the same certificate when updating an existing local install.
+
+Select an ABI using `output-metadata.json`. See [packaging](docs/Integration.md#packaging) for signing, build types, the debug ribbon and error dialog, and GitHub Releases.
 
 ## Quick Integration
 
@@ -73,9 +75,10 @@ See [docs/AppDesign.md](docs/AppDesign.md) for complete setup snippets and page 
 | `rendering/` | Shared drawables, nine-patch handling, vintage windows, typography, and measurement helpers |
 | `catalog/` | Interactive component browser, preview sandbox, and theme comparison app |
 | `registry/` | Single-source component registry (`components.json`) generating CSV & component indexes |
+| `apk/`, `diagnostics/` | Shared APK build plugin, debug-only ribbon and error reports |
 | `tools/` | Registry, asset verification, ALWave sync, consumer trial runner, and upstream update scripts |
 | `skills/fuyao-app-ui/` | Cross-app Android and Apple UI design/integration skill and references |
-| `docs/` | Guides, generated component index, design mapping CSV, and upstream version snapshot |
+| `docs/` | Guides, generated component index, design mapping CSV, and asset provenance |
 
 ## Maintenance
 
@@ -89,11 +92,10 @@ See [docs/AppDesign.md](docs/AppDesign.md) for complete setup snippets and page 
 - [Integration, Local Publishing & Acceptance](docs/Integration.md) — local Maven repo, consumer builds, [app language setup](docs/Integration.md#app-language), [dependency updates](docs/Integration.md#updates), and QA checklists
 - [ALWave Capsule Spectrum](docs/ALWave.md) — audio spectrum integration, threading rules, and upstream sync
 - [Component Index](docs/Components.md) & [Component Mapping CSV](docs/组件映射.csv) — all 103 UI behaviors mapped to source files and theme targets
-- [Design & Implementation Plan (ZH)](FuyaoUI设计与实施方案.md) · [Upstream Sync & Mapping Plan (ZH)](FuyaoUI上游同步与组件映射方案.md) · [Upstream Version Snapshot (ZH)](docs/上游版本快照.md)
 
 ## Attribution & Licenses
 
-See [NOTICE](NOTICE), [LICENSES/](LICENSES), and [FuyaoUI设计与实施方案.md](FuyaoUI设计与实施方案.md). Ported FuyaoLocale code retains `AGPL-3.0-only`; AOSP assets, fonts, SDK resources, and glass shaders retain their respective source notices; LibChecker progressive blur and feedback retain `Apache-2.0`; InstallerX-Revived settings, colors, motion, About screens, and glass lighting retain `GPL-3.0-only` or `Apache-2.0` per source file. Review all applicable distribution terms before publishing artifacts.
+See [NOTICE](NOTICE), [LICENSES/](LICENSES), and [resource manifest](docs/assets/manifest.json). Ported FuyaoLocale code retains `AGPL-3.0-only`; AOSP assets, fonts, SDK resources, and glass shaders retain their respective source notices; LibChecker progressive blur and feedback retain `Apache-2.0`; InstallerX-Revived settings, colors, motion, About screens, and glass lighting retain `GPL-3.0-only` or `Apache-2.0` per source file. Review all applicable distribution terms before publishing artifacts.
 
 ## AI-Assisted Development
 
