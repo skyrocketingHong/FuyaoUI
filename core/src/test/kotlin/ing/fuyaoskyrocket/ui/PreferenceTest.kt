@@ -38,18 +38,23 @@ class PreferenceTest {
         assertEquals(GlassParameter.entries.size, GlassParameter.entries.map { it.key }.distinct().size)
     }
 
-    @Test fun installerXDefaultsPreserveEarlierTuningAndDrafts() {
+    @Test fun localeGeometryKeepsInstallerXOpticsAndPreservesEarlierDrafts() {
         val defaults = GlassStyle.read(store)
         assertTrue(values.isEmpty())
         assertEquals(19, defaults.snapshot().size)
-        assertEquals(56, defaults.contentHeight)
-        assertEquals(78, defaults.contentHeight + defaults[GlassParameter.PressGrowth])
+        assertEquals(65, defaults[GlassParameter.Height])
+        assertEquals(4, defaults[GlassParameter.Inset])
+        assertEquals(57, defaults.contentHeight)
+        assertEquals(79, defaults.contentHeight + defaults[GlassParameter.PressGrowth])
         assertEquals(20, defaults[GlassParameter.Magnification])
         assertEquals(40, defaults[GlassParameter.Opacity])
         assertEquals(4, defaults[GlassParameter.Blur])
         assertEquals(75, defaults[GlassParameter.Highlight])
-        assertEquals(12, defaults[GlassParameter.Bottom])
-        assertEquals(0, defaults[GlassParameter.Sides])
+        assertEquals(0, defaults[GlassParameter.Bottom])
+        assertEquals(16, defaults[GlassParameter.Sides])
+        val previous = defaults.with(GlassParameter.Height, 64).with(GlassParameter.Bottom, 12).with(GlassParameter.Sides, 0)
+        previous.save(store)
+        assertEquals(previous, GlassStyle.read(store))
         val legacy = GlassStyle.Default.with(GlassParameter.Blur, 9).with(GlassParameter.Sides, 20)
         assertEquals(legacy, GlassStyle.restore(legacy.snapshot().copyOf(17)))
         legacy.save(store)

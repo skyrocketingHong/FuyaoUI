@@ -4,10 +4,10 @@ import android.content.SharedPreferences
 
 /** Stable keys and bounds for both the live editor and Photos renderer. */
 enum class GlassParameter(val key: String, val range: IntRange, val original: Int) {
-    Height("height", 60..88, 64),
+    Height("height", 60..88, 65),
     Inset("inset", 2..6, 4),
-    Sides("sides", 0..40, 0), // Zero fits the capsule to the widest label.
-    Bottom("bottom", 0..32, 12),
+    Sides("sides", 0..40, 16), // Zero fits the capsule to the widest label.
+    Bottom("bottom", 0..32, 0),
     Opacity("opacity", 10..100, 40),
     Blur("blur", 0..36, 4),
     LensHeight("lens_height", 0..30, 24),
@@ -45,7 +45,8 @@ class GlassStyle private constructor(private val values: Map<GlassParameter, Int
     override fun hashCode() = values.hashCode()
 
     companion object {
-        // InstallerX-Revived dev f1750a1c, FloatingBottomBarMode.LiquidGlass.
+        // Fuyao Locale geometry with InstallerX-Revived dev f1750a1c optics.
+        // The stored bottom key is the extra gap outside the capsule, excluding system insets.
         val Default = GlassStyle(GlassParameter.entries.associateWith { it.original })
         val Original = Default
 

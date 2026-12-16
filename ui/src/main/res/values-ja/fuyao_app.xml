@@ -53,7 +53,7 @@
     <string name="fuyao_glass_height">バーの高さ</string>
     <string name="fuyao_glass_inset">インジケーターの余白</string>
     <string name="fuyao_glass_sides">左右の余白</string>
-    <string name="fuyao_glass_bottom">下の余白</string>
+    <string name="fuyao_glass_bottom">上下の余白</string>
     <string name="fuyao_glass_opacity">表面の不透明度</string>
     <string name="fuyao_glass_blur">ぼかし半径</string>
     <string name="fuyao_glass_lens_height">屈折幅</string>

@@ -53,7 +53,7 @@
     <string name="fuyao_glass_height">Bar height</string>
     <string name="fuyao_glass_inset">Indicator inset</string>
     <string name="fuyao_glass_sides">Side margins</string>
-    <string name="fuyao_glass_bottom">Bottom gap</string>
+    <string name="fuyao_glass_bottom">Vertical spacing</string>
     <string name="fuyao_glass_opacity">Surface opacity</string>
     <string name="fuyao_glass_blur">Blur radius</string>
     <string name="fuyao_glass_lens_height">Lens width</string>

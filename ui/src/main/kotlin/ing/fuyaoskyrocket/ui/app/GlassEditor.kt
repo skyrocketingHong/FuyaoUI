@@ -35,7 +35,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.Dp
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.GlassParameter.*
@@ -141,7 +142,6 @@ internal fun GlassEditor(
                     { save(draft); back() }, enabled = capability.glassAvailable && !comparing)
             }) { padding ->
                 val direction = LocalLayoutDirection.current
-                val dock = padding.calculateBottomPadding()
                 val insets = PaddingValues(start = padding.calculateStartPadding(direction),
                     top = padding.calculateTopPadding(), end = padding.calculateEndPadding(direction), bottom = 12.dp)
                 Column(Modifier.fillMaxSize()) {
@@ -202,7 +202,7 @@ internal fun GlassEditor(
                             }
                         }
                     }
-                    GlassPreview(dock, comparing, capability.glassAvailable)
+                    GlassPreview(comparing, insets)
                 }
             }
         }
@@ -231,7 +231,7 @@ private fun Modifier.previewBoundary(scroll: ScrollState) =
 
 /** Sample the pattern alone. The card, controls and live navigation stay outside the capture. */
 @Composable
-private fun GlassPreview(height: Dp, comparing: Boolean, available: Boolean) {
+private fun GlassPreview(comparing: Boolean, insets: PaddingValues) {
     var grid by rememberSaveable { mutableStateOf(false) }
     val mix by animateFloatAsState(if (grid) 1f else 0f,
         if (LocalAppMotionEnabled.current) tween(260, easing = AppMotion.ExpressiveEasing) else snap(),
@@ -240,24 +240,26 @@ private fun GlassPreview(height: Dp, comparing: Boolean, available: Boolean) {
     val inset = AppUiTheme.spacing.paneOuterInset
     val material = AppUiTheme.policy.controls == AppControlFamily.Material3
     val surface = if (material) MaterialTheme.colorScheme.surfaceBright else AppUiTheme.palette.secondarySurface
-    val safe = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal).asPaddingValues()
-    val style = LocalGlassStyle.current ?: GlassStyle.Default
-    // Leave room for the measured dock on the initial layout and while falling back.
-    val patternHeight = if (available) style[Height].dp + style[Bottom].dp + GlassStyle.Default[Bottom].dp
-        else (height - safe.calculateBottomPadding()).coerceAtLeast(0.dp)
-    val compact = with(density) { LocalWindowInfo.current.containerSize.height.toDp() } <
-        480.dp * density.fontScale.coerceAtLeast(1f)
-    Box(Modifier.fillMaxWidth().padding(safe).padding(top = 8.dp), contentAlignment = Alignment.Center) {
-        FuyaoCard(Modifier.widthIn(max = AppLayout.readableContentMaxWidth)
-            .fillMaxWidth().padding(horizontal = inset), containerColor = surface) {
-            if (!compact && available) {
-                PreviewHeader(material, comparing, grid) { grid = it }
-            }
-            val palette = AppUiTheme.palette
-            FuyaoNavigationBackdrop(Modifier.fillMaxWidth().height(patternHeight)) {
-                Spacer(Modifier.fillMaxSize().clip(AppUiTheme.shapes.card.roundedShape())
-                    .previewPattern(palette) { mix })
-            }
+    // The dock floats above this plane. Only physical window insets and the slider
+    // limits set its bounds, so changing a draft never resizes the scrolling viewport.
+    val bottom = WindowInsets.navigationBars.union(WindowInsets.displayCutout).asPaddingValues().calculateBottomPadding()
+    val patternHeight = (Height.range.last + Bottom.range.last + 12).dp + bottom
+    val radius = AppUiTheme.shapes.card.radius
+    val direction = LocalLayoutDirection.current
+    val start = insets.calculateStartPadding(direction)
+    val end = insets.calculateEndPadding(direction)
+    val room = with(density) { LocalWindowInfo.current.containerSize.height.toDp() }
+    val compact = room < 420.dp * density.fontScale.coerceAtLeast(1f)
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = radius, topEnd = radius))
+        .background(surface), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.widthIn(max = AppLayout.readableContentMaxWidth).fillMaxWidth()
+            .padding(start = start + inset, end = end + inset)) {
+            PreviewHeader(material, comparing, grid) { grid = it }
+        }
+        val palette = AppUiTheme.palette
+        FuyaoNavigationBackdrop(Modifier.fillMaxWidth()
+            .height(if (compact) minOf(patternHeight, room * .36f) else patternHeight)) {
+            Spacer(Modifier.fillMaxSize().previewPattern(palette) { mix })
         }
     }
 }
@@ -272,7 +274,7 @@ private fun PreviewHeader(material: Boolean, comparing: Boolean, grid: Boolean, 
         Row(Modifier.fillMaxWidth().padding(end = end, top = 4.dp, bottom = 4.dp).heightIn(min = 48.dp),
             verticalAlignment = Alignment.CenterVertically) {
             FuyaoSectionHeading(stringResource(if (comparing) R.string.fuyao_preview_default else R.string.fuyao_live_preview),
-                Modifier.weight(1f).padding(top = if (material) 8.dp else 0.dp))
+                Modifier.weight(1f).padding(top = if (material) 6.dp else 0.dp))
             if (material) {
                 SingleChoiceSegmentedButtonRow {
                     labels.forEachIndexed { index, name ->

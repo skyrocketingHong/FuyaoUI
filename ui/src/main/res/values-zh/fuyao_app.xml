@@ -53,7 +53,7 @@
     <string name="fuyao_glass_height">底栏高度</string>
     <string name="fuyao_glass_inset">指示器内缩</string>
     <string name="fuyao_glass_sides">两侧边距</string>
-    <string name="fuyao_glass_bottom">底部间距</string>
+    <string name="fuyao_glass_bottom">上下间距</string>
     <string name="fuyao_glass_opacity">表面不透明度</string>
     <string name="fuyao_glass_blur">模糊半径</string>
     <string name="fuyao_glass_lens_height">折射边缘宽度</string>

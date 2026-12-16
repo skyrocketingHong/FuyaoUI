@@ -53,7 +53,7 @@
     <string name="fuyao_glass_height">Altura</string>
     <string name="fuyao_glass_inset">Recuo do indicador</string>
     <string name="fuyao_glass_sides">Margens laterais</string>
-    <string name="fuyao_glass_bottom">Margem inferior</string>
+    <string name="fuyao_glass_bottom">Espaçamento vertical</string>
     <string name="fuyao_glass_opacity">Opacidade da superfície</string>
     <string name="fuyao_glass_blur">Raio de desfoque</string>
     <string name="fuyao_glass_lens_height">Largura da lente</string>
