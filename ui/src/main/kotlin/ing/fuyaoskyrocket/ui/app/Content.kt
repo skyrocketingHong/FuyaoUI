@@ -102,7 +102,7 @@ private fun RenderRow(row: AppRow, open: (String) -> Unit) {
             TextPreference(row.title, row.value, row.change, row.materialIcon)
             row.error?.let { reason ->
                 FuyaoText(reason, Modifier.padding(horizontal = AppUiTheme.spacing.contentInset)
-                    .semantics { error(reason) }, color = AppUiTheme.palette.error)
+                    .semantics { error(reason) }, color = AppUiTheme.errorText)
             }
         }
         is AppRow.Slider -> SliderPreference(row.title, row.fraction.coerceIn(0f, 1f), row.change, row.materialIcon)

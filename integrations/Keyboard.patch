@@ -207,8 +207,12 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/backup/RimeBacku
      }
 
      override fun onNewIntent(intent: Intent) {
-@@ -212,20 +216,20 @@
-         SettingsScreen(Modifier.imePadding()) {
+@@ -209,23 +213,23 @@
+     val enabled = loaded && !model.busy
+     val header = PageHeader(stringResource(R.string.rime_backup_title), onClose)
+     CompositionLocalProvider(LocalPageHeader provides header) {
+-        SettingsScreen(Modifier.imePadding()) {
++        SettingsScreen() {
              SettingsGroup {
                  Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
 -                    TextField(state = model.deviceName, modifier = Modifier.fillMaxWidth(),
@@ -221,7 +225,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/backup/RimeBacku
 -                            else MiuixTheme.colorScheme.onSurfaceVariantSummary)
 +                    FuyaoText(stringResource(if (loaded && !valid) R.string.rime_backup_invalid_name
 +                        else R.string.rime_backup_device_hint), style = AppUiTheme.textStyles.body,
-+                        color = if (loaded && !valid) androidx.compose.material3.MaterialTheme.colorScheme.error
++                        color = if (loaded && !valid) AppUiTheme.errorText
 +                            else AppUiTheme.palette.muted)
                      if (loaded && model.name.trim() != model.savedName) {
 -                        TextButton(stringResource(R.string.save), onClick = model::saveName,
@@ -232,7 +236,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/backup/RimeBacku
 -                    model.error?.let { Text(stringResource(it), color = MiuixTheme.colorScheme.error) }
 -                    if (!loaded && !model.busy) TextButton(stringResource(R.string.rime_retry),
 +                    if (model.busy) FuyaoLinearProgress(Modifier.fillMaxWidth())
-+                    model.error?.let { FuyaoText(stringResource(it), color = androidx.compose.material3.MaterialTheme.colorScheme.error) }
++                    model.error?.let { FuyaoText(stringResource(it), color = AppUiTheme.errorText) }
 +                    if (!loaded && !model.busy) FuyaoTextButton(stringResource(R.string.rime_retry),
                          onClick = model::loadName, modifier = Modifier.fillMaxWidth())
                  }
@@ -331,7 +335,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/HostedDial
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScreen.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScreen.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScreen.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScreen.kt
-@@ -5,6 +5,11 @@
+@@ -5,16 +5,19 @@
 
  package ing.fuyaoskyrocket.keyboard.ui.compose
 
@@ -343,7 +347,9 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScr
  import android.os.Bundle
  import android.view.LayoutInflater
  import android.view.View
-@@ -14,7 +19,6 @@
+ import android.view.ViewGroup
+ import androidx.annotation.StringRes
+-import androidx.compose.foundation.background
  import androidx.compose.foundation.clickable
  import androidx.compose.foundation.gestures.ScrollableState
  import androidx.compose.foundation.layout.*
@@ -351,7 +357,20 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScr
  import androidx.compose.foundation.layout.Row
  import androidx.compose.foundation.layout.RowScope
  import androidx.compose.foundation.layout.Spacer
-@@ -44,9 +48,6 @@
+@@ -28,12 +31,7 @@
+ import androidx.compose.runtime.CompositionLocalProvider
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.getValue
+-import androidx.compose.runtime.mutableIntStateOf
+-import androidx.compose.runtime.remember
+ import androidx.compose.runtime.setValue
+-import androidx.compose.ui.layout.onSizeChanged
+-import androidx.compose.ui.platform.LocalDensity
+-import androidx.compose.ui.platform.LocalLayoutDirection
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.platform.ComposeView
+@@ -44,9 +42,6 @@
  import androidx.fragment.app.Fragment
  import ing.fuyaoskyrocket.keyboard.ui.main.MainFragment
  import kotlinx.coroutines.flow.Flow
@@ -361,7 +380,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScr
 
  /** A Fragment keeps the existing typed navigation graph and owns its Compose content. */
  abstract class ComposeFragment(@StringRes private val titleResource: Int) : Fragment() {
-@@ -69,7 +70,7 @@
+@@ -69,7 +64,7 @@
          return ComposeView(requireContext()).apply {
              setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
              setContent {
@@ -370,7 +389,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScr
                      val header = PageHeader(pageTitle() ?: label, back)
                      CompositionLocalProvider(LocalPageHeader provides header) {
                          this@ComposeFragment.Content()
-@@ -84,7 +85,7 @@
+@@ -84,33 +79,17 @@
  @Composable
  fun FuyaoScreen(
      modifier: Modifier = Modifier,
@@ -379,28 +398,36 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScr
      scrollState: ScrollableState? = null,
      bottomBar: (@Composable () -> Unit)? = null,
      actions: @Composable RowScope.() -> Unit = LocalPageHeader.current.actions,
-@@ -99,17 +100,17 @@
-         val bottom = maxOf(insets.calculateBottomPadding(), with(LocalDensity.current) { barHeight.toDp() })
+     content: @Composable (PaddingValues) -> Unit,
+ ) {
+-    SettingsScaffold(modifier, scrollState = scrollState, actions = actions) { insets ->
+-        val direction = LocalLayoutDirection.current
+-        val start = insets.calculateStartPadding(direction)
+-        val end = insets.calculateEndPadding(direction)
+-        var barHeight by remember { mutableIntStateOf(0) }
+-        // A visible action bar includes its own navigation inset. Count that area only once.
+-        val bottom = maxOf(insets.calculateBottomPadding(), with(LocalDensity.current) { barHeight.toDp() })
++    SettingsScaffold(modifier, scrollState = scrollState, actions = actions, bottomBar = bottomBar) { insets ->
          Box(Modifier.fillMaxSize()) {
-             content(PaddingValues(
+-            content(PaddingValues(
 -                start = start, end = end, top = insets.calculateTopPadding() + 8.dp, bottom = bottom
-+                start = start, end = end, top = insets.calculateTopPadding(), bottom = bottom
-             ))
-             bottomBar?.let { bar ->
-                 Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()
-                     .onSizeChanged { barHeight = it.height }
+-            ))
+-            bottomBar?.let { bar ->
+-                Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+-                    .onSizeChanged { barHeight = it.height }
 -                    .background(MiuixTheme.colorScheme.surface).padding(start = start, end = end)) {
-+                    .background(AppUiTheme.palette.background).padding(start = start, end = end)) {
-                     bar()
-                 }
-             }
+-                    bar()
+-                }
+-            }
++            content(insets)
              snackbarHostState?.let {
 -                SnackbarHost(it, Modifier.align(Alignment.BottomCenter)
-+                FuyaoSnackbar(it, Modifier.align(Alignment.BottomCenter)
-                     .padding(start = start, end = end, bottom = bottom))
+-                    .padding(start = start, end = end, bottom = bottom))
++                FuyaoSnackbar(it, Modifier.align(Alignment.BottomCenter).padding(insets))
              }
          }
-@@ -121,7 +122,7 @@
+     }
+@@ -121,7 +100,7 @@
 
  /** Shows every [messages] item as a snackbar while this is composed. */
  @Composable
@@ -409,14 +436,16 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScr
      val context = LocalContext.current
      LaunchedEffect(this, messages) {
          messages.collect { showSnackbar(context.getString(it.resId, *it.args)) }
-@@ -138,12 +139,12 @@
+@@ -138,12 +117,13 @@
      modifier: Modifier = Modifier,
      trailing: (@Composable RowScope.() -> Unit)? = null,
  ) {
 -    if (trailing == null) SmallTitle(title, modifier = modifier)
-+    if (trailing == null) FuyaoSectionHeading(title, modifier = modifier)
++    val frame = modifier.fillMaxWidth().padding(horizontal = AppUiTheme.spacing.paneOuterInset)
++    if (trailing == null) FuyaoSectionHeading(title, modifier = frame)
      else Row(
-         modifier.fillMaxWidth().padding(end = 12.dp),
+-        modifier.fillMaxWidth().padding(end = 12.dp),
++        frame.padding(end = AppUiTheme.spacing.contentInset),
          verticalAlignment = Alignment.CenterVertically
      ) {
 -        SmallTitle(title, modifier = Modifier.weight(1f))
@@ -424,7 +453,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScr
          trailing()
      }
  }
-@@ -162,7 +163,7 @@
+@@ -162,7 +142,7 @@
      onClickLabel: String? = null,
      onClick: (() -> Unit)? = null,
  ) {
@@ -433,7 +462,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScr
      Row(
          modifier = modifier
              .fillMaxWidth()
-@@ -175,17 +176,17 @@
+@@ -175,17 +155,17 @@
              )
              .padding(horizontal = 16.dp, vertical = 10.dp)
      ) {
@@ -456,7 +485,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScr
          }
      }
  }
-@@ -193,13 +194,13 @@
+@@ -193,13 +173,13 @@
  /** A line of secondary text, for a status or a message. */
  @Composable
  fun NoteText(text: String, modifier: Modifier = Modifier) {
@@ -473,7 +502,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScr
      )
  }
 
-@@ -212,8 +213,8 @@
+@@ -212,8 +192,8 @@
              .padding(horizontal = 16.dp, vertical = 12.dp),
          verticalAlignment = Alignment.CenterVertically
      ) {
@@ -481,11 +510,9 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScr
 +        FuyaoCircularProgress(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
          Spacer(modifier = Modifier.width(16.dp))
 -        Text(text = text, style = MiuixTheme.textStyles.body2)
--    }
--}
 +        FuyaoText(text = text, style = AppUiTheme.textStyles.body)
-+    }
-+}
+     }
+ }
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/setup/SetupActivity.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/setup/SetupActivity.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/setup/SetupActivity.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/setup/SetupActivity.kt
@@ -635,7 +662,15 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/ClipboardEdit
  import android.content.ClipData
  import android.content.ClipDescription
  import android.content.Intent
-@@ -42,14 +43,13 @@
+@@ -16,7 +17,6 @@
+ import androidx.compose.foundation.layout.Arrangement
+ import androidx.compose.foundation.layout.Column
+ import androidx.compose.foundation.layout.fillMaxWidth
+-import androidx.compose.foundation.layout.imePadding
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.foundation.layout.widthIn
+ import androidx.compose.foundation.rememberScrollState
+@@ -42,14 +42,12 @@
  import ing.fuyaoskyrocket.keyboard.R
  import ing.fuyaoskyrocket.keyboard.data.clipboard.ClipboardManager
  import ing.fuyaoskyrocket.keyboard.data.clipboard.db.ClipboardEntry
@@ -646,12 +681,12 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/ClipboardEdit
  import kotlinx.coroutines.CancellationException
  import kotlinx.coroutines.Job
  import kotlinx.coroutines.launch
- import top.yukonga.miuix.kmp.basic.*
+-import top.yukonga.miuix.kmp.basic.*
 -import top.yukonga.miuix.kmp.theme.MiuixTheme
 
  class ClipboardEditActivity : ComponentActivity() {
      // Keep drafts in memory across rotation without saving clipboard text into a Bundle.
-@@ -67,7 +67,7 @@
+@@ -67,7 +65,7 @@
          setRecentsScreenshotEnabled(false)
          if (draft.entry == null) loadEntry(intent)
          setContent {
@@ -660,38 +695,59 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/ClipboardEdit
                  draft.entry?.let { entry -> key(entry.id) { Editor(entry) } }
              }
          }
-@@ -98,14 +98,14 @@
+@@ -98,29 +96,32 @@
      @Composable
      private fun Editor(entry: ClipboardEntry) {
          val focus = remember { FocusRequester() }
 -        Card {
-+        FuyaoCard {
-             Column(
-                 Modifier.widthIn(max = 520.dp).fillMaxWidth().imePadding()
-                     .verticalScroll(rememberScrollState()).padding(20.dp),
-                 verticalArrangement = Arrangement.spacedBy(12.dp)
-             ) {
+-            Column(
+-                Modifier.widthIn(max = 520.dp).fillMaxWidth().imePadding()
+-                    .verticalScroll(rememberScrollState()).padding(20.dp),
+-                verticalArrangement = Arrangement.spacedBy(12.dp)
+-            ) {
 -                Text(stringResource(R.string.edit_clipboard), style = MiuixTheme.textStyles.title2)
 -                TextField(
-+                FuyaoText(stringResource(R.string.edit_clipboard), style = ing.fuyaoskyrocket.ui.AppUiTheme.textStyles.pageTitle)
-+                FuyaoTextField(
-                     state = draft.text,
-                     label = stringResource(R.string.clipboard_edit_text_hint), useLabelAsPlaceholder = true,
-                     modifier = Modifier.fillMaxWidth().focusRequester(focus),
-@@ -115,12 +115,12 @@
-                         else KeyboardOptions.Default
-                 )
-                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+-                    state = draft.text,
+-                    label = stringResource(R.string.clipboard_edit_text_hint), useLabelAsPlaceholder = true,
+-                    modifier = Modifier.fillMaxWidth().focusRequester(focus),
+-                    lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = 3, maxHeightInLines = 8),
+-                    readOnly = saving,
+-                    keyboardOptions = if (entry.sensitive) KeyboardOptions(keyboardType = KeyboardType.Password)
+-                        else KeyboardOptions.Default
+-                )
+-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
 -                    TextButton(stringResource(android.R.string.copy), onClick = { save(entry, copy = true) },
-+                    FuyaoTextButton(stringResource(android.R.string.copy), onClick = { save(entry, copy = true) },
-                         enabled = !saving, modifier = Modifier.weight(1f))
+-                        enabled = !saving, modifier = Modifier.weight(1f))
 -                    TextButton(stringResource(android.R.string.cancel), onClick = ::finish,
-+                    FuyaoTextButton(stringResource(android.R.string.cancel), onClick = ::finish,
-                         enabled = !saving, modifier = Modifier.weight(1f))
+-                        enabled = !saving, modifier = Modifier.weight(1f))
 -                    TextButton(stringResource(R.string.save), onClick = { save(entry, copy = false) },
 -                        enabled = !saving, modifier = Modifier.weight(1f), colors = ButtonDefaults.textButtonColorsPrimary())
-+                    FuyaoButton(stringResource(R.string.save), onClick = { save(entry, copy = false) },
-+                        enabled = !saving, modifier = Modifier.weight(1f))
++        // Sensitive text is not a blur source. Keep the window and title independent of the draft.
++        FuyaoCard(Modifier.widthIn(max = 520.dp)) {
++            FuyaoSheetViewport(stringResource(R.string.edit_clipboard), 20.dp) { padding ->
++                val scroll = rememberScrollState()
++                Column(
++                    Modifier.fillMaxWidth().FuyaoScrollEdge(padding.calculateTopPadding(), scroll, safe = false)
++                        .verticalScroll(scroll, overscrollEffect = null).padding(padding).padding(horizontal = 20.dp, vertical = 12.dp),
++                    verticalArrangement = Arrangement.spacedBy(12.dp)
++                ) {
++                    FuyaoTextField(
++                        state = draft.text,
++                        label = stringResource(R.string.clipboard_edit_text_hint), useLabelAsPlaceholder = true,
++                        modifier = Modifier.fillMaxWidth().focusRequester(focus),
++                        lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = 3, maxHeightInLines = 8),
++                        readOnly = saving,
++                        keyboardOptions = if (entry.sensitive) KeyboardOptions(keyboardType = KeyboardType.Password)
++                            else KeyboardOptions.Default
++                    )
++                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
++                        FuyaoTextButton(stringResource(android.R.string.copy), onClick = { save(entry, copy = true) },
++                            enabled = !saving, modifier = Modifier.weight(1f))
++                        FuyaoTextButton(stringResource(android.R.string.cancel), onClick = ::finish,
++                            enabled = !saving, modifier = Modifier.weight(1f))
++                        FuyaoButton(stringResource(R.string.save), onClick = { save(entry, copy = false) },
++                            enabled = !saving, modifier = Modifier.weight(1f))
++                    }
                  }
              }
          }
@@ -995,9 +1051,13 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/SettingsSc
  }
 
  internal data class PageHeader(
-@@ -57,51 +54,21 @@
+@@ -55,53 +52,23 @@
+ @Composable
+ internal fun SettingsScaffold(
      modifier: Modifier = Modifier,
-     fixedTitle: Boolean = false,
+-    fixedTitle: Boolean = false,
++    fixedPreview: Boolean = false,
++    bottomBar: (@Composable () -> Unit)? = null,
      scrollState: ScrollableState? = null,
 +    allowSampling: Boolean = true,
      contentWidth: Dp = 720.dp,
@@ -1039,10 +1099,9 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/SettingsSc
 -        }
 -    ) { insets ->
 -        BoxWithConstraints(Modifier.fillMaxSize().layerBackdrop(backdrop).background(surface)) {
-+    FuyaoScaffold(safeToRecord = allowSampling && !fixedTitle && (scrollState is ScrollState || scrollState is LazyListState),
-+        modifier = modifier, topBar = {
-+            FuyaoTopAppBar(header.title, back = header.back, actions = actions,
-+                titleModifier = Modifier, fixed = fixedTitle)
++    FuyaoScaffold(safeToRecord = allowSampling && !fixedPreview && (scrollState is ScrollState || scrollState is LazyListState),
++        modifier = modifier, bottomBar = bottomBar, topBar = {
++            FuyaoTopAppBar(header.title, back = header.back, actions = actions)
 +        }) { insets ->
 +        BoxWithConstraints(Modifier.fillMaxSize()) {
              val padding = centeredPadding(insets, maxWidth, contentWidth)
@@ -1051,7 +1110,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/SettingsSc
 -            Spacer(Modifier.align(Alignment.BottomCenter).fillMaxWidth()
 -                .windowInsetsBottomHeight(WindowInsets.systemBars.union(WindowInsets.displayCutout))
 -                .background(Brush.verticalGradient(listOf(surface.copy(alpha = 0f), surface.copy(alpha = .78f)))))
-+            val viewport = scrollState?.takeUnless { fixedTitle || !allowSampling }?.let { Viewport(it, insets.calculateTopPadding()) }
++            val viewport = scrollState?.takeUnless { fixedPreview || !allowSampling }?.let { Viewport(it, insets.calculateTopPadding()) }
 +            CompositionLocalProvider(LocalViewport provides viewport) { content(padding) }
          }
      }
@@ -1210,7 +1269,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/data/prefs/ManagedSet
 -            if (input == null) Text(stringResource(R.string.number_range_error, range),
 -                color = top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme.error)
 +            if (input == null) FuyaoText(stringResource(R.string.number_range_error, range),
-+                color = AppUiTheme.palette.error)
++                color = AppUiTheme.errorText)
              Spacer(Modifier.height(16.dp))
              DialogButtons(stringResource(android.R.string.ok), input != null, ::close, accept = ::confirm)
          }
@@ -1305,6 +1364,15 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/update/ui/Update
 
  /**
   * The Updates screen: the sources, the proxy prefix, the versions of the selected source and the
+@@ -93,7 +93,7 @@
+         (updateAvailable || upToDate || (localVersions != null && installed == null))
+
+     val scroll = rememberScrollState()
+-    FuyaoScreen(Modifier.imePadding(), scrollState = scroll) { insets ->
++    FuyaoScreen(scrollState = scroll) { insets ->
+         Column(Modifier.fillMaxSize().settingsScroll()
+             .verticalScroll(scroll, overscrollEffect = null).padding(insets)) {
+             selected?.let { SectionHeader(it.title) }
 @@ -138,28 +138,28 @@
                  }
                  UpdateProgress(state, failureTitle)
@@ -1341,7 +1409,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/update/ui/Update
 -                                tint = MiuixTheme.colorScheme.error)
 +                        FuyaoIconButton(onClick = { removing = source.id }, enabled = !inProgress) {
 +                            FuyaoIcon(Icons.Default.Delete, stringResource(R.string.rime_remove_source, source.title),
-+                                tint = AppUiTheme.palette.error)
++                                tint = AppUiTheme.errorText)
                          }
                      }
                  }
@@ -1352,7 +1420,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/update/ui/Update
 -                    if (proxyInvalid) Text(stringResource(R.string.rime_proxy_prefix_invalid),
 -                        color = MiuixTheme.colorScheme.error)
 +                    if (proxyInvalid) FuyaoText(stringResource(R.string.rime_proxy_prefix_invalid),
-+                        color = AppUiTheme.palette.error)
++                        color = AppUiTheme.errorText)
                  }
              }
              SectionHeader(stringResource(R.string.rime_local_import))
@@ -1409,7 +1477,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/update/ui/Update
 -            style = MiuixTheme.textStyles.body1,
 -            color = if (isError) MiuixTheme.colorScheme.error else MiuixTheme.colorScheme.onSurface
 +            style = AppUiTheme.textStyles.itemTitle,
-+            color = if (isError) AppUiTheme.palette.error else AppUiTheme.palette.foreground
++            color = if (isError) AppUiTheme.errorText else AppUiTheme.palette.foreground
          )
          if (message != null) {
 -            Text(
@@ -1451,7 +1519,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/update/ui/Update
              SourceField(name, onNameChange, R.string.rime_source_display_name)
              RepositoryFields(repository, assetPattern, errors, onRepositoryChange, onAssetPatternChange)
 -            if (errors.exists) Text(stringResource(R.string.rime_source_exists), color = MiuixTheme.colorScheme.error)
-+            if (errors.exists) FuyaoText(stringResource(R.string.rime_source_exists), color = AppUiTheme.palette.error)
++            if (errors.exists) FuyaoText(stringResource(R.string.rime_source_exists), color = AppUiTheme.errorText)
              DialogButtons(stringResource(R.string.rime_add), true, onDismiss, accept = onAdd)
          }
      }
@@ -1462,7 +1530,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/update/ui/Update
 -    Text(stringResource(if (invalid) R.string.rime_source_repo_invalid else R.string.rime_source_repo_hint),
 -        color = if (invalid) MiuixTheme.colorScheme.error else MiuixTheme.colorScheme.onSurfaceVariantSummary)
 +    FuyaoText(stringResource(if (invalid) R.string.rime_source_repo_invalid else R.string.rime_source_repo_hint),
-+        color = if (invalid) AppUiTheme.palette.error else AppUiTheme.palette.muted)
++        color = if (invalid) AppUiTheme.errorText else AppUiTheme.palette.muted)
      if (normalized != null && normalized != ReleaseSourceConfig.FUYAO_REPOSITORY) {
          SourceField(assetPattern, onAssetPatternChange, R.string.rime_source_asset_pattern, KeyboardType.Ascii)
          val badPattern = errors.assetPattern && !ReleaseSourceConfig.acceptsPattern(assetPattern.trim())
@@ -1474,7 +1542,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/update/ui/Update
 -@Composable
 -fun FirstInstallScreen(viewModel: UpdateViewModel) {
 +        FuyaoText(stringResource(if (badPattern) R.string.rime_source_asset_invalid else R.string.rime_source_date_tags),
-+            color = if (badPattern) AppUiTheme.palette.error else AppUiTheme.palette.muted)
++            color = if (badPattern) AppUiTheme.errorText else AppUiTheme.palette.muted)
 +    }
 +}
 +
@@ -1483,8 +1551,12 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/update/ui/Update
      val state by viewModel.state.collectAsStateWithLifecycle()
      val repository by viewModel.newSourceRepository.collectAsStateWithLifecycle()
      val assetPattern by viewModel.newSourceAssetPattern.collectAsStateWithLifecycle()
-@@ -377,15 +376,14 @@
-     FuyaoScreen(Modifier.imePadding(), scrollState = scroll) { insets ->
+@@ -374,18 +373,17 @@
+     var confirm by rememberSaveable { mutableStateOf(false) }
+
+     val scroll = rememberScrollState()
+-    FuyaoScreen(Modifier.imePadding(), scrollState = scroll) { insets ->
++    FuyaoScreen(scrollState = scroll) { insets ->
          Column(Modifier.fillMaxSize().settingsScroll()
              .verticalScroll(scroll, overscrollEffect = null).padding(insets)) {
 -            SectionHeader(stringResource(R.string.rime_update_sources))
@@ -1498,7 +1570,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/update/ui/Update
 -                        if (invalidProxy) Text(stringResource(R.string.rime_proxy_prefix_invalid),
 -                            color = MiuixTheme.colorScheme.error)
 +                        if (invalidProxy) FuyaoText(stringResource(R.string.rime_proxy_prefix_invalid),
-+                            color = AppUiTheme.palette.error)
++                            color = AppUiTheme.errorText)
                      }
                  }
                  if (state is UpdateState.LocalNewer) {
@@ -1620,6 +1692,15 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/beha
          var sizeDraft by remember(tab, LocalConfiguration.current.orientation) {
              mutableStateOf<KeyboardSizeDraft?>(null)
          }
+@@ -130,7 +131,7 @@
+         }
+         val pages = KeyboardTab.entries.map { rememberScrollState() }
+         val active = pages[tab.ordinal]
+-        SettingsScaffold(fixedTitle = true, scrollState = active, contentWidth = Dp.Infinity) { insets ->
++        SettingsScaffold(fixedPreview = true, scrollState = active, contentWidth = Dp.Infinity) { insets ->
+             val direction = LocalLayoutDirection.current
+             val bottom = insets.calculateBottomPadding()
+             BoxWithConstraints(Modifier.fillMaxSize().padding(top = insets.calculateTopPadding())
 @@ -143,14 +144,15 @@
                  val previewHeight = ((maxHeight - bottom) * 0.36f).coerceIn(0.dp, 284.dp)
                  @Composable
@@ -2098,15 +2179,16 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/beha
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/behavior/FallbackOptions.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/behavior/FallbackOptions.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/behavior/FallbackOptions.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/behavior/FallbackOptions.kt
-@@ -1,6 +1,7 @@
+@@ -1,6 +1,8 @@
  // SPDX-License-Identifier: LGPL-2.1-or-later
  package ing.fuyaoskyrocket.keyboard.ui.main.settings.behavior
 
++import ing.fuyaoskyrocket.ui.AppUiTheme
 +import ing.fuyaoskyrocket.ui.component.*
  import android.net.Uri
  import androidx.activity.compose.rememberLauncherForActivityResult
  import androidx.activity.result.contract.ActivityResultContracts
-@@ -18,10 +19,6 @@
+@@ -18,10 +20,6 @@
  import ing.fuyaoskyrocket.keyboard.ui.compose.SectionHeader
  import kotlinx.coroutines.CancellationException
  import kotlinx.coroutines.launch
@@ -2117,7 +2199,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/beha
 
  @Composable
  internal fun FallbackOptions() {
-@@ -53,18 +50,18 @@
+@@ -53,18 +51,18 @@
      SectionHeader(stringResource(R.string.fallback_title))
      SettingsGroup {
          Row(Modifier.fillMaxWidth().padding(8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -2134,7 +2216,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/beha
 -        if (failed) Text(stringResource(R.string.fallback_error), Modifier.padding(16.dp),
 -            color = MiuixTheme.colorScheme.error)
 +        if (failed) FuyaoText(stringResource(R.string.fallback_error), Modifier.padding(16.dp),
-+            color = androidx.compose.material3.MaterialTheme.colorScheme.error)
++            color = AppUiTheme.errorText)
      }
 -    OverlayDialog(show = removing, title = stringResource(R.string.fallback_remove),
 +    FuyaoDialog(show = removing, title = stringResource(R.string.fallback_remove),
@@ -2259,12 +2341,14 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/beha
  import androidx.compose.foundation.clickable
  import androidx.activity.compose.BackHandler
  import androidx.compose.foundation.text.input.TextFieldLineLimits
-@@ -31,8 +32,6 @@
+@@ -30,9 +31,7 @@
+ import ing.fuyaoskyrocket.keyboard.ui.main.settings.SettingsRoute
  import ing.fuyaoskyrocket.keyboard.utils.lazyRoute
  import kotlinx.coroutines.launch
- import top.yukonga.miuix.kmp.basic.*
+-import top.yukonga.miuix.kmp.basic.*
 -import top.yukonga.miuix.kmp.overlay.OverlayDialog
 -import top.yukonga.miuix.kmp.theme.MiuixTheme
++import androidx.compose.material3.Icon
 
  class PhrasesFragment : ComposeFragment(R.string.phrases) {
      private val route by lazyRoute<SettingsRoute.Phrases>()
@@ -2273,7 +2357,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/beha
              val focus = remember { FocusRequester() }
              val window = LocalWindowInfo.current
 -            SettingsScreen(Modifier.imePadding()) {
-+            SettingsScreen(Modifier.imePadding(), allowSampling = false) {
++            SettingsScreen(allowSampling = false) {
                  SettingsGroup {
                      Column(Modifier.fillMaxWidth().padding(16.dp)) {
 -                        TextField(state = draft, modifier = Modifier.fillMaxWidth().focusRequester(focus),
@@ -2282,7 +2366,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/beha
                              lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = 2, maxHeightInLines = 5),
                              readOnly = busy)
 -                        if (error != 0) Text(stringResource(error), color = MiuixTheme.colorScheme.error)
-+                        if (error != 0) FuyaoText(stringResource(error), color = ing.fuyaoskyrocket.ui.AppUiTheme.palette.error)
++                        if (error != 0) FuyaoText(stringResource(error), color = ing.fuyaoskyrocket.ui.AppUiTheme.errorText)
                          Spacer(Modifier.height(16.dp))
                          DialogButtons(stringResource(R.string.save), !busy && draft.text.isNotBlank(), ::close) {
                              save(draft.text.toString())
@@ -2312,7 +2396,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/beha
 +                        FuyaoIconButton(onClick = { open(phrase, true) }) {
                              Icon(painterResource(R.drawable.gb_key_delete), stringResource(R.string.delete),
 -                                tint = MiuixTheme.colorScheme.error)
-+                                tint = ing.fuyaoskyrocket.ui.AppUiTheme.palette.error)
++                                tint = ing.fuyaoskyrocket.ui.AppUiTheme.errorText)
                          }
                      }
                  }
@@ -2323,7 +2407,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/beha
 -                    Text(old.orEmpty(), maxLines = 4, overflow = TextOverflow.Ellipsis)
 -                    if (error != 0) Text(stringResource(error), color = MiuixTheme.colorScheme.error)
 +                    FuyaoText(old.orEmpty(), maxLines = 4, overflow = TextOverflow.Ellipsis)
-+                    if (error != 0) FuyaoText(stringResource(error), color = ing.fuyaoskyrocket.ui.AppUiTheme.palette.error)
++                    if (error != 0) FuyaoText(stringResource(error), color = ing.fuyaoskyrocket.ui.AppUiTheme.errorText)
                      Spacer(Modifier.height(16.dp))
                      DialogButtons(stringResource(R.string.delete), !busy, ::close, destructive = true) { save(null) }
                  }
@@ -3014,7 +3098,15 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/ui/RimeFileEdito
  import androidx.compose.foundation.layout.*
  import androidx.compose.foundation.layout.Box
  import androidx.compose.foundation.layout.Column
-@@ -42,9 +44,6 @@
+@@ -18,7 +20,6 @@
+ import androidx.compose.foundation.text.input.TextFieldLineLimits
+ import androidx.compose.foundation.text.input.TextFieldState
+ import androidx.compose.runtime.Composable
+-import androidx.compose.runtime.remember
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.res.stringResource
+@@ -42,9 +43,6 @@
  import kotlinx.coroutines.flow.receiveAsFlow
  import kotlinx.coroutines.launch
  import kotlinx.coroutines.withContext
@@ -3024,7 +3116,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/ui/RimeFileEdito
 
  /** Edits one text file of the Rime user directory. */
  class RimeFileEditorViewModel(val path: String) : ViewModel() {
-@@ -147,7 +146,7 @@
+@@ -147,11 +145,10 @@
      onKeepEditing: () -> Unit,
      messages: Flow<UiMessage>,
  ) {
@@ -3033,7 +3125,11 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/ui/RimeFileEdito
      snackbarHostState.ShowMessages(messages)
 
      FuyaoScreen(
-@@ -160,15 +159,15 @@
+-        modifier = Modifier.imePadding(),
+         snackbarHostState = snackbarHostState,
+         bottomBar = {
+             if (state.loaded && state.readOnly == null) SaveBar(state, onSave)
+@@ -160,15 +157,15 @@
          Box(Modifier.fillMaxSize().padding(insets)) {
              when {
                  !state.loaded -> Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -3052,7 +3148,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/ui/RimeFileEdito
                      label = if (state.isNew) stringResource(R.string.rime_new_file) else "",
                      useLabelAsPlaceholder = true,
                      lineLimits = TextFieldLineLimits.MultiLine()
-@@ -176,7 +175,7 @@
+@@ -176,7 +173,7 @@
              }
          }
      }
@@ -3061,7 +3157,16 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/ui/RimeFileEdito
          show = discardRequested && state.modified, onDismissRequest = onKeepEditing,
          title = stringResource(R.string.rime_discard_changes_title),
          summary = stringResource(R.string.rime_discard_changes_message)
-@@ -197,18 +196,17 @@
+@@ -189,7 +186,7 @@
+ /** Save is the only action of the editor; it is enabled while the text differs from the file. */
+ @Composable
+ private fun SaveBar(state: RimeFileEditorViewModel.EditorState, onSave: () -> Unit) {
+-    Column(modifier = Modifier.fillMaxWidth().navigationBarsPadding()) {
++    Column(modifier = Modifier.fillMaxWidth()) {
+         Row(
+             modifier = Modifier
+                 .fillMaxWidth()
+@@ -197,18 +194,17 @@
              verticalAlignment = Alignment.CenterVertically
          ) {
              if (state.saving) {
@@ -3159,7 +3264,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/ui/RimeHomeScree
 -            style = MiuixTheme.textStyles.body2,
 -            color = MiuixTheme.colorScheme.error
 +            style = AppUiTheme.textStyles.body,
-+            color = androidx.compose.material3.MaterialTheme.colorScheme.error
++            color = AppUiTheme.errorText
          )
 -        TextButton(stringResource(R.string.rime_retry), onClick = onRetry, modifier = Modifier.padding(top = 8.dp))
 +        FuyaoTextButton(stringResource(R.string.rime_retry), onClick = onRetry, modifier = Modifier.padding(top = 8.dp))
@@ -3301,7 +3406,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/ui/RimeHomeScree
                          painterResource(R.drawable.gb_key_delete),
                          contentDescription = stringResource(R.string.schema_delete_one, schema.name),
 -                        tint = MiuixTheme.colorScheme.error
-+                        tint = androidx.compose.material3.MaterialTheme.colorScheme.error
++                        tint = AppUiTheme.errorText
                      )
                  }
              }
@@ -3310,8 +3415,12 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/ui/RimeHomeScree
                  Icon(painterResource(R.drawable.gb_key_right), stringResource(R.string.rime_show_schema))
              }
          }
-@@ -526,7 +522,7 @@
-     Column(Modifier.navigationBarsPadding()) {
+@@ -523,10 +519,10 @@
+
+         RimeDeployState.Idle -> ""
+     }
+-    Column(Modifier.navigationBarsPadding()) {
++    Column {
          SettingsGroup {
              if (state is RimeDeployState.Running) {
 -                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
@@ -3394,6 +3503,15 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/rime/ui/RimeSchemaScr
      var selecting by rememberSaveable { mutableStateOf(false) }
      val query = rememberTextFieldState()
      val tree = rememberRimeConfigTree(
+@@ -116,7 +115,7 @@
+     )
+
+     val list = rememberLazyListState()
+-    FuyaoScreen(Modifier.imePadding(), snackbarHostState = snackbarHostState, scrollState = list) { insets ->
++    FuyaoScreen(snackbarHostState = snackbarHostState, scrollState = list) { insets ->
+         LazyColumn(state = list, modifier = Modifier.fillMaxSize().settingsScroll(), contentPadding = insets, overscrollEffect = null) {
+             if (schema == null) {
+                 item { NoteText(stringResource(R.string.rime_schema_not_found, schemaId)) }
 @@ -127,11 +126,11 @@
                          modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
                          horizontalArrangement = Arrangement.spacedBy(12.dp)
