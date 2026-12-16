@@ -13,6 +13,27 @@ diff --git a/settings.gradle.kts b/settings.gradle.kts
          google()
          mavenCentral()
          maven("https://jitpack.io")
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/component/HomeSearchTransition.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/component/HomeSearchTransition.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/component/HomeSearchTransition.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/component/HomeSearchTransition.kt
+@@ -15,7 +15,7 @@
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
+ import androidx.compose.runtime.setValue
+-import androidx.compose.runtime.staticCompositionLocalOf
++import androidx.compose.runtime.compositionLocalOf
+ import androidx.compose.runtime.withFrameNanos
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.composed
+@@ -51,7 +51,7 @@
+ import kotlin.math.abs
+ import kotlin.math.roundToInt
+
+-internal val LocalHomeSearchTransition = staticCompositionLocalOf<HomeSearchTransition?> { null }
++internal val LocalHomeSearchTransition = compositionLocalOf<HomeSearchTransition?> { null }
+
+ internal enum class HomeSearchPart { Button, Field, Heading, Close }
+
 diff --git a/app/build.gradle.kts b/app/build.gradle.kts
 --- a/app/build.gradle.kts
 +++ b/app/build.gradle.kts
@@ -2784,13 +2805,14 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/TopLevelPa
  import androidx.compose.foundation.pager.PagerState
  import androidx.compose.runtime.Composable
  import androidx.compose.runtime.CompositionLocalProvider
-@@ -11,159 +7,57 @@
+@@ -11,159 +7,58 @@
  import androidx.compose.runtime.SideEffect
  import androidx.compose.runtime.State
  import androidx.compose.runtime.getValue
 -import androidx.compose.runtime.mutableStateMapOf
  import androidx.compose.runtime.remember
  import androidx.compose.runtime.rememberUpdatedState
++import androidx.compose.runtime.compositionLocalOf
  import androidx.compose.runtime.staticCompositionLocalOf
  import androidx.compose.ui.Modifier
 -import androidx.compose.ui.draw.clipToBounds
@@ -2815,7 +2837,8 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/TopLevelPa
 -import ing.fuyaoskyrocket.applocale.ui.designsystem.component.AppPageHeaderInset
 
  /** Whether this page, rather than an adjacent preview, owns input and foreground work. */
- val LocalTopLevelPageActive = staticCompositionLocalOf { true }
+-val LocalTopLevelPageActive = staticCompositionLocalOf { true }
++val LocalTopLevelPageActive = compositionLocalOf { true }
  internal val LocalPagerPageScaffold = staticCompositionLocalOf<PagerPageScaffoldScope?> { null }
  internal val LocalPagerStateLifecycleOwner = staticCompositionLocalOf<LifecycleOwner?> { null }
 
@@ -3301,7 +3324,17 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
  import ing.fuyaoskyrocket.applocale.ui.main.LargeHomeScreen
  import ing.fuyaoskyrocket.applocale.ui.main.MainScreen
  import ing.fuyaoskyrocket.applocale.ui.screen.settings.SettingsPaneState
-@@ -173,15 +184,13 @@
+@@ -150,9 +161,6 @@
+         "${Destinations.SETTINGS_CATEGORY}/{category}" -> AppNavigationDestination.Settings
+         else -> AppNavigationDestination.Home
+     }
+-    val displayedDestination = if (currentNavRoute == Destinations.HOME) {
+-        topLevelDestinations()[topLevelPageIndex(pagerState.currentPage)].first
+-    } else currentDestination
+     // The floating glass tab bar only belongs to the top-level destinations;
+     // detail routes (app info, configuration detail) keep their bottom edge free.
+     val isTopLevelDestination = (currentRoute == Destinations.HOME &&
+@@ -173,15 +181,13 @@
          }
      }
 
@@ -3318,7 +3351,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
          configurationDraftExitGuard.requestExit {
              if (navController.currentDestination?.route != Destinations.HOME) {
                  navController.navigate(Destinations.HOME) {
-@@ -190,7 +199,7 @@
+@@ -190,7 +196,7 @@
                  }
              }
              navigationScope.launch(start = CoroutineStart.UNDISPATCHED) {
@@ -3327,7 +3360,29 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
                  else pagerState.scrollToPage(page)
              }
          }
-@@ -230,72 +239,21 @@
+@@ -217,85 +223,35 @@
+         navigateToTopLevel(Destinations.HOME)
+     }
+
+-    // The neutral top-level facts every presenter (the Holo top tabs) shares;
+-    // the NavController above stays the single navigation owner.
+-    val topLevelNavigation = TopLevelNavigationState(
+-        currentDestination = displayedDestination,
+-        destinations = topLevelDestinations(),
+-        navigate = ::navigateToDestination,
+-        onTabDoubleTap = tabScrollCoordinator::request,
+-    )
++    // Only historical top tabs consume the host presentation. A modern swipe must
++    // not replace the entire NavHost when the finger crosses the halfway point.
++    val topLevelNavigation = if (ing.fuyaoskyrocket.ui.AppUiTheme.policy.continuousLists) {
++        val destinations = topLevelDestinations()
++        val displayed = if (currentNavRoute == Destinations.HOME) {
++            destinations[topLevelPageIndex(pagerState.currentPage)].first
++        } else currentDestination
++        TopLevelNavigationState(displayed, destinations, ::navigateToDestination, tabScrollCoordinator::request)
++    } else null
+
+     CompositionLocalProvider(
          LocalTopLevelNavigation provides topLevelNavigation,
          LocalConfigurationDraftExitGuard provides configurationDraftExitGuard,
      ) {
@@ -3415,7 +3470,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
          }
      }
  }
-@@ -308,21 +266,10 @@
+@@ -308,21 +264,10 @@
          (to == category && index && from == Destinations.HOME)
  }
 
@@ -3440,7 +3495,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
      navController: androidx.navigation.NavHostController,
      isCompact: Boolean,
      useWideLayout: Boolean,
-@@ -339,12 +286,7 @@
+@@ -339,12 +284,7 @@
      modifier: Modifier = Modifier,
  ) {
      val appMotionEnabled = LocalAppMotionEnabled.current
@@ -3454,7 +3509,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
      val settingsIndex = rememberLazyListState()
      val settingsPane = remember(settingsIndex) { SettingsPaneState(settingsIndex) }
      val settingsRoute = "${Destinations.SETTINGS_CATEGORY}/{category}"
-@@ -373,42 +315,63 @@
+@@ -373,42 +313,63 @@
          !isCompact -> 300
          else -> 450
      }
@@ -3548,7 +3603,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
                  val homeVisibility = this
                  val focusPackage by homeEntry.savedStateHandle.getStateFlow<String?>("row.focus", null).collectAsState()
                  val focusReturn = remember(focusPackage) {
-@@ -430,8 +393,14 @@
+@@ -430,8 +391,14 @@
                          Modifier.identityPage(homeVisibility, identityPair, detail = false, identityMillis) else Modifier,
                      state = pagerState,
                      swipeEnabled = swipeEnabled,
@@ -3565,7 +3620,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
                  ) { page ->
                      when (topLevelRoutes[page]) {
                          Destinations.HOME -> {
-@@ -520,6 +489,7 @@
+@@ -520,6 +487,7 @@
                          }
                          Destinations.SETTINGS -> {
                              SettingsScreen(
@@ -3573,7 +3628,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
                                  pane = settingsPane,
                                  shared = identityLayout,
                                  route = homeVisibility,
-@@ -531,13 +501,14 @@
+@@ -531,13 +499,14 @@
                  }
              }
 
@@ -3589,7 +3644,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
                      category = category,
                      pane = settingsPane,
                      shared = identityLayout,
-@@ -552,13 +523,13 @@
+@@ -552,13 +521,13 @@
                  )
              }
 
@@ -3605,7 +3660,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/Navigation
                  // Round-8 038: a completed live edit REPLACES this route with the
                  // derived configuration instead of stacking a second detail on
                  // top, and hands the edited row's package to the new page as its
-@@ -584,11 +555,11 @@
+@@ -584,11 +553,11 @@
                  )
              }
 
@@ -8330,3 +8385,23 @@ diff --git a/app/src/main/res/values-pt-rBR/strings.xml b/app/src/main/res/value
      <string name="settings_double_tap">Tocar duas vezes para ir ao topo</string>
      <string name="settings_double_tap_summary">Toque duas vezes na aba atual para voltar ao início da página.</string>
      <string name="settings_remember_page">Lembrar última página</string>
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/TopLevelNavigation.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/TopLevelNavigation.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/TopLevelNavigation.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/TopLevelNavigation.kt
+@@ -1,6 +1,6 @@
+ package ing.fuyaoskyrocket.applocale.ui.screen
+
+-import androidx.compose.runtime.staticCompositionLocalOf
++import androidx.compose.runtime.compositionLocalOf
+ import ing.fuyaoskyrocket.applocale.R
+ import ing.fuyaoskyrocket.applocale.ui.components.AppNavigationDestination
+
+@@ -18,7 +18,7 @@
+     val onTabDoubleTap: (AppNavigationDestination) -> Unit,
+ )
+
+-val LocalTopLevelNavigation = staticCompositionLocalOf<TopLevelNavigationState?> { null }
++val LocalTopLevelNavigation = compositionLocalOf<TopLevelNavigationState?> { null }
+
+ /** The shared top-level destination list with label resources. */
+ fun topLevelDestinations(): List<Pair<AppNavigationDestination, Int>> = listOf(
