@@ -21,7 +21,7 @@ Host apps declare their pages, data, and callbacks; FuyaoUI assembles the actual
 | **Settings → Navigation and motion** | Dock style and back transitions for multi-destination modern apps (**Page motion** for single-destination apps; single animation toggle for vintage styles). |
 | **Settings → Customize liquid glass** | Shown when `liquidglass` is included on an eligible theme with multiple destinations. Uses its own preview selection so taps and drags stay inside the editor. |
 | **Settings → Splash screen duration** | Defaults to `800 ms` (`0`, `300`, `500`, `800`, `1000`, `1500`, `2000`, `3000 ms`). Applies to the next cold launch; `0` disables the hold. |
-| **Settings → About → Open source licenses** | Automatically reads app icon, name, version, build number, and package; host supplies optional description, author, actions, and license files. |
+| **Settings → About → Licenses and credits** | The shared page presents app identity, features, usage and build information. Supply `features`, `usage` and optional `buildInfo`. Project sources, `credits`, native libraries and notices share a searchable directory. |
 | **Details** | Opened from lists or settings rows; hides primary navigation and keeps one title, Back, and relevant actions. Component examples and expanded implementation notes sit in distinct sections. |
 
 ## Navigation, Themes, and Material 3 Settings

@@ -115,7 +115,7 @@ private fun RenderRow(row: AppRow, open: (String) -> Unit) {
                     }
                 })
             row.technical -> FuyaoInfoRow(row.title, row.value)
-            else -> FuyaoPreference(row.title, summary = row.value, leading = materialLeading(row.materialIcon))
+            else -> FuyaoPreference(row.title, summary = row.value, summaryMaxLines = Int.MAX_VALUE, leading = materialLeading(row.materialIcon))
         }
         is AppRow.Button -> ActionEntry(row.action)
         is AppRow.Custom -> row.content()

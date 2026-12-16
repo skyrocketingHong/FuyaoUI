@@ -64,6 +64,12 @@ internal fun Licenses(about: About, back: () -> Unit, read: (License) -> Unit) {
         buildList {
             about.projectUrl?.let { add(Credit(source, it, it)) }
             addAll(about.credits)
+            // The references travel with the renderer. Keep host descriptions for shared URLs.
+            for (repo in listOf("LibChecker/LibChecker", "wxxsfxyzm/InstallerX-Revived",
+                "Kyant0/AndroidLiquidGlass", "compose-miuix-ui/miuix", "NextAlone/Nagram",
+                "concord-net/FlClash", "chen08209/prism_ui")) {
+                add(Credit(repo.substringAfter('/'), repo, "https://github.com/$repo"))
+            }
         }.distinctBy { it.url ?: it.name }
     }
     val bundled = remember(about.licenses) { notices(about) }

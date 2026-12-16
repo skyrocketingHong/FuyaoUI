@@ -61,7 +61,7 @@ class SettingsScope internal constructor(
                 { navigate(GlassRoute) }, stringResource(R.string.fuyao_glass_hint), Icons.TwoTone.WaterDrop)
             SettingsItem.Splash -> FuyaoLaunchChoice(binding.store)
             SettingsItem.About -> FuyaoNavigationPreference(stringResource(R.string.fuyao_about),
-                { navigate(AboutRoute) }, version ?: appVersion(), Icons.TwoTone.Info)
+                { navigate(AboutRoute) }, appVersion(version), Icons.TwoTone.Info)
             SettingsItem.Licenses -> FuyaoNavigationPreference(stringResource(R.string.fuyao_licenses),
                 { navigate(LicenseRoute) }, materialIcon = Icons.TwoTone.Copyright)
         }

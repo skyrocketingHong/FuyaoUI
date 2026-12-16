@@ -46,12 +46,16 @@ private class Identity(
 )
 
 @Composable
-internal fun appVersion(): String {
+internal fun appVersion(marketing: String? = null): String {
     val context = LocalContext.current
-    return remember(context) {
+    return remember(context, marketing) {
         val info = context.packageManager.getPackageInfo(context.packageName, 0)
-        listOfNotNull(info.versionName?.takeIf { it.isNotBlank() }, "(${PackageInfoCompat.getLongVersionCode(info)})")
-            .joinToString(" ")
+        val name = info.versionName?.takeIf(String::isNotBlank)
+        when {
+            marketing == null -> listOfNotNull(name, "(${PackageInfoCompat.getLongVersionCode(info)})").joinToString(" ")
+            name.isNullOrBlank() || name == marketing || marketing.contains('(') -> marketing
+            else -> "$marketing ($name)"
+        }
     }
 }
 
@@ -59,7 +63,7 @@ internal fun appVersion(): String {
 internal fun AboutScreen(about: About, back: () -> Unit, licenses: () -> Unit) {
     val context = LocalContext.current
     val pm = context.packageManager
-    val version = about.version ?: appVersion()
+    val version = appVersion(about.version)
     val icon = remember(context) { pm.getApplicationIcon(context.applicationInfo).toBitmap(256, 256).asImageBitmap() }
     val app = Identity(pm.getApplicationLabel(context.applicationInfo).toString(), version,
         stringResource(R.string.fuyao_licenses), licenses, about, icon, context.packageName)
