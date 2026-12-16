@@ -35,12 +35,13 @@ diff --git a/app/build.gradle.kts b/app/build.gradle.kts
 diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
 --- a/app/src/main/AndroidManifest.xml
 +++ b/app/src/main/AndroidManifest.xml
-@@ -14,7 +14,7 @@
+@@ -14,7 +14,8 @@
          tools:targetApi="33">
 
          <activity
 -            android:name=".MainActivity"
 +            android:name=".MainActivity" android:theme="@style/Theme.Fuyao.Starting"
++            android:windowSoftInputMode="adjustResize"
              android:exported="true">
              <intent-filter>
                  <action android:name="android.intent.action.MAIN" />
@@ -372,22 +373,19 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/screen/ColorPic
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/PhotoInfoSheet.kt b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/PhotoInfoSheet.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/PhotoInfoSheet.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/PhotoInfoSheet.kt
-@@ -1,22 +1,17 @@
+@@ -1,205 +1,41 @@
  package ing.fuyaoskyrocket.colorpicker.ui.components
 
-+import ing.fuyaoskyrocket.ui.component.FuyaoBottomSheet
-+import ing.fuyaoskyrocket.ui.component.FuyaoPage
-+import ing.fuyaoskyrocket.ui.component.FuyaoInfoRow
- import androidx.compose.foundation.layout.Arrangement
- import androidx.compose.foundation.layout.BoxWithConstraints
- import androidx.compose.foundation.layout.Column
- import androidx.compose.foundation.layout.PaddingValues
- import androidx.compose.foundation.layout.Row
+-import androidx.compose.foundation.layout.Arrangement
+-import androidx.compose.foundation.layout.BoxWithConstraints
+-import androidx.compose.foundation.layout.Column
+-import androidx.compose.foundation.layout.PaddingValues
+-import androidx.compose.foundation.layout.Row
 -import androidx.compose.foundation.layout.WindowInsets
- import androidx.compose.foundation.layout.fillMaxWidth
- import androidx.compose.foundation.layout.heightIn
- import androidx.compose.foundation.layout.padding
- import androidx.compose.foundation.layout.widthIn
+-import androidx.compose.foundation.layout.fillMaxWidth
+-import androidx.compose.foundation.layout.heightIn
+-import androidx.compose.foundation.layout.padding
+-import androidx.compose.foundation.layout.widthIn
 -import androidx.compose.foundation.lazy.LazyColumn
 -import androidx.compose.material3.ExperimentalMaterial3Api
 -import androidx.compose.material3.MaterialTheme
@@ -396,19 +394,25 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/Phot
 -import androidx.compose.material3.Text
 -import androidx.compose.material3.rememberModalBottomSheetState
  import androidx.compose.runtime.Composable
- import androidx.compose.ui.Modifier
+-import androidx.compose.ui.Modifier
  import androidx.compose.ui.res.stringResource
-@@ -28,43 +23,18 @@
- /**
-  * Modal bottom sheet showing detailed photo color information.
-  */
+-import androidx.compose.ui.unit.dp
++import ing.fuyaoskyrocket.ui.component.FuyaoValueSheet
++import ing.fuyaoskyrocket.ui.component.ValueItem
+ import ing.fuyaoskyrocket.colorpicker.R
+ import ing.fuyaoskyrocket.colorpicker.domain.model.PhotoColorInfo
+-import ing.fuyaoskyrocket.colorpicker.ui.theme.FuyaoSpacing
+
+-/**
+- * Modal bottom sheet showing detailed photo color information.
+- */
 -@OptIn(ExperimentalMaterial3Api::class)
  @Composable
  internal fun PhotoInfoSheet(
-+    visible: Boolean,
-     info: PhotoColorInfo,
-     hdrDisplayEnabled: Boolean,
-     onDismiss: () -> Unit,
+-    info: PhotoColorInfo,
+-    hdrDisplayEnabled: Boolean,
+-    onDismiss: () -> Unit,
++    visible: Boolean, info: PhotoColorInfo, hdrDisplayEnabled: Boolean, onDismiss: () -> Unit,
  ) {
 -    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 -    ModalBottomSheet(
@@ -440,18 +444,152 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/Phot
 -                    hdrDisplayEnabled = hdrDisplayEnabled,
 -                )
 -            }
-+    FuyaoBottomSheet(visible = visible, onDismiss = onDismiss,
-+        title = stringResource(R.string.photo_info_sheet_title)) {
-+        FuyaoPage(modifier = Modifier.widthIn(max = 640.dp).heightIn(max = 640.dp),
-+            padding = PaddingValues(horizontal = 8.dp, vertical = 8.dp), safe = false) {
-+            PhotoColorInfoContent(info, hdrDisplayEnabled)
++    val gamut = stringResource(when {
++        info.isWideGamut -> R.string.photo_gamut_wide
++        info.isSrgb -> R.string.photo_gamut_srgb
++        else -> R.string.photo_gamut_custom
++    })
++    val hdr = stringResource(if (info.hasGainmap) R.string.photo_hdr_ultra_hdr else R.string.photo_hdr_none)
++    val display = stringResource(when {
++        info.hasGainmap && hdrDisplayEnabled -> R.string.photo_display_hdr
++        info.isWideGamut -> R.string.photo_display_wide_gamut
++        else -> R.string.photo_display_sdr
++    })
++    FuyaoValueSheet(visible, onDismiss, stringResource(R.string.photo_info_sheet_title), buildList {
++        add(ValueItem(stringResource(R.string.photo_resolution), "${info.width} × ${info.height}"))
++        add(ValueItem(stringResource(R.string.photo_pixel_format), info.bitmapConfig))
++        add(ValueItem(stringResource(R.string.photo_color_space), "${info.colorSpaceName} · ${info.colorModel}"))
++        add(ValueItem(stringResource(R.string.photo_gamut), gamut))
++        add(ValueItem(stringResource(R.string.photo_component_range), info.componentRange))
++        add(ValueItem(stringResource(R.string.photo_hdr), hdr))
++        add(ValueItem(stringResource(R.string.photo_white_point), info.whitePoint))
++        add(ValueItem(stringResource(R.string.photo_display_mode), display))
++        info.primaries?.let { add(ValueItem(stringResource(R.string.photo_primaries), it, fullWidth = true)) }
++        info.gainmap?.let { gainmap ->
++            add(ValueItem(stringResource(R.string.photo_gainmap), stringResource(R.string.photo_gainmap_value,
++                gainmap.ratioMin, gainmap.ratioMax, gainmap.gamma, gainmap.hdrTransitionRatio, gainmap.fullHdrRatio),
++                fullWidth = true))
          }
-     }
+-    }
++    })
  }
-@@ -185,21 +155,5 @@
-     value: String,
-     modifier: Modifier = Modifier,
- ) {
+-
+-@Composable
+-private fun PhotoColorInfoContent(
+-    info: PhotoColorInfo,
+-    hdrDisplayEnabled: Boolean,
+-) {
+-    val gamutDescription = when {
+-        info.isWideGamut -> stringResource(R.string.photo_gamut_wide)
+-        info.isSrgb -> stringResource(R.string.photo_gamut_srgb)
+-        else -> stringResource(R.string.photo_gamut_custom)
+-    }
+-    val hdrDescription = if (info.hasGainmap) {
+-        stringResource(R.string.photo_hdr_ultra_hdr)
+-    } else {
+-        stringResource(R.string.photo_hdr_none)
+-    }
+-    val displayMode = when {
+-        info.hasGainmap && hdrDisplayEnabled -> stringResource(R.string.photo_display_hdr)
+-        info.isWideGamut -> stringResource(R.string.photo_display_wide_gamut)
+-        else -> stringResource(R.string.photo_display_sdr)
+-    }
+-    Column(verticalArrangement = Arrangement.spacedBy(FuyaoSpacing.small)) {
+-        PhotoInfoRow(
+-            leftLabel = stringResource(R.string.photo_resolution),
+-            leftValue = "${info.width} × ${info.height}",
+-            rightLabel = stringResource(R.string.photo_pixel_format),
+-            rightValue = info.bitmapConfig,
+-        )
+-        PhotoInfoRow(
+-            leftLabel = stringResource(R.string.photo_color_space),
+-            leftValue = "${info.colorSpaceName} · ${info.colorModel}",
+-            rightLabel = stringResource(R.string.photo_gamut),
+-            rightValue = gamutDescription,
+-        )
+-        PhotoInfoRow(
+-            leftLabel = stringResource(R.string.photo_component_range),
+-            leftValue = info.componentRange,
+-            rightLabel = stringResource(R.string.photo_hdr),
+-            rightValue = hdrDescription,
+-        )
+-        PhotoInfoRow(
+-            leftLabel = stringResource(R.string.photo_white_point),
+-            leftValue = info.whitePoint ?: "—",
+-            rightLabel = stringResource(R.string.photo_display_mode),
+-            rightValue = displayMode,
+-        )
+-        if (info.primaries != null) {
+-            PhotoInfoValue(
+-                label = stringResource(R.string.photo_primaries),
+-                value = info.primaries,
+-                modifier = Modifier.fillMaxWidth(),
+-            )
+-        }
+-        info.gainmap?.let { gainmap ->
+-            PhotoInfoValue(
+-                label = stringResource(R.string.photo_gainmap),
+-                value = stringResource(
+-                    R.string.photo_gainmap_value,
+-                    gainmap.ratioMin,
+-                    gainmap.ratioMax,
+-                    gainmap.gamma,
+-                    gainmap.hdrTransitionRatio,
+-                    gainmap.fullHdrRatio,
+-                ),
+-                modifier = Modifier.fillMaxWidth(),
+-            )
+-        }
+-    }
+-}
+-
+-@Composable
+-private fun PhotoInfoRow(
+-    leftLabel: String,
+-    leftValue: String,
+-    rightLabel: String,
+-    rightValue: String,
+-) {
+-    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+-        if (maxWidth < 360.dp) {
+-            Column(verticalArrangement = Arrangement.spacedBy(FuyaoSpacing.small)) {
+-                PhotoInfoValue(
+-                    label = leftLabel,
+-                    value = leftValue,
+-                    modifier = Modifier.fillMaxWidth(),
+-                )
+-                PhotoInfoValue(
+-                    label = rightLabel,
+-                    value = rightValue,
+-                    modifier = Modifier.fillMaxWidth(),
+-                )
+-            }
+-        } else {
+-            Row(
+-                modifier = Modifier.fillMaxWidth(),
+-                horizontalArrangement = Arrangement.spacedBy(FuyaoSpacing.small),
+-            ) {
+-                PhotoInfoValue(
+-                    label = leftLabel,
+-                    value = leftValue,
+-                    modifier = Modifier.weight(1f),
+-                )
+-                PhotoInfoValue(
+-                    label = rightLabel,
+-                    value = rightValue,
+-                    modifier = Modifier.weight(1f),
+-                )
+-            }
+-        }
+-    }
+-}
+-
+-@Composable
+-private fun PhotoInfoValue(
+-    label: String,
+-    value: String,
+-    modifier: Modifier = Modifier,
+-) {
 -    Surface(
 -        modifier = modifier,
 -        color = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -469,15 +607,18 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/Phot
 -            )
 -        }
 -    }
-+    Column(modifier) { FuyaoInfoRow(label, value) }
- }
+-}
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorResultPanel.kt b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorResultPanel.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorResultPanel.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorResultPanel.kt
-@@ -1,5 +1,17 @@
+@@ -1,5 +1,21 @@
  package ing.fuyaoskyrocket.colorpicker.ui.components
 
 +import androidx.compose.foundation.background
++import androidx.compose.foundation.layout.WindowInsets
++import androidx.compose.foundation.layout.safeDrawing
++import androidx.compose.foundation.layout.asPaddingValues
++import androidx.compose.foundation.layout.PaddingValues
 +import androidx.compose.foundation.pager.rememberPagerState
 +import androidx.compose.foundation.shape.CircleShape
 +import androidx.compose.foundation.shape.RoundedCornerShape
@@ -492,7 +633,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/Colo
  import android.graphics.Bitmap
  import androidx.annotation.DrawableRes
  import androidx.compose.foundation.layout.Arrangement
-@@ -13,29 +25,18 @@
+@@ -13,29 +29,18 @@
  import androidx.compose.foundation.layout.height
  import androidx.compose.foundation.layout.padding
  import androidx.compose.foundation.layout.size
@@ -522,7 +663,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/Colo
  import androidx.compose.ui.unit.dp
  import ing.fuyaoskyrocket.colorpicker.R
  import ing.fuyaoskyrocket.colorpicker.domain.model.PhotoColorInfo
-@@ -43,7 +44,7 @@
+@@ -43,7 +48,7 @@
  import ing.fuyaoskyrocket.colorpicker.ui.theme.FuyaoDimensions
  import ing.fuyaoskyrocket.colorpicker.ui.theme.FuyaoSpacing
 
@@ -531,7 +672,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/Colo
  @Composable
  internal fun ColorResultPanel(
      bitmap: Bitmap?,
-@@ -55,7 +56,10 @@
+@@ -55,7 +60,10 @@
      expandColorValues: Boolean = false,
      modifier: Modifier = Modifier,
  ) {
@@ -543,7 +684,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/Colo
      val canToggleHdr = photoColorInfo?.hasGainmap == true
      val hdrStateDescription = when {
          !canToggleHdr -> stringResource(R.string.hdr_action_unavailable)
-@@ -63,21 +67,12 @@
+@@ -63,21 +71,12 @@
          else -> stringResource(R.string.hdr_action_off)
      }
 
@@ -570,7 +711,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/Colo
      ) {
          Column(
              modifier = if (expandColorValues) {
-@@ -101,18 +96,23 @@
+@@ -101,18 +100,27 @@
                  canToggleHdr = canToggleHdr,
                  hdrDisplayEnabled = hdrDisplayEnabled,
                  hdrStateDescription = hdrStateDescription,
@@ -595,13 +736,17 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/Colo
 -            )
 +            androidx.compose.foundation.layout.Box(Modifier.weight(1f).fillMaxWidth()) {
 +                FuyaoPager(pages, onSettled = {}) { index ->
-+                    ColorValueContent(index, sampledColor)
++                    // Keep the sampler and title fixed. Only the result viewport scrolls.
++                    val clearance = WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding()
++                    FuyaoPage(padding = PaddingValues(top = 8.dp, bottom = clearance + 12.dp)) {
++                        ColorValueContent(index, sampledColor)
++                    }
 +                }
 +            }
          }
      }
  }
-@@ -267,22 +267,19 @@
+@@ -267,22 +275,19 @@
          horizontalArrangement = Arrangement.spacedBy(FuyaoSpacing.small),
          verticalAlignment = Alignment.CenterVertically,
      ) {
@@ -630,7 +775,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/Colo
          )
      }
  }
-@@ -297,30 +294,19 @@
+@@ -297,30 +302,19 @@
      modifier: Modifier = Modifier,
      stateDescription: String? = null,
  ) {
@@ -697,124 +842,168 @@ diff --git a/build.gradle.kts b/build.gradle.kts
 +    id("org.jetbrains.kotlin.plugin.compose") version "2.4.21" apply false
  }
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorValueGrid.kt b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorValueGrid.kt
+deleted file mode 100644
 --- a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorValueGrid.kt
-+++ b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorValueGrid.kt
-@@ -12,8 +12,12 @@
- import androidx.compose.foundation.layout.fillMaxWidth
- import androidx.compose.foundation.layout.heightIn
- import androidx.compose.foundation.layout.padding
++++ /dev/null
+@@ -1,158 +0,0 @@
+-package ing.fuyaoskyrocket.colorpicker.ui.components
+-
+-import android.content.ClipData
+-import android.content.ClipboardManager
+-import android.widget.Toast
+-import androidx.compose.foundation.ExperimentalFoundationApi
+-import androidx.compose.foundation.combinedClickable
+-import androidx.compose.foundation.layout.Arrangement
+-import androidx.compose.foundation.layout.BoxWithConstraints
+-import androidx.compose.foundation.layout.Row
+-import androidx.compose.foundation.layout.fillMaxSize
+-import androidx.compose.foundation.layout.fillMaxWidth
+-import androidx.compose.foundation.layout.heightIn
+-import androidx.compose.foundation.layout.padding
 -import androidx.compose.foundation.lazy.LazyColumn
 -import androidx.compose.material3.MaterialTheme
-+import androidx.compose.foundation.layout.widthIn
-+import androidx.compose.foundation.layout.PaddingValues
-+import ing.fuyaoskyrocket.ui.AppUiTheme
-+import ing.fuyaoskyrocket.ui.component.FuyaoLazyPage
-+import ing.fuyaoskyrocket.ui.component.FuyaoSurface
-+import ing.fuyaoskyrocket.ui.component.FuyaoText
- import androidx.compose.material3.Surface
- import androidx.compose.material3.Text
- import androidx.compose.runtime.Composable
-@@ -22,6 +26,7 @@
- import androidx.compose.ui.Modifier
- import androidx.compose.ui.draw.clip
- import androidx.compose.ui.platform.LocalContext
-+import androidx.compose.ui.platform.LocalDensity
- import androidx.compose.ui.res.stringResource
- import androidx.compose.ui.text.font.FontWeight
- import androidx.compose.ui.text.style.TextOverflow
-@@ -35,7 +40,6 @@
-     val label: String,
-     val value: String?,
-     val fullWidth: Boolean = false,
+-import androidx.compose.material3.Surface
+-import androidx.compose.material3.Text
+-import androidx.compose.runtime.Composable
+-import androidx.compose.runtime.remember
+-import androidx.compose.ui.Alignment
+-import androidx.compose.ui.Modifier
+-import androidx.compose.ui.draw.clip
+-import androidx.compose.ui.platform.LocalContext
+-import androidx.compose.ui.res.stringResource
+-import androidx.compose.ui.text.font.FontWeight
+-import androidx.compose.ui.text.style.TextOverflow
+-import androidx.compose.ui.unit.dp
+-import ing.fuyaoskyrocket.colorpicker.R
+-import ing.fuyaoskyrocket.colorpicker.ui.theme.FuyaoDimensions
+-import ing.fuyaoskyrocket.colorpicker.ui.theme.FuyaoSpacing
+-
+-/** One copyable color representation; long syntax values can span the full panel width. */
+-internal data class ColorValueItem(
+-    val label: String,
+-    val value: String?,
+-    val fullWidth: Boolean = false,
 -    val valueMaxLines: Int = 2,
- )
-
- /** Adaptive, fixed-height value region shared by all color-space tabs. */
-@@ -46,7 +50,7 @@
-     header: (@Composable () -> Unit)? = null,
- ) {
-     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+-)
+-
+-/** Adaptive, fixed-height value region shared by all color-space tabs. */
+-@Composable
+-internal fun ColorValuePanel(
+-    items: List<ColorValueItem>,
+-    modifier: Modifier = Modifier,
+-    header: (@Composable () -> Unit)? = null,
+-) {
+-    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
 -        val useTwoColumns = maxWidth >= 272.dp
-+        val useTwoColumns = maxWidth >= 300.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
-         val rows = buildList<List<ColorValueItem>> {
-             var index = 0
-             while (index < items.size) {
-@@ -62,10 +66,7 @@
-                 }
-             }
-         }
+-        val rows = buildList<List<ColorValueItem>> {
+-            var index = 0
+-            while (index < items.size) {
+-                val item = items[index]
+-                val next = items.getOrNull(index + 1)
+-                val canPair = useTwoColumns && !item.fullWidth && next?.fullWidth == false
+-                if (canPair) {
+-                    add(listOf(item, requireNotNull(next)))
+-                    index += 2
+-                } else {
+-                    add(listOf(item))
+-                    index += 1
+-                }
+-            }
+-        }
 -        LazyColumn(
 -            modifier = Modifier.fillMaxSize(),
 -            verticalArrangement = Arrangement.spacedBy(FuyaoSpacing.small),
 -        ) {
-+        FuyaoLazyPage(padding = PaddingValues(bottom = FuyaoSpacing.medium)) {
-             if (header != null) {
-                 item(contentType = "header") { header() }
-             }
-@@ -90,7 +91,7 @@
-     }
- }
-
+-            if (header != null) {
+-                item(contentType = "header") { header() }
+-            }
+-            items(
+-                count = rows.size,
+-                contentType = { "color_value_row" },
+-            ) { rowIndex ->
+-                val rowItems = rows[rowIndex]
+-                if (rowItems.size == 2) {
+-                    Row(
+-                        modifier = Modifier.fillMaxWidth(),
+-                        horizontalArrangement = Arrangement.spacedBy(FuyaoSpacing.small),
+-                    ) {
+-                        ColorValueCell(item = rowItems[0], modifier = Modifier.weight(1f))
+-                        ColorValueCell(item = rowItems[1], modifier = Modifier.weight(1f))
+-                    }
+-                } else {
+-                    ColorValueCell(item = rowItems[0], modifier = Modifier.fillMaxWidth())
+-                }
+-            }
+-        }
+-    }
+-}
+-
 -/** A stable-height 1:4 label/value row with long-press copy. */
-+/** A label/value row with space for an unbroken CMYK label with long-press copy. */
- @OptIn(ExperimentalFoundationApi::class)
- @Composable
- internal fun ColorValueCell(
-@@ -103,7 +104,7 @@
-     val clipboardManager = remember(context) {
-         context.getSystemService(ClipboardManager::class.java)
-     }
+-@OptIn(ExperimentalFoundationApi::class)
+-@Composable
+-internal fun ColorValueCell(
+-    item: ColorValueItem,
+-    modifier: Modifier = Modifier,
+-) {
+-    val context = LocalContext.current
+-    val copiedMessage = stringResource(R.string.color_value_copied)
+-    val copyActionLabel = stringResource(R.string.copy_color_value_action, item.label)
+-    val clipboardManager = remember(context) {
+-        context.getSystemService(ClipboardManager::class.java)
+-    }
 -    val shape = MaterialTheme.shapes.medium
-+    val shape = AppUiTheme.shapes.row.roundedShape()
-     val copyModifier = if (item.value != null) {
-         Modifier.combinedClickable(
-             onClick = {},
-@@ -119,12 +120,12 @@
-         Modifier
-     }
-
+-    val copyModifier = if (item.value != null) {
+-        Modifier.combinedClickable(
+-            onClick = {},
+-            onLongClickLabel = copyActionLabel,
+-            onLongClick = {
+-                clipboardManager?.setPrimaryClip(
+-                    ClipData.newPlainText(item.label, item.value),
+-                )
+-                Toast.makeText(context, copiedMessage, Toast.LENGTH_SHORT).show()
+-            },
+-        )
+-    } else {
+-        Modifier
+-    }
+-
 -    Surface(
 -        modifier = modifier
-+    FuyaoSurface(
-+        modifier = modifier.padding(top = FuyaoSpacing.small)
-             .heightIn(min = FuyaoDimensions.colorValueMinHeight)
-             .clip(shape)
-             .then(copyModifier),
+-            .heightIn(min = FuyaoDimensions.colorValueMinHeight)
+-            .clip(shape)
+-            .then(copyModifier),
 -        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-+        color = AppUiTheme.palette.quietContainer,
-         shape = shape,
-     ) {
-         Row(
-@@ -137,20 +138,21 @@
-                 ),
-             verticalAlignment = Alignment.CenterVertically,
-         ) {
+-        shape = shape,
+-    ) {
+-        Row(
+-            modifier = Modifier
+-                .fillMaxWidth()
+-                .heightIn(min = FuyaoDimensions.colorValueMinHeight)
+-                .padding(
+-                    horizontal = FuyaoSpacing.compact,
+-                    vertical = FuyaoSpacing.small,
+-                ),
+-            verticalAlignment = Alignment.CenterVertically,
+-        ) {
 -            Text(
-+            FuyaoText(
-                 text = item.label,
+-                text = item.label,
 -                modifier = Modifier.weight(1f),
 -                color = MaterialTheme.colorScheme.onSurfaceVariant,
 -                style = MaterialTheme.typography.labelSmall,
-+                modifier = Modifier.widthIn(min = 44.dp).padding(end = 6.dp),
-+                color = AppUiTheme.palette.muted,
-+                style = AppUiTheme.textStyles.label,
-                 maxLines = 2,
-                 overflow = TextOverflow.Ellipsis,
-             )
+-                maxLines = 2,
+-                overflow = TextOverflow.Ellipsis,
+-            )
 -            Text(
-+            FuyaoText(
-                 text = item.value.orEmpty(),
+-                text = item.value.orEmpty(),
 -                modifier = Modifier.weight(4f),
 -                style = MaterialTheme.typography.labelMedium,
-+                modifier = Modifier.weight(1f),
-+                style = AppUiTheme.textStyles.metadata.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace),
-                 fontWeight = FontWeight.SemiBold,
+-                fontWeight = FontWeight.SemiBold,
 -                maxLines = item.valueMaxLines,
-+                color = AppUiTheme.palette.quietContent,
-+                maxLines = Int.MAX_VALUE,
-                 overflow = TextOverflow.Ellipsis,
-             )
-         }
+-                overflow = TextOverflow.Ellipsis,
+-            )
+-        }
+-    }
+-}
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorValueTabs.kt b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorValueTabs.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorValueTabs.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorValueTabs.kt
@@ -904,54 +1093,121 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/Colo
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ReferenceColorPanels.kt b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ReferenceColorPanels.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ReferenceColorPanels.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ReferenceColorPanels.kt
-@@ -8,7 +8,8 @@
- import androidx.compose.foundation.layout.Row
- import androidx.compose.foundation.layout.fillMaxWidth
- import androidx.compose.foundation.layout.size
+@@ -1,28 +1,14 @@
+ package ing.fuyaoskyrocket.colorpicker.ui.components
+
+-import androidx.compose.foundation.background
+-import androidx.compose.foundation.border
+-import androidx.compose.foundation.layout.Arrangement
+-import androidx.compose.foundation.layout.Box
+-import androidx.compose.foundation.layout.Column
+-import androidx.compose.foundation.layout.Row
+-import androidx.compose.foundation.layout.fillMaxWidth
+-import androidx.compose.foundation.layout.size
 -import androidx.compose.material3.MaterialTheme
-+import ing.fuyaoskyrocket.ui.AppUiTheme
-+import ing.fuyaoskyrocket.ui.component.FuyaoText
- import androidx.compose.material3.Text
+-import androidx.compose.material3.Text
++import ing.fuyaoskyrocket.ui.component.FuyaoValueTable
++import ing.fuyaoskyrocket.ui.component.ValueItem
++import ing.fuyaoskyrocket.ui.component.FuyaoColorSample
  import androidx.compose.runtime.Composable
- import androidx.compose.ui.Alignment
-@@ -83,29 +84,29 @@
-         horizontalArrangement = Arrangement.spacedBy(FuyaoSpacing.compact),
-         verticalAlignment = Alignment.CenterVertically,
-     ) {
+-import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+-import androidx.compose.ui.draw.clip
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.res.stringResource
+-import androidx.compose.ui.text.font.FontWeight
+-import androidx.compose.ui.text.style.TextOverflow
+-import androidx.compose.ui.unit.dp
+ import ing.fuyaoskyrocket.colorpicker.R
+ import ing.fuyaoskyrocket.colorpicker.domain.model.SampledColor
+-import ing.fuyaoskyrocket.colorpicker.ui.theme.FuyaoDimensions
+-import ing.fuyaoskyrocket.colorpicker.ui.theme.FuyaoSpacing
+ import java.util.Locale
+
+ @Composable
+@@ -37,14 +23,14 @@
+         )
+     }
+     val names = match?.names?.joinToString(" / ").orEmpty()
+-    ColorValuePanel(
++    FuyaoValueTable(
+         items = listOf(
+-            ColorValueItem(stringResource(R.string.color_value_hex), match?.color?.hex),
+-            ColorValueItem(stringResource(R.string.color_value_rgb), match?.color?.rgbComponents),
++            ValueItem(stringResource(R.string.color_value_hex), match?.color?.hex),
++            ValueItem(stringResource(R.string.color_value_rgb), match?.color?.rgbComponents),
+         ),
+         modifier = modifier,
+         header = {
+-            ReferenceColorHeader(
++            FuyaoColorSample(
+                 color = match?.color?.argb?.let { Color(it) },
+                 title = names,
+                 subtitle = status,
+@@ -56,14 +42,14 @@
+ @Composable
+ internal fun RalValueContent(sampledColor: SampledColor?, modifier: Modifier = Modifier) {
+     val match = sampledColor?.match
+-    ColorValuePanel(
++    FuyaoValueTable(
+         items = listOf(
+-            ColorValueItem(stringResource(R.string.color_value_hex), match?.hex),
+-            ColorValueItem(stringResource(R.string.color_value_rgb), match?.rgbComponents),
++            ValueItem(stringResource(R.string.color_value_hex), match?.hex),
++            ValueItem(stringResource(R.string.color_value_rgb), match?.rgbComponents),
+         ),
+         modifier = modifier,
+         header = {
+-            ReferenceColorHeader(
++            FuyaoColorSample(
+                 color = match?.let { Color(it.red, it.green, it.blue) },
+                 title = match?.let { stringResource(R.string.ral_code, it.code) }.orEmpty(),
+                 subtitle = match?.name.orEmpty(),
+@@ -71,44 +57,3 @@
+         },
+     )
+ }
+-
+-@Composable
+-private fun ReferenceColorHeader(
+-    color: Color?,
+-    title: String,
+-    subtitle: String,
+-) {
+-    Row(
+-        modifier = Modifier.fillMaxWidth(),
+-        horizontalArrangement = Arrangement.spacedBy(FuyaoSpacing.compact),
+-        verticalAlignment = Alignment.CenterVertically,
+-    ) {
 -        val shape = MaterialTheme.shapes.medium
-+        val shape = AppUiTheme.shapes.row.roundedShape()
-         Box(
-             modifier = Modifier
-                 .size(FuyaoDimensions.colorSwatchSize)
-                 .clip(shape)
+-        Box(
+-            modifier = Modifier
+-                .size(FuyaoDimensions.colorSwatchSize)
+-                .clip(shape)
 -                .background(color ?: MaterialTheme.colorScheme.surfaceContainerHighest)
 -                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape),
-+                .background(color ?: AppUiTheme.palette.quietContainer)
-+                .border(1.dp, AppUiTheme.palette.divider, shape),
-         )
-         Column(
-             modifier = Modifier.weight(1f),
-             verticalArrangement = Arrangement.Center,
-         ) {
+-        )
+-        Column(
+-            modifier = Modifier.weight(1f),
+-            verticalArrangement = Arrangement.Center,
+-        ) {
 -            Text(
-+            FuyaoText(
-                 text = title,
+-                text = title,
 -                style = MaterialTheme.typography.titleMedium,
-+                style = AppUiTheme.textStyles.itemTitle,
-                 fontWeight = FontWeight.SemiBold,
-                 maxLines = 2,
-                 overflow = TextOverflow.Ellipsis,
-             )
+-                fontWeight = FontWeight.SemiBold,
+-                maxLines = 2,
+-                overflow = TextOverflow.Ellipsis,
+-            )
 -            Text(
-+            FuyaoText(
-                 text = subtitle,
+-                text = subtitle,
 -                color = MaterialTheme.colorScheme.onSurfaceVariant,
 -                style = MaterialTheme.typography.bodySmall,
-+                color = AppUiTheme.palette.muted,
-+                style = AppUiTheme.textStyles.metadata,
-                 maxLines = 1,
-                 overflow = TextOverflow.Ellipsis,
-             )
+-                maxLines = 1,
+-                overflow = TextOverflow.Ellipsis,
+-            )
+-        }
+-    }
+-}
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/photo/SampleImagePanel.kt b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/photo/SampleImagePanel.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/photo/SampleImagePanel.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/photo/SampleImagePanel.kt
@@ -1099,28 +1355,160 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/Samp
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorSpacePanels.kt b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorSpacePanels.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorSpacePanels.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/ColorSpacePanels.kt
-@@ -13,8 +13,8 @@
+@@ -1,5 +1,7 @@
+ package ing.fuyaoskyrocket.colorpicker.ui.components
+
++import ing.fuyaoskyrocket.ui.component.FuyaoValueTable
++import ing.fuyaoskyrocket.ui.component.ValueItem
+ import androidx.compose.runtime.Composable
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.res.stringResource
+@@ -9,23 +11,23 @@
+ @Composable
+ internal fun SrgbContent(sampledColor: SampledColor?, modifier: Modifier = Modifier) {
+     val values = sampledColor?.representations
+-    ColorValuePanel(
++    FuyaoValueTable(
          items = listOf(
-             ColorValueItem(stringResource(R.string.color_value_hex), sampledColor?.sRgb?.hex),
-             ColorValueItem(stringResource(R.string.color_value_rgb), sampledColor?.sRgb?.rgbComponents),
+-            ColorValueItem(stringResource(R.string.color_value_hex), sampledColor?.sRgb?.hex),
+-            ColorValueItem(stringResource(R.string.color_value_rgb), sampledColor?.sRgb?.rgbComponents),
 -            ColorValueItem(stringResource(R.string.color_value_hsl), values?.hsl?.componentsText),
 -            ColorValueItem(stringResource(R.string.color_value_cmyk), values?.cmyk?.componentsText),
-+            ColorValueItem(stringResource(R.string.color_value_hsl), values?.hsl?.componentsText, fullWidth = true),
-+            ColorValueItem(stringResource(R.string.color_value_cmyk), values?.cmyk?.componentsText, fullWidth = true),
-             ColorValueItem(
+-            ColorValueItem(
++            ValueItem(stringResource(R.string.color_value_hex), sampledColor?.sRgb?.hex),
++            ValueItem(stringResource(R.string.color_value_rgb), sampledColor?.sRgb?.rgbComponents),
++            ValueItem(stringResource(R.string.color_value_hsl), values?.hsl?.componentsText, fullWidth = true),
++            ValueItem(stringResource(R.string.color_value_cmyk), values?.cmyk?.componentsText, fullWidth = true),
++            ValueItem(
                  stringResource(R.string.css_rgb_function_label),
                  sampledColor?.sRgb?.let { "rgb(${it.red} ${it.green} ${it.blue})" },
-@@ -132,8 +132,8 @@
+                 fullWidth = true,
+             ),
+-            ColorValueItem(
++            ValueItem(
+                 stringResource(R.string.css_hsl_function_label),
+                 values?.hsl?.cssText,
+                 fullWidth = true,
+             ),
+-            ColorValueItem(
++            ValueItem(
+                 stringResource(R.string.css_color_function_label),
+                 sampledColor?.sRgb?.cssColorFunction("srgb"),
+                 fullWidth = true,
+@@ -37,11 +39,11 @@
+
+ @Composable
+ internal fun DisplayP3Content(sampledColor: SampledColor?, modifier: Modifier = Modifier) {
+-    ColorValuePanel(
++    FuyaoValueTable(
+         items = listOf(
+-            ColorValueItem(stringResource(R.string.color_value_hex), sampledColor?.displayP3?.hex),
+-            ColorValueItem(stringResource(R.string.color_value_rgb), sampledColor?.displayP3?.rgbComponents),
+-            ColorValueItem(
++            ValueItem(stringResource(R.string.color_value_hex), sampledColor?.displayP3?.hex),
++            ValueItem(stringResource(R.string.color_value_rgb), sampledColor?.displayP3?.rgbComponents),
++            ValueItem(
+                 stringResource(R.string.css_color_function_label),
+                 sampledColor?.displayP3?.cssColorFunction("display-p3"),
+                 fullWidth = true,
+@@ -53,11 +55,11 @@
+
+ @Composable
+ internal fun Bt2020Content(sampledColor: SampledColor?, modifier: Modifier = Modifier) {
+-    ColorValuePanel(
++    FuyaoValueTable(
+         items = listOf(
+-            ColorValueItem(stringResource(R.string.color_value_hex), sampledColor?.bt2020?.hex),
+-            ColorValueItem(stringResource(R.string.color_value_rgb), sampledColor?.bt2020?.rgbComponents),
+-            ColorValueItem(
++            ValueItem(stringResource(R.string.color_value_hex), sampledColor?.bt2020?.hex),
++            ValueItem(stringResource(R.string.color_value_rgb), sampledColor?.bt2020?.rgbComponents),
++            ValueItem(
+                 stringResource(R.string.css_color_function_label),
+                 sampledColor?.representations?.cssRec2020?.cssText("rec2020"),
+                 fullWidth = true,
+@@ -69,11 +71,11 @@
+
+ @Composable
+ internal fun A98RgbContent(sampledColor: SampledColor?, modifier: Modifier = Modifier) {
+-    ColorValuePanel(
++    FuyaoValueTable(
+         items = listOf(
+-            ColorValueItem(stringResource(R.string.color_value_hex), sampledColor?.adobeRgb?.hex),
+-            ColorValueItem(stringResource(R.string.color_value_rgb), sampledColor?.adobeRgb?.rgbComponents),
+-            ColorValueItem(
++            ValueItem(stringResource(R.string.color_value_hex), sampledColor?.adobeRgb?.hex),
++            ValueItem(stringResource(R.string.color_value_rgb), sampledColor?.adobeRgb?.rgbComponents),
++            ValueItem(
+                 stringResource(R.string.css_color_function_label),
+                 sampledColor?.representations?.cssA98Rgb?.cssText("a98-rgb"),
+                 fullWidth = true,
+@@ -86,16 +88,16 @@
+ @Composable
+ internal fun CieContent(sampledColor: SampledColor?, modifier: Modifier = Modifier) {
      val values = sampledColor?.representations
-     ColorValuePanel(
+-    ColorValuePanel(
++    FuyaoValueTable(
+         items = listOf(
+-            ColorValueItem(stringResource(R.string.cie_lab_value_label), values?.cieLab?.componentsText),
+-            ColorValueItem(stringResource(R.string.cie_lch_value_label), values?.cieLch?.componentsText),
+-            ColorValueItem(
++            ValueItem(stringResource(R.string.cie_lab_value_label), values?.cieLab?.componentsText),
++            ValueItem(stringResource(R.string.cie_lch_value_label), values?.cieLch?.componentsText),
++            ValueItem(
+                 stringResource(R.string.css_lab_function_label),
+                 values?.cieLab?.cssText,
+                 fullWidth = true,
+             ),
+-            ColorValueItem(
++            ValueItem(
+                 stringResource(R.string.css_lch_function_label),
+                 values?.cieLch?.cssText,
+                 fullWidth = true,
+@@ -108,16 +110,16 @@
+ @Composable
+ internal fun OkColorContent(sampledColor: SampledColor?, modifier: Modifier = Modifier) {
+     val values = sampledColor?.representations
+-    ColorValuePanel(
++    FuyaoValueTable(
+         items = listOf(
+-            ColorValueItem(stringResource(R.string.oklab_value_label), values?.okLab?.componentsText),
+-            ColorValueItem(stringResource(R.string.oklch_value_label), values?.okLch?.componentsText),
+-            ColorValueItem(
++            ValueItem(stringResource(R.string.oklab_value_label), values?.okLab?.componentsText),
++            ValueItem(stringResource(R.string.oklch_value_label), values?.okLch?.componentsText),
++            ValueItem(
+                 stringResource(R.string.css_oklab_function_label),
+                 values?.okLab?.cssText,
+                 fullWidth = true,
+             ),
+-            ColorValueItem(
++            ValueItem(
+                 stringResource(R.string.css_oklch_function_label),
+                 values?.okLch?.cssText,
+                 fullWidth = true,
+@@ -130,16 +132,16 @@
+ @Composable
+ internal fun XyzContent(sampledColor: SampledColor?, modifier: Modifier = Modifier) {
+     val values = sampledColor?.representations
+-    ColorValuePanel(
++    FuyaoValueTable(
          items = listOf(
 -            ColorValueItem(stringResource(R.string.xyz_d50_label), values?.xyzD50?.componentsText),
 -            ColorValueItem(stringResource(R.string.xyz_d65_label), values?.xyzD65?.componentsText),
-+            ColorValueItem(stringResource(R.string.xyz_d50_label), values?.xyzD50?.componentsText, fullWidth = true),
-+            ColorValueItem(stringResource(R.string.xyz_d65_label), values?.xyzD65?.componentsText, fullWidth = true),
-             ColorValueItem(
+-            ColorValueItem(
++            ValueItem(stringResource(R.string.xyz_d50_label), values?.xyzD50?.componentsText, fullWidth = true),
++            ValueItem(stringResource(R.string.xyz_d65_label), values?.xyzD65?.componentsText, fullWidth = true),
++            ValueItem(
                  stringResource(R.string.css_color_function_label),
                  values?.xyzD50?.cssText("xyz-d50"),
+                 fullWidth = true,
+             ),
+-            ColorValueItem(
++            ValueItem(
+                 stringResource(R.string.css_color_function_label),
+                 values?.xyzD65?.cssText("xyz-d65"),
+                 fullWidth = true,
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/AboutDialog.kt b/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/AboutDialog.kt
 deleted file mode 100644
 --- a/app/src/main/java/ing/fuyaoskyrocket/colorpicker/ui/components/AboutDialog.kt

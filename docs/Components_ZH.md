@@ -72,12 +72,17 @@
 | [FuyaoSliderPreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoSliderPreference` | foundation, material, material3, miuix, preferences |
 | [FuyaoTextPreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoTextPreference` | foundation, material, material3, miuix, preferences |
 | [FuyaoInfoRow](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoInfoRow` | foundation, material, material3, miuix |
+| [FuyaoValueTable](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/ValueTable.kt) | `FuyaoValueTable` | foundation, material, material3, miuix |
+| [FuyaoValueSheet](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/ValueTable.kt) | `FuyaoValueSheet` | foundation, material, material3, miuix |
+| [FuyaoColorSample](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/ValueTable.kt) | `FuyaoColorSample` | foundation, material, material3, miuix |
 | [FuyaoAboutPage](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoAboutPage` | foundation, material, material3, extended, miuix, miuixMaterial, preferences |
 | [FuyaoLicensePage](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoLicensePage` | foundation, material, material3, miuix |
 | [FuyaoAppearancePage](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoAppearancePage` | foundation, material, material3, miuix, preferences, materialKolor, icons, extended, miuixIcons |
 | [FuyaoDialog](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppOverlays.kt) | `FuyaoDialog` | foundation, material, material3, miuix |
 | [FuyaoConfirmDialog](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoConfirmDialog` | foundation, material, material3, miuix |
 | [FuyaoBottomSheet](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppSheet.kt) | `FuyaoBottomSheet` | foundation, material, material3, miuix |
+| [FuyaoScrollableSheet](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppSheet.kt) | `FuyaoScrollableSheet` | foundation, material, material3, miuix |
+| [FuyaoSheetViewport](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppSheet.kt) | `FuyaoSheetViewport` | foundation, material, material3, miuix |
 | [FuyaoDropdownMenu](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppOverlays.kt) | `FuyaoDropdownMenu` | foundation, material, material3, miuix |
 | [FuyaoTooltip](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoTooltip` | foundation, material, material3, miuix |
 | [FuyaoSnackbar](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppOverlays.kt) | `FuyaoSnackbar` | foundation, material, material3, miuix |

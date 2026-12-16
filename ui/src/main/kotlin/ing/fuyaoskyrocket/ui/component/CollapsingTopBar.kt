@@ -55,6 +55,7 @@ internal fun MiuixBackButton(back: () -> Unit) {
 internal fun CollapsingTopBar(
     title: String, back: (() -> Unit)?, actions: (@Composable RowScope.() -> Unit)?,
     behavior: TopAppBarScrollBehavior, modifier: Modifier, titleModifier: Modifier, backModifier: Modifier,
+    titleInset: androidx.compose.ui.unit.Dp? = null,
 ) {
     val state = behavior.state
     var actionsWidth by remember { mutableIntStateOf(0) }
@@ -114,8 +115,8 @@ internal fun CollapsingTopBar(
         val width = constraints.maxWidth
         val toolbar = children[0].measure(constraints.copy(minWidth = 0, minHeight = 0))
         val endScale = (compact.toPx() / large.fontSize.toPx()).coerceAtMost(1f)
-        val expandedStart = (if (miuix) 28.dp else 32.dp).roundToPx() - bearing
-        val compactStart = (if (back == null) 16.dp else 76.dp).roundToPx()
+        val expandedStart = (titleInset ?: if (miuix) 28.dp else 32.dp).roundToPx() - bearing
+        val compactStart = (titleInset ?: if (back == null) 16.dp else 76.dp).roundToPx()
         val compactSpace = width - compactStart - actionsWidth - 16.dp.roundToPx()
         // Reserve room for actions before laying out the title so line breaks
         // cannot change halfway through the gesture.

@@ -21,4 +21,6 @@
     <string name="fuyao_blur_hint">Desfoque o conteúdo ao rolar sob a barra superior.</string>
     <string name="fuyao_blur_unsupported">Requer Android 12 ou mais recente.</string>
     <string name="fuyao_black_hint">Use um fundo preto nas páginas no modo escuro.</string>
+    <string name="fuyao_copy_value">Copiar %1$s</string>
+    <string name="fuyao_value_copied">Valor copiado</string>
 </resources>

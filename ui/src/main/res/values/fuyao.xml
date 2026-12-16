@@ -21,4 +21,6 @@
     <string name="fuyao_blur_hint">Blur content as it scrolls behind the top bar.</string>
     <string name="fuyao_blur_unsupported">Requires Android 12 or later.</string>
     <string name="fuyao_black_hint">Use a black page background in dark mode.</string>
+    <string name="fuyao_copy_value">Copy %1$s</string>
+    <string name="fuyao_value_copied">Value copied</string>
 </resources>

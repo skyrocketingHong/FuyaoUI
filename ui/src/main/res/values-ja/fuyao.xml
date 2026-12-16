@@ -21,4 +21,6 @@
     <string name="fuyao_blur_hint">上部のバーの下にスクロールした内容を徐々にぼかします。</string>
     <string name="fuyao_blur_unsupported">Android 12 以降が必要です。</string>
     <string name="fuyao_black_hint">ダークモードでページの背景を黒にします。</string>
+    <string name="fuyao_copy_value">%1$s をコピー</string>
+    <string name="fuyao_value_copied">値をコピーしました</string>
 </resources>

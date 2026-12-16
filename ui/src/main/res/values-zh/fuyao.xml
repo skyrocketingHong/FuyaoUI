@@ -21,4 +21,6 @@
     <string name="fuyao_blur_hint">内容滚进顶栏下方时逐渐模糊。</string>
     <string name="fuyao_blur_unsupported">需要 Android 12 或更高版本。</string>
     <string name="fuyao_black_hint">深色模式下将页面背景设为纯黑色。</string>
+    <string name="fuyao_copy_value">复制%1$s</string>
+    <string name="fuyao_value_copied">已复制数值</string>
 </resources>

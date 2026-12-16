@@ -1,9 +1,8 @@
 package ing.fuyaoskyrocket.ui.component
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -130,9 +129,8 @@ internal fun <T : Any> ChoicePreference(
             }
         },
     )
-    val hostBottom = WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding()
-    SheetWindow(
-        scrollable = true,
+    FuyaoScrollableSheet(
+        titleInset = choiceSheetTextInset(),
         visible = visible,
         title = title,
         onDismiss = { visible = false },
@@ -143,7 +141,7 @@ internal fun <T : Any> ChoicePreference(
             keyboardFocus.close(scope, restore = true)
             choice?.let { onSelected(it.value, keyboardFocus.trigger) }
         },
-    ) {
+    ) { padding ->
         // Start near the current choice, counting section headings as lazy items.
         // The end of even a short sheet must settle above the gesture handle.
         val selectedIndex = options.indexOfFirst { it.value == selected }
@@ -161,21 +159,21 @@ internal fun <T : Any> ChoicePreference(
                 }
             }
         }
-        val bottom = when (AppUiTheme.policy.controls) {
-            AppControlFamily.Material3, AppControlFamily.Material2, AppControlFamily.Miuix ->
-                maxOf(hostBottom, WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding())
-            else -> 0.dp
-        }
+        val top = padding.calculateTopPadding()
+        val bottom = padding.calculateBottomPadding()
+        val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
         val firstChoice = initialChoiceFocusKey(state, visible && keyboardFocus.openedWithKeyboard)
         LazyColumn(
             state = state,
             modifier = Modifier
                 .fillMaxWidth()
                 .selectableGroup()
-                .lazyScrollEdge(0.dp, state)
-                .verticalFeedback()
+                .FuyaoScrollEdge(top, state)
                 .heightIn(max = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() * .7f }),
-            contentPadding = PaddingValues(top = AppSpacing.sm, bottom = bottom + AppSpacing.sm),
+            contentPadding = PaddingValues(
+                start = padding.calculateStartPadding(direction), end = padding.calculateEndPadding(direction),
+                top = top + AppSpacing.sm, bottom = bottom + AppSpacing.sm,
+            ),
             overscrollEffect = pageOverscrollEffect(),
         ) {
             options.forEachIndexed { index, option ->

@@ -64,7 +64,9 @@ internal fun componentIcon(id: String): ImageVector = when (id.removePrefix("Fuy
     "LicensePage" -> Icons.TwoTone.Copyright
     "Dialog" -> Icons.TwoTone.Window
     "ConfirmDialog" -> Icons.TwoTone.CheckCircle
-    "BottomSheet" -> Icons.TwoTone.VerticalAlignBottom
+    "ValueTable" -> Icons.TwoTone.TableRows
+    "ColorSample" -> Icons.TwoTone.Palette
+    "BottomSheet", "SheetViewport", "ScrollableSheet", "ValueSheet" -> Icons.TwoTone.VerticalAlignBottom
     "Tooltip" -> Icons.TwoTone.Lightbulb
     "Snackbar" -> Icons.TwoTone.Notifications
     "CircularProgress", "Loading" -> Icons.TwoTone.DataUsage

@@ -141,14 +141,35 @@ private fun SampleContent(id: String, state: DemoState) {
                     context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
                 }
                 FuyaoAboutPage("FuyaoUI", version, "Apache 2.0", show)
-                FuyaoBottomSheet(open, close, title = "Apache License") {
-                    FuyaoPage { FuyaoLicensePage("Gradle", "https://gradle.org", license()) }
+                FuyaoScrollableSheet(open, close, title = "Apache License") { padding ->
+                    FuyaoPage(padding = padding) { FuyaoLicensePage("Gradle", "https://gradle.org", license()) }
                 }
             }
             "LicensePage" -> FuyaoLicensePage("Android", "https://www.apache.org/licenses/LICENSE-2.0", license())
             "Dialog", "ConfirmDialog", "BackHandler" -> {
                 FuyaoButton(title, show)
                 FuyaoConfirmDialog(open, title, state.draft, save, cancel, { state.saved = state.draft; close() }, close)
+            }
+            "ColorSample" -> FuyaoColorSample(AppUiTheme.palette.accent, title,
+                label("Accent color", "主题色"), Modifier.padding(16.dp))
+            "ValueTable", "ValueSheet" -> {
+                val values = listOf(
+                    ValueItem("sRGB", "64, 128, 192"), ValueItem("Hex", "#4080C0"),
+                    ValueItem("CSS", "rgb(64 128 192 / 100%)", true),
+                )
+                if (component == "ValueSheet") {
+                    FuyaoButton(title, show)
+                    FuyaoValueSheet(open, close, title, values)
+                } else FuyaoValueTable(values, Modifier.padding(16.dp))
+            }
+            "SheetViewport", "ScrollableSheet" -> {
+                FuyaoButton(title, show)
+                FuyaoScrollableSheet(open, close, title) { padding ->
+                    FuyaoLazyPage(padding = padding) {
+                        items(24) { i -> FuyaoPreference("$title ${i + 1}") }
+                        item { FuyaoTextButton(cancel, close) }
+                    }
+                }
             }
             "BottomSheet" -> {
                 FuyaoButton(title, show)

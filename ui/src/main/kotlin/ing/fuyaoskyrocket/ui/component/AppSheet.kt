@@ -8,6 +8,11 @@ import ing.fuyaoskyrocket.ui.lollipop.*
 import ing.fuyaoskyrocket.ui.eclair.*
 import ing.fuyaoskyrocket.ui.AppControlFamily
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.only
@@ -77,6 +82,48 @@ fun FuyaoBottomSheet(
     content: @Composable () -> Unit,
 ) = SheetWindow(visible, onDismiss, modifier, title, onDismissFinished, scrollable = false, content)
 
+/**
+ * A measured, independently scrolling sheet. Apply [content] padding to the list's
+ * content and bind FuyaoScrollEdge to the same state. Static dialogs retain their
+ * platform presentation and never sample the underlying activity.
+ */
+@Composable
+fun FuyaoScrollableSheet(
+    visible: Boolean, onDismiss: () -> Unit, title: String?, modifier: Modifier = Modifier,
+    onDismissFinished: () -> Unit = {}, titleInset: Dp = AppUiTheme.spacing.contentInset,
+    content: @Composable (PaddingValues) -> Unit,
+) {
+    val modern = AppUiTheme.style.effects
+    val sheet = modern || AppUiTheme.policy.controls == AppControlFamily.Material2
+    SheetWindow(visible, onDismiss, modifier, if (modern) null else title, onDismissFinished, scrollable = true) {
+        if (sheet) FuyaoSheetViewport(if (modern) title else null, titleInset, content)
+        else content(PaddingValues())
+    }
+}
+
+/** Also used by host-owned native sheets with save, cancellation and exit guards. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun FuyaoSheetViewport(
+    title: String?, titleInset: Dp = AppUiTheme.spacing.contentInset,
+    content: @Composable (PaddingValues) -> Unit,
+) {
+    OverlayContent {
+        ScaffoldLayout(Modifier, topBar = {
+            if (!title.isNullOrBlank()) {
+                val scroll = LocalTitleScroll.current
+                if (scroll != null) {
+                    CollapsingTopBar(title, null, null, scroll, Modifier, Modifier, Modifier, titleInset)
+                } else {
+                    FuyaoText(title, Modifier.fillMaxWidth().padding(horizontal = titleInset, vertical = 12.dp)
+                        .semantics { heading() }, style = AppUiTheme.textStyles.pageTitle)
+                }
+            }
+        }, insets = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal),
+            bottomBar = null, content = content, sheet = true)
+    }
+}
+
 /** A scrolling body owns its trailing safe area. Keep fixed buttons inside the native insets. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -142,7 +189,9 @@ internal fun SheetWindow(
         // skips onDismissFinished for a cancelled close.
         top.yukonga.miuix.kmp.window.WindowBottomSheet(
             show = visible,
-            modifier = modifier,
+            modifier = if (scrollable) modifier.windowInsetsPadding(
+                WindowInsets.safeDrawing.only(WindowInsetsSides.Top)) else modifier,
+            defaultWindowInsetsPadding = !scrollable,
             title = title,
             onDismissRequest = onDismiss,
             onDismissFinished = {

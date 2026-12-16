@@ -1749,6 +1749,81 @@
     },
     "check": "技术值完整可复制，窄屏上下排"
   },
+  "FuyaoValueTable": {
+    "group": "设置",
+    "title": "参数表",
+    "source": "FuyaoValueTable",
+    "hosts": {
+      "Color": "取色结果与图片参数",
+      "Photos": "色彩与图片参数",
+      "Locale": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "实测宽度、主题色、字型与控件间距",
+      "FROYO": "实测宽度、主题色、字型与控件间距",
+      "GINGERBREAD": "实测宽度、主题色、字型与控件间距",
+      "HOLO_HONEYCOMB": "实测宽度、主题色、字型与控件间距",
+      "HOLO_ICS": "实测宽度、主题色、字型与控件间距",
+      "HOLO_KITKAT": "实测宽度、主题色、字型与控件间距",
+      "MATERIAL_LOLLIPOP": "实测宽度、主题色、字型与控件间距",
+      "MATERIAL_ROUNDED": "实测宽度、主题色、字型与控件间距",
+      "MATERIAL_YOU": "实测宽度、主题色、字型与控件间距",
+      "MATERIAL3_EXPRESSIVE": "实测宽度、主题色、字型与控件间距",
+      "MIUIX": "实测宽度、主题色、字型与控件间距"
+    },
+    "check": "双栏窄屏退回单栏。长值换行、长按复制、空值不复制。标题与表格共用滚动进度，只采样参数文本。"
+  },
+  "FuyaoValueSheet": {
+    "group": "设置",
+    "title": "参数面板",
+    "source": "FuyaoValueSheet",
+    "hosts": {
+      "Color": "取色结果与图片参数",
+      "Photos": "色彩与图片参数",
+      "Locale": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "实测宽度、主题色、字型与控件间距",
+      "FROYO": "实测宽度、主题色、字型与控件间距",
+      "GINGERBREAD": "实测宽度、主题色、字型与控件间距",
+      "HOLO_HONEYCOMB": "实测宽度、主题色、字型与控件间距",
+      "HOLO_ICS": "实测宽度、主题色、字型与控件间距",
+      "HOLO_KITKAT": "实测宽度、主题色、字型与控件间距",
+      "MATERIAL_LOLLIPOP": "实测宽度、主题色、字型与控件间距",
+      "MATERIAL_ROUNDED": "实测宽度、主题色、字型与控件间距",
+      "MATERIAL_YOU": "实测宽度、主题色、字型与控件间距",
+      "MATERIAL3_EXPRESSIVE": "实测宽度、主题色、字型与控件间距",
+      "MIUIX": "实测宽度、主题色、字型与控件间距"
+    },
+    "check": "双栏窄屏退回单栏。长值换行、长按复制、空值不复制。标题与表格共用滚动进度，只采样参数文本。"
+  },
+  "FuyaoColorSample": {
+    "group": "设置",
+    "title": "颜色样本",
+    "source": "FuyaoColorSample",
+    "hosts": {
+      "Color": "取色结果与图片参数",
+      "Photos": "色彩与图片参数",
+      "Locale": "·",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "实测宽度、主题色、字型与控件间距",
+      "FROYO": "实测宽度、主题色、字型与控件间距",
+      "GINGERBREAD": "实测宽度、主题色、字型与控件间距",
+      "HOLO_HONEYCOMB": "实测宽度、主题色、字型与控件间距",
+      "HOLO_ICS": "实测宽度、主题色、字型与控件间距",
+      "HOLO_KITKAT": "实测宽度、主题色、字型与控件间距",
+      "MATERIAL_LOLLIPOP": "实测宽度、主题色、字型与控件间距",
+      "MATERIAL_ROUNDED": "实测宽度、主题色、字型与控件间距",
+      "MATERIAL_YOU": "实测宽度、主题色、字型与控件间距",
+      "MATERIAL3_EXPRESSIVE": "实测宽度、主题色、字型与控件间距",
+      "MIUIX": "实测宽度、主题色、字型与控件间距"
+    },
+    "check": "双栏窄屏退回单栏。长值换行、长按复制、空值不复制。标题与表格共用滚动进度，只采样参数文本。"
+  },
   "FuyaoAboutPage": {
     "group": "设置",
     "title": "关于",
@@ -1898,6 +1973,56 @@
       "MIUIX": "WindowBottomSheet"
     },
     "check": "检查中断重开和焦点恢复。滚动内容自行避让系统栏，固定按钮保留原生避让，弹层不继承页面采样。"
+  },
+  "FuyaoScrollableSheet": {
+    "group": "弹层",
+    "title": "可滚动底部面板",
+    "source": "FuyaoScrollableSheet",
+    "hosts": {
+      "Color": "PhotoInfoSheet",
+      "Locale": "语言选择、界面语言",
+      "Photos": "色彩参数、导出选项",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "替代：经典对话框",
+      "FROYO": "替代：经典对话框",
+      "GINGERBREAD": "替代：经典对话框",
+      "HOLO_HONEYCOMB": "替代：Honeycomb 选择窗",
+      "HOLO_ICS": "替代：HoloDialog",
+      "HOLO_KITKAT": "替代：HoloDialog",
+      "MATERIAL_LOLLIPOP": "替代：LollipopDialog",
+      "MATERIAL_ROUNDED": "RoundedModalSheet",
+      "MATERIAL_YOU": "ModalBottomSheet",
+      "MATERIAL3_EXPRESSIVE": "ModalBottomSheet",
+      "MIUIX": "WindowBottomSheet"
+    },
+    "check": "标题与正文共用滚动进度，现代主题渐进模糊。列表铺到屏幕底边，末项避让手势区和输入法。保留选择、取消和退出回调。"
+  },
+  "FuyaoSheetViewport": {
+    "group": "弹层",
+    "title": "面板标题与滚动区域",
+    "source": "FuyaoSheetViewport",
+    "hosts": {
+      "Color": "PhotoInfoSheet",
+      "Locale": "语言选择、界面语言",
+      "Photos": "色彩参数、导出选项",
+      "Keyboard": "·"
+    },
+    "themes": {
+      "ECLAIR": "替代：经典对话框",
+      "FROYO": "替代：经典对话框",
+      "GINGERBREAD": "替代：经典对话框",
+      "HOLO_HONEYCOMB": "替代：Honeycomb 选择窗",
+      "HOLO_ICS": "替代：HoloDialog",
+      "HOLO_KITKAT": "替代：HoloDialog",
+      "MATERIAL_LOLLIPOP": "替代：LollipopDialog",
+      "MATERIAL_ROUNDED": "RoundedModalSheet",
+      "MATERIAL_YOU": "ModalBottomSheet",
+      "MATERIAL3_EXPRESSIVE": "ModalBottomSheet",
+      "MIUIX": "WindowBottomSheet"
+    },
+    "check": "标题与正文共用滚动进度，现代主题渐进模糊。列表铺到屏幕底边，末项避让手势区和输入法。保留选择、取消和退出回调。"
   },
   "FuyaoDropdownMenu": {
     "group": "弹层",

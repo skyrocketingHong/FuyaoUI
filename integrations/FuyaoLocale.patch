@@ -2596,7 +2596,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/AppT
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/component/AppScaffold.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/component/AppScaffold.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/component/AppScaffold.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/component/AppScaffold.kt
-@@ -2,8 +2,6 @@
+@@ -2,45 +2,22 @@
 
  import ing.fuyaoskyrocket.applocale.ui.designsystem.lollipop.*
  import ing.fuyaoskyrocket.applocale.ui.designsystem.eclair.*
@@ -2605,9 +2605,11 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/comp
  import androidx.compose.foundation.layout.Box
  import androidx.compose.foundation.layout.PaddingValues
  import androidx.compose.foundation.layout.WindowInsets
-@@ -12,35 +10,14 @@
+ import androidx.compose.foundation.layout.fillMaxSize
+ import androidx.compose.runtime.Composable
  import androidx.compose.runtime.CompositionLocalProvider
- import androidx.compose.runtime.staticCompositionLocalOf
+-import androidx.compose.runtime.staticCompositionLocalOf
++import androidx.compose.runtime.compositionLocalOf
  import androidx.compose.ui.Modifier
 +import androidx.compose.ui.Alignment
 +import androidx.compose.foundation.layout.padding
@@ -2623,7 +2625,8 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/comp
 -import top.yukonga.miuix.kmp.blur.layerBackdrop
 -import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
 
- internal val LocalAppContentPadding = staticCompositionLocalOf<PaddingValues> { PaddingValues() }
+-internal val LocalAppContentPadding = staticCompositionLocalOf<PaddingValues> { PaddingValues() }
++internal val LocalAppContentPadding = compositionLocalOf<PaddingValues> { PaddingValues() }
 
 -/**
 - * Theme-aware scaffold. Both styles always run their OWN native scaffold — the
@@ -3925,7 +3928,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/comp
 
  /**
   * Theme-aware modal bottom sheet. The Miuix style shows the native miuix window
-@@ -65,180 +34,8 @@
+@@ -65,180 +34,12 @@
      onDismissFinished: () -> Unit = {},
      content: @Composable () -> Unit,
  ) {
@@ -4095,8 +4098,11 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/comp
 -                }
 -            }
 -        }
--    }
-+    ing.fuyaoskyrocket.ui.component.FuyaoBottomSheet(visible, onDismiss, modifier, title, onDismissFinished, content)
++    ing.fuyaoskyrocket.ui.component.FuyaoScrollableSheet(
++        visible, onDismiss, title, modifier, onDismissFinished,
++    ) { padding ->
++        androidx.compose.runtime.CompositionLocalProvider(LocalAppContentPadding provides padding, content = content)
+     }
  }
 -
 -private data class SheetSettlePhase(
@@ -4107,7 +4113,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/designsystem/comp
 
  /** Keeps the native sheet viewport fixed and lets centered dialogs wrap shorter lists. */
  @Composable
-@@ -256,67 +53,3 @@
+@@ -256,67 +57,3 @@
          }
      }
  }
@@ -4502,7 +4508,16 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/systemlanguages/S
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/configurations/ConfigurationsScreen.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/configurations/ConfigurationsScreen.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/configurations/ConfigurationsScreen.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/configurations/ConfigurationsScreen.kt
-@@ -48,6 +48,8 @@
+@@ -10,6 +10,8 @@
+ import androidx.activity.result.contract.ActivityResultContracts
+ import androidx.compose.foundation.ExperimentalFoundationApi
+ import androidx.compose.foundation.background
++import androidx.compose.foundation.layout.calculateStartPadding
++import androidx.compose.foundation.layout.calculateEndPadding
+ import androidx.compose.foundation.layout.Arrangement
+ import androidx.compose.foundation.layout.Box
+ import androidx.compose.foundation.layout.Column
+@@ -48,6 +50,8 @@
  import androidx.compose.runtime.setValue
  import androidx.compose.ui.Alignment
  import androidx.compose.ui.Modifier
@@ -4511,7 +4526,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/configurations/Co
  import androidx.compose.ui.platform.LocalContext
  import androidx.compose.ui.res.stringResource
  import ing.fuyaoskyrocket.applocale.ui.screen.pageHiltViewModel as hiltViewModel
-@@ -74,7 +76,6 @@
+@@ -74,7 +78,6 @@
  import ing.fuyaoskyrocket.applocale.ui.designsystem.component.AppSymbol
  import ing.fuyaoskyrocket.applocale.ui.designsystem.component.AppSymbolIcon
  import ing.fuyaoskyrocket.applocale.ui.designsystem.component.AppText
@@ -4519,7 +4534,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/configurations/Co
  import ing.fuyaoskyrocket.applocale.ui.designsystem.component.animateListRow
  import ing.fuyaoskyrocket.applocale.ui.designsystem.component.rememberAppSnackbarHostState
  import ing.fuyaoskyrocket.applocale.ui.designsystem.readableContentWidth
-@@ -224,7 +225,7 @@
+@@ -224,7 +227,7 @@
      }
      AppScaffold(
          topLevelNavigation = true,
@@ -4528,7 +4543,19 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/configurations/Co
          bottomBar = {
              // The navigation dock is owned by AppChromeHost.
          },
-@@ -350,7 +351,7 @@
+@@ -264,9 +267,8 @@
+                     onRetryPendingSave = viewModel::retryPendingSave,
+                     onRecheckPendingEdit = viewModel::recheckPendingEdit,
+                     onDiscardPendingEdit = viewModel::discardPendingEdit,
+-                    modifier = Modifier
+-                        .fillMaxSize()
+-                        .padding(innerPadding),
++                    insets = innerPadding,
++                    modifier = Modifier.fillMaxSize(),
+                 )
+             } else if (showInlineDetail) {
+                 detailContent(innerPadding)
+@@ -350,7 +352,7 @@
      // content frame.
      LazyColumn(
          state = listState,
@@ -4537,7 +4564,94 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/configurations/Co
          contentPadding = contentPadding,
          verticalArrangement = Arrangement.spacedBy(AppUiTheme.spacing.listGap),
          horizontalAlignment = Alignment.CenterHorizontally,
-@@ -547,10 +548,7 @@
+@@ -387,6 +389,7 @@
+
+ @Composable
+ private fun WideConfigurationsContent(
++    insets: PaddingValues,
+     uiState: ConfigurationsUiState,
+     pageActions: @Composable () -> Unit,
+     listState: LazyListState,
+@@ -399,8 +402,10 @@
+     onDiscardPendingEdit: () -> Unit,
+     modifier: Modifier = Modifier,
+ ) {
++    val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
++    val vertical = PaddingValues(top = insets.calculateTopPadding(), bottom = insets.calculateBottomPadding())
+     Box(
+-        modifier = modifier,
++        modifier = modifier.padding(start = insets.calculateStartPadding(direction), end = insets.calculateEndPadding(direction)),
+         contentAlignment = Alignment.TopCenter,
+     ) {
+         // Round-8 037: no rounded card shells around the panes — a plain row,
+@@ -419,20 +424,25 @@
+                     .width(AppLayout.listPaneWidth)
+                     .fillMaxHeight(),
+             ) {
+-                PendingEditBannerSlot(
+-                    visible = uiState.pendingEdit != null,
+-                    outcomeUnknown = uiState.pendingEditOutcomeUnknown,
+-                    onRetrySave = onRetryPendingSave,
+-                    onRecheck = onRecheckPendingEdit,
+-                    onDiscard = onDiscardPendingEdit,
+-                    bannerModifier = Modifier.padding(
+-                        horizontal = AppLayout.contentFrameMargin,
+-                        vertical = AppSpacing.sm,
+-                    ),
+-                )
+                 ConfigurationList(
+                     configurations = uiState.configurations,
+-                    pageActions = pageActions,
++                    contentPadding = vertical,
++                    pageActions = {
++                        Column {
++                            PendingEditBannerSlot(
++                                visible = uiState.pendingEdit != null,
++                                outcomeUnknown = uiState.pendingEditOutcomeUnknown,
++                                onRetrySave = onRetryPendingSave,
++                                onRecheck = onRecheckPendingEdit,
++                                onDiscard = onDiscardPendingEdit,
++                                bannerModifier = Modifier.padding(
++                                    horizontal = AppLayout.contentFrameMargin,
++                                    vertical = AppSpacing.sm,
++                                ),
++                            )
++                            pageActions()
++                        }
++                    },
+                     listState = listState,
+                     selectedConfigurationId = uiState.selectedConfigurationId,
+                     onOpen = onSelect,
+@@ -453,7 +463,7 @@
+                     .weight(1f)
+                     .fillMaxHeight(),
+             ) {
+-                detailContent(PaddingValues(0.dp))
++                detailContent(vertical)
+             }
+         }
+     }
+@@ -501,6 +511,7 @@
+
+ @Composable
+ private fun ConfigurationList(
++    contentPadding: PaddingValues,
+     configurations: List<SavedLocaleConfiguration>,
+     pageActions: @Composable () -> Unit,
+     listState: LazyListState,
+@@ -519,8 +530,9 @@
+     // outer margin — no 840dp box inside a constrained pane, no host inset.
+     LazyColumn(
+         state = listState,
+-        modifier = modifier,
+-        contentPadding = PaddingValues(vertical = AppUiTheme.spacing.bodyVerticalPadding),
++        modifier = modifier.FuyaoScrollEdge(contentPadding.calculateTopPadding(), listState),
++        contentPadding = PaddingValues(top = listTopReserve(contentPadding.calculateTopPadding()),
++            bottom = listBottomReserve(contentPadding.calculateBottomPadding())),
+         verticalArrangement = Arrangement.spacedBy(AppUiTheme.spacing.listGap),
+     ) {
+         item(key = "configuration_intro", contentType = "intro") {
+@@ -547,10 +559,7 @@
 
  @Composable
  private fun ConfigurationPageHeading(modifier: Modifier, actions: @Composable () -> Unit) {
@@ -7988,4 +8102,153 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/screen/about/Abou
 -            )
 -        },
 -    )
+-}
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/languagepicker/LanguagePickerContent.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/languagepicker/LanguagePickerContent.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/languagepicker/LanguagePickerContent.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/languagepicker/LanguagePickerContent.kt
+@@ -1,5 +1,7 @@
+ package ing.fuyaoskyrocket.applocale.ui.languagepicker
+
++import ing.fuyaoskyrocket.applocale.ui.designsystem.component.LocalAppContentPadding
++import ing.fuyaoskyrocket.ui.component.FuyaoScrollEdge
+ import ing.fuyaoskyrocket.applocale.ui.designsystem.component.*
+ import androidx.compose.foundation.layout.size
+ import androidx.compose.foundation.focusable
+@@ -154,13 +156,17 @@
+         // its frame: 16dp for search/chips/headers, 4dp for the locale/group rows
+         // whose selected backgrounds expand into that outer margin. One 840dp box
+         // overall.
++        val padding = LocalAppContentPadding.current
++        val list = listStates.forState(visibleState)
+         LazyColumn(
+-            state = listStates.forState(visibleState),
+-            modifier = Modifier.fillMaxWidth(),
++            state = list,
++            modifier = Modifier.fillMaxWidth().FuyaoScrollEdge(padding.calculateTopPadding(), list,
++                safe = visibleGroupId == state.selectedGroupId),
+             contentPadding = PaddingValues(
+-                top = AppSpacing.sm,
+-                bottom = AppSpacing.xl,
++                top = padding.calculateTopPadding() + AppSpacing.sm,
++                bottom = padding.calculateBottomPadding() + AppSpacing.lg,
+             ),
++            overscrollEffect = null,
+             horizontalAlignment = Alignment.CenterHorizontally,
+         ) {
+             languagePickerItems(
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/components/AppLanguagePreference.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/components/AppLanguagePreference.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/components/AppLanguagePreference.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/components/AppLanguagePreference.kt
+@@ -1,5 +1,7 @@
+ package ing.fuyaoskyrocket.applocale.ui.components
+
++import ing.fuyaoskyrocket.applocale.ui.designsystem.component.LocalAppContentPadding
++import ing.fuyaoskyrocket.ui.component.FuyaoScrollEdge
+ import ing.fuyaoskyrocket.applocale.ui.designsystem.component.AppRowAffordance
+ import android.app.LocaleManager
+ import android.content.Context
+@@ -153,15 +155,18 @@
+ ) {
+     val state = rememberLazyListState()
+     val firstChoice = initialChoiceFocusKey(state, focusOnOpen)
++    val padding = LocalAppContentPadding.current
+     LazyColumn(
+         state = state,
+         modifier = Modifier
+             .fillMaxWidth()
+-            .heightIn(max = LocalConfiguration.current.screenHeightDp.dp * 0.7f),
++            .heightIn(max = LocalConfiguration.current.screenHeightDp.dp * 0.7f)
++            .FuyaoScrollEdge(padding.calculateTopPadding(), state),
+         contentPadding = PaddingValues(
+-            top = AppSpacing.sm,
+-            bottom = AppSpacing.xl,
++            top = padding.calculateTopPadding() + AppSpacing.sm,
++            bottom = padding.calculateBottomPadding() + AppSpacing.lg,
+         ),
++        overscrollEffect = null,
+         horizontalAlignment = Alignment.CenterHorizontally,
+     ) {
+         itemsIndexed(
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/configurations/ConfigurationDraftExitGuard.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/configurations/ConfigurationDraftExitGuard.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/configurations/ConfigurationDraftExitGuard.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/configurations/ConfigurationDraftExitGuard.kt
+@@ -1,5 +1,9 @@
+ package ing.fuyaoskyrocket.applocale.ui.configurations
+
++import androidx.compose.foundation.rememberScrollState
++import androidx.compose.foundation.verticalScroll
++import ing.fuyaoskyrocket.ui.component.FuyaoScrollEdge
++import ing.fuyaoskyrocket.applocale.ui.designsystem.component.LocalAppContentPadding
+ import androidx.compose.foundation.layout.Arrangement
+ import androidx.compose.foundation.layout.Column
+ import androidx.compose.foundation.layout.fillMaxWidth
+@@ -125,8 +129,11 @@
+             }
+         },
+     ) {
++        val scroll = rememberScrollState()
++        val padding = LocalAppContentPadding.current
+         Column(
+-            modifier = Modifier.fillMaxWidth().padding(AppUiTheme.spacing.contentInset),
++            modifier = Modifier.fillMaxWidth().FuyaoScrollEdge(padding.calculateTopPadding(), scroll)
++                .verticalScroll(scroll, overscrollEffect = null).padding(padding).padding(AppUiTheme.spacing.contentInset),
+             verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
+         ) {
+             AppText(stringResource(R.string.configuration_unsaved_message), style = AppUiTheme.textStyles.body)
+diff --git a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/main/LargeHomeScreen.kt b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/main/LargeHomeScreen.kt
+--- a/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/main/LargeHomeScreen.kt
++++ b/app/src/main/java/ing/fuyaoskyrocket/applocale/ui/main/LargeHomeScreen.kt
+@@ -1,13 +1,7 @@
+ package ing.fuyaoskyrocket.applocale.ui.main
+
+-import androidx.compose.foundation.layout.Box
+-import androidx.compose.foundation.layout.Column
+ import androidx.compose.foundation.layout.ExperimentalLayoutApi
+-import androidx.compose.foundation.layout.fillMaxSize
+-import androidx.compose.foundation.layout.padding
+ import androidx.compose.runtime.Composable
+-import androidx.compose.foundation.rememberScrollState
+-import androidx.compose.foundation.verticalScroll
+ import androidx.compose.foundation.layout.*
+ import ing.fuyaoskyrocket.applocale.ui.designsystem.*
+ import androidx.compose.runtime.getValue
+@@ -19,10 +13,7 @@
+ import ing.fuyaoskyrocket.applocale.ui.appinfo.AppInfoScreen
+ import androidx.compose.runtime.key
+ import ing.fuyaoskyrocket.applocale.ui.appinfo.AppInfoViewModel
+-import ing.fuyaoskyrocket.applocale.ui.designsystem.AppSpacing
+ import ing.fuyaoskyrocket.applocale.ui.designsystem.AppUiTheme
+-import ing.fuyaoskyrocket.applocale.ui.designsystem.component.AppPageHeading
+-import ing.fuyaoskyrocket.applocale.ui.designsystem.component.AppPageHeaderInset
+ import ing.fuyaoskyrocket.applocale.ui.designsystem.component.AppListDetailLayout
+ import ing.fuyaoskyrocket.applocale.ui.designsystem.component.AppScaffold
+
+@@ -67,10 +58,10 @@
+             if (appId == null) {
+                 AppScaffold(
+                     topLevelNavigation = true,
+-                    topBar = { AppPageHeaderInset() },
++                    topBar = { ing.fuyaoskyrocket.ui.component.FuyaoTopAppBar(stringResource(R.string.select_an_app_description)) },
+                     containerColor = AppUiTheme.palette.background,
+                 ) { innerPadding ->
+-                    Box(Modifier.fillMaxSize().padding(innerPadding)) { EmptyDetailPane() }
++                    ing.fuyaoskyrocket.ui.component.FuyaoPage(padding = innerPadding) {}
+                 }
+             } else {
+                 key(appId) {
+@@ -85,15 +76,3 @@
+             }
+     })
+ }
+-
+-@Composable
+-private fun EmptyDetailPane() {
+-    Column(
+-        modifier = Modifier.fillMaxSize()
+-            .verticalScroll(rememberScrollState())
+-            .padding(horizontal = AppUiTheme.spacing.contentInset,
+-                vertical = AppUiTheme.spacing.bodyVerticalPadding),
+-    ) {
+-        AppPageHeading(title = stringResource(R.string.select_an_app_description))
+-    }
 -}

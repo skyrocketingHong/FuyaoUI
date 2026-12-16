@@ -35,7 +35,7 @@ import ing.fuyaoskyrocket.ui.material.LocalMaterialGroup
 import top.yukonga.miuix.kmp.utils.overScrollVertical
 import top.yukonga.miuix.kmp.utils.scrollEndHaptic
 
-internal val LocalAppContentPadding = staticCompositionLocalOf { PaddingValues() }
+internal val LocalAppContentPadding = compositionLocalOf { PaddingValues() }
 
 /** A dialog, popup or sheet has its own viewport and no access to the page recording. */
 @Composable
@@ -173,12 +173,13 @@ fun FuyaoScaffold(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ScaffoldLayout(
+internal fun ScaffoldLayout(
     modifier: Modifier,
     topBar: @Composable () -> Unit,
     insets: WindowInsets,
     bottomBar: (@Composable () -> Unit)?,
     content: @Composable (PaddingValues) -> Unit,
+    sheet: Boolean = false,
 ) {
     val density = LocalDensity.current
     val room = with(density) { LocalWindowInfo.current.containerSize.height.toDp() }
@@ -195,7 +196,11 @@ private fun ScaffoldLayout(
         else Modifier.background(AppUiTheme.palette.background)
     var consumed by remember { mutableStateOf(WindowInsets(0)) }
     val remaining = insets.exclude(consumed)
-    SubcomposeLayout(frame.fillMaxSize().eraSystemBars(insets).then(surface).onConsumedWindowInsetsChanged { consumed = it }) { constraints ->
+    // Native sheets own their surface and may wrap a short list. Only the scrolling
+    // body receives the bar height and bottom inset. Nothing clips its viewport.
+    val size = if (sheet) Modifier.fillMaxWidth() else Modifier.fillMaxSize()
+    val viewport = if (sheet) frame.then(size) else frame.then(size).eraSystemBars(insets).then(surface)
+    SubcomposeLayout(viewport.onConsumedWindowInsetsChanged { consumed = it }) { constraints ->
         val top = remaining.getTop(this)
         val left = remaining.getLeft(this, layoutDirection)
         val right = remaining.getRight(this, layoutDirection)
@@ -216,7 +221,7 @@ private fun ScaffoldLayout(
             maxOf((bottom + (panel?.height ?: 0)).toDp(), dock))
         val body = subcompose("body") {
             CompositionLocalProvider(LocalAppContentPadding provides padding) {
-                Box(Modifier.fillMaxSize().consumeWindowInsets(insets)) { content(padding) }
+                Box(size.consumeWindowInsets(insets)) { content(padding) }
             }
         }.single().measure(constraints)
         layout(body.width, body.height) {
