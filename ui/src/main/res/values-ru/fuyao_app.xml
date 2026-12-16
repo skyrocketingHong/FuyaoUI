@@ -1,0 +1,205 @@
+<resources>
+    <string name="fuyao_settings">Настройки</string>
+    <string name="fuyao_about">О приложении</string>
+    <string name="fuyao_appearance">Внешний вид</string>
+    <string name="fuyao_launch">Длительность заставки</string>
+    <string name="fuyao_no_delay">Без задержки</string>
+    <string name="fuyao_launch_hint">Изменение вступит в силу при следующем запуске.</string>
+    <string name="fuyao_general">Общие</string>
+    <string name="fuyao_version">Версия</string>
+    <string name="fuyao_author">Разработчик</string>
+    <string name="fuyao_package">Имя пакета</string>
+    <string name="fuyao_licenses">Лицензии открытого ПО</string>
+    <string name="fuyao_license_error">Не удалось прочитать лицензию.</string>
+    <string name="fuyao_cancel">Отмена</string>
+    <string name="fuyao_discard">Отменить несохранённые изменения?</string>
+    <string name="fuyao_discard_action">Отменить изменения</string>
+    <string name="fuyao_unavailable">Страница недоступна</string>
+    <string name="fuyao_select">Выбрать</string>
+    <string name="fuyao_selected">Выбрано %1$d</string>
+    <string name="fuyao_select_all">Выбрать все</string>
+    <string name="fuyao_clear_selection">Снять выделение</string>
+    <string name="fuyao_all">Все</string>
+    <string name="fuyao_filter">Фильтр</string>
+    <string name="fuyao_no_matches">Нет совпадений</string>
+    <string name="fuyao_reset">Сбросить</string>
+    <string name="fuyao_expand">Развернуть</string>
+    <string name="fuyao_collapse">Свернуть</string>
+    <string name="fuyao_compare">Сравнить стили</string>
+    <string name="fuyao_colors">Цвет и контраст</string>
+    <string name="fuyao_accent">Акцентный цвет</string>
+    <string name="fuyao_palette">Палитра</string>
+    <string name="fuyao_black">Чёрный фон в тёмном режиме</string>
+    <string name="fuyao_navigation">Навигация</string>
+    <string name="fuyao_bar">Нижняя панель</string>
+    <string name="fuyao_native">Стандартная</string>
+    <string name="fuyao_transparent">Прозрачная</string>
+    <string name="fuyao_glass_toolbar">Кнопки верхней панели из жидкого стекла</string>
+    <string name="fuyao_glass_style">Жидкое стекло</string>
+    <string name="fuyao_glass_editor">Настроить жидкое стекло</string>
+    <string name="fuyao_glass_save">Применить</string>
+    <string name="fuyao_glass_preset">Набор параметров</string>
+    <string name="fuyao_glass_original">Сбалансированное (по умолчанию)</string>
+    <string name="fuyao_glass_clear">Чистое</string>
+    <string name="fuyao_glass_soft">Матовое</string>
+    <string name="fuyao_glass_custom">Своё</string>
+    <string name="fuyao_glass_geometry">Размер и положение</string>
+    <string name="fuyao_glass_material">Поверхность стекла</string>
+    <string name="fuyao_glass_indicator">Выбор и касание</string>
+    <string name="fuyao_glass_test">Коснитесь панели ниже или перетащите индикатор. Нажмите «Применить», чтобы сохранить стиль.</string>
+    <string name="fuyao_glass_unavailable">Для просмотра нужны совместимый стиль и место для подписей.</string>
+    <string name="fuyao_glass_copy">Копировать параметры</string>
+    <string name="fuyao_glass_copied">Скопировано</string>
+    <string name="fuyao_glass_height">Высота панели</string>
+    <string name="fuyao_glass_inset">Отступ индикатора</string>
+    <string name="fuyao_glass_sides">Отступы по бокам</string>
+    <string name="fuyao_glass_bottom">Отступы по вертикали</string>
+    <string name="fuyao_glass_opacity">Непрозрачность поверхности</string>
+    <string name="fuyao_glass_blur">Радиус размытия</string>
+    <string name="fuyao_glass_lens_height">Ширина линзы</string>
+    <string name="fuyao_glass_lens_amount">Преломление</string>
+    <string name="fuyao_glass_selection_opacity">Непрозрачность индикатора</string>
+    <string name="fuyao_glass_selection_height">Ширина линзы при нажатии</string>
+    <string name="fuyao_glass_selection_amount">Преломление при нажатии</string>
+    <string name="fuyao_glass_highlight">Блик</string>
+    <string name="fuyao_glass_shadow">Тень</string>
+    <string name="fuyao_glass_inner_shadow">Радиус внутренней тени</string>
+    <string name="fuyao_glass_stretch">Растяжение</string>
+    <string name="fuyao_glass_vibrancy">Насыщенность</string>
+    <string name="fuyao_glass_dispersion">Хроматическая дисперсия</string>
+    <string name="fuyao_edge_radius">Размытие верхнего края</string>
+    <string-array name="fuyao_accent_names">
+        <item>Цвет темы</item>
+        <item>Обои</item>
+        <item>Индиго</item>
+        <item>Голубой</item>
+        <item>Нефритовый</item>
+        <item>Розовый</item>
+        <item>Янтарный</item>
+        <item>Фиолетовый</item>
+        <item>Ярко-розовый</item>
+        <item>Красный</item>
+        <item>Оранжевый</item>
+        <item>Жёлтый</item>
+        <item>Лайм</item>
+        <item>Зелёный</item>
+        <item>Бирюзовый</item>
+        <item>Сине-зелёный</item>
+        <item>Тёмно-фиолетовый</item>
+        <item>Серо-синий</item>
+        <item>Коричневый</item>
+        <item>Серый</item>
+    </string-array>
+    <string-array name="fuyao_palette_names">
+        <item>Тональная</item>
+        <item>Яркая</item>
+        <item>Выразительная</item>
+        <item>Нейтральная</item>
+        <item>Монохромная</item>
+        <item>Радуга</item>
+        <item>Фруктовый салат</item>
+        <item>Точная</item>
+        <item>Контент</item>
+        <item>CMF</item>
+    </string-array>
+    <string name="fuyao_glass_compare">Сравнить с настройками по умолчанию</string>
+    <string name="fuyao_glass_reset">Восстановить настройки</string>
+    <string name="fuyao_glass_fit_labels">Авто</string>
+    <string name="fuyao_material">Material 3</string>
+    <string name="fuyao_material_expressive">Material 3 Expressive</string>
+    <string name="fuyao_dynamic">Динамические цвета</string>
+    <string name="fuyao_dynamic_hint">Использовать цвета обоев.</string>
+    <string name="fuyao_spec">Спецификация цвета</string>
+    <string name="fuyao_spec_year">Спецификация %1$s</string>
+    <string name="fuyao_spec_only">Эта палитра поддерживает только спецификацию %1$s.</string>
+    <string name="fuyao_transitions">Переходы между страницами</string>
+    <string name="fuyao_predictive_animation">Анимация предиктивного возврата</string>
+    <string name="fuyao_back_animation">Анимация возврата</string>
+    <string-array name="fuyao_back_animations">
+        <item>miuix</item>
+        <item>Android</item>
+        <item>Масштаб</item>
+        <item>Классика</item>
+        <item>Параллакс</item>
+        <item>Затухание</item>
+        <item>Подъём</item>
+        <item>Выкл.</item>
+    </string-array>
+    <string name="fuyao_expanded">Развёрнуто</string>
+    <string name="fuyao_collapsed">Свёрнуто</string>
+    <string name="fuyao_implementation">Сведения о реализации</string>
+    <string name="fuyao_live_preview">Предпросмотр</string>
+    <string name="fuyao_preview_colors">Цвета</string>
+    <string name="fuyao_preview_grid">Сетка</string>
+    <string name="fuyao_preview_default">Стандартный вид</string>
+    <string name="fuyao_preview_local">Просмотр компонента</string>
+    <string name="fuyao_preview_style">Стиль предпросмотра</string>
+    <string name="fuyao_styles_classic">Классический Android · 2.x</string>
+    <string name="fuyao_styles_holo">Holo · 3–4</string>
+    <string name="fuyao_styles_material">Material Design · 5–9</string>
+    <string name="fuyao_styles_modern">Material 3 · 12 и новее</string>
+    <string name="fuyao_styles_miuix">Xiaomi</string>
+    <string-array name="fuyao_palette_notes">
+        <item>Мягкие акценты и слегка тонированные поверхности.</item>
+        <item>Яркие акценты и насыщенные цвета элементов.</item>
+        <item>Сдвиг оттенков усиливает контраст между элементами.</item>
+        <item>Приглушённые цвета подчёркивают содержимое.</item>
+        <item>Только оттенки серого.</item>
+        <item>Цветные акценты на нейтральном фоне.</item>
+        <item>Меняет основной оттенок и добавляет яркие вспомогательные цвета.</item>
+        <item>Сохраняет исходный оттенок и добавляет контрастный акцент.</item>
+        <item>Сохраняет цвета исходного изображения.</item>
+        <item>Использует спецификацию цвета, материала и отделки 2026 года.</item>
+    </string-array>
+    <string-array name="fuyao_spec_notes">
+        <item>Исходное распределение тонов Material 3.</item>
+        <item>Выразительные оттенки меняют контраст поверхностей и элементов.</item>
+        <item>Распределяет цвета CMF между поверхностями и акцентами.</item>
+    </string-array>
+    <string name="fuyao_custom_seed">Свой цвет (#RRGGBB)</string>
+    <string name="fuyao_contrast">Контраст</string>
+    <string-array name="fuyao_contrasts">
+        <item>Обычный</item>
+        <item>Средний</item>
+        <item>Высокий</item>
+    </string-array>
+    <string name="fuyao_color_source">Источник цвета</string>
+    <string name="fuyao_color_roles">Предпросмотр цветов</string>
+    <string name="fuyao_spec_info">Доступные спецификации зависят от палитры. При смене палитры сохраняется выбранная версия.</string>
+    <string name="fuyao_personalize">Персонализация</string>
+    <string name="fuyao_behavior">Управление и запуск</string>
+    <string name="fuyao_navigation_motion">Навигация и анимация</string>
+    <string name="fuyao_motion_only">Анимация страниц</string>
+    <string name="fuyao_font_title">Шрифты</string>
+    <string name="fuyao_edge_title">Эффекты прокрутки</string>
+    <string name="fuyao_motion_disabled">Анимация отключена</string>
+    <string name="fuyao_motion_enabled">Анимация включена</string>
+    <string name="fuyao_glass_hint">Размер, преломление и освещение</string>
+    <string name="fuyao_preview_normal">Обычный</string>
+    <string name="fuyao_preview_black">Чистый чёрный</string>
+    <string name="fuyao_preview_auto">Авто</string>
+    <string name="fuyao_try_transition">Посмотреть переход</string>
+    <string-array name="fuyao_transition_hints">
+        <item>Предыдущая страница возвращается вчетверо медленнее текущей.</item>
+        <item>Текущая страница уменьшается и исчезает при возврате предыдущей.</item>
+        <item>Страница сжимается вокруг точки касания и сдвигается при отпускании.</item>
+        <item>Предыдущая страница возвращается сбоку.</item>
+        <item>Обе страницы слегка сдвигаются по горизонтали.</item>
+        <item>Страницы плавно сменяют друг друга без сдвига.</item>
+        <item>Текущая страница опускается, открывая предыдущую.</item>
+        <item>Мгновенный возврат. Остальная анимация сохранена.</item>
+    </string-array>
+    <string name="fuyao_glass_growth">Увеличение высоты линзы</string>
+    <string name="fuyao_glass_magnification">Увеличение значка и подписи</string>
+    <string name="fuyao_glass_lighting">Освещение и тени</string>
+    <string name="fuyao_glass_wide">Широкий кристалл</string>
+    <string name="fuyao_tab_animation">Анимация вкладок</string>
+    <string name="fuyao_tab_slide">Сдвиг</string>
+    <string name="fuyao_tab_fade">Затухание</string>
+    <string name="fuyao_exit_direction">Направление выхода</string>
+    <string-array name="fuyao_exit_directions">
+        <item>По жесту</item>
+        <item>Всегда вправо</item>
+        <item>Всегда влево</item>
+    </string-array>
+</resources>

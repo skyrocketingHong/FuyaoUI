@@ -35,9 +35,11 @@ diff --git a/app/build.gradle.kts b/app/build.gradle.kts
 diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
 --- a/app/src/main/AndroidManifest.xml
 +++ b/app/src/main/AndroidManifest.xml
-@@ -14,7 +14,8 @@
+@@ -13,8 +13,10 @@
+         android:theme="@style/Theme.FuyaoColor"
          tools:targetApi="33">
 
++        <meta-data android:name="ing.fuyaoskyrocket.ui.LOCALES" android:resource="@xml/locales_config" />
          <activity
 -            android:name=".MainActivity"
 +            android:name=".MainActivity" android:theme="@style/Theme.Fuyao.Starting"

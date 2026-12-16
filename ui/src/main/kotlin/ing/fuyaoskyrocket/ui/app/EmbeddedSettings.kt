@@ -19,7 +19,7 @@ import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.component.*
 
 /** Individual entries for an existing settings layout. Unsupported items reserve no space. */
-enum class SettingsItem { Appearance, Style, Color, Motion, Glass, Splash, About, Licenses }
+enum class SettingsItem { Appearance, Style, Color, Motion, Glass, Splash, About, Licenses, Language }
 
 /** Use inside [FuyaoSettings]. The host owns its root layout, the library owns these
  * rows and their destination pages. An item is always bound to the visible root. */
@@ -41,6 +41,7 @@ class SettingsScope internal constructor(
         if (!available(item)) return
         val value = binding.value
         when (item) {
+            SettingsItem.Language -> FuyaoAppLanguagePreference()
             SettingsItem.Appearance -> FuyaoNavigationPreference(stringResource(R.string.fuyao_appearance),
                 { navigate(AppearanceRoute) }, value.mode.label(), Icons.TwoTone.Brightness6)
             SettingsItem.Style -> FuyaoNavigationPreference(stringResource(R.string.fuyao_style),
@@ -68,23 +69,38 @@ class SettingsScope internal constructor(
 
     @Composable
     fun Group(title: String, vararg items: SettingsItem) {
-        if (items.none(::available)) return
+        val rows = items.distinct().filter(::available)
+        if (rows.isEmpty()) return
+        if (rows.singleOrNull() == SettingsItem.Language && rememberAppLanguages().size < 2) return
         FuyaoSettingsGroup(title) {
-            items.distinct().forEach { item -> key(item) { Item(item) } }
+            rows.forEach { item -> key(item) { Item(item) } }
         }
     }
 
     @Composable
-    fun Personalization() = Group(stringResource(R.string.fuyao_personalize),
-        SettingsItem.Appearance, SettingsItem.Style, SettingsItem.Color)
+    fun Personalization() = Personalization { Item(SettingsItem.Language) }
+
+    @Composable
+    private fun Personalization(language: @Composable () -> Unit) {
+        FuyaoSettingsGroup(stringResource(R.string.fuyao_personalize)) {
+            language()
+            Item(SettingsItem.Appearance)
+            Item(SettingsItem.Style)
+            Item(SettingsItem.Color)
+        }
+    }
 
     @Composable
     fun Interaction() = Group(stringResource(R.string.fuyao_behavior),
         SettingsItem.Motion, SettingsItem.Glass, SettingsItem.Splash)
 
     @Composable
-    fun Content() {
-        Personalization()
+    fun Content() = Content { Item(SettingsItem.Language) }
+
+    /** A host may keep its existing locale-change transaction without duplicating the row. */
+    @Composable
+    fun Content(language: @Composable () -> Unit) {
+        Personalization(language)
         Interaction()
         Group("", SettingsItem.About)
     }

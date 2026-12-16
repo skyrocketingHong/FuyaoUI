@@ -1,0 +1,26 @@
+<resources>
+    <string name="fuyao_clear_search">Borrar búsqueda</string>
+    <string name="fuyao_menu">Menú</string>
+    <string name="fuyao_style">Estilo de diseño</string>
+    <string name="fuyao_display">Pantalla y efectos</string>
+    <string name="fuyao_mode">Modo de visualización</string>
+    <string name="fuyao_system">Sistema</string>
+    <string name="fuyao_light">Claro</string>
+    <string name="fuyao_dark">Oscuro</string>
+    <string name="fuyao_font">Fuente del sistema en estilos clásicos</string>
+    <string name="fuyao_motion">Animaciones</string>
+    <string name="fuyao_blur">Desenfoque progresivo superior</string>
+    <string name="fuyao_glass">Navegación de cristal líquido</string>
+    <string name="fuyao_refresh">Actualizar</string>
+    <string name="fuyao_back">Atrás</string>
+    <string name="fuyao_top">Ir al inicio</string>
+    <string name="fuyao_font_system">Fuente del sistema</string>
+    <string name="fuyao_font_fallback">Vista previa de la tipografía clásica. Los caracteres que faltan usan la fuente del sistema.</string>
+    <string name="fuyao_font_sample">%1$s  Aa Gg Qq 0123456789</string>
+    <string name="fuyao_close_selection">Salir de la selección</string>
+    <string name="fuyao_blur_hint">Desenfoca el contenido al pasar por detrás de la barra superior.</string>
+    <string name="fuyao_blur_unsupported">Requiere Android 12 o posterior.</string>
+    <string name="fuyao_black_hint">Usar fondo negro en modo oscuro.</string>
+    <string name="fuyao_copy_value">Copiar %1$s</string>
+    <string name="fuyao_value_copied">Valor copiado</string>
+</resources>

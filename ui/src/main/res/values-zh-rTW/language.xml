@@ -1,0 +1,9 @@
+<resources>
+    <string name="fuyao_app_language">介面語言</string>
+    <string name="fuyao_language_picker">選擇應用程式語言</string>
+    <string name="fuyao_language_system">跟隨系統</string>
+    <string name="fuyao_language_failure">無法變更應用程式語言。</string>
+    <!-- Android 37.0 framework capital_on and capital_off, Apache-2.0. -->
+    <string name="holo_ics_switch_on">開啟</string>
+    <string name="holo_ics_switch_off">關閉</string>
+</resources>

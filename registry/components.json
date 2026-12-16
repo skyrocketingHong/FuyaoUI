@@ -1247,7 +1247,7 @@
       "MATERIAL3_EXPRESSIVE": "底栏或侧栏",
       "MIUIX": "底栏或侧栏"
     },
-    "check": "点击、横滑和玻璃拖动共用分页位置。滑动切页 540 ms，淡化 220 ms，拖动无补间。高亮随页，读屏选中项只在落定后变更。"
+    "check": "点击、横滑和玻璃拖动共用分页位置。滑动切页 540 ms，淡化 220 ms，拖动无补间。点按切页立即反馈，横滑跨格时反馈，落定只确认读屏选中项。"
   },
   "FuyaoTopAppBar": {
     "group": "导航",
@@ -1748,6 +1748,56 @@
       "MIUIX": "WindowDropdownPreference 或原生单选面板"
     },
     "check": "选中项和说明可读。分区标题与选项对齐，长列表延伸至窗口底边，末项停在安全区内。关闭后恢复焦点。"
+  },
+  "FuyaoAppLanguagePreference": {
+    "group": "设置",
+    "title": "应用界面语言",
+    "source": "FuyaoAppLanguagePreference",
+    "hosts": {
+      "Photos": "本应用语言",
+      "Color": "本应用语言",
+      "Keyboard": "界面语言",
+      "Locale": "界面语言与语言列表"
+    },
+    "themes": {
+      "ECLAIR": "EclairChoiceContent",
+      "FROYO": "EclairChoiceContent",
+      "GINGERBREAD": "EclairChoiceContent",
+      "HOLO_HONEYCOMB": "HoneycombChoiceContent",
+      "HOLO_ICS": "HoloChoiceDialogContent",
+      "HOLO_KITKAT": "HoloChoiceDialogContent",
+      "MATERIAL_LOLLIPOP": "LollipopChoiceContent",
+      "MATERIAL_ROUNDED": "适配：单选面板",
+      "MATERIAL_YOU": "图标行与单选列表",
+      "MATERIAL3_EXPRESSIVE": "图标行与单选列表",
+      "MIUIX": "WindowDropdownPreference 或原生单选面板"
+    },
+    "check": "只列宿主声明的语言。跟随系统和当前语言优先显示。面板关闭后仅提交一次，重选、取消和预览不写入。切换与恢复均不影响系统和其他应用。"
+  },
+  "FuyaoLocaleBadge": {
+    "group": "设置",
+    "title": "语言与地区标记",
+    "source": "FuyaoLocaleBadge",
+    "hosts": {
+      "Photos": "本应用语言",
+      "Color": "本应用语言",
+      "Keyboard": "界面语言",
+      "Locale": "界面语言与语言列表"
+    },
+    "themes": {
+      "ECLAIR": "连续列表文字标记",
+      "FROYO": "连续列表文字标记",
+      "GINGERBREAD": "连续列表文字标记",
+      "HOLO_HONEYCOMB": "连续列表文字标记",
+      "HOLO_ICS": "连续列表文字标记",
+      "HOLO_KITKAT": "连续列表文字标记",
+      "MATERIAL_LOLLIPOP": "连续列表文字标记",
+      "MATERIAL_ROUNDED": "主题色块内的语言或地区标记",
+      "MATERIAL_YOU": "主题色块内的语言或地区标记",
+      "MATERIAL3_EXPRESSIVE": "主题色块内的语言或地区标记",
+      "MIUIX": "主题色块内的语言或地区标记"
+    },
+    "check": "语言码、脚本和地区正确。只对有效的两字母地区使用可选旗帜，数字地区回退语言标记。固定占位，日夜均清晰，读屏不重复。"
   },
   "FuyaoSliderPreference": {
     "group": "设置",
@@ -2304,10 +2354,10 @@
     "title": "触觉反馈",
     "source": "FuyaoHaptics",
     "hosts": {
-      "Color": "·",
-      "Locale": "·",
-      "Photos": "·",
-      "Keyboard": "scrollEndHaptic"
+      "Color": "颜色空间标签",
+      "Locale": "主分页、玻璃底栏",
+      "Photos": "主分页、玻璃底栏",
+      "Keyboard": "预览标签、scrollEndHaptic"
     },
     "themes": {
       "ECLAIR": "共享：系统反馈",
@@ -2322,7 +2372,7 @@
       "MATERIAL3_EXPRESSIVE": "共享：系统反馈",
       "MIUIX": "适配：原生反馈"
     },
-    "check": "页面、长列表和可滚动单选面板调用 scrollEndHaptic。快速甩至首尾仅反馈一次，离开边界后可再触发。系统触觉关闭时保持安静。输入法振动独立。"
+    "check": "有效点按切页和实际拖动跨格时轻触。重选、位置恢复和动画结束不补震。页面、列表和滚动单选面板调用 scrollEndHaptic，惯性触边只反馈一次。遵循系统触觉设置，输入法按键独立。"
   },
   "FuyaoMotion": {
     "group": "反馈",
@@ -2422,7 +2472,7 @@
       "MATERIAL3_EXPRESSIVE": "整页、分组或单行接入，使用宿主偏好",
       "MIUIX": "整页、分组或单行接入，使用宿主偏好"
     },
-    "check": "检查整页、分组、单行和既有导航图接入。外观、风格、主题色、动效和关于连续往返，无重复栈或过期点击。演示存储隔离。"
+    "check": "整页、分组、单行与既有导航图共用本应用语言、外观、风格、主题色、动效和关于。跨主题保留返回栈及滚动位置。连续往返无过期点击，演示存储隔离。"
   },
   "FuyaoLaunchChoice": {
     "group": "设置",

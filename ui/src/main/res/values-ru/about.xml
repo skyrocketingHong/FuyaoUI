@@ -1,0 +1,13 @@
+<resources>
+    <string name="fuyao_about_info">Сведения о приложении</string>
+    <string name="fuyao_license_summary">Лицензии и уведомления для библиотек приложения.</string>
+    <string name="fuyao_project_source">Исходный код</string>
+    <string name="fuyao_open_link_error">Не удалось открыть ссылку.</string>
+    <string name="fuyao_search_licenses">Поиск библиотек и лицензий</string>
+    <string name="fuyao_notices">Лицензии и уведомления</string>
+    <string name="fuyao_library_error">Не удалось загрузить список библиотек.</string>
+    <string name="fuyao_library_retry">Повторить</string>
+    <string name="fuyao_credits">Благодарности</string>
+    <string name="fuyao_project_license">Лицензия проекта</string>
+    <string name="fuyao_build_info">Сведения о сборке</string>
+</resources>

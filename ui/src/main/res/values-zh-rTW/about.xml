@@ -1,0 +1,13 @@
+<resources>
+    <string name="fuyao_about_info">應用資訊</string>
+    <string name="fuyao_license_summary">查看本應用所用開源庫的授權和聲明。</string>
+    <string name="fuyao_project_source">專案原始碼</string>
+    <string name="fuyao_open_link_error">無法打開鏈接</string>
+    <string name="fuyao_search_licenses">搜尋庫名或授權條款</string>
+    <string name="fuyao_notices">授權與聲明</string>
+    <string name="fuyao_library_error">無法讀取依賴清單。</string>
+    <string name="fuyao_library_retry">重試</string>
+    <string name="fuyao_credits">致謝</string>
+    <string name="fuyao_project_license">專案授權</string>
+    <string name="fuyao_build_info">建置資訊</string>
+</resources>

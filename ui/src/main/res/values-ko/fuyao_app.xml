@@ -1,0 +1,205 @@
+<resources>
+    <string name="fuyao_settings">설정</string>
+    <string name="fuyao_about">앱 정보</string>
+    <string name="fuyao_appearance">화면 설정</string>
+    <string name="fuyao_launch">시작 화면 표시 시간</string>
+    <string name="fuyao_no_delay">지연 없음</string>
+    <string name="fuyao_launch_hint">다음에 앱을 시작할 때 적용됩니다.</string>
+    <string name="fuyao_general">일반</string>
+    <string name="fuyao_version">버전</string>
+    <string name="fuyao_author">개발자</string>
+    <string name="fuyao_package">패키지 이름</string>
+    <string name="fuyao_licenses">오픈소스 라이선스</string>
+    <string name="fuyao_license_error">라이선스를 읽을 수 없습니다.</string>
+    <string name="fuyao_cancel">취소</string>
+    <string name="fuyao_discard">저장하지 않은 변경사항을 삭제할까요?</string>
+    <string name="fuyao_discard_action">삭제</string>
+    <string name="fuyao_unavailable">페이지를 사용할 수 없습니다</string>
+    <string name="fuyao_select">선택</string>
+    <string name="fuyao_selected">%1$d개 선택됨</string>
+    <string name="fuyao_select_all">모두 선택</string>
+    <string name="fuyao_clear_selection">선택 해제</string>
+    <string name="fuyao_all">전체</string>
+    <string name="fuyao_filter">필터</string>
+    <string name="fuyao_no_matches">검색 결과 없음</string>
+    <string name="fuyao_reset">초기화</string>
+    <string name="fuyao_expand">펼치기</string>
+    <string name="fuyao_collapse">접기</string>
+    <string name="fuyao_compare">스타일 비교</string>
+    <string name="fuyao_colors">색상 및 대비</string>
+    <string name="fuyao_accent">강조 색상</string>
+    <string name="fuyao_palette">팔레트</string>
+    <string name="fuyao_black">다크 모드에서 순수 검정 사용</string>
+    <string name="fuyao_navigation">탐색</string>
+    <string name="fuyao_bar">하단 바</string>
+    <string name="fuyao_native">기본</string>
+    <string name="fuyao_transparent">투명</string>
+    <string name="fuyao_glass_toolbar">상단 바 리퀴드 글래스 버튼</string>
+    <string name="fuyao_glass_style">리퀴드 글래스</string>
+    <string name="fuyao_glass_editor">리퀴드 글래스 맞춤설정</string>
+    <string name="fuyao_glass_save">적용</string>
+    <string name="fuyao_glass_preset">프리셋</string>
+    <string name="fuyao_glass_original">균형 (기본값)</string>
+    <string name="fuyao_glass_clear">맑게</string>
+    <string name="fuyao_glass_soft">반투명</string>
+    <string name="fuyao_glass_custom">사용자 지정</string>
+    <string name="fuyao_glass_geometry">크기 및 위치</string>
+    <string name="fuyao_glass_material">유리 표면</string>
+    <string name="fuyao_glass_indicator">선택 및 터치</string>
+    <string name="fuyao_glass_test">아래 미리보기를 누르거나 드래그하세요. 적용을 누르면 스타일이 저장됩니다.</string>
+    <string name="fuyao_glass_unavailable">미리보기를 표시하려면 지원되는 스타일과 레이블 공간이 필요합니다.</string>
+    <string name="fuyao_glass_copy">매개변수 복사</string>
+    <string name="fuyao_glass_copied">복사됨</string>
+    <string name="fuyao_glass_height">하단 바 높이</string>
+    <string name="fuyao_glass_inset">표시기 안쪽 여백</string>
+    <string name="fuyao_glass_sides">좌우 여백</string>
+    <string name="fuyao_glass_bottom">상하 간격</string>
+    <string name="fuyao_glass_opacity">표면 불투명도</string>
+    <string name="fuyao_glass_blur">흐림 반경</string>
+    <string name="fuyao_glass_lens_height">렌즈 너비</string>
+    <string name="fuyao_glass_lens_amount">굴절</string>
+    <string name="fuyao_glass_selection_opacity">표시기 불투명도</string>
+    <string name="fuyao_glass_selection_height">누를 때 렌즈 너비</string>
+    <string name="fuyao_glass_selection_amount">누를 때 굴절</string>
+    <string name="fuyao_glass_highlight">하이라이트</string>
+    <string name="fuyao_glass_shadow">그림자</string>
+    <string name="fuyao_glass_inner_shadow">내부 그림자 반경</string>
+    <string name="fuyao_glass_stretch">늘이기</string>
+    <string name="fuyao_glass_vibrancy">색상 선명도</string>
+    <string name="fuyao_glass_dispersion">색 분산</string>
+    <string name="fuyao_edge_radius">상단 흐림</string>
+    <string-array name="fuyao_accent_names">
+        <item>테마 기본값</item>
+        <item>배경화면</item>
+        <item>남색</item>
+        <item>하늘색</item>
+        <item>옥색</item>
+        <item>장미색</item>
+        <item>호박색</item>
+        <item>보라색</item>
+        <item>분홍색</item>
+        <item>빨간색</item>
+        <item>주황색</item>
+        <item>노란색</item>
+        <item>라임색</item>
+        <item>초록색</item>
+        <item>청록색</item>
+        <item>틸색</item>
+        <item>진한 보라색</item>
+        <item>청회색</item>
+        <item>갈색</item>
+        <item>회색</item>
+    </string-array>
+    <string-array name="fuyao_palette_names">
+        <item>톤</item>
+        <item>생동감</item>
+        <item>표현력</item>
+        <item>중립</item>
+        <item>단색</item>
+        <item>무지개</item>
+        <item>과일 샐러드</item>
+        <item>원색 유지</item>
+        <item>콘텐츠</item>
+        <item>CMF</item>
+    </string-array>
+    <string name="fuyao_glass_compare">기본값과 비교</string>
+    <string name="fuyao_glass_reset">기본값으로 복원</string>
+    <string name="fuyao_glass_fit_labels">자동</string>
+    <string name="fuyao_material">Material 3</string>
+    <string name="fuyao_material_expressive">Material 3 Expressive</string>
+    <string name="fuyao_dynamic">다이내믹 색상</string>
+    <string name="fuyao_dynamic_hint">배경화면 색상을 사용합니다.</string>
+    <string name="fuyao_spec">색상 규격</string>
+    <string name="fuyao_spec_year">%1$s 규격</string>
+    <string name="fuyao_spec_only">이 팔레트는 %1$s 규격만 지원합니다.</string>
+    <string name="fuyao_transitions">페이지 전환</string>
+    <string name="fuyao_predictive_animation">예측 뒤로 가기 애니메이션</string>
+    <string name="fuyao_back_animation">뒤로 가기 애니메이션</string>
+    <string-array name="fuyao_back_animations">
+        <item>miuix</item>
+        <item>Android</item>
+        <item>크기 조절</item>
+        <item>클래식</item>
+        <item>시차 이동</item>
+        <item>교차 페이드</item>
+        <item>위로 올리기</item>
+        <item>끄기</item>
+    </string-array>
+    <string name="fuyao_expanded">펼쳐짐</string>
+    <string name="fuyao_collapsed">접힘</string>
+    <string name="fuyao_implementation">구현 정보</string>
+    <string name="fuyao_live_preview">실시간 미리보기</string>
+    <string name="fuyao_preview_colors">색상</string>
+    <string name="fuyao_preview_grid">격자</string>
+    <string name="fuyao_preview_default">기본 미리보기</string>
+    <string name="fuyao_preview_local">구성요소 미리보기</string>
+    <string name="fuyao_preview_style">미리보기 스타일</string>
+    <string name="fuyao_styles_classic">클래식 Android · 2.x</string>
+    <string name="fuyao_styles_holo">Holo · 3–4</string>
+    <string name="fuyao_styles_material">Material Design · 5–9</string>
+    <string name="fuyao_styles_modern">Material 3 · 12 이상</string>
+    <string name="fuyao_styles_miuix">Xiaomi</string>
+    <string-array name="fuyao_palette_notes">
+        <item>부드러운 강조색과 은은한 바탕색을 사용합니다.</item>
+        <item>강조색과 컨트롤의 채도를 높입니다.</item>
+        <item>색조를 바꿔 요소 사이의 대비를 높입니다.</item>
+        <item>차분한 색상으로 콘텐츠를 강조합니다.</item>
+        <item>회색조만 사용합니다.</item>
+        <item>중립색 바탕에 다양한 강조색을 사용합니다.</item>
+        <item>기본 색조를 바꾸고 밝은 보조색을 추가합니다.</item>
+        <item>원본 색조를 유지하고 보색을 강조색으로 사용합니다.</item>
+        <item>원본 이미지의 색상에 가깝게 유지합니다.</item>
+        <item>2026년 색상, 소재 및 마감 규격을 사용합니다.</item>
+    </string-array>
+    <string-array name="fuyao_spec_notes">
+        <item>기본 Material 3 색조 매핑입니다.</item>
+        <item>표현적인 색조로 바탕과 컨트롤의 대비를 조절합니다.</item>
+        <item>CMF 색상을 바탕과 강조색에 적용합니다.</item>
+    </string-array>
+    <string name="fuyao_custom_seed">사용자 지정 색상 (#RRGGBB)</string>
+    <string name="fuyao_contrast">대비</string>
+    <string-array name="fuyao_contrasts">
+        <item>기본</item>
+        <item>중간</item>
+        <item>높음</item>
+    </string-array>
+    <string name="fuyao_color_source">색상 소스</string>
+    <string name="fuyao_color_roles">색상 미리보기</string>
+    <string name="fuyao_spec_info">팔레트에 따라 사용 가능한 규격이 달라집니다. 팔레트를 바꿔도 선호 버전은 유지됩니다.</string>
+    <string name="fuyao_personalize">맞춤설정</string>
+    <string name="fuyao_behavior">상호작용 및 시작</string>
+    <string name="fuyao_navigation_motion">탐색 및 애니메이션</string>
+    <string name="fuyao_motion_only">페이지 애니메이션</string>
+    <string name="fuyao_font_title">글꼴</string>
+    <string name="fuyao_edge_title">스크롤 효과</string>
+    <string name="fuyao_motion_disabled">애니메이션 꺼짐</string>
+    <string name="fuyao_motion_enabled">애니메이션 켜짐</string>
+    <string name="fuyao_glass_hint">크기, 굴절 및 조명</string>
+    <string name="fuyao_preview_normal">기본</string>
+    <string name="fuyao_preview_black">순수 검정</string>
+    <string name="fuyao_preview_auto">자동</string>
+    <string name="fuyao_try_transition">전환 미리보기</string>
+    <string-array name="fuyao_transition_hints">
+        <item>이전 페이지가 앞 페이지 속도의 4분의 1로 이동합니다.</item>
+        <item>현재 페이지가 작아지며 사라지고 이전 페이지가 나타납니다.</item>
+        <item>손가락을 중심으로 축소되고 손을 떼면 옆으로 이동합니다.</item>
+        <item>이전 페이지가 측면에서 돌아옵니다.</item>
+        <item>두 페이지가 가로로 조금씩 이동합니다.</item>
+        <item>두 페이지가 움직이지 않고 교차 전환됩니다.</item>
+        <item>현재 페이지가 아래로 내려가며 이전 페이지가 나타납니다.</item>
+        <item>즉시 돌아갑니다. 다른 애니메이션은 유지됩니다.</item>
+    </string-array>
+    <string name="fuyao_glass_growth">렌즈 높이 증가</string>
+    <string name="fuyao_glass_magnification">아이콘 및 레이블 확대</string>
+    <string name="fuyao_glass_lighting">조명 및 그림자</string>
+    <string name="fuyao_glass_wide">넓은 크리스탈</string>
+    <string name="fuyao_tab_animation">탭 애니메이션</string>
+    <string name="fuyao_tab_slide">슬라이드</string>
+    <string name="fuyao_tab_fade">페이드</string>
+    <string name="fuyao_exit_direction">종료 방향</string>
+    <string-array name="fuyao_exit_directions">
+        <item>제스처 따르기</item>
+        <item>항상 오른쪽</item>
+        <item>항상 왼쪽</item>
+    </string-array>
+</resources>

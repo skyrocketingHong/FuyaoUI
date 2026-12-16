@@ -1,0 +1,9 @@
+<resources>
+    <string name="fuyao_app_language">앱 언어</string>
+    <string name="fuyao_language_picker">앱 언어 선택</string>
+    <string name="fuyao_language_system">시스템 설정 사용</string>
+    <string name="fuyao_language_failure">앱 언어를 변경할 수 없습니다.</string>
+    <!-- Android 37.0 framework capital_on and capital_off, Apache-2.0. -->
+    <string name="holo_ics_switch_on">사용 설정</string>
+    <string name="holo_ics_switch_off">사용 안함</string>
+</resources>

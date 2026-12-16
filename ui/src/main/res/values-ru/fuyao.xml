@@ -1,0 +1,26 @@
+<resources>
+    <string name="fuyao_clear_search">Очистить поиск</string>
+    <string name="fuyao_menu">Меню</string>
+    <string name="fuyao_style">Стиль оформления</string>
+    <string name="fuyao_display">Отображение и эффекты</string>
+    <string name="fuyao_mode">Режим отображения</string>
+    <string name="fuyao_system">Системный</string>
+    <string name="fuyao_light">Светлый</string>
+    <string name="fuyao_dark">Тёмный</string>
+    <string name="fuyao_font">Системный шрифт для классических тем</string>
+    <string name="fuyao_motion">Анимация</string>
+    <string name="fuyao_blur">Плавное размытие вверху</string>
+    <string name="fuyao_glass">Навигация с жидким стеклом</string>
+    <string name="fuyao_refresh">Обновить</string>
+    <string name="fuyao_back">Назад</string>
+    <string name="fuyao_top">В начало</string>
+    <string name="fuyao_font_system">Системный шрифт</string>
+    <string name="fuyao_font_fallback">Образец классического шрифта. Для недостающих символов используется системный шрифт.</string>
+    <string name="fuyao_font_sample">%1$s  Aa Gg Qq 0123456789</string>
+    <string name="fuyao_close_selection">Выйти из режима выбора</string>
+    <string name="fuyao_blur_hint">Размывать содержимое при прокрутке под верхней панелью.</string>
+    <string name="fuyao_blur_unsupported">Требуется Android 12 или новее.</string>
+    <string name="fuyao_black_hint">Чёрный фон в тёмном режиме.</string>
+    <string name="fuyao_copy_value">Скопировать %1$s</string>
+    <string name="fuyao_value_copied">Значение скопировано</string>
+</resources>

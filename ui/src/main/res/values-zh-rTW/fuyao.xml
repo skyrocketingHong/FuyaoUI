@@ -1,0 +1,26 @@
+<resources>
+    <string name="fuyao_clear_search">清除搜尋</string>
+    <string name="fuyao_menu">菜單</string>
+    <string name="fuyao_style">設計風格</string>
+    <string name="fuyao_display">顯示與特效</string>
+    <string name="fuyao_mode">顯示模式</string>
+    <string name="fuyao_system">跟隨系統</string>
+    <string name="fuyao_light">淺色</string>
+    <string name="fuyao_dark">深色</string>
+    <string name="fuyao_font">年代主題使用系統字型</string>
+    <string name="fuyao_motion">動畫</string>
+    <string name="fuyao_blur">頂部漸進式模糊</string>
+    <string name="fuyao_glass">液態玻璃底欄</string>
+    <string name="fuyao_refresh">刷新</string>
+    <string name="fuyao_back">返回</string>
+    <string name="fuyao_top">回到頂部</string>
+    <string name="fuyao_font_system">系統字型</string>
+    <string name="fuyao_font_fallback">年代字型預覽。原字型缺少的中文字形由系統補齊。</string>
+    <string name="fuyao_font_sample">%1$s  扶搖 Aa Gg Qq 0123456789</string>
+    <string name="fuyao_close_selection">退出選擇</string>
+    <string name="fuyao_blur_hint">內容滾進頂欄下方時逐漸模糊。</string>
+    <string name="fuyao_blur_unsupported">需要 Android 12 或更高版本。</string>
+    <string name="fuyao_black_hint">深色模式下將頁面背景設為純黑色。</string>
+    <string name="fuyao_copy_value">複製%1$s</string>
+    <string name="fuyao_value_copied">已複製數值</string>
+</resources>

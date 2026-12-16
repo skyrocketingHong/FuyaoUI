@@ -1,0 +1,203 @@
+<resources>
+    <string name="fuyao_settings">設定</string>
+    <string name="fuyao_about">關於</string>
+    <string name="fuyao_appearance">外觀</string>
+    <string name="fuyao_launch">啟動畫面時長</string>
+    <string name="fuyao_no_delay">不額外停留</string>
+    <string name="fuyao_launch_hint">下次啟動應用時生效。</string>
+    <string name="fuyao_general">通用</string>
+    <string name="fuyao_version">版本</string>
+    <string name="fuyao_author">開發者</string>
+    <string name="fuyao_package">套件名稱</string>
+    <string name="fuyao_licenses">開放原始碼授權</string>
+    <string name="fuyao_license_error">無法讀取授權文件。</string>
+    <string name="fuyao_cancel">取消</string>
+    <string name="fuyao_discard">放棄尚未保存的修改？</string>
+    <string name="fuyao_discard_action">放棄修改</string>
+    <string name="fuyao_unavailable">頁面不可用</string>
+    <string name="fuyao_select">選擇</string>
+    <string name="fuyao_selected">已選 %1$d 項</string>
+    <string name="fuyao_select_all">全選</string>
+    <string name="fuyao_clear_selection">清空選擇</string>
+    <string name="fuyao_all">全部</string>
+    <string name="fuyao_filter">篩選</string>
+    <string name="fuyao_no_matches">沒有匹配項</string>
+    <string name="fuyao_reset">重置</string>
+    <string name="fuyao_expand">展開</string>
+    <string name="fuyao_collapse">收起</string>
+    <string name="fuyao_compare">對照風格</string>
+    <string name="fuyao_colors">色彩與對比度</string>
+    <string name="fuyao_accent">主題色彩</string>
+    <string name="fuyao_palette">色板</string>
+    <string name="fuyao_black">深色模式使用純黑背景</string>
+    <string name="fuyao_navigation">導航</string>
+    <string name="fuyao_bar">底欄樣式</string>
+    <string name="fuyao_native">普通</string>
+    <string name="fuyao_transparent">透明</string>
+    <string name="fuyao_glass_toolbar">頂部液態玻璃按鈕</string>
+    <string name="fuyao_glass_style">液態玻璃</string>
+    <string name="fuyao_glass_editor">調整液態玻璃</string>
+    <string name="fuyao_glass_save">應用</string>
+    <string name="fuyao_glass_preset">預設</string>
+    <string name="fuyao_glass_original">均衡（預設）</string>
+    <string name="fuyao_glass_clear">清透</string>
+    <string name="fuyao_glass_soft">磨砂</string>
+    <string name="fuyao_glass_custom">自定義</string>
+    <string name="fuyao_glass_geometry">尺寸與位置</string>
+    <string name="fuyao_glass_material">玻璃表面</string>
+    <string name="fuyao_glass_indicator">選中與按壓</string>
+    <string name="fuyao_glass_test">可點按或拖動下方底欄預覽。點擊“應用”後啟用。</string>
+    <string name="fuyao_glass_unavailable">當前風格或可用空間不支持玻璃預覽。</string>
+    <string name="fuyao_glass_copy">複製參數</string>
+    <string name="fuyao_glass_copied">已複製</string>
+    <string name="fuyao_glass_height">底欄高度</string>
+    <string name="fuyao_glass_inset">指示器內縮</string>
+    <string name="fuyao_glass_sides">兩側邊距</string>
+    <string name="fuyao_glass_bottom">上下間距</string>
+    <string name="fuyao_glass_opacity">表面不透明度</string>
+    <string name="fuyao_glass_blur">模糊半徑</string>
+    <string name="fuyao_glass_lens_height">折射邊緣寬度</string>
+    <string name="fuyao_glass_lens_amount">折射強度</string>
+    <string name="fuyao_glass_selection_opacity">指示器不透明度</string>
+    <string name="fuyao_glass_selection_height">按壓折射寬度</string>
+    <string name="fuyao_glass_selection_amount">按壓折射強度</string>
+    <string name="fuyao_glass_highlight">高光強度</string>
+    <string name="fuyao_glass_shadow">投影強度</string>
+    <string name="fuyao_glass_inner_shadow">內陰影半徑</string>
+    <string name="fuyao_glass_stretch">拉伸幅度</string>
+    <string name="fuyao_glass_vibrancy">增強色彩</string>
+    <string name="fuyao_glass_dispersion">按壓色散</string>
+    <string name="fuyao_edge_radius">頂部模糊半徑</string>
+    <string-array name="fuyao_accent_names">
+        <item>主題預設</item>
+        <item>跟隨桌布</item>
+        <item>靛藍</item>
+        <item>天藍</item>
+        <item>翡翠</item>
+        <item>玫瑰</item>
+        <item>琥珀</item>
+        <item>紫羅蘭</item>
+        <item>櫻粉</item>
+        <item>朱紅</item>
+        <item>橘橙</item>
+        <item>明黃</item>
+        <item>青檸</item>
+        <item>松綠</item>
+        <item>青碧</item>
+        <item>湖藍</item>
+        <item>深紫</item>
+        <item>藍灰</item>
+        <item>栗棕</item>
+        <item>岩灰</item>
+    </string-array>
+    <string-array name="fuyao_palette_names">
+        <item>柔和</item>
+        <item>鮮明</item>
+        <item>表現力</item>
+        <item>中性</item>
+        <item>單色</item>
+        <item>彩虹</item>
+        <item>繽紛</item>
+        <item>保真</item>
+        <item>內容</item>
+        <item>CMF</item>
+    </string-array>
+    <string name="fuyao_glass_compare">與預設效果對照</string>
+    <string name="fuyao_glass_reset">恢復預設參數</string>
+    <string name="fuyao_glass_fit_labels">自動</string>
+    <string name="fuyao_material">Material 3</string>
+    <string name="fuyao_material_expressive">Material 3 Expressive</string>
+    <string name="fuyao_dynamic">動態配色</string>
+    <string name="fuyao_dynamic_hint">從系統桌布提取主題色彩。</string>
+    <string name="fuyao_spec">顏色規範</string>
+    <string name="fuyao_spec_year">%1$s 規範</string>
+    <string name="fuyao_spec_only">此色板僅支持 %1$s 規範。</string>
+    <string name="fuyao_transitions">頁面轉場</string>
+    <string name="fuyao_predictive_animation">預測性返回動畫</string>
+    <string name="fuyao_back_animation">返回動畫</string>
+    <string-array name="fuyao_back_animations">
+        <item>miuix</item>
+        <item>Android</item>
+        <item>縮放</item>
+        <item>經典</item>
+        <item>視差滑動</item>
+        <item>交叉淡化</item>
+        <item>縱向升降</item>
+        <item>關閉</item>
+    </string-array>
+    <string name="fuyao_expanded">已展開</string>
+    <string name="fuyao_collapsed">已收起</string>
+    <string name="fuyao_implementation">實現資訊</string>
+    <string name="fuyao_live_preview">即時預覽</string>
+    <string name="fuyao_preview_colors">色彩</string>
+    <string name="fuyao_preview_grid">格線</string>
+    <string name="fuyao_preview_default">預設效果</string>
+    <string name="fuyao_preview_local">元件預覽</string>
+    <string name="fuyao_preview_style">預覽風格</string>
+    <string name="fuyao_styles_classic">經典 Android · 2.x</string>
+    <string name="fuyao_styles_holo">Holo · 3–4</string>
+    <string name="fuyao_styles_material">Material Design · 5–9</string>
+    <string name="fuyao_styles_modern">Material 3 · 12 及以後</string>
+    <string name="fuyao_styles_miuix">小米風格</string>
+    <string-array name="fuyao_palette_notes">
+        <item>主色柔和，背景帶少量主題色彩。</item>
+        <item>提高飽和度，突出按鈕和選中項。</item>
+        <item>拉開主色與輔助色的色相差異。</item>
+        <item>降低整體飽和度，讓內容更突出。</item>
+        <item>僅使用黑、白和灰階。</item>
+        <item>用中性背景襯托彩色控制項。</item>
+        <item>偏移主色色相，搭配明快的輔助色。</item>
+        <item>保持原色傾向，搭配互補色。</item>
+        <item>保留源圖像的色彩關係，適合桌布配色。</item>
+        <item>按 2026 規範生成色彩、材質和表面配色。</item>
+    </string-array>
+    <string-array name="fuyao_spec_notes">
+        <item>採用 Material 3 初版的明度分配。</item>
+        <item>按 Expressive 規範調整表面和控制項的明暗對比。</item>
+        <item>將 CMF 配色映射到界面表面和強調色。</item>
+    </string-array>
+    <string name="fuyao_custom_seed">自定義顏色 (#RRGGBB)</string>
+    <string name="fuyao_contrast">對比度</string>
+    <string-array name="fuyao_contrasts">
+        <item>標準</item><item>中等</item><item>高</item>
+    </string-array>
+    <string name="fuyao_color_source">配色來源</string>
+    <string name="fuyao_color_roles">配色預覽</string>
+    <string name="fuyao_spec_info">可選規範由色板決定。切換色板時會保留你偏好的版本。</string>
+    <string name="fuyao_personalize">個性化</string>
+    <string name="fuyao_behavior">交互與啟動</string>
+    <string name="fuyao_navigation_motion">導航與動效</string>
+    <string name="fuyao_motion_only">頁面動效</string>
+    <string name="fuyao_font_title">字型</string>
+    <string name="fuyao_edge_title">捲動效果</string>
+    <string name="fuyao_motion_disabled">已關閉動畫</string>
+    <string name="fuyao_motion_enabled">已開啟動畫</string>
+    <string name="fuyao_glass_hint">尺寸、折射與光影</string>
+    <string name="fuyao_preview_normal">標準</string>
+    <string name="fuyao_preview_black">純黑</string>
+    <string name="fuyao_preview_auto">自動</string>
+    <string name="fuyao_try_transition">預覽轉場</string>
+    <string-array name="fuyao_transition_hints">
+        <item>前頁以四分之一的速度滑回，形成層次。</item>
+        <item>當前頁面縮小並淡出，前頁逐漸顯現。</item>
+        <item>圍繞手指位置縮小頁面，松手後再向側邊退出。</item>
+        <item>前頁從側邊完整滑回。</item>
+        <item>兩頁沿水平方向小幅錯開。</item>
+        <item>頁面交替淡入淡出，不產生橫向位移。</item>
+        <item>當前頁面向下退場，露出下方頁面。</item>
+        <item>直接返回上一頁，其他動效保持開啟。</item>
+    </string-array>
+    <string name="fuyao_glass_growth">按壓鏡片增高</string>
+    <string name="fuyao_glass_magnification">圖標與文字放大</string>
+    <string name="fuyao_glass_lighting">光影</string>
+    <string name="fuyao_glass_wide">寬幅晶透</string>
+    <string name="fuyao_tab_animation">標籤切換動畫</string>
+    <string name="fuyao_tab_slide">滑動</string>
+    <string name="fuyao_tab_fade">淡化</string>
+    <string name="fuyao_exit_direction">退出方向</string>
+    <string-array name="fuyao_exit_directions">
+        <item>跟隨手勢</item>
+        <item>始終向右</item>
+        <item>始終向左</item>
+    </string-array>
+</resources>

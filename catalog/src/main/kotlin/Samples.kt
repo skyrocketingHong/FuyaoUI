@@ -150,6 +150,15 @@ private fun SampleContent(id: String, state: DemoState) {
                 FuyaoButton(title, show)
                 FuyaoConfirmDialog(open, title, state.draft, save, cancel, { state.saved = state.draft; close() }, close)
             }
+            "AppLanguagePreference" -> {
+                var choice by rememberSaveable { mutableStateOf<String?>(null) }
+                FuyaoSettingsGroup("") {
+                    FuyaoAppLanguagePreference(listOf("zh-CN", "en", "ja", "pt-BR"), choice) { choice = it }
+                }
+            }
+            "LocaleBadge" -> Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                listOf("zh-CN", "en", "ja", "pt-BR").forEach { tag -> FuyaoLocaleBadge(tag, true, false) }
+            }
             "FormField" -> FuyaoFormField(state.draft, { state.draft = it }, Modifier.fillMaxWidth().padding(16.dp),
                 label = title, maxLines = 3, supportingText = label("Up to 32 characters", "最多 32 个字符"),
                 isError = state.draft.length > 32)

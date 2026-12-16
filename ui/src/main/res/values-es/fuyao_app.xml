@@ -1,0 +1,205 @@
+<resources>
+    <string name="fuyao_settings">Ajustes</string>
+    <string name="fuyao_about">Acerca de</string>
+    <string name="fuyao_appearance">Apariencia</string>
+    <string name="fuyao_launch">Duración de la pantalla de inicio</string>
+    <string name="fuyao_no_delay">Sin demora</string>
+    <string name="fuyao_launch_hint">Se aplicará al volver a abrir la aplicación.</string>
+    <string name="fuyao_general">General</string>
+    <string name="fuyao_version">Versión</string>
+    <string name="fuyao_author">Desarrollador</string>
+    <string name="fuyao_package">Nombre del paquete</string>
+    <string name="fuyao_licenses">Licencias de código abierto</string>
+    <string name="fuyao_license_error">No se pudo leer esta licencia.</string>
+    <string name="fuyao_cancel">Cancelar</string>
+    <string name="fuyao_discard">¿Descartar los cambios sin guardar?</string>
+    <string name="fuyao_discard_action">Descartar</string>
+    <string name="fuyao_unavailable">Página no disponible</string>
+    <string name="fuyao_select">Seleccionar</string>
+    <string name="fuyao_selected">Selección de %1$d</string>
+    <string name="fuyao_select_all">Seleccionar todo</string>
+    <string name="fuyao_clear_selection">Borrar selección</string>
+    <string name="fuyao_all">Todo</string>
+    <string name="fuyao_filter">Filtro</string>
+    <string name="fuyao_no_matches">Sin resultados</string>
+    <string name="fuyao_reset">Restablecer</string>
+    <string name="fuyao_expand">Desplegar</string>
+    <string name="fuyao_collapse">Contraer</string>
+    <string name="fuyao_compare">Comparar estilos</string>
+    <string name="fuyao_colors">Color y contraste</string>
+    <string name="fuyao_accent">Color de acento</string>
+    <string name="fuyao_palette">Paleta</string>
+    <string name="fuyao_black">Negro puro en modo oscuro</string>
+    <string name="fuyao_navigation">Navegación</string>
+    <string name="fuyao_bar">Barra inferior</string>
+    <string name="fuyao_native">Estándar</string>
+    <string name="fuyao_transparent">Transparente</string>
+    <string name="fuyao_glass_toolbar">Botones de cristal líquido en la barra superior</string>
+    <string name="fuyao_glass_style">Cristal líquido</string>
+    <string name="fuyao_glass_editor">Personalizar cristal líquido</string>
+    <string name="fuyao_glass_save">Aplicar</string>
+    <string name="fuyao_glass_preset">Preajuste</string>
+    <string name="fuyao_glass_original">Equilibrado (predeterminado)</string>
+    <string name="fuyao_glass_clear">Transparente</string>
+    <string name="fuyao_glass_soft">Esmerilado</string>
+    <string name="fuyao_glass_custom">Personalizado</string>
+    <string name="fuyao_glass_geometry">Tamaño y posición</string>
+    <string name="fuyao_glass_material">Superficie de cristal</string>
+    <string name="fuyao_glass_indicator">Selección y toque</string>
+    <string name="fuyao_glass_test">Toca o arrastra la vista previa. Pulsa Aplicar para usar el estilo.</string>
+    <string name="fuyao_glass_unavailable">La vista previa requiere un estilo compatible y espacio para las etiquetas.</string>
+    <string name="fuyao_glass_copy">Copiar parámetros</string>
+    <string name="fuyao_glass_copied">Copiado</string>
+    <string name="fuyao_glass_height">Altura de la barra</string>
+    <string name="fuyao_glass_inset">Margen del indicador</string>
+    <string name="fuyao_glass_sides">Márgenes laterales</string>
+    <string name="fuyao_glass_bottom">Espaciado vertical</string>
+    <string name="fuyao_glass_opacity">Opacidad de la superficie</string>
+    <string name="fuyao_glass_blur">Radio de desenfoque</string>
+    <string name="fuyao_glass_lens_height">Ancho de la lente</string>
+    <string name="fuyao_glass_lens_amount">Refracción</string>
+    <string name="fuyao_glass_selection_opacity">Opacidad del indicador</string>
+    <string name="fuyao_glass_selection_height">Ancho de la lente al pulsar</string>
+    <string name="fuyao_glass_selection_amount">Refracción al pulsar</string>
+    <string name="fuyao_glass_highlight">Brillo</string>
+    <string name="fuyao_glass_shadow">Sombra</string>
+    <string name="fuyao_glass_inner_shadow">Radio de sombra interior</string>
+    <string name="fuyao_glass_stretch">Estiramiento</string>
+    <string name="fuyao_glass_vibrancy">Intensidad del color</string>
+    <string name="fuyao_glass_dispersion">Dispersión cromática</string>
+    <string name="fuyao_edge_radius">Desenfoque superior</string>
+    <string-array name="fuyao_accent_names">
+        <item>Predeterminado</item>
+        <item>Fondo de pantalla</item>
+        <item>Índigo</item>
+        <item>Celeste</item>
+        <item>Jade</item>
+        <item>Rosa</item>
+        <item>Ámbar</item>
+        <item>Violeta</item>
+        <item>Rosa intenso</item>
+        <item>Rojo</item>
+        <item>Naranja</item>
+        <item>Amarillo</item>
+        <item>Lima</item>
+        <item>Verde</item>
+        <item>Cian</item>
+        <item>Verde azulado</item>
+        <item>Morado oscuro</item>
+        <item>Gris azulado</item>
+        <item>Marrón</item>
+        <item>Gris</item>
+    </string-array>
+    <string-array name="fuyao_palette_names">
+        <item>Tonal</item>
+        <item>Vibrante</item>
+        <item>Expresiva</item>
+        <item>Neutra</item>
+        <item>Monocroma</item>
+        <item>Arcoíris</item>
+        <item>Macedonia</item>
+        <item>Fiel</item>
+        <item>Contenido</item>
+        <item>CMF</item>
+    </string-array>
+    <string name="fuyao_glass_compare">Comparar con el valor predeterminado</string>
+    <string name="fuyao_glass_reset">Restaurar valores predeterminados</string>
+    <string name="fuyao_glass_fit_labels">Automático</string>
+    <string name="fuyao_material">Material 3</string>
+    <string name="fuyao_material_expressive">Material 3 Expressive</string>
+    <string name="fuyao_dynamic">Color dinámico</string>
+    <string name="fuyao_dynamic_hint">Usa los colores del fondo de pantalla.</string>
+    <string name="fuyao_spec">Especificación de color</string>
+    <string name="fuyao_spec_year">Especificación %1$s</string>
+    <string name="fuyao_spec_only">Esta paleta solo admite la especificación %1$s.</string>
+    <string name="fuyao_transitions">Transiciones de página</string>
+    <string name="fuyao_predictive_animation">Animación de retroceso predictivo</string>
+    <string name="fuyao_back_animation">Animación de retroceso</string>
+    <string-array name="fuyao_back_animations">
+        <item>miuix</item>
+        <item>Android</item>
+        <item>Escala</item>
+        <item>Clásica</item>
+        <item>Paralaje</item>
+        <item>Fundido</item>
+        <item>Elevación</item>
+        <item>Desactivada</item>
+    </string-array>
+    <string name="fuyao_expanded">Desplegado</string>
+    <string name="fuyao_collapsed">Contraído</string>
+    <string name="fuyao_implementation">Detalles de implementación</string>
+    <string name="fuyao_live_preview">Vista previa en vivo</string>
+    <string name="fuyao_preview_colors">Colores</string>
+    <string name="fuyao_preview_grid">Cuadrícula</string>
+    <string name="fuyao_preview_default">Vista previa predeterminada</string>
+    <string name="fuyao_preview_local">Vista previa del componente</string>
+    <string name="fuyao_preview_style">Estilo de vista previa</string>
+    <string name="fuyao_styles_classic">Android clásico · 2.x</string>
+    <string name="fuyao_styles_holo">Holo · 3–4</string>
+    <string name="fuyao_styles_material">Material Design · 5–9</string>
+    <string name="fuyao_styles_modern">Material 3 · 12 o posterior</string>
+    <string name="fuyao_styles_miuix">Xiaomi</string>
+    <string-array name="fuyao_palette_notes">
+        <item>Acentos suaves y superficies ligeramente teñidas.</item>
+        <item>Acentos intensos y controles más saturados.</item>
+        <item>Cambia los tonos para aumentar el contraste.</item>
+        <item>Los tonos discretos destacan el contenido.</item>
+        <item>Solo utiliza tonos de gris.</item>
+        <item>Acentos de color en superficies neutras.</item>
+        <item>Cambia el tono principal y añade colores de apoyo más luminosos.</item>
+        <item>Conserva el tono inicial y añade un acento complementario.</item>
+        <item>Mantiene los colores de la imagen original.</item>
+        <item>Usa la especificación de color, material y acabado de 2026.</item>
+    </string-array>
+    <string-array name="fuyao_spec_notes">
+        <item>Asignación de tonos original de Material 3.</item>
+        <item>Los tonos expresivos ajustan el contraste entre controles y superficies.</item>
+        <item>Asigna colores CMF a superficies y acentos.</item>
+    </string-array>
+    <string name="fuyao_custom_seed">Color personalizado (#RRGGBB)</string>
+    <string name="fuyao_contrast">Contraste</string>
+    <string-array name="fuyao_contrasts">
+        <item>Estándar</item>
+        <item>Medio</item>
+        <item>Alto</item>
+    </string-array>
+    <string name="fuyao_color_source">Origen del color</string>
+    <string name="fuyao_color_roles">Vista previa de colores</string>
+    <string name="fuyao_spec_info">La paleta determina las especificaciones disponibles. Tu versión preferida se guarda al cambiar de paleta.</string>
+    <string name="fuyao_personalize">Personalización</string>
+    <string name="fuyao_behavior">Interacción e inicio</string>
+    <string name="fuyao_navigation_motion">Navegación y animación</string>
+    <string name="fuyao_motion_only">Animación de página</string>
+    <string name="fuyao_font_title">Tipografía</string>
+    <string name="fuyao_edge_title">Efectos de desplazamiento</string>
+    <string name="fuyao_motion_disabled">Animaciones desactivadas</string>
+    <string name="fuyao_motion_enabled">Animaciones activadas</string>
+    <string name="fuyao_glass_hint">Tamaño, refracción e iluminación</string>
+    <string name="fuyao_preview_normal">Estándar</string>
+    <string name="fuyao_preview_black">Negro puro</string>
+    <string name="fuyao_preview_auto">Automático</string>
+    <string name="fuyao_try_transition">Probar transición</string>
+    <string-array name="fuyao_transition_hints">
+        <item>La página anterior se desliza a un cuarto de la velocidad de la actual.</item>
+        <item>La página actual se reduce y se desvanece al volver la anterior.</item>
+        <item>La página se encoge alrededor del dedo y se desliza al soltarlo.</item>
+        <item>La página anterior vuelve desde un lateral.</item>
+        <item>Ambas páginas se desplazan un poco en horizontal.</item>
+        <item>Las páginas se funden sin desplazamiento.</item>
+        <item>La página actual baja y deja ver la anterior.</item>
+        <item>Vuelve de inmediato sin desactivar las demás animaciones.</item>
+    </string-array>
+    <string name="fuyao_glass_growth">Aumento de altura de la lente</string>
+    <string name="fuyao_glass_magnification">Aumento de iconos y texto</string>
+    <string name="fuyao_glass_lighting">Iluminación y sombras</string>
+    <string name="fuyao_glass_wide">Cristal ancho</string>
+    <string name="fuyao_tab_animation">Animación de pestañas</string>
+    <string name="fuyao_tab_slide">Deslizar</string>
+    <string name="fuyao_tab_fade">Fundido</string>
+    <string name="fuyao_exit_direction">Dirección de salida</string>
+    <string-array name="fuyao_exit_directions">
+        <item>Seguir gesto</item>
+        <item>Siempre hacia la derecha</item>
+        <item>Siempre hacia la izquierda</item>
+    </string-array>
+</resources>

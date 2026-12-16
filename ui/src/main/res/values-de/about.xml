@@ -1,0 +1,13 @@
+<resources>
+    <string name="fuyao_about_info">App-Informationen</string>
+    <string name="fuyao_license_summary">Lizenzen und Hinweise zu den verwendeten Bibliotheken anzeigen.</string>
+    <string name="fuyao_project_source">Quellcode</string>
+    <string name="fuyao_open_link_error">Link konnte nicht geöffnet werden.</string>
+    <string name="fuyao_search_licenses">Bibliotheken und Lizenzen suchen</string>
+    <string name="fuyao_notices">Lizenzen und Hinweise</string>
+    <string name="fuyao_library_error">Bibliotheksliste konnte nicht geladen werden.</string>
+    <string name="fuyao_library_retry">Erneut versuchen</string>
+    <string name="fuyao_credits">Danksagungen</string>
+    <string name="fuyao_project_license">Projektlizenz</string>
+    <string name="fuyao_build_info">Build-Informationen</string>
+</resources>

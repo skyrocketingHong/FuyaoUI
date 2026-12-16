@@ -1,0 +1,23 @@
+<resources>
+    <string name="wave_shape">Kapseln</string>
+    <string name="wave_glow_hint">Farben folgen dem Klang. Deaktivieren für die Akzentfarbe.</string>
+    <string name="wave_auto">Bandzahl an die Breite anpassen</string>
+    <string name="wave_count">Frequenzbänder</string>
+    <string name="wave_thin">Feine Linien</string>
+    <string name="wave_width">Breite</string>
+    <string name="wave_gap">Abstand</string>
+    <string name="wave_height">Höhe</string>
+    <string name="wave_reach">Maximale Höhe</string>
+    <string name="wave_expansion">Ausdehnung</string>
+    <string name="wave_signal">Audioreaktion</string>
+    <string name="wave_gain">Eingangsverstärkung</string>
+    <string name="wave_attack">Ansprechverhalten</string>
+    <string name="wave_gate">Rauschschwelle</string>
+    <string name="wave_motion">Bewegung</string>
+    <string name="wave_spring">Federanimation</string>
+    <string name="wave_response">Reaktionszeit</string>
+    <string name="wave_damping">Dämpfung</string>
+    <string name="wave_pause">Pausendauer</string>
+    <string name="wave_pause_damping">Dämpfung beim Pausieren</string>
+    <string name="wave_reset">Spektrum zurücksetzen</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+    <string name="fuyao_app_language">App-Sprache</string>
+    <string name="fuyao_language_picker">App-Sprache auswählen</string>
+    <string name="fuyao_language_system">Systemsprache</string>
+    <string name="fuyao_language_failure">Die Sprache konnte nicht geändert werden.</string>
+    <!-- Android 37.0 framework capital_on and capital_off, Apache-2.0. -->
+    <string name="holo_ics_switch_on">AN</string>
+    <string name="holo_ics_switch_off">AUS</string>
+</resources>

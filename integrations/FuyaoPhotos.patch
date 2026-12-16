@@ -60,7 +60,12 @@ diff --git a/android/app/build.gradle.kts b/android/app/build.gradle.kts
 diff --git a/android/app/src/main/AndroidManifest.xml b/android/app/src/main/AndroidManifest.xml
 --- a/android/app/src/main/AndroidManifest.xml
 +++ b/android/app/src/main/AndroidManifest.xml
-@@ -16,7 +16,7 @@
+@@ -12,11 +12,12 @@
+     android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round"
+     android:supportsRtl="true" android:enableOnBackInvokedCallback="true"
+     android:localeConfig="@xml/locales_config" android:theme="@style/Theme.FuyaoPhotoInfo">
++    <meta-data android:name="ing.fuyaoskyrocket.ui.LOCALES" android:resource="@xml/locales_config" />
+     <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.fileprovider"
        android:exported="false" android:grantUriPermissions="true">
        <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/camera_paths" />
      </provider>
@@ -93,7 +98,7 @@ new file mode 100644
 diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/MainActivity.kt b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/MainActivity.kt
 --- a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/MainActivity.kt
 +++ b/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/MainActivity.kt
-@@ -1,5 +1,9 @@
+@@ -1,6 +1,12 @@
  package ing.fuyaoskyrocket.photoinfo
 
 +import ing.fuyaoskyrocket.ui.*
@@ -101,9 +106,12 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/MainActivity
 +import ing.fuyaoskyrocket.photoinfo.ui.theme.*
 +import androidx.compose.runtime.CompositionLocalProvider
  import android.os.Bundle
++import android.content.Context
++import ing.fuyaoskyrocket.ui.component.fuyaoLanguageContext
  import android.content.Intent
  import androidx.activity.viewModels
-@@ -9,17 +13,26 @@
+ import ing.fuyaoskyrocket.photoinfo.presentation.EditorViewModel
+@@ -9,17 +15,28 @@
  import androidx.activity.compose.setContent
  import ing.fuyaoskyrocket.photoinfo.platform.enableFuyaoEdgeToEdge
  import ing.fuyaoskyrocket.photoinfo.ui.EditorScreen
@@ -111,6 +119,8 @@ diff --git a/android/app/src/main/java/ing/fuyaoskyrocket/photoinfo/MainActivity
 
  class MainActivity : ComponentActivity() {
      private val editor: EditorViewModel by viewModels()
++    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(newBase.fuyaoLanguageContext())
++
      override fun onCreate(savedInstanceState: Bundle?) {
 +        val store = getSharedPreferences("app_theme", MODE_PRIVATE)
 +        FuyaoSplashScreen(if (savedInstanceState == null) LaunchDuration.read(store) else 0)

@@ -30,7 +30,7 @@ def versions():
 
 
 def aliases(key):
-    if key in ('FuyaoApp', 'FuyaoSettings'):
+    if key in ('FuyaoApp', 'FuyaoSettings', 'FuyaoAppLanguagePreference'):
         return ['activity', 'navigation', 'foundation', 'material3', 'materialKolor', 'miuix', 'preferences', 'icons', 'extended']
     if key.startswith('FuyaoALWave'):
         return ['foundation', 'material3']

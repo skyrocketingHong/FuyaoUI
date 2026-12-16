@@ -72,6 +72,8 @@
 | [FuyaoNavigationPreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoNavigationPreference` | foundation, material, material3, miuix, preferences, icons, extended, miuixIcons |
 | [FuyaoSwitchPreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoSwitchPreference` | foundation, material, material3, miuix, preferences, icons, extended, miuixIcons |
 | [FuyaoChoicePreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppChoicePreference.kt) | `FuyaoChoicePreference` | foundation, material, material3, miuix, preferences, icons, extended, miuixIcons |
+| [FuyaoAppLanguagePreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppLanguage.kt) | `FuyaoAppLanguagePreference` | activity, navigation, foundation, material3, materialKolor, miuix, preferences, icons, extended |
+| [FuyaoLocaleBadge](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppLanguage.kt) | `FuyaoLocaleBadge` | foundation, material, material3, miuix |
 | [FuyaoSliderPreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoSliderPreference` | foundation, material, material3, miuix, preferences |
 | [FuyaoTextPreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoTextPreference` | foundation, material, material3, miuix, preferences |
 | [FuyaoInfoRow](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoInfoRow` | foundation, material, material3, miuix |

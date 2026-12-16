@@ -1,0 +1,9 @@
+<resources>
+    <string name="fuyao_app_language">Idioma de la aplicación</string>
+    <string name="fuyao_language_picker">Elegir idioma</string>
+    <string name="fuyao_language_system">Seguir al sistema</string>
+    <string name="fuyao_language_failure">No se pudo cambiar el idioma.</string>
+    <!-- Android 37.0 framework capital_on and capital_off, Apache-2.0. -->
+    <string name="holo_ics_switch_on">ACTIVADO</string>
+    <string name="holo_ics_switch_off">DESACTIVADO</string>
+</resources>

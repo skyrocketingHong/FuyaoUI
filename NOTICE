@@ -145,3 +145,9 @@ and alwave/upstream/THIRD_PARTY_NOTICES.md for apple-like-waves and Voice Glow.
 Both MIT notices are in the AAR and accessible in the consuming apps.
 The Catalog-only mono speech excerpt is from FuyaoKeyboard at
 6047cf9ab7ee3611302651ea152745a074ccec30. See catalog/src/main/assets/alwave/NOTICE.txt.
+
+The app language preference and language markers in ui/component are adapted
+from FuyaoLocale at d0131de63b573cdfca9f6a005fb36079742be432 (AGPL-3.0-only).
+The Holo switch labels for German, Spanish, Korean, Russian and Traditional
+Chinese in language.xml use the Android SDK 37.0 framework capital_on and
+capital_off translations (Apache-2.0, see LICENSES/Apache-2.0.txt).

@@ -1,0 +1,23 @@
+<resources>
+    <string name="wave_shape">캡슐</string>
+    <string name="wave_glow_hint">오디오에 따라 색상이 바뀝니다. 끄면 강조 색상을 사용합니다.</string>
+    <string name="wave_auto">너비에 따라 주파수 대역 수 조절</string>
+    <string name="wave_count">주파수 대역 수</string>
+    <string name="wave_thin">가는 캡슐</string>
+    <string name="wave_width">너비</string>
+    <string name="wave_gap">간격</string>
+    <string name="wave_height">높이</string>
+    <string name="wave_reach">최대 높이</string>
+    <string name="wave_expansion">가로 확장</string>
+    <string name="wave_signal">오디오 반응</string>
+    <string name="wave_gain">입력 게인</string>
+    <string name="wave_attack">시작 반응</string>
+    <string name="wave_gate">노이즈 게이트</string>
+    <string name="wave_motion">동작</string>
+    <string name="wave_spring">스프링 애니메이션</string>
+    <string name="wave_response">응답 시간</string>
+    <string name="wave_damping">감쇠</string>
+    <string name="wave_pause">일시정지 시간</string>
+    <string name="wave_pause_damping">일시정지 감쇠</string>
+    <string name="wave_reset">스펙트럼 초기화</string>
+</resources>

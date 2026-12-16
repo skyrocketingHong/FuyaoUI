@@ -873,7 +873,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/settings/them
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.kt
-@@ -4,9 +4,12 @@
+@@ -4,32 +4,25 @@
   */
  package ing.fuyaoskyrocket.keyboard.ui.main
 
@@ -887,9 +887,10 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.
 +import androidx.compose.ui.graphics.vector.ImageVector
 +import androidx.compose.ui.res.vectorResource
 
- import android.content.ActivityNotFoundException
- import android.content.Intent
-@@ -15,21 +18,16 @@
+-import android.content.ActivityNotFoundException
+-import android.content.Intent
+-import android.net.Uri
+-import android.provider.Settings
  import androidx.annotation.DrawableRes
  import androidx.annotation.StringRes
  import androidx.compose.runtime.Composable
@@ -904,14 +905,14 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.
  import ing.fuyaoskyrocket.keyboard.ui.compose.SettingsScreen
  import ing.fuyaoskyrocket.keyboard.ui.main.settings.SettingsRoute
  import ing.fuyaoskyrocket.keyboard.utils.navigateWithAnim
- import ing.fuyaoskyrocket.keyboard.utils.toast
+-import ing.fuyaoskyrocket.keyboard.utils.toast
 -import top.yukonga.miuix.kmp.basic.Icon
 -import top.yukonga.miuix.kmp.preference.ArrowPreference
 -import top.yukonga.miuix.kmp.theme.MiuixTheme
 
  class MainFragment : ComposeFragment(R.string.app_name) {
 
-@@ -38,29 +36,34 @@
+@@ -38,29 +31,34 @@
          val theme = ThemeManager.prefs
          rememberPreferenceRevision(theme)
          val style = stringResource(theme.skin.getValue().stringRes)
@@ -954,7 +955,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.
 +                    Destination(R.string.clipboard, R.drawable.gb_key_clipboard, SettingsRoute.Clipboard)
 +                }
 +                FuyaoSettingsGroup(stringResource(R.string.settings_group_app)) {
-+                    Destination(R.string.settings_app_language, R.drawable.gb_key_globe) { openLanguageSettings() }
++                    shared.Item(SettingsItem.Language)
 +                    shared.Item(SettingsItem.Appearance)
 +                    shared.Item(SettingsItem.Style)
 +                    shared.Item(SettingsItem.Color)
@@ -968,20 +969,39 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.
              }
          }
      }
-@@ -80,10 +83,9 @@
-         summary: String? = null,
-         onClick: () -> Unit
+@@ -71,29 +69,10 @@
+         @DrawableRes icon: Int,
+         route: SettingsRoute,
+         summary: String? = null
+-    ) = Destination(label, icon, summary) { navigateWithAnim(route) }
+-
+-    @Composable
+-    private fun Destination(
+-        @StringRes label: Int,
+-        @DrawableRes icon: Int,
+-        summary: String? = null,
+-        onClick: () -> Unit
      ) {
 -        ArrowPreference(
 -            title = stringResource(label), summary = summary,
 -            startAction = { Icon(painterResource(icon), null, Modifier.size(24.dp), tint = MiuixTheme.colorScheme.primary) },
 -            onClick = onClick
 +        FuyaoNavigationPreference(
-+            title = stringResource(label), summary = summary, onOpen = onClick,
++            title = stringResource(label), summary = summary, onOpen = { navigateWithAnim(route) },
 +            materialIcon = ImageVector.vectorResource(icon)
          )
      }
-
+-
+-    private fun openLanguageSettings() {
+-        try {
+-            startActivity(
+-                Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.fromParts("package", requireContext().packageName, null))
+-            )
+-        } catch (_: ActivityNotFoundException) {
+-            requireContext().toast(R.string.settings_app_language_unavailable)
+-        }
+-    }
+ }
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/SettingsScaffold.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/SettingsScaffold.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/SettingsScaffold.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/SettingsScaffold.kt

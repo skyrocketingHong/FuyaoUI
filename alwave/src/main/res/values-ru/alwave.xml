@@ -1,0 +1,23 @@
+<resources>
+    <string name="wave_shape">Капсулы</string>
+    <string name="wave_glow_hint">Цвета меняются в такт звуку. Отключите для выбора акцентного цвета.</string>
+    <string name="wave_auto">Число полос по ширине</string>
+    <string name="wave_count">Частотные полосы</string>
+    <string name="wave_thin">Тонкие капсулы</string>
+    <string name="wave_width">Ширина</string>
+    <string name="wave_gap">Интервал</string>
+    <string name="wave_height">Высота</string>
+    <string name="wave_reach">Максимальная высота</string>
+    <string name="wave_expansion">Расширение</string>
+    <string name="wave_signal">Реакция на звук</string>
+    <string name="wave_gain">Усиление входа</string>
+    <string name="wave_attack">Атака</string>
+    <string name="wave_gate">Порог шума</string>
+    <string name="wave_motion">Движение</string>
+    <string name="wave_spring">Пружинная анимация</string>
+    <string name="wave_response">Время отклика</string>
+    <string name="wave_damping">Затухание</string>
+    <string name="wave_pause">Длительность паузы</string>
+    <string name="wave_pause_damping">Затухание при паузе</string>
+    <string name="wave_reset">Сбросить спектр</string>
+</resources>

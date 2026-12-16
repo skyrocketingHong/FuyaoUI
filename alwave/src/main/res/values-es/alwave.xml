@@ -1,0 +1,23 @@
+<resources>
+    <string name="wave_shape">Cápsulas</string>
+    <string name="wave_glow_hint">Los colores cambian con el sonido. Desactívalo para usar el color de acento.</string>
+    <string name="wave_auto">Ajustar bandas al ancho</string>
+    <string name="wave_count">Bandas de frecuencia</string>
+    <string name="wave_thin">Cápsulas finas</string>
+    <string name="wave_width">Ancho</string>
+    <string name="wave_gap">Espaciado</string>
+    <string name="wave_height">Altura</string>
+    <string name="wave_reach">Altura máxima</string>
+    <string name="wave_expansion">Expansión</string>
+    <string name="wave_signal">Respuesta al audio</string>
+    <string name="wave_gain">Ganancia de entrada</string>
+    <string name="wave_attack">Ataque</string>
+    <string name="wave_gate">Umbral de ruido</string>
+    <string name="wave_motion">Movimiento</string>
+    <string name="wave_spring">Animación de resorte</string>
+    <string name="wave_response">Tiempo de respuesta</string>
+    <string name="wave_damping">Amortiguación</string>
+    <string name="wave_pause">Duración de la pausa</string>
+    <string name="wave_pause_damping">Amortiguación de la pausa</string>
+    <string name="wave_reset">Restablecer espectro</string>
+</resources>
