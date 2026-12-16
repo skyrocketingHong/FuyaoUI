@@ -37,7 +37,15 @@ class About(
     @param:IntroducedAt("27.0.0") val sections: List<AppSection> = emptyList(),
     /** Read bundled metadata on the IO dispatcher only when the license directory is opened. */
     @param:IntroducedAt("27.0.0") val loadLibraries: (() -> List<LibraryNotice>)? = null,
+    /** The host supplies facts. FuyaoUI owns headings, placement and package metadata. */
+    @param:IntroducedAt("27.0.1") val features: List<AppRow.Info> = emptyList(),
+    @param:IntroducedAt("27.0.1") val usage: List<AppRow.Info> = emptyList(),
+    @param:IntroducedAt("27.0.1") val buildInfo: List<AppRow.Info> = emptyList(),
+    @param:IntroducedAt("27.0.1") val credits: List<Credit> = emptyList(),
 )
+
+/** Acknowledgements stay searchable even when a project has no online resource. */
+data class Credit(val name: String, val description: String, val url: String? = null)
 
 /** An artifact can have multiple SPDX licenses. A missing URL keeps its attribution visible. */
 data class LibraryNotice(

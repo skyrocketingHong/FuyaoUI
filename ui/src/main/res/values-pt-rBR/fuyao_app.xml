@@ -9,7 +9,7 @@
     <string name="fuyao_version">Versão</string>
     <string name="fuyao_author">Desenvolvedor</string>
     <string name="fuyao_package">Nome do pacote</string>
-    <string name="fuyao_licenses">Licenças de código aberto</string>
+    <string name="fuyao_licenses">Licenças e créditos</string>
     <string name="fuyao_license_error">Não foi possível ler esta licença.</string>
     <string name="fuyao_cancel">Cancelar</string>
     <string name="fuyao_discard">Descartar as alterações?</string>

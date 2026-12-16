@@ -82,10 +82,7 @@ internal fun MaterialAppTheme(
         darkTheme -> androidx.compose.material3.darkColorScheme()
         else -> androidx.compose.material3.lightColorScheme()
     }
-    val target = if (darkTheme && appearance.pureBlack && colors == null) {
-        base.copy(background = Color.Black, surface = Color.Black, surfaceDim = Color.Black,
-            surfaceContainer = Color.Black, surfaceContainerLowest = Color.Black)
-    } else base
+    val target = base.withBlackSurfaces(darkTheme, appearance.pureBlack && colors == null)
     val colorScheme = if (LocalAppMotionEnabled.current && colors == null) target.animateAsState() else target
     val providedContent: @Composable () -> Unit = {
         CompositionLocalProvider(

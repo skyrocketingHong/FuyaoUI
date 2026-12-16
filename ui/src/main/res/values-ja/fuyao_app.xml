@@ -9,7 +9,7 @@
     <string name="fuyao_version">バージョン</string>
     <string name="fuyao_author">開発者</string>
     <string name="fuyao_package">パッケージ名</string>
-    <string name="fuyao_licenses">オープンソースライセンス</string>
+    <string name="fuyao_licenses">ライセンスと謝辞</string>
     <string name="fuyao_license_error">ライセンスを読み込めません。</string>
     <string name="fuyao_cancel">キャンセル</string>
     <string name="fuyao_discard">未保存の変更を破棄しますか？</string>

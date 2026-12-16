@@ -58,6 +58,14 @@ internal fun Licenses(about: About, back: () -> Unit, read: (License) -> Unit) {
     val directory = rememberSaveable(saver = DirectoryState.Saver) { DirectoryState() }
     val list = rememberLazyListState()
     val title = stringResource(R.string.fuyao_licenses)
+    val projects = stringResource(R.string.fuyao_credits)
+    val source = stringResource(R.string.fuyao_project_source)
+    val credits = remember(about.projectUrl, about.credits, source) {
+        buildList {
+            about.projectUrl?.let { add(Credit(source, it, it)) }
+            addAll(about.credits)
+        }.distinctBy { it.url ?: it.name }
+    }
     val bundled = remember(about.licenses) { notices(about) }
     val loader by rememberUpdatedState(about.loadLibraries)
     var retry by remember { mutableIntStateOf(0) }
@@ -79,9 +87,13 @@ internal fun Licenses(about: About, back: () -> Unit, read: (License) -> Unit) {
     val again = stringResource(R.string.fuyao_library_retry)
     var chosen by rememberSaveable { mutableStateOf<String?>(null) }
     val libraries = result?.getOrNull().orEmpty()
-    val body = remember(bundled, result, notices, hint, failed, again) {
+    var selectedCredit by rememberSaveable { mutableStateOf<String?>(null) }
+    val body = remember(bundled, result, notices, hint, failed, again, credits, projects) {
         val entries = buildList {
             if (result?.isFailure == true) add(AppEntry("retry", again, summary = failed))
+            credits.forEachIndexed { index, entry ->
+                add(AppEntry("credit:$index", entry.name, projects, entry.description, entry.url.orEmpty()))
+            }
             libraries.forEachIndexed { index, lib ->
                 val summary = listOfNotNull(lib.version?.takeIf(String::isNotBlank),
                     lib.licenses.keys.joinToString().takeIf(String::isNotEmpty)).joinToString("\n")
@@ -108,6 +120,10 @@ internal fun Licenses(about: About, back: () -> Unit, read: (License) -> Unit) {
         } else Directory(body, directory, list, padding) { id ->
             when {
                 id == "retry" -> retry++
+                id.startsWith("credit:") -> {
+                    val credit = credits[id.substringAfter(':').toInt()]
+                    if (credit.url != null) open(credit.url) else selectedCredit = credit.name
+                }
                 id.startsWith("asset:") -> read(bundled[id.substringAfter(':').toInt()])
                 else -> {
                     val lib = libraries[id.substringAfter(':').toInt()]
@@ -115,6 +131,14 @@ internal fun Licenses(about: About, back: () -> Unit, read: (License) -> Unit) {
                     if (!link.isNullOrBlank()) open(link) else chosen = lib.name
                 }
             }
+        }
+    }
+    credits.firstOrNull { it.name == selectedCredit }?.let { credit ->
+        FuyaoDialog(show = true, title = credit.name, onDismissRequest = { selectedCredit = null }) {
+            SelectionContainer(Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState())) {
+                FuyaoText(credit.description)
+            }
+            FuyaoTextButton(stringResource(android.R.string.ok), { selectedCredit = null }, Modifier.fillMaxWidth())
         }
     }
     val item = libraries.firstOrNull { it.name == chosen }

@@ -1,13 +1,18 @@
 <resources>
     <string name="fuyao_about_info">应用信息</string>
-    <string name="fuyao_license_summary">查看本应用所用开源库的许可和声明。</string>
+    <string name="fuyao_license_summary">查看项目来源、致谢、依赖库和许可原文。</string>
     <string name="fuyao_project_source">项目源码</string>
     <string name="fuyao_open_link_error">无法打开链接</string>
-    <string name="fuyao_search_licenses">搜索库名或许可证</string>
+    <string name="fuyao_search_licenses">搜索项目、依赖库或许可证</string>
     <string name="fuyao_notices">许可与声明</string>
     <string name="fuyao_library_error">无法读取依赖清单。</string>
     <string name="fuyao_library_retry">重试</string>
     <string name="fuyao_credits">致谢</string>
     <string name="fuyao_project_license">项目许可</string>
     <string name="fuyao_build_info">构建信息</string>
+    <string name="fuyao_features">功能说明</string>
+    <string name="fuyao_usage">使用说明</string>
+    <string name="fuyao_build_name">构建号</string>
+    <string name="fuyao_version_code">版本码</string>
+    <string name="fuyao_sdk">最低 / 目标 SDK</string>
 </resources>

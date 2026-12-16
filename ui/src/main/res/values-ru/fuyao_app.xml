@@ -9,7 +9,7 @@
     <string name="fuyao_version">Версия</string>
     <string name="fuyao_author">Разработчик</string>
     <string name="fuyao_package">Имя пакета</string>
-    <string name="fuyao_licenses">Лицензии открытого ПО</string>
+    <string name="fuyao_licenses">Лицензии и благодарности</string>
     <string name="fuyao_license_error">Не удалось прочитать лицензию.</string>
     <string name="fuyao_cancel">Отмена</string>
     <string name="fuyao_discard">Отменить несохранённые изменения?</string>

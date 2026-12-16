@@ -10,7 +10,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Article
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.*
@@ -225,16 +224,16 @@ private fun MiuixIdentity(app: Identity, modifier: Modifier, progress: () -> Flo
 @Composable
 private fun AboutRows(app: Identity) {
     val open = rememberProjectLink()
-    val repository = stringResource(R.string.fuyao_project_source)
-    val actions = buildList {
-        app.about.projectUrl?.let { url ->
-            add(AppAction(repository, image = Icons.AutoMirrored.Outlined.OpenInNew) { open(url) })
-        }
-        addAll(app.about.actions)
-        add(AppAction(app.license, AppSymbol.Info, Icons.AutoMirrored.Outlined.Article, run = app.openLicense))
-    }
+    val actions = app.about.actions + AppAction(app.license, AppSymbol.Info,
+        Icons.AutoMirrored.Outlined.Article, run = app.openLicense)
     AppInformation(app, actions)
-    Sections(app.about.sections, open)
+    val details = app.about
+    Sections(listOf(
+        AppSection(stringResource(R.string.fuyao_features), details.features),
+        AppSection(stringResource(R.string.fuyao_usage), details.usage),
+    ) + details.sections, open)
+    // Inline component previews must never display Catalog's actual build.
+    if (app.packageName != null) BuildInformation(details, open)
 }
 
 @Composable
@@ -301,4 +300,22 @@ private fun AppInformation(app: Identity, actions: List<AppAction>) {
             }
         }
     }
+}
+
+@Composable
+private fun BuildInformation(about: About, open: (String) -> Unit) {
+    val context = LocalContext.current
+    val info = remember(context) { context.packageManager.getPackageInfo(context.packageName, 0) }
+    val rows = buildList {
+        info.versionName?.takeIf(String::isNotBlank)?.let {
+            add(AppRow.Info("fuyao.versionName", stringResource(R.string.fuyao_build_name), it, true))
+        }
+        add(AppRow.Info("fuyao.versionCode", stringResource(R.string.fuyao_version_code),
+            PackageInfoCompat.getLongVersionCode(info).toString(), true))
+        val app = context.applicationInfo
+        add(AppRow.Info("fuyao.sdk", stringResource(R.string.fuyao_sdk),
+            "API ${app.minSdkVersion} / ${app.targetSdkVersion}", true))
+        addAll(about.buildInfo)
+    }
+    Sections(listOf(AppSection(stringResource(R.string.fuyao_build_info), rows)), open)
 }

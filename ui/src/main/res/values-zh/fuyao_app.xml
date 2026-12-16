@@ -9,7 +9,7 @@
     <string name="fuyao_version">版本</string>
     <string name="fuyao_author">开发者</string>
     <string name="fuyao_package">包名</string>
-    <string name="fuyao_licenses">开源许可</string>
+    <string name="fuyao_licenses">许可与致谢</string>
     <string name="fuyao_license_error">无法读取许可文件。</string>
     <string name="fuyao_cancel">取消</string>
     <string name="fuyao_discard">放弃尚未保存的修改？</string>

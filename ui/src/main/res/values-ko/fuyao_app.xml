@@ -9,7 +9,7 @@
     <string name="fuyao_version">버전</string>
     <string name="fuyao_author">개발자</string>
     <string name="fuyao_package">패키지 이름</string>
-    <string name="fuyao_licenses">오픈소스 라이선스</string>
+    <string name="fuyao_licenses">라이선스 및 감사의 글</string>
     <string name="fuyao_license_error">라이선스를 읽을 수 없습니다.</string>
     <string name="fuyao_cancel">취소</string>
     <string name="fuyao_discard">저장하지 않은 변경사항을 삭제할까요?</string>

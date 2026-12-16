@@ -15,6 +15,19 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PaletteTest {
+    @Test fun seedAndBlackModeKeepTheirIndependentRoles() {
+        fun colors(seed: Int, dark: Boolean) = seededColors(seed, dark, Palette.Tonal, ColorSpecVersion.V2025)
+        val light = colors(0xFF006F6B.toInt(), false)
+        assertTrue(light.primary != colors(0xFF6750A4.toInt(), false).primary)
+        assertEquals(light, light.withBlackSurfaces(false, true))
+        val dark = colors(0xFF6750A4.toInt(), true)
+        val black = dark.withBlackSurfaces(true, true)
+        assertEquals(Color.Black, black.surface)
+        assertEquals(dark.primary, black.primary)
+        assertEquals(dark.surfaceContainerLow, black.surfaceContainerLow)
+        assertTrue(contrast(black.surface, black.onSurface) >= 4.5f)
+    }
+
     @Test fun presetSeedsAreDistinctAndBothFixedMaterialGenerationsHaveReadableInk() {
         val presets = Accent.entries.filter { it != Accent.Default && it != Accent.Wallpaper }
         assertEquals(presets.size, presets.mapNotNull { it.presetSeed() }.distinct().size)

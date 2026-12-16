@@ -1,13 +1,18 @@
 <resources>
     <string name="fuyao_about_info">Información de la aplicación</string>
-    <string name="fuyao_license_summary">Consulta las licencias y los avisos de las bibliotecas que usa la aplicación.</string>
+    <string name="fuyao_license_summary">Consulta los proyectos, créditos, bibliotecas y licencias.</string>
     <string name="fuyao_project_source">Código fuente</string>
     <string name="fuyao_open_link_error">No se pudo abrir el enlace.</string>
-    <string name="fuyao_search_licenses">Buscar bibliotecas y licencias</string>
+    <string name="fuyao_search_licenses">Buscar proyectos, bibliotecas y licencias</string>
     <string name="fuyao_notices">Licencias y avisos</string>
     <string name="fuyao_library_error">No se pudo cargar la lista de bibliotecas.</string>
     <string name="fuyao_library_retry">Reintentar</string>
     <string name="fuyao_credits">Agradecimientos</string>
     <string name="fuyao_project_license">Licencia del proyecto</string>
     <string name="fuyao_build_info">Datos de compilación</string>
+    <string name="fuyao_features">Funciones</string>
+    <string name="fuyao_usage">Cómo usar la aplicación</string>
+    <string name="fuyao_build_name">Número de compilación</string>
+    <string name="fuyao_version_code">Código de versión</string>
+    <string name="fuyao_sdk">SDK mínimo / objetivo</string>
 </resources>

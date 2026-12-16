@@ -64,3 +64,8 @@ private fun DynamicScheme.composeColors() = lightColorScheme(
     tertiaryFixed = Color(tertiaryFixed), tertiaryFixedDim = Color(tertiaryFixedDim),
     onTertiaryFixed = Color(onTertiaryFixed), onTertiaryFixedVariant = Color(onTertiaryFixedVariant),
 )
+
+internal fun ColorScheme.withBlackSurfaces(dark: Boolean, enabled: Boolean): ColorScheme =
+    if (dark && enabled) copy(background = Color.Black, surface = Color.Black, surfaceDim = Color.Black,
+        surfaceContainer = Color.Black, surfaceContainerLowest = Color.Black)
+    else this
