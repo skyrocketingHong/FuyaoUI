@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("apk")
     repositories {
         google()
         mavenCentral()
@@ -13,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "FuyaoUI"
-include(":core", ":ui", ":liquidglass", ":alwave", ":catalog")
+include(":core", ":ui", ":liquidglass", ":alwave", ":diagnostics", ":catalog")
 project(":liquidglass").projectDir = file("navigation/liquidglass")

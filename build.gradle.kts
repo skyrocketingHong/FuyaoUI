@@ -32,6 +32,12 @@ subprojects {
     }
 }
 
+// The local repository also contains the matching application packaging plugin.
+project(":core").tasks.matching { it.name == "publishReleasePublicationToStagingRepository" }.configureEach {
+    dependsOn(gradle.includedBuild("apk").task(":publishAllPublicationsToStagingRepository"))
+    dependsOn(":diagnostics:publishReleasePublicationToStagingRepository")
+}
+
 fun registerAudit(name: String, tool: String, vararg options: String) = tasks.register<Exec>(name) {
     group = "verification"
     commandLine("python3", "tools/$tool.py", *options)

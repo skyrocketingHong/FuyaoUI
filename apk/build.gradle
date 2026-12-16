@@ -1,0 +1,35 @@
+plugins {
+    id 'groovy'
+    id 'java-gradle-plugin'
+    id 'maven-publish'
+}
+
+group = 'ing.fuyaoskyrocket.ui'
+def propertiesFile = file('../gradle.properties')
+def product = new Properties()
+propertiesFile.withInputStream { product.load(it) }
+version = product.getProperty('fuyaoVersion')
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+    withSourcesJar()
+}
+
+gradlePlugin {
+    plugins {
+        apk {
+            id = 'ing.fuyaoskyrocket.ui.apk'
+            implementationClass = 'ing.fuyaoskyrocket.packaging.FuyaoApkPlugin'
+        }
+    }
+}
+
+publishing {
+    repositories {
+        maven {
+            name = 'staging'
+            url = uri('../build/repository')
+        }
+    }
+}

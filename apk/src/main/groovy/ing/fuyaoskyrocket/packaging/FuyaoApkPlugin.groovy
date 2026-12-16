@@ -1,0 +1,129 @@
+package ing.fuyaoskyrocket.packaging
+
+import org.gradle.api.*
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.provider.Property
+import org.gradle.api.tasks.*
+import org.gradle.work.DisableCachingByDefault
+
+/** All outputs of one invocation share one reservation. No reservation during sync or help. */
+@DisableCachingByDefault(because = 'A build number must never be reused')
+abstract class ReserveBuildNumber extends DefaultTask {
+    // Only the persistent counter is shared with other Gradle processes. The
+    // receipt on disk is diagnostic and can be overwritten by a concurrent build.
+    @Internal int allocated
+    @Internal abstract RegularFileProperty getCounterFile()
+    @OutputFile abstract RegularFileProperty getReceiptFile()
+    @Input abstract Property<Integer> getOffset()
+    @Input abstract Property<Integer> getFloor()
+
+    ReserveBuildNumber() { outputs.upToDateWhen { false } }
+
+    @TaskAction
+    void reserve() {
+        int baseline = offset.get()
+        int minimum = floor.get()
+        if (baseline < 0 || minimum < 0) throw new GradleException('Invalid build baseline')
+        int sequence
+        new RandomAccessFile(counterFile.get().asFile, 'rw').withCloseable { counter ->
+            counter.channel.lock().withCloseable {
+                if (counter.length() > 16) throw new GradleException('Invalid build counter')
+                int previous = counter.length() == 0 ? baseline : Integer.parseInt(counter.readLine().trim())
+                if (previous < baseline) throw new GradleException('Build counter precedes the train baseline')
+                sequence = Math.max(Math.addExact(previous - baseline, 1), minimum)
+                int next = Math.addExact(baseline, sequence)
+                counter.seek(0)
+                counter.writeBytes(next.toString() + '\n')
+                counter.setLength(counter.filePointer)
+                counter.getFD().sync()
+            }
+        }
+        allocated = sequence
+        def receipt = receiptFile.get().asFile
+        receipt.parentFile.mkdirs()
+        receipt.text = sequence.toString()
+        logger.lifecycle("Reserved APK build sequence $sequence")
+    }
+}
+
+abstract class FuyaoApk {
+    abstract Property<String> getProduct()
+    abstract Property<String> getMarketingVersion()
+    abstract Property<String> getTrain()
+    abstract Property<Integer> getCodeBase()
+    abstract Property<Integer> getSequenceWidth()
+    abstract Property<Integer> getSequenceOffset()
+}
+
+class FuyaoApkPlugin implements Plugin<Project> {
+    void apply(Project project) {
+        def spec = project.extensions.create('fuyaoApk', FuyaoApk)
+        spec.product.convention(project.rootProject.name)
+        spec.sequenceWidth.convention(3)
+        spec.sequenceOffset.convention(0)
+        def reservation = project.tasks.register('reserveBuildNumber', ReserveBuildNumber) { task ->
+            task.counterFile.set(project.rootProject.layout.projectDirectory.file('.build-counter'))
+            task.receiptFile.set(project.layout.buildDirectory.file('intermediates/build-number/sequence.txt'))
+            task.offset.set(spec.sequenceOffset)
+            task.floor.set(project.providers.gradleProperty('fuyaoBuildFloor').map { Integer.parseInt(it) }.orElse(0))
+        }
+        def sequence = reservation.map { it.allocated }
+        def components = project.extensions.getByName('androidComponents')
+        def requested = project.providers.gradleProperty('buildABI')
+            .orElse(project.providers.environmentVariable('BUILD_ABI')).orNull
+        def supported = ['arm64-v8a', 'armeabi-v7a', 'x86', 'x86_64']
+        def targets = requested ? requested.split(',')*.trim().unique() : supported
+        if (!targets || !supported.containsAll(targets)) throw new GradleException('Invalid APK ABI selection')
+        def bundle = project.gradle.startParameter.taskNames.any { it.tokenize(':').last().startsWith('bundle') }
+        // CI signs the real application ID after Gradle exits. The explicitly
+        // unsigned variants still have their independent application ID suffix.
+        def external = project.providers.gradleProperty('fuyaoExternalSigning').orNull == 'true'
+        components.finalizeDsl({ android ->
+            if (external) {
+                android.buildTypes.getByName('release').signingConfig = null
+                android.buildTypes.getByName('debug').signingConfig = null
+            }
+            if (!bundle) {
+                def abi = android.splits.abi
+                abi.enable = true
+                abi.reset()
+                abi.include(*targets)
+                abi.universalApk = !requested
+            }
+        } as Action)
+        components.onVariants(components.selector().all(), { variant ->
+            String product = spec.product.get()
+            String marketing = spec.marketingVersion.get()
+            String name = variant.name
+            String suffix = [debug: '-debug', debugUnsigned: '-debug-unsigned', releaseUnsigned: '-unsigned'][variant.buildType] ?: ''
+            def appId = variant.applicationId
+            def build
+            if (spec.train.present) {
+                String train = spec.train.get()
+                int base = spec.codeBase.get()
+                int width = spec.sequenceWidth.get()
+                if (!(train ==~ /[0-9]+[A-Z]+/) || width < 3 || width > 6 || base < 1) {
+                    throw new GradleException('Invalid APK build train or version base')
+                }
+                build = sequence.map { train + it }
+                def code = sequence.map { int number ->
+                    long value = Long.parseLong(base.toString() + number.toString().padLeft(width, '0'))
+                    if (value > 2100000000L) throw new GradleException('APK version code exceeds the Android limit')
+                    (int) value
+                }
+                variant.outputs.each { output ->
+                    output.versionName.set(build.map { it + suffix })
+                    output.versionCode.set(code)
+                }
+            } else {
+                // Apps with an existing fixed version use their current code in the filename.
+                build = variant.outputs.first().versionCode.map { it.toString() }
+            }
+            def stem = appId.zip(build) { id, number -> "${product}-${id}-${marketing}(${number})".toString() }
+            variant.outputs.each { output ->
+                String abi = output.filters.find { it.filterType.name() == 'ABI' }?.identifier ?: 'universal'
+                output.outputFileName.set(stem.map { "${it}-${abi}-${name}.apk".toString() })
+            }
+        } as Action)
+    }
+}

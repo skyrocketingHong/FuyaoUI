@@ -110,6 +110,16 @@ class MainActivity : FuyaoGlassActivity() {
             ),
             about = About(label("Explore Android components across eleven design styles.",
                 "在十一种 Android 设计风格中体验组件与交互。"), author = "扶摇skyrocketing",
+                version = BuildConfig.MARKETING_VERSION,
+                features = listOf(
+                    AppRow.Info("components", label("Components", "组件"), label(
+                        "Search by name and compare a component across themes.", "按名称查找组件，在不同主题间对照效果。")),
+                    AppRow.Info("preview", label("Preview", "预览"), label(
+                        "Try form controls and tune the ALWave spectrum.", "试用表单控件，调节 ALWave 胶囊频谱。")),
+                ),
+                usage = listOf(AppRow.Info("styles", label("Design style", "设计风格"), label(
+                    "A preview style affects only that example. Use Settings to change the app.",
+                    "预览风格只作用于当前样例。更改整个应用的风格请进入设置。"))),
                 licenses = ing.fuyaoskyrocket.ui.alwave.alWaveLicenses +
                     License("ALWave", "PCM", "alwave/NOTICE.txt")),
             detail = { id ->
