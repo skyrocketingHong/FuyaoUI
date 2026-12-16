@@ -27,6 +27,7 @@
 | [FuyaoToolbarAction](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppToolbarIconButton.kt) | `FuyaoToolbarAction` | foundation, material, material3, miuix, icons, extended, miuixIcons |
 | [FuyaoFloatingAction](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoFloatingAction` | foundation, material, material3, miuix, icons, extended, miuixIcons |
 | [FuyaoTextField](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoTextField` | foundation, material, material3, miuix |
+| [FuyaoFormField](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/FormField.kt) | `FuyaoFormField` | foundation, material, material3, miuix |
 | [FuyaoSearchField](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppInput.kt) | `FuyaoSearchField` | foundation, material, material3, miuix, icons, extended, miuixIcons |
 | [FuyaoSearchClear](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoSearchClear` | foundation, material, material3, miuix, icons, extended, miuixIcons |
 | [FuyaoSwitch](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppControls.kt) | `FuyaoSwitch` | foundation, material, material3, miuix, icons, extended, miuixIcons |

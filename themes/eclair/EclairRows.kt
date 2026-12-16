@@ -36,12 +36,16 @@ internal fun EclairDivider(modifier: Modifier = Modifier) {
 
 /** Widget.TextView.ListSeparator: 25dp dithered header, 14sp bold, 5px-equivalent inset. */
 @Composable
-internal fun EclairCategory(title: String, modifier: Modifier = Modifier) {
+internal fun EclairCategory(title: String, modifier: Modifier = Modifier,
+                            trailing: (@Composable RowScope.() -> Unit)? = null) {
     val colors = LocalEclairColors.current
-    Box(modifier.fillMaxWidth().heightIn(min = 25.dp)
+    Row(modifier.fillMaxWidth().heightIn(min = 25.dp)
         .legacyBackground(rememberClassicDrawable(if (colors.dark) R.drawable.eclair_dark_header_dither else R.drawable.eclair_light_header_dither))
-        .padding(horizontal = AppUiTheme.spacing.contentInset).semantics { heading() }, contentAlignment = Alignment.CenterStart,
-    ) { BasicText(title, style = eclairTextStyle(14, true).copy(color = colors.secondary)) }
+        .padding(horizontal = AppUiTheme.spacing.contentInset), verticalAlignment = Alignment.CenterVertically,
+    ) {
+        BasicText(title, Modifier.weight(1f).semantics { heading() }, style = eclairTextStyle(14, true).copy(color = colors.secondary))
+        trailing?.invoke(this)
+    }
 }
 
 // The original ListView selected its keyboard-focused child. Propagate that

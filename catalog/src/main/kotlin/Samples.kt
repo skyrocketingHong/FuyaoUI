@@ -150,6 +150,9 @@ private fun SampleContent(id: String, state: DemoState) {
                 FuyaoButton(title, show)
                 FuyaoConfirmDialog(open, title, state.draft, save, cancel, { state.saved = state.draft; close() }, close)
             }
+            "FormField" -> FuyaoFormField(state.draft, { state.draft = it }, Modifier.fillMaxWidth().padding(16.dp),
+                label = title, maxLines = 3, supportingText = label("Up to 32 characters", "最多 32 个字符"),
+                isError = state.draft.length > 32)
             "ColorSample" -> FuyaoColorSample(AppUiTheme.palette.accent, title,
                 label("Accent color", "主题色"), Modifier.padding(16.dp))
             "ValueTable", "ValueSheet" -> {

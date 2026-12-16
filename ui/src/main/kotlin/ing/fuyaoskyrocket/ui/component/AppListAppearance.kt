@@ -4,6 +4,10 @@ import ing.fuyaoskyrocket.ui.lollipop.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.indication
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.Alignment
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
@@ -57,6 +61,20 @@ fun FuyaoSectionHeading(title: String, modifier: Modifier = Modifier) {
         AppControlFamily.Material2 -> FuyaoText(title,
             modifier.padding(horizontal = AppUiTheme.spacing.contentInset, vertical = AppSpacing.sm).semantics { heading() },
             style = AppUiTheme.textStyles.label, color = AppUiTheme.palette.muted)
+    }
+}
+
+/** Actions live inside the complete category background on vintage themes. */
+@Composable
+fun FuyaoSectionHeading(title: String, modifier: Modifier = Modifier, trailing: @Composable RowScope.() -> Unit) {
+    when (AppUiTheme.policy.controls) {
+        AppControlFamily.Eclair -> EclairCategory(title, modifier, trailing)
+        AppControlFamily.Holo -> HoloPreferenceCategory(title, modifier, trailing)
+        else -> Row(modifier.fillMaxWidth().padding(end = AppUiTheme.spacing.contentInset),
+            verticalAlignment = Alignment.CenterVertically) {
+            FuyaoSectionHeading(title, Modifier.weight(1f))
+            trailing()
+        }
     }
 }
 

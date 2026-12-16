@@ -397,7 +397,8 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScr
 +    snackbarHostState: AppSnackbarHostState? = null,
      scrollState: ScrollableState? = null,
      bottomBar: (@Composable () -> Unit)? = null,
-     actions: @Composable RowScope.() -> Unit = LocalPageHeader.current.actions,
+-    actions: @Composable RowScope.() -> Unit = LocalPageHeader.current.actions,
++    actions: (@Composable RowScope.() -> Unit)? = LocalPageHeader.current.actions,
      content: @Composable (PaddingValues) -> Unit,
  ) {
 -    SettingsScaffold(modifier, scrollState = scrollState, actions = actions) { insets ->
@@ -436,24 +437,25 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScr
      val context = LocalContext.current
      LaunchedEffect(this, messages) {
          messages.collect { showSnackbar(context.getString(it.resId, *it.args)) }
-@@ -138,12 +117,13 @@
+@@ -138,14 +117,9 @@
      modifier: Modifier = Modifier,
      trailing: (@Composable RowScope.() -> Unit)? = null,
  ) {
 -    if (trailing == null) SmallTitle(title, modifier = modifier)
+-    else Row(
+-        modifier.fillMaxWidth().padding(end = 12.dp),
+-        verticalAlignment = Alignment.CenterVertically
+-    ) {
+-        SmallTitle(title, modifier = Modifier.weight(1f))
+-        trailing()
+-    }
 +    val frame = modifier.fillMaxWidth().padding(horizontal = AppUiTheme.spacing.paneOuterInset)
 +    if (trailing == null) FuyaoSectionHeading(title, modifier = frame)
-     else Row(
--        modifier.fillMaxWidth().padding(end = 12.dp),
-+        frame.padding(end = AppUiTheme.spacing.contentInset),
-         verticalAlignment = Alignment.CenterVertically
-     ) {
--        SmallTitle(title, modifier = Modifier.weight(1f))
-+        FuyaoSectionHeading(title, modifier = Modifier.weight(1f))
-         trailing()
-     }
++    else FuyaoSectionHeading(title, frame, trailing)
  }
-@@ -162,7 +142,7 @@
+
+ /**
+@@ -162,7 +136,7 @@
      onClickLabel: String? = null,
      onClick: (() -> Unit)? = null,
  ) {
@@ -462,7 +464,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScr
      Row(
          modifier = modifier
              .fillMaxWidth()
-@@ -175,17 +155,17 @@
+@@ -175,17 +149,17 @@
              )
              .padding(horizontal = 16.dp, vertical = 10.dp)
      ) {
@@ -485,7 +487,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScr
          }
      }
  }
-@@ -193,13 +173,13 @@
+@@ -193,13 +167,13 @@
  /** A line of secondary text, for a status or a message. */
  @Composable
  fun NoteText(text: String, modifier: Modifier = Modifier) {
@@ -502,7 +504,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/ComposeScr
      )
  }
 
-@@ -212,8 +192,8 @@
+@@ -212,8 +186,8 @@
              .padding(horizontal = 16.dp, vertical = 12.dp),
          verticalAlignment = Alignment.CenterVertically
      ) {
@@ -983,7 +985,7 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/main/MainFragment.
 diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/SettingsScaffold.kt b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/SettingsScaffold.kt
 --- a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/SettingsScaffold.kt
 +++ b/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/SettingsScaffold.kt
-@@ -1,47 +1,44 @@
+@@ -1,53 +1,50 @@
  // SPDX-License-Identifier: LGPL-2.1-or-later
  package ing.fuyaoskyrocket.keyboard.ui.compose
 
@@ -1051,6 +1053,13 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/SettingsSc
  }
 
  internal data class PageHeader(
+     val title: String,
+     val back: (() -> Unit)?,
+-    val actions: @Composable RowScope.() -> Unit = {}
++    val actions: (@Composable RowScope.() -> Unit)? = null
+ )
+ internal val LocalPageHeader = staticCompositionLocalOf { PageHeader("", null) }
+
 @@ -55,53 +52,23 @@
  @Composable
  internal fun SettingsScaffold(
@@ -1061,7 +1070,8 @@ diff --git a/app/src/main/java/ing/fuyaoskyrocket/keyboard/ui/compose/SettingsSc
      scrollState: ScrollableState? = null,
 +    allowSampling: Boolean = true,
      contentWidth: Dp = 720.dp,
-     actions: @Composable RowScope.() -> Unit = LocalPageHeader.current.actions,
+-    actions: @Composable RowScope.() -> Unit = LocalPageHeader.current.actions,
++    actions: (@Composable RowScope.() -> Unit)? = LocalPageHeader.current.actions,
      content: @Composable (PaddingValues) -> Unit
  ) {
      val header = LocalPageHeader.current

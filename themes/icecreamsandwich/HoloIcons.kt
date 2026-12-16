@@ -5,7 +5,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -24,8 +27,7 @@ import ing.fuyaoskyrocket.ui.component.AppSymbol
 /**
  * Resolves the named framework glyphs to the imported AOSP bitmaps. The
  * mapping is exhaustive per symbol-with-an-era-asset; symbols without an
- * original framework control (pin, business-only actions) must not route
- * here — their pages surface them as ICS text actions instead.
+ * original framework icon use the localized action label in Holo chrome.
  */
 internal fun AppSymbol.holoDrawableRes(): HoloAsset? = when (this) {
     AppSymbol.Search -> HoloAsset.Search
@@ -58,8 +60,18 @@ internal fun HoloSymbolIcon(
     contentDescription: String?,
     modifier: Modifier = Modifier,
 ) {
-    val asset = symbol.holoDrawableRes() ?: return
-    HoloAssetIcon(asset, contentDescription, modifier)
+    val asset = symbol.holoDrawableRes()
+    when {
+        asset != null -> HoloAssetIcon(asset, contentDescription, modifier)
+        symbol == AppSymbol.Forward -> HoloAssetIcon(HoloAsset.Back, contentDescription,
+            modifier.graphicsLayer { scaleX = -1f })
+        !contentDescription.isNullOrBlank() -> HoloText(
+            contentDescription, modifier.widthIn(max = 112.dp),
+            style = ing.fuyaoskyrocket.ui.AppUiTheme.textStyles.label,
+            color = LocalHoloTextColors.current.primary,
+            maxLines = 2, overflow = TextOverflow.Ellipsis,
+        )
+    }
 }
 
 internal val LocalHoloActionState = androidx.compose.runtime.staticCompositionLocalOf { HoloControlState() }
@@ -74,11 +86,8 @@ internal fun HoloAssetIcon(asset: HoloAsset, description: String?, modifier: Mod
 }
 
 /**
- * The holo ActionButton (Widget.Holo.ActionButton): 12dp horizontal padding,
- * visual height = action bar height (48dp phone / 40 landscape / 56 sw600dp,
- * from the qualifier-aware resource), item_background pressed states. The
- * landscape 40dp stays VISUAL: the wrapper is measured taller by the caller's
- * touch-slot contract (≥48dp hit area) without painting outside the bar.
+ * The Holo ActionButton keeps its era selector and at least a 48dp touch target
+ * for both framework glyphs and actions which only have a localized label.
  */
 @Composable
 internal fun HoloActionButton(
@@ -93,7 +102,7 @@ internal fun HoloActionButton(
     val controlState = holoControlState(interactionSource, enabled = enabled)
     Row(
         modifier = modifier
-            .height(metrics.actionBarHeight)
+            .widthIn(min = 48.dp).heightIn(min = maxOf(48.dp, metrics.actionBarHeight))
             .holoBackground(drawable, controlState)
             .clickable(
                 interactionSource = interactionSource,
@@ -103,6 +112,7 @@ internal fun HoloActionButton(
                 onClick = onClick,
             )
             .padding(horizontal = metrics.actionButtonPaddingHorizontal),
+        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         androidx.compose.runtime.CompositionLocalProvider(LocalHoloActionState provides controlState) { glyph() }

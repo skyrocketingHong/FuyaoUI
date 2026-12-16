@@ -624,6 +624,31 @@
     },
     "check": "切换主题、布局和输入法后保留组合文本、选区、校验及只读状态。敏感编辑区禁止采样。"
   },
+  "FuyaoFormField": {
+    "group": "输入",
+    "title": "表单输入与校验",
+    "source": "FuyaoFormField",
+    "hosts": {
+      "Photos": "署名、镜头表单、照片信息",
+      "Color": "·",
+      "Keyboard": "·",
+      "Locale": "·"
+    },
+    "themes": {
+      "ECLAIR": "适配：原版输入框",
+      "FROYO": "适配：原版输入框",
+      "GINGERBREAD": "适配：原版输入框（2.3 资源）",
+      "HOLO_HONEYCOMB": "HoloTextField",
+      "HOLO_ICS": "HoloTextField",
+      "HOLO_KITKAT": "HoloTextField（4.4 资源）",
+      "MATERIAL_LOLLIPOP": "适配：初代下划线输入",
+      "MATERIAL_ROUNDED": "TextField",
+      "MATERIAL_YOU": "TextField",
+      "MATERIAL3_EXPRESSIVE": "TextField",
+      "MIUIX": "TextField"
+    },
+    "check": "切换主题保留宿主草稿、错误、焦点和输入类型。检查多行、提示、单位与下一字段操作。"
+  },
   "FuyaoSearchField": {
     "group": "输入",
     "title": "搜索",
