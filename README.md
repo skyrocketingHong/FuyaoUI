@@ -1,4 +1,13 @@
 <p align="center">English · <a href="README_ZH.md">简体中文</a></p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/icon_dark_512.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/icon_light_512.png" />
+    <img src="docs/icon_light_512.png" width="128" height="128" alt="FuyaoUI" />
+  </picture>
+</p>
+
 <h1 align="center">FuyaoUI</h1>
 
 FuyaoUI is a Kotlin and Jetpack Compose library for Android 8 and later. The interactive Catalog covers eleven flat styles, from Eclair through Material 3 Expressive and miuix. The [component index](docs/Components.md) links 103 UI behaviors to their source. The [matrix](docs/组件映射.csv) describes design targets and acceptance checks, including shared behaviors and fallbacks.

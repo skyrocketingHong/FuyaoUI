@@ -1,5 +1,5 @@
 <resources>
     <style name="Theme.FuyaoCatalog.Starting" parent="Theme.FuyaoUI.Starting">
-        <item name="windowSplashScreenAnimatedIcon">@drawable/catalog_icon</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
     </style>
 </resources>

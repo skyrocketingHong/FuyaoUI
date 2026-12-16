@@ -1,4 +1,13 @@
 <p align="center"><a href="README.md">English</a> · 简体中文</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/icon_dark_512.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/icon_light_512.png" />
+    <img src="docs/icon_light_512.png" width="128" height="128" alt="FuyaoUI" />
+  </picture>
+</p>
+
 <h1 align="center">FuyaoUI</h1>
 
 FuyaoUI 是基于 Kotlin 和 Jetpack Compose 的 Android 公共组件库，最低支持 Android 8。Catalog 提供从 Eclair 到 Material 3 Expressive 和 miuix 的 11 套平级主题。[组件索引](docs/Components_ZH.md)可定位 103 类组件和行为的实现入口。[映射表](docs/组件映射.csv)记录各主题的设计目标、共享行为、回退方式和验收条件。
