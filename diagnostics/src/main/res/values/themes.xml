@@ -1,1 +1,7 @@
-<resources><style name="Theme.Fuyao.Report" parent="android:style/Theme.Material.Light.NoActionBar" /></resources>
+<resources>
+    <!-- Only host the FuyaoUI window. The report handles its own surface and dimming. -->
+    <style name="Theme.Fuyao.Report" parent="android:style/Theme.Translucent.NoTitleBar">
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+</resources>
