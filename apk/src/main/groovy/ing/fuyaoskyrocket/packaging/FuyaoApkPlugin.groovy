@@ -2,6 +2,7 @@ package ing.fuyaoskyrocket.packaging
 
 import org.gradle.api.*
 import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.provider.Property
 import org.gradle.api.tasks.*
 import org.gradle.work.DisableCachingByDefault
@@ -46,6 +47,30 @@ abstract class ReserveBuildNumber extends DefaultTask {
     }
 }
 
+/** Scan source text rather than compiled resources, so review points at the offending line. */
+@DisableCachingByDefault(because = 'Fast source check without generated output')
+abstract class LintFuyaoCopy extends DefaultTask {
+    @InputFiles @PathSensitive(PathSensitivity.RELATIVE)
+    abstract ConfigurableFileCollection getSources()
+
+    @TaskAction
+    void verify() {
+        def separator = ~/(?i)\x{b7}|\\u+00b7|&#(?:0*183|x0*b7);|&middot;/
+        def errors = []
+        sources.files.each { file ->
+            file.eachLine('UTF-8') { line, number ->
+                if (separator.matcher(line).find()) {
+                    errors.add("${file.name}:$number")
+                }
+            }
+        }
+        if (errors) {
+            throw new GradleException("U+00B7 is not allowed in UI copy. Use a sentence, a qualifier in parentheses or separate rows.\n" +
+                errors.sort().join('\n'))
+        }
+    }
+}
+
 abstract class FuyaoApk {
     abstract Property<String> getProduct()
     abstract Property<String> getMarketingVersion()
@@ -58,6 +83,22 @@ abstract class FuyaoApk {
 class FuyaoApkPlugin implements Plugin<Project> {
     void apply(Project project) {
         def spec = project.extensions.create('fuyaoApk', FuyaoApk)
+        def copyLint = project.tasks.register('lintFuyaoCopy', LintFuyaoCopy) { task ->
+            task.group = 'verification'
+            task.description = 'Check application text and localized resources for middle dots.'
+            def dirs = project.rootProject.allprojects.collect { it.file('src') }
+            if (project.name == 'catalog') {
+                dirs += ['themes', 'rendering', 'navigation/src', 'registry'].collect { project.rootProject.file(it) }
+            }
+            dirs.each { dir ->
+                task.sources.from(project.fileTree(dir) {
+                    include '**/*.kt', '**/*.java', '**/res/**/*.xml', '**/assets/**/*.json', 'components.json'
+                })
+            }
+        }
+        project.tasks.matching { it.name in ['preBuild', 'check', 'lint'] }.configureEach {
+            dependsOn(copyLint)
+        }
         spec.product.convention(project.rootProject.name)
         spec.sequenceWidth.convention(3)
         spec.sequenceOffset.convention(0)

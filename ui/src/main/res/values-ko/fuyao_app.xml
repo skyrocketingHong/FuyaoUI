@@ -1,4 +1,5 @@
 <resources>
+    <string name="fuyao_qualified_value">%1$s (%2$s)</string>
     <string name="fuyao_settings">설정</string>
     <string name="fuyao_about">앱 정보</string>
     <string name="fuyao_appearance">화면 설정</string>
@@ -134,10 +135,10 @@
     <string name="fuyao_preview_default">기본 미리보기</string>
     <string name="fuyao_preview_local">구성요소 미리보기</string>
     <string name="fuyao_preview_style">미리보기 스타일</string>
-    <string name="fuyao_styles_classic">클래식 Android · 2.x</string>
-    <string name="fuyao_styles_holo">Holo · 3–4</string>
-    <string name="fuyao_styles_material">Material Design · 5–9</string>
-    <string name="fuyao_styles_modern">Material 3 · 12 이상</string>
+    <string name="fuyao_styles_classic">클래식 Android 2.x</string>
+    <string name="fuyao_styles_holo">Holo (Android 3–4)</string>
+    <string name="fuyao_styles_material">Material Design (Android 5–9)</string>
+    <string name="fuyao_styles_modern">Material 3 (Android 12 이상)</string>
     <string name="fuyao_styles_miuix">Xiaomi</string>
     <string-array name="fuyao_palette_notes">
         <item>부드러운 강조색과 은은한 바탕색을 사용합니다.</item>

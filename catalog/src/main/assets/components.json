@@ -27,7 +27,7 @@
       "MATERIAL3_EXPRESSIVE": "共享：系统启动屏与首帧交接",
       "MIUIX": "共享：系统启动屏与首帧交接"
     },
-    "check": "冷启动遵循应用设置的最短显示时间，零延迟、热启动和配置重建不重复，外部入口仅处理一次。"
+    "check": "冷启动和新建窗口的温启动显示本应用图标。零时长不额外等待，热恢复和配置重建不重播，外部入口仅处理一次。"
   },
   {
     "id": "FuyaoTheme",
@@ -74,7 +74,7 @@
     "title": "外观状态",
     "source": "FuyaoAppearanceHost",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppAppearanceHost",
       "Photos": "ThemeSettingsContent、ThemePreview",
       "Keyboard": "ThemeOptions"
@@ -107,10 +107,10 @@
     "title": "外观切换",
     "source": "FuyaoThemeReveal",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppThemeReveal",
       "Photos": "ThemeReveal",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "适配：淡入或即时",
@@ -138,10 +138,10 @@
     "title": "系统栏",
     "source": "FuyaoSystemBars",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppSystemBars、AppPageHeaderInset",
-      "Photos": "·",
-      "Keyboard": "·"
+      "Photos": "",
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "浅灰状态栏和黑色导航区",
@@ -170,23 +170,23 @@
     "title": "ALWave 胶囊频谱",
     "source": "FuyaoALWave",
     "hosts": {
-      "Color": "·",
-      "Photos": "·",
+      "Color": "",
+      "Photos": "",
       "Keyboard": "SpectrumStyle、Microphone",
-      "Locale": "·"
+      "Locale": ""
     },
     "themes": {
-      "ECLAIR": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "FROYO": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "GINGERBREAD": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "HOLO_HONEYCOMB": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "HOLO_ICS": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "HOLO_KITKAT": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "MATERIAL_LOLLIPOP": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "MATERIAL_ROUNDED": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "MATERIAL_YOU": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "MATERIAL3_EXPRESSIVE": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "MIUIX": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱"
+      "ECLAIR": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "FROYO": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "GINGERBREAD": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "HOLO_HONEYCOMB": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "HOLO_ICS": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "HOLO_KITKAT": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "MATERIAL_LOLLIPOP": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "MATERIAL_ROUNDED": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "MATERIAL_YOU": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "MATERIAL3_EXPRESSIVE": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "MIUIX": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱"
     },
     "check": "使用真实 PCM 验证 6 至 36 个频段、起音、增益、门限、暂停、弹簧、改色和复位。离页停止分析与采集，逐帧数据不触发页面重组。"
   },
@@ -202,23 +202,23 @@
     "title": "ALWave 频谱调节",
     "source": "FuyaoALWaveSettings",
     "hosts": {
-      "Color": "·",
-      "Photos": "·",
+      "Color": "",
+      "Photos": "",
       "Keyboard": "SpectrumStyle、Microphone",
-      "Locale": "·"
+      "Locale": ""
     },
     "themes": {
-      "ECLAIR": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "FROYO": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "GINGERBREAD": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "HOLO_HONEYCOMB": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "HOLO_ICS": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "HOLO_KITKAT": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "MATERIAL_LOLLIPOP": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "MATERIAL_ROUNDED": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "MATERIAL_YOU": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "MATERIAL3_EXPRESSIVE": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱",
-      "MIUIX": "AppleLikeWavesKotlin · Voice Glow、主题色与原生频谱"
+      "ECLAIR": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "FROYO": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "GINGERBREAD": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "HOLO_HONEYCOMB": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "HOLO_ICS": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "HOLO_KITKAT": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "MATERIAL_LOLLIPOP": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "MATERIAL_ROUNDED": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "MATERIAL_YOU": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "MATERIAL3_EXPRESSIVE": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "MIUIX": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱"
     },
     "check": "使用真实 PCM 验证 6 至 36 个频段、起音、增益、门限、暂停、弹簧、改色和复位。离页停止分析与采集，逐帧数据不触发页面重组。"
   },
@@ -307,7 +307,7 @@
       "Color": "Surface",
       "Locale": "AppSurface、AppPanel、AppSectionSurface、Surface",
       "Photos": "Surface",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "连续底图",
@@ -339,7 +339,7 @@
     "hosts": {
       "Color": "Card",
       "Locale": "AppCard、Card",
-      "Photos": "·",
+      "Photos": "",
       "Keyboard": "Card"
     },
     "themes": {
@@ -403,9 +403,9 @@
     "title": "状态文字",
     "source": "FuyaoStatusLabel",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppStatusLabel",
-      "Photos": "·",
+      "Photos": "",
       "Keyboard": "NoteText"
     },
     "themes": {
@@ -436,10 +436,10 @@
     "title": "徽标",
     "source": "FuyaoBadge",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppBadge",
-      "Photos": "·",
-      "Keyboard": "·"
+      "Photos": "",
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "替代：计数文字",
@@ -469,10 +469,10 @@
     "title": "主按钮",
     "source": "FuyaoButton",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppButton、AppActionButton、ThemeActionButton、Button",
       "Photos": "Button",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "EclairButton",
@@ -502,10 +502,10 @@
     "title": "次级实底按钮",
     "source": "FuyaoTonalButton",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppFilledTonalButton、FilledTonalButton",
       "Photos": "FilledTonalButton",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "替代：普通按钮",
@@ -535,10 +535,10 @@
     "title": "描边按钮",
     "source": "FuyaoOutlinedButton",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppOutlinedButton、OutlinedButton",
       "Photos": "OutlinedButton",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "替代：普通按钮",
@@ -640,10 +640,10 @@
     "title": "填充图标操作",
     "source": "FuyaoTonalIconButton",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppFilledTonalIconButton、FilledTonalIconButton",
       "Photos": "FilledTonalIconButton",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "替代：工具栏按钮",
@@ -676,10 +676,10 @@
     "title": "描边图标操作",
     "source": "FuyaoOutlinedIconButton",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppOutlinedIconButton、OutlinedIconButton",
-      "Photos": "·",
-      "Keyboard": "·"
+      "Photos": "",
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "替代：工具栏按钮",
@@ -712,10 +712,10 @@
     "title": "二态图标",
     "source": "FuyaoIconToggle",
     "hosts": {
-      "Color": "·",
-      "Locale": "·",
+      "Color": "",
+      "Locale": "",
       "Photos": "FilledIconToggleButton",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "替代：勾选菜单",
@@ -784,10 +784,10 @@
     "title": "浮动主操作",
     "source": "FuyaoFloatingAction",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "floatingActionButton",
-      "Photos": "·",
-      "Keyboard": "·"
+      "Photos": "",
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "替代：菜单",
@@ -817,7 +817,7 @@
     "title": "文本输入",
     "source": "FuyaoTextField",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "BasicTextField",
       "Photos": "BasicTextField、OutlinedTextField、LensNameField、RangeFields",
       "Keyboard": "TextField"
@@ -851,9 +851,9 @@
     "source": "FuyaoFormField",
     "hosts": {
       "Photos": "署名、镜头表单、照片信息",
-      "Color": "·",
-      "Keyboard": "·",
-      "Locale": "·"
+      "Color": "",
+      "Keyboard": "",
+      "Locale": ""
     },
     "themes": {
       "ECLAIR": "适配：原版输入框",
@@ -886,10 +886,10 @@
     "title": "搜索",
     "source": "FuyaoSearchField",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppSearchField、SearchBar",
-      "Photos": "·",
-      "Keyboard": "·"
+      "Photos": "",
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "EclairSearchField",
@@ -904,7 +904,7 @@
       "MATERIAL3_EXPRESSIVE": "SearchBar",
       "MIUIX": "SearchBar"
     },
-    "check": "输入随时可编辑，清除和退出分开。MD3、miuix 仅对前台有焦点的新空结果反馈一次，关闭动画后图标静止。"
+    "check": "输入随时可编辑，清除和退出分开。MD3、Miuix 仅对前台有焦点的新空结果反馈一次，关闭动画后图标静止。"
   },
   {
     "id": "FuyaoSearchClear",
@@ -922,10 +922,10 @@
     "title": "清除查询",
     "source": "FuyaoSearchClear",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "MaterialSearchClearAction、MiuixSearchClearAction、SearchToolbarClearAction",
-      "Photos": "·",
-      "Keyboard": "·"
+      "Photos": "",
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "文字动作",
@@ -958,7 +958,7 @@
     "title": "二态开关",
     "source": "FuyaoSwitch",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppSwitch、Switch、DraggableMaterialSwitch",
       "Photos": "Switch、ThemeSwitch、MetadataSwitch",
       "Keyboard": "Switch"
@@ -991,7 +991,7 @@
     "title": "复选框",
     "source": "FuyaoCheckbox",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppCheckbox、Checkbox",
       "Photos": "Checkbox",
       "Keyboard": "Checkbox、CheckboxPreference"
@@ -1024,9 +1024,9 @@
     "title": "单选",
     "source": "FuyaoRadioButton",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppRadioButton、RadioButton",
-      "Photos": "·",
+      "Photos": "",
       "Keyboard": "RadioButtonPreference"
     },
     "themes": {
@@ -1057,10 +1057,10 @@
     "title": "连续数值",
     "source": "FuyaoSlider",
     "hosts": {
-      "Color": "·",
-      "Locale": "·",
+      "Color": "",
+      "Locale": "",
       "Photos": "Slider、CardStyleSlider",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "适配：年代 SeekBar",
@@ -1090,10 +1090,10 @@
     "title": "筛选",
     "source": "FuyaoFilterChip",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppFilterChip、AppFilterControls、FilterChip",
       "Photos": "FilterChip",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "替代：EclairDropdownButton",
@@ -1123,10 +1123,10 @@
     "title": "辅助操作",
     "source": "FuyaoAssistChip",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppAssistChip、AssistChip",
-      "Photos": "·",
-      "Keyboard": "·"
+      "Photos": "",
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "替代：EclairButton",
@@ -1156,10 +1156,10 @@
     "title": "下拉触发器",
     "source": "FuyaoDropdownButton",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppDropdownButton",
       "Photos": "ExposedDropdownMenuBox",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "EclairDropdownButton",
@@ -1222,10 +1222,10 @@
     "title": "滚动页面",
     "source": "FuyaoPage",
     "hosts": {
-      "Color": "·",
-      "Locale": "·",
+      "Color": "",
+      "Locale": "",
       "Photos": "FuyaoPageColumn、FuyaoFormPage",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "共享：Column 滚动",
@@ -1273,7 +1273,7 @@
       "MATERIAL3_EXPRESSIVE": "共享：LazyColumn",
       "MIUIX": "scrollEndHaptic 与 overScrollVertical"
     },
-    "check": "稳定行键、末项可达、主题切换保留锚点。快速滚到首尾有一次触觉，miuix 不叠加第二层回弹。"
+    "check": "稳定行键、末项可达、主题切换保留锚点。快速滚到首尾有一次触觉，Miuix 不叠加第二层回弹。"
   },
   {
     "id": "FuyaoPageHeading",
@@ -1288,10 +1288,10 @@
     "title": "页头",
     "source": "FuyaoPageHeading",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppPageHeading、AppHomeTopAppBar",
       "Photos": "FuyaoPageIntro、PageIntroHeading、PhotoImportCard",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "标题条",
@@ -1324,7 +1324,7 @@
       "Color": "AdaptivePickerContent",
       "Locale": "AppListDetailLayout、AppListDetailRow",
       "Photos": "FuyaoAdaptivePage、AdaptiveEditorRegions",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "共享：单双栏",
@@ -1354,8 +1354,8 @@
     "title": "固定预览",
     "source": "FuyaoFixedPreview",
     "hosts": {
-      "Color": "·",
-      "Locale": "·",
+      "Color": "",
+      "Locale": "",
       "Photos": "FixedPhotoPreviewListPage、PhotoPreviewStage",
       "Keyboard": "KeyboardPreview"
     },
@@ -1390,7 +1390,7 @@
     "title": "通用列表行",
     "source": "FuyaoListRow",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppListRow、ListItem、BasicComponent",
       "Photos": "ListItem",
       "Keyboard": "BasicComponent"
@@ -1408,7 +1408,7 @@
       "MATERIAL3_EXPRESSIVE": "SegmentedListItem",
       "MIUIX": "ArrowPreference"
     },
-    "check": "声明的 MD3 图标在筛选、多选和返回后保持对齐。切换多选保留行高与操作槽，长值可换行，禁用不可操作。"
+    "check": "MD3 和 Miuix 使用各自的前置图标，筛选、多选和返回后保持对齐。切换多选保留行高与操作槽，长值可换行，禁用不可操作。"
   },
   {
     "id": "FuyaoChoiceRow",
@@ -1426,10 +1426,10 @@
     "title": "可选列表行",
     "source": "FuyaoChoiceRow",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppLocaleChoiceRow、ChoiceCheckSlot、ChoiceTrailingSlots",
-      "Photos": "·",
-      "Keyboard": "·"
+      "Photos": "",
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "EclairChoiceRow",
@@ -1459,9 +1459,9 @@
     "title": "排序行",
     "source": "FuyaoReorderRow",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppReorderRow、AppDragSurface",
-      "Photos": "·",
+      "Photos": "",
       "Keyboard": "ReorderRows"
     },
     "themes": {
@@ -1495,10 +1495,10 @@
     "title": "行尾提示",
     "source": "FuyaoRowAffordance",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppRowAffordance、AppSelectionSlot",
-      "Photos": "·",
-      "Keyboard": "·"
+      "Photos": "",
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "文字或原版图标",
@@ -1531,10 +1531,10 @@
     "title": "滚动条",
     "source": "FuyaoScrollBar",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppVerticalScrollBar、VerticalScrollBar",
-      "Photos": "·",
-      "Keyboard": "·"
+      "Photos": "",
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "LegacyVerticalScrollBar",
@@ -1564,10 +1564,10 @@
     "title": "刷新",
     "source": "FuyaoRefresh",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppPullToRefresh、PullToRefreshBox、PullToRefresh",
-      "Photos": "·",
-      "Keyboard": "·"
+      "Photos": "",
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "替代：显式刷新",
@@ -1661,10 +1661,10 @@
     "title": "导航宿主",
     "source": "FuyaoNavigationHost",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "TopLevelPagerHost",
       "Photos": "EditorScreen",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "顶部标签",
@@ -1733,10 +1733,10 @@
     "title": "搜索栏",
     "source": "FuyaoSearchTopBar",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppSearchableTopAppBar、HomeSearchTransitionHost",
-      "Photos": "·",
-      "Keyboard": "·"
+      "Photos": "",
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "替代：经典输入",
@@ -1769,10 +1769,10 @@
     "title": "上下文多选",
     "source": "FuyaoSelectionBar",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppSelectionScaffold、SelectionTopAppBar、BatchBottomAppBar、BatchBarContent",
-      "Photos": "·",
-      "Keyboard": "·"
+      "Photos": "",
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "底部批量操作面板",
@@ -1805,10 +1805,10 @@
     "title": "普通底栏",
     "source": "FuyaoNavigationBar",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppNavigationBar、NavigationBar、NavigationBarItem",
       "Photos": "FuyaoBottomNavigation、PhotoBottomBar、NavigationBar、NavigationBarItem",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "替代：EclairTopTabs",
@@ -1841,10 +1841,10 @@
     "title": "侧栏",
     "source": "FuyaoNavigationRail",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppNavigationRail、NavigationRail、NavigationRailItem",
       "Photos": "PhotoSideRail、NavigationRail、NavigationRailItem",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "替代：顶部标签",
@@ -1875,7 +1875,7 @@
     "source": "FuyaoTabs",
     "hosts": {
       "Color": "ColorValueTabRow、SecondaryScrollableTabRow、Tab",
-      "Locale": "·",
+      "Locale": "",
       "Photos": "FuyaoPrimaryTabs、FuyaoTabPanel、PrimaryTabRow、Tab",
       "Keyboard": "GlassScrollableTabRow"
     },
@@ -1892,7 +1892,7 @@
       "MATERIAL3_EXPRESSIVE": "PrimaryTabRow",
       "MIUIX": "TabRow 或 GlassScrollableTabRow"
     },
-    "check": "点按与横滑共用页状态，miuix 按最宽标签实测宽度，长标签可滚动，固定取色区不随结果移动。"
+    "check": "点按与横滑共用页状态，Miuix 按最宽标签实测宽度，长标签可滚动，固定取色区不随结果移动。"
   },
   {
     "id": "FuyaoPager",
@@ -1907,7 +1907,7 @@
     "title": "分页",
     "source": "FuyaoPager",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "HorizontalPager",
       "Photos": "HorizontalPager",
       "Keyboard": "HorizontalPager"
@@ -1941,10 +1941,10 @@
     "title": "导航指示",
     "source": "LiquidBottomTabs",
     "hosts": {
-      "Color": "·",
-      "Locale": "·",
+      "Color": "",
+      "Locale": "",
       "Photos": "FuyaoNavigationIndicator、PrimaryIndicator",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "橙色活动图",
@@ -1972,7 +1972,7 @@
     "title": "返回行为",
     "source": "FuyaoBackHandler",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "BackHandler、PredictiveBackHandler",
       "Photos": "PredictiveBackHandler、SystemBackObserver",
       "Keyboard": "BackHandler"
@@ -2006,10 +2006,10 @@
     "title": "液态玻璃底栏",
     "source": "FuyaoLiquidGlassBar",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "FuyaoGlassNavigation",
       "Photos": "LiquidBottomTabs、LiquidBottomTab",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "关闭：顶部标签",
@@ -2036,7 +2036,7 @@
     "title": "安全背景来源",
     "source": "FuyaoNavigationBackdrop",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "rememberLayerBackdrop、layerBackdrop",
       "Photos": "NavigationBackdrop、LocalNavigationBackdrop、rememberNavigationBackdrop、navigationBackdropSource、rememberLayerBackdrop、layerBackdrop",
       "Keyboard": "rememberLayerBackdrop、layerBackdrop"
@@ -2066,10 +2066,10 @@
     "title": "占位与避让",
     "source": "FuyaoNavigationHost",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "LocalBottomDockMetrics、BottomDockFormState、glassNavigationBarClearance",
       "Photos": "LocalBottomNavigationInset",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "顶部标签实测",
@@ -2100,10 +2100,10 @@
     "title": "滑动和回顶",
     "source": "LiquidBottomTabs",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "DampedDragAnimation、InteractiveHighlight、rememberTabDoubleTapDetector、tabTouchTapObserver",
       "Photos": "DampedDragAnimation、InteractiveHighlight",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "适配：标签点击",
@@ -2136,7 +2136,7 @@
     "title": "设置容器",
     "source": "FuyaoSettingsPage",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "SettingsScreen",
       "Photos": "SettingsScreen",
       "Keyboard": "SettingsScreen、SettingsScaffold"
@@ -2154,7 +2154,7 @@
       "MATERIAL3_EXPRESSIVE": "单标题跟随滚动或紧凑栏",
       "MIUIX": "原生标题与分组"
     },
-    "check": "主页面和子页面共用同一标题。核对移动、缩放、字重和折返。检查短窗、大字号、返回、末项与系统栏避让。"
+    "check": "主页面和子页面共用同一标题。核对移动、缩放、字重和折返。检查短窗、大字号、返回、末项与系统栏避让。Miuix 短页慢速下拉能展开标题，回弹过程中正文滚入标题区时保持渐进模糊。"
   },
   {
     "id": "FuyaoSettingsGroup",
@@ -2169,7 +2169,7 @@
     "title": "设置分组",
     "source": "FuyaoSettingsGroup",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppFormSection",
       "Photos": "FuyaoFormSection、ThemeSettingsSection、DetailGroup",
       "Keyboard": "SettingsGroup"
@@ -2202,7 +2202,7 @@
     "title": "分组标题",
     "source": "FuyaoSectionHeading",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppSectionHeading、AppPreferenceCategory、SectionHeader",
       "Photos": "SectionHeading",
       "Keyboard": "SectionHeader、SmallTitle"
@@ -2239,9 +2239,9 @@
     "title": "普通设置行",
     "source": "FuyaoPreference",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppSettingsRow、BasicComponent",
-      "Photos": "·",
+      "Photos": "",
       "Keyboard": "SettingsAction、BasicComponent"
     },
     "themes": {
@@ -2276,9 +2276,9 @@
     "title": "分类入口",
     "source": "FuyaoNavigationPreference",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppSettingsCategoryItem",
-      "Photos": "·",
+      "Photos": "",
       "Keyboard": "Destination、ArrowPreference"
     },
     "themes": {
@@ -2313,9 +2313,9 @@
     "title": "布尔设置",
     "source": "FuyaoSwitchPreference",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppBooleanPreference",
-      "Photos": "·",
+      "Photos": "",
       "Keyboard": "SwitchPreference"
     },
     "themes": {
@@ -2350,7 +2350,7 @@
     "title": "单选设置",
     "source": "FuyaoChoicePreference",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppChoicePreference",
       "Photos": "SettingsChoiceRow",
       "Keyboard": "OverlayDropdownPreference"
@@ -2459,8 +2459,8 @@
     "title": "数值设置",
     "source": "FuyaoSliderPreference",
     "hosts": {
-      "Color": "·",
-      "Locale": "·",
+      "Color": "",
+      "Locale": "",
       "Photos": "ExportOptionsControls",
       "Keyboard": "NumberSetting"
     },
@@ -2496,8 +2496,8 @@
     "title": "文本设置",
     "source": "FuyaoTextPreference",
     "hosts": {
-      "Color": "·",
-      "Locale": "·",
+      "Color": "",
+      "Locale": "",
       "Photos": "LensNameField、FieldControl",
       "Keyboard": "Editor"
     },
@@ -2564,8 +2564,8 @@
     "hosts": {
       "Color": "取色结果与图片参数",
       "Photos": "色彩与图片参数",
-      "Locale": "·",
-      "Keyboard": "·"
+      "Locale": "",
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "实测宽度、主题色、字型与控件间距",
@@ -2597,8 +2597,8 @@
     "hosts": {
       "Color": "取色结果与图片参数",
       "Photos": "色彩与图片参数",
-      "Locale": "·",
-      "Keyboard": "·"
+      "Locale": "",
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "实测宽度、主题色、字型与控件间距",
@@ -2630,8 +2630,8 @@
     "hosts": {
       "Color": "取色结果与图片参数",
       "Photos": "色彩与图片参数",
-      "Locale": "·",
-      "Keyboard": "·"
+      "Locale": "",
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "实测宽度、主题色、字型与控件间距",
@@ -2769,9 +2769,9 @@
     "title": "通用弹窗",
     "source": "FuyaoDialog",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppAlertDialog",
-      "Photos": "·",
+      "Photos": "",
       "Keyboard": "NumericEditor、FirstInstallScreen"
     },
     "themes": {
@@ -2838,7 +2838,7 @@
       "Color": "ModalBottomSheet、PhotoInfoSheet",
       "Locale": "AppModalBottomSheet、AppPickerWindowContent、ModalBottomSheet",
       "Photos": "ModalBottomSheet、PhotoInfoSheet",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "替代：经典对话框",
@@ -2871,7 +2871,7 @@
       "Color": "PhotoInfoSheet",
       "Locale": "语言选择、界面语言",
       "Photos": "色彩参数、导出选项",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "替代：经典对话框",
@@ -2904,7 +2904,7 @@
       "Color": "PhotoInfoSheet",
       "Locale": "语言选择、界面语言",
       "Photos": "色彩参数、导出选项",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "替代：经典对话框",
@@ -2934,7 +2934,7 @@
     "title": "锚定菜单",
     "source": "FuyaoDropdownMenu",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppDropdownMenu、AppDropdownItem、DropdownMenu、DropdownMenuItem、WindowListPopup",
       "Photos": "DropdownMenu、DropdownMenuItem",
       "Keyboard": "DropdownMenu、DropdownMenuItem"
@@ -2968,9 +2968,9 @@
     "source": "FuyaoTooltip",
     "hosts": {
       "Color": "TooltipBox、PlainTooltip",
-      "Locale": "·",
+      "Locale": "",
       "Photos": "TooltipBox、PlainTooltip",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "替代：可读标签",
@@ -3000,7 +3000,7 @@
     "title": "状态反馈",
     "source": "FuyaoSnackbar",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppSnackbarHost、AppSnackbarHostState、SnackbarHost",
       "Photos": "SnackbarHost、Snackbar",
       "Keyboard": "SnackbarHost、ShowMessages"
@@ -3033,7 +3033,7 @@
     "title": "圆形进度",
     "source": "FuyaoCircularProgress",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppCircularProgressIndicator、CircularProgressIndicator",
       "Photos": "CircularProgressIndicator",
       "Keyboard": "CircularProgressIndicator"
@@ -3066,7 +3066,7 @@
     "title": "横向进度",
     "source": "FuyaoLinearProgress",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "AppLinearProgressIndicator、LinearProgressIndicator",
       "Photos": "LinearProgressIndicator",
       "Keyboard": "LinearProgressIndicator"
@@ -3099,8 +3099,8 @@
     "title": "操作中",
     "source": "FuyaoLoading",
     "hosts": {
-      "Color": "·",
-      "Locale": "·",
+      "Color": "",
+      "Locale": "",
       "Photos": "SaveProgressAction、SavingSymbol",
       "Keyboard": "ProgressRow"
     },
@@ -3133,9 +3133,9 @@
     "source": "FuyaoEmptyState",
     "hosts": {
       "Color": "EmptyImagePanel",
-      "Locale": "·",
+      "Locale": "",
       "Photos": "EmptyImagePanel、PhotoImportCard",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "共享：正文和动作",
@@ -3165,8 +3165,8 @@
     "title": "失败与重试",
     "source": "FuyaoErrorState",
     "hosts": {
-      "Color": "·",
-      "Locale": "·",
+      "Color": "",
+      "Locale": "",
       "Photos": "ExportNotice",
       "Keyboard": "UiMessage"
     },
@@ -3231,10 +3231,10 @@
     "title": "动效与取消",
     "source": "rememberSystemMotionEnabled",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Locale": "LocalAppMotionEnabled、AppAnimatedChromeHeight",
       "Photos": "LocalPhotoMotionEnabled",
-      "Keyboard": "·"
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "选择器或静态",
@@ -3270,10 +3270,10 @@
     "title": "整应用接入",
     "source": "FuyaoApp",
     "hosts": {
-      "Color": "·",
-      "Locale": "·",
-      "Photos": "·",
-      "Keyboard": "·"
+      "Color": "",
+      "Locale": "",
+      "Photos": "",
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "共享：整应用接入",
@@ -3308,10 +3308,10 @@
     "title": "声明式页面",
     "source": "FuyaoScreen",
     "hosts": {
-      "Color": "·",
-      "Locale": "·",
-      "Photos": "·",
-      "Keyboard": "·"
+      "Color": "",
+      "Locale": "",
+      "Photos": "",
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "共享：声明式页面",
@@ -3382,10 +3382,10 @@
     "title": "启动屏时长",
     "source": "FuyaoLaunchChoice",
     "hosts": {
-      "Color": "·",
-      "Locale": "·",
-      "Photos": "·",
-      "Keyboard": "·"
+      "Color": "",
+      "Locale": "",
+      "Photos": "",
+      "Keyboard": ""
     },
     "themes": {
       "ECLAIR": "共享：启动屏时长",
@@ -3413,10 +3413,10 @@
     "title": "既有应用外观接入",
     "source": "FuyaoStyleHost",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Photos": "ThemeSettingsContent",
       "Keyboard": "MainFragment",
-      "Locale": "·"
+      "Locale": ""
     },
     "themes": {
       "ECLAIR": "按年代分组，保留风格标识和偏好",
@@ -3450,10 +3450,10 @@
     "title": "应用风格设置行",
     "source": "FuyaoStylePreference",
     "hosts": {
-      "Color": "·",
+      "Color": "",
       "Photos": "ThemeSettingsContent",
       "Keyboard": "MainFragment",
-      "Locale": "·"
+      "Locale": ""
     },
     "themes": {
       "ECLAIR": "按年代分组，保留风格标识和偏好",

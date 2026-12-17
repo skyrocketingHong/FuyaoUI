@@ -48,7 +48,7 @@ internal fun notices(about: About) = (about.licenses + listOf(
     License("FuyaoUI", "NOTICE", "fuyaoui/NOTICE"),
     License("Fuyao Locale", "AGPL-3.0-only", "fuyaoui/FuyaoLocale-AGPL-3.0.txt"),
     License("Fuyao Locale", "NOTICE", "fuyaoui/FuyaoLocale-NOTICE"),
-    License("AndroidX · AOSP · LibChecker · Kyant", "Apache-2.0", "fuyaoui/Apache-2.0.txt"),
+    License("AndroidX, AOSP, LibChecker, Kyant", "Apache-2.0", "fuyaoui/Apache-2.0.txt"),
     License("MaterialKolor", "MIT", "fuyaoui/MaterialKolor-LICENSE"),
     License("Material Color Utilities", "Apache-2.0", "fuyaoui/MaterialColorUtilities-LICENSE"),
     License("InstallerX Revived", "GPL-3.0-only", "fuyaoui/InstallerX-Revived-GPL-3.0.txt"),

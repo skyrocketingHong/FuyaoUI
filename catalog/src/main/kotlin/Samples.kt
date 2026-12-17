@@ -207,7 +207,7 @@ private fun SampleContent(id: String, state: DemoState) {
             }
             "ChoicePreference" -> FuyaoChoicePreference(title, checked,
                 listOf(AppPreferenceOption(true, save), AppPreferenceOption(false, cancel)), { value, _ -> onChange(value) }, materialIcon = componentIcon(id))
-            "StyleHost", "StylePreference" -> FuyaoInfoRow(title, "FuyaoStyleHost · FuyaoStylePreference")
+            "StyleHost", "StylePreference" -> FuyaoInfoRow(title, "FuyaoStyleHost\nFuyaoStylePreference")
             "NavHost" -> {
                 val controller = rememberNavController()
                 val next = label("Open details", "打开详情")
@@ -341,7 +341,7 @@ private fun NavigationSample(id: String) {
                             })
                         }) { padding ->
                         FuyaoLazyPage(state = list, padding = padding, safe = safe) {
-                            items(12) { i -> FuyaoInfoRow(entries[index].label, "${capability.form} · ${if (reversed) 12 - i else i + 1}") }
+                            items(12) { i -> FuyaoInfoRow(entries[index].label, "${capability.form} (${if (reversed) 12 - i else i + 1}/12)") }
                         }
                     }
                 } else Box(Modifier.fillMaxSize()) {

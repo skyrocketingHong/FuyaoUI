@@ -1,4 +1,5 @@
 <resources>
+    <string name="fuyao_qualified_value">%1$s（%2$s）</string>
     <string name="fuyao_settings">設定</string>
     <string name="fuyao_about">このアプリについて</string>
     <string name="fuyao_appearance">外観</string>
@@ -134,10 +135,10 @@
     <string name="fuyao_preview_default">標準プレビュー</string>
     <string name="fuyao_preview_local">コンポーネントのプレビュー</string>
     <string name="fuyao_preview_style">プレビューのスタイル</string>
-    <string name="fuyao_styles_classic">クラシック Android · 2.x</string>
-    <string name="fuyao_styles_holo">Holo · 3–4</string>
-    <string name="fuyao_styles_material">Material Design · 5–9</string>
-    <string name="fuyao_styles_modern">Material 3 · 12 以降</string>
+    <string name="fuyao_styles_classic">クラシック Android 2.x</string>
+    <string name="fuyao_styles_holo">Holo（Android 3–4）</string>
+    <string name="fuyao_styles_material">Material Design（Android 5–9）</string>
+    <string name="fuyao_styles_modern">Material 3（Android 12 以降）</string>
     <string name="fuyao_styles_miuix">Xiaomi</string>
     <string-array name="fuyao_palette_notes">
         <item>柔らかなアクセントと淡い背景。</item>

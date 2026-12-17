@@ -1,4 +1,5 @@
 <resources>
+    <string name="fuyao_qualified_value">%1$s（%2$s）</string>
     <string name="fuyao_settings">设置</string>
     <string name="fuyao_about">关于</string>
     <string name="fuyao_appearance">外观</string>
@@ -134,10 +135,10 @@
     <string name="fuyao_preview_default">默认效果</string>
     <string name="fuyao_preview_local">组件预览</string>
     <string name="fuyao_preview_style">预览风格</string>
-    <string name="fuyao_styles_classic">经典 Android · 2.x</string>
-    <string name="fuyao_styles_holo">Holo · 3–4</string>
-    <string name="fuyao_styles_material">Material Design · 5–9</string>
-    <string name="fuyao_styles_modern">Material 3 · 12 及以后</string>
+    <string name="fuyao_styles_classic">经典 Android 2.x</string>
+    <string name="fuyao_styles_holo">Holo（Android 3–4）</string>
+    <string name="fuyao_styles_material">Material Design（Android 5–9）</string>
+    <string name="fuyao_styles_modern">Material 3（Android 12 及以后）</string>
     <string name="fuyao_styles_miuix">小米风格</string>
     <string-array name="fuyao_palette_notes">
         <item>主色柔和，背景带少量主题色。</item>

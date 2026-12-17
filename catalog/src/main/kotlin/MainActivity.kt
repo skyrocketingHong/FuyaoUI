@@ -164,7 +164,7 @@ private fun previewControls(): PageBody.Form {
         times[selected], if (location) label("Lakeside trail", "湖畔步道") else null,
         if (sound) label("Volume", "音量") + " ${(volume * 100).toInt()}%" else null,
         if (vibration) label("Vibrate", "振动") else null,
-    ).joinToString(" · ")
+    ).joinToString(label(", ", "，"))
     return PageBody.Form(compareStyles = true, sections = listOf(
         AppSection("ALWave", listOf(
             AppRow.Link("open-wave", label("Spectrum and controls", "胶囊频谱与调节"), "FuyaoALWave",

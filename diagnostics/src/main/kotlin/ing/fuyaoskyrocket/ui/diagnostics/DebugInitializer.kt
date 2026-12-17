@@ -104,7 +104,7 @@ private class DebugWindows(private val app: Application) :
 // Never persist exception messages, URI values, thread names, input or recognition text.
 internal fun diagnosticText(context: Context, error: Throwable) = buildString {
     appendLine(context.packageName)
-    appendLine("${context.packageManager.getPackageInfo(context.packageName, 0).versionName} · API ${Build.VERSION.SDK_INT}")
+    appendLine("${context.packageManager.getPackageInfo(context.packageName, 0).versionName}\nAPI ${Build.VERSION.SDK_INT}")
     var cause: Throwable? = error
     repeat(6) {
         val item = cause ?: return@buildString

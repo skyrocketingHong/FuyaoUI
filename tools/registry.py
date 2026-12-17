@@ -87,14 +87,14 @@ def generate(check):
     libs = versions()
     out = io.StringIO()
     writer = csv.writer(out, lineterminator='\n')
-    writer.writerow(['分类', '语义标识', '用途', *('现有线索 · ' + h for h in HOSTS), *styles, '验收要点'])
+    writer.writerow(['分类', '语义标识', '用途', *(h + ' 现有线索' for h in HOSTS), *styles, '验收要点'])
     index = []
     guide = ['| Component | Source | Dependencies |', '|---|---|---|']
     for key, row in registry.items():
         if list(row['themes']) != styles or not all(row['themes'].values()) or not row['check']:
             raise ValueError(f'Incomplete mapping: {key}')
         source = found[row['source']]
-        if not any(v and v != '·' and '关闭' not in v for v in row['themes'].values()):
+        if not any(v and '关闭' not in v for v in row['themes'].values()):
             raise ValueError(f'Missing behavior: {key}')
         writer.writerow([row['group'], key, row['title'], *(row['hosts'][h] for h in HOSTS),
                          *row['themes'].values(), row['check']])

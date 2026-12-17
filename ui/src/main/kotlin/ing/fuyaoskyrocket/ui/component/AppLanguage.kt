@@ -196,7 +196,7 @@ private fun LanguagePicker(
                 val name = nativeLanguageName(locale)
                 val description = if (tag == null) name else locale.getDisplayName(uiLocale)
                 LanguageChoice(tag, if (tag == null) systemLabel else name,
-                    listOfNotNull(tag ?: system, description.takeIf { tag == null || it != name }).joinToString(" · "))
+                    if (tag == null || description != name) context.getString(R.string.fuyao_qualified_value, tag ?: system, description) else tag)
             }
         }
         val current = options.firstOrNull { it.tag == matched && (it.tag != null || selected == null) }

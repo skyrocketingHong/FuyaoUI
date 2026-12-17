@@ -1,4 +1,5 @@
 <resources>
+    <string name="fuyao_qualified_value">%1$s (%2$s)</string>
     <string name="fuyao_settings">Ajustes</string>
     <string name="fuyao_about">Acerca de</string>
     <string name="fuyao_appearance">Apariencia</string>
@@ -134,10 +135,10 @@
     <string name="fuyao_preview_default">Vista previa predeterminada</string>
     <string name="fuyao_preview_local">Vista previa del componente</string>
     <string name="fuyao_preview_style">Estilo de vista previa</string>
-    <string name="fuyao_styles_classic">Android clásico · 2.x</string>
-    <string name="fuyao_styles_holo">Holo · 3–4</string>
-    <string name="fuyao_styles_material">Material Design · 5–9</string>
-    <string name="fuyao_styles_modern">Material 3 · 12 o posterior</string>
+    <string name="fuyao_styles_classic">Android clásico (Android 2.x)</string>
+    <string name="fuyao_styles_holo">Holo (Android 3–4)</string>
+    <string name="fuyao_styles_material">Material Design (Android 5–9)</string>
+    <string name="fuyao_styles_modern">Material 3 (Android 12 o posterior)</string>
     <string name="fuyao_styles_miuix">Xiaomi</string>
     <string-array name="fuyao_palette_notes">
         <item>Acentos suaves y superficies ligeramente teñidas.</item>
