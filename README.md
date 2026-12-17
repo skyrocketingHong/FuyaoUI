@@ -4,11 +4,11 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/icon_dark_512.png">
     <source media="(prefers-color-scheme: light)" srcset="docs/icon_light_512.png">
-    <img src="docs/icon_light_512.png" width="128" height="128" alt="FuyaoUI app icon">
+    <img src="docs/icon_light_512.png" width="128" height="128" alt="Fuyao UI app icon">
   </picture>
 </p>
 
-<h1 align="center">FuyaoUI</h1>
+<h1 align="center">Fuyao UI</h1>
 
 <p align="center">Shared Kotlin and Jetpack Compose UI library for Android 8+, spanning 11 flat themes from Eclair to Material 3 Expressive and miuix.</p>
 
@@ -19,7 +19,7 @@
   <a href="NOTICE"><img src="https://img.shields.io/badge/licenses-see%20NOTICE-lightgrey" alt="Licenses in NOTICE"></a>
 </p>
 
-FuyaoUI provides a unified component layer, app shell, settings stack, progressive top-edge blur, optional liquid-glass navigation, and audio spectrum UI for Fuyao Android apps. The companion **Catalog** app lets you search, inspect, and compare all 11 styles and 103 indexed UI behaviors side by side.
+Fuyao UI provides a unified component layer, app shell, settings stack, progressive top-edge blur, optional liquid-glass navigation, and audio spectrum UI for Fuyao Android apps. The companion **Catalog** app lets you search, inspect, and compare all 11 styles and 103 indexed UI behaviors side by side.
 
 ## Features
 
@@ -92,6 +92,7 @@ See [docs/AppDesign.md](docs/AppDesign.md) for complete setup snippets and page 
 - [Integration, Local Publishing & Acceptance](docs/Integration.md) — local Maven repo, consumer builds, [app language setup](docs/Integration.md#app-language), [dependency updates](docs/Integration.md#updates), and QA checklists
 - [ALWave Capsule Spectrum](docs/ALWave.md) — audio spectrum integration, threading rules, and upstream sync
 - [Component Index](docs/Components.md) & [Component Mapping CSV](docs/组件映射.csv) — all 103 UI behaviors mapped to source files and theme targets
+- [Changelog](CHANGELOG.md) — release history and net changes
 
 ## Attribution & Licenses
 

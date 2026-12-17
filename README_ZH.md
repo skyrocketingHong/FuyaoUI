@@ -4,11 +4,11 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/icon_dark_512.png">
     <source media="(prefers-color-scheme: light)" srcset="docs/icon_light_512.png">
-    <img src="docs/icon_light_512.png" width="128" height="128" alt="FuyaoUI 应用图标">
+    <img src="docs/icon_light_512.png" width="128" height="128" alt="Fuyao UI 应用图标">
   </picture>
 </p>
 
-<h1 align="center">FuyaoUI</h1>
+<h1 align="center">Fuyao UI</h1>
 
 <p align="center">面向 Android 8 及以上的 Kotlin / Jetpack Compose 公共组件库，涵盖从 Eclair 到 Material 3 Expressive 与 miuix 的 11 套平级主题。</p>
 
@@ -19,7 +19,7 @@
   <a href="NOTICE"><img src="https://img.shields.io/badge/licenses-see%20NOTICE-lightgrey" alt="许可见 NOTICE"></a>
 </p>
 
-FuyaoUI 为扶摇系列 Android 应用提供统一组件层、整应用骨架、设置与关于页、顶部渐进式模糊、可选液态玻璃导航和音频频谱控件。配套的 **Catalog** 演示应用支持检索、试玩和双栏对比全部 11 套主题与 103 类组件行为。
+Fuyao UI 为扶摇系列 Android 应用提供统一组件层、整应用骨架、设置与关于页、顶部渐进式模糊、可选液态玻璃导航和音频频谱控件。配套的 **Catalog** 演示应用支持检索、试玩和双栏对比全部 11 套主题与 103 类组件行为。
 
 ## 主要特性
 
@@ -92,6 +92,7 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 - [接入与验收](docs/Integration_ZH.md)：本地 Maven 制品、四端联调、[应用内语言配置](docs/Integration_ZH.md#app-language)、[依赖更新](docs/Integration_ZH.md#updates)与真机验收清单
 - [ALWave 胶囊频谱](docs/ALWave_ZH.md)：频谱控件接入、线程约定与上游同步
 - [组件索引](docs/Components_ZH.md)与[组件映射表](docs/组件映射.csv)：103 类组件及行为的源码入口与 11 套主题映射
+- [更新日志](CHANGELOG_ZH.md)：版本历史与净变更说明
 
 ## 来源与许可
 
