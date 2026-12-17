@@ -12,8 +12,20 @@ internal val LocalGlassButton = staticCompositionLocalOf<GlassButtonEffect?> { n
 
 @Composable
 internal fun PageGlass(enabled: Boolean, content: @Composable () -> Unit) {
-    val appearance = LocalAppearance.current
-    val effect = if (enabled && appearance.style.effects && appearance.glass)
-        LocalGlassButtonFactory.current?.invoke() else null
+    val effect = if (enabled) rememberToolbarEffect() else null
     CompositionLocalProvider(LocalGlassButton provides effect, content = content)
 }
+
+@Composable
+private fun rememberToolbarEffect(): GlassButtonEffect? {
+    val appearance = LocalAppearance.current
+    if (!appearance.style.effects || !appearance.toolbarGlass) return null
+    return LocalGlassButtonFactory.current?.invoke()
+}
+
+/** A toolbar can render a lens even when the viewport is private or fixed.
+ * Only the page-level effect registers a backdrop. The fallback uses just
+ * the button modifier, leaving the preview, media or log outside the source. */
+@Composable
+internal fun toolbarLens(): Modifier? =
+    (LocalGlassButton.current ?: rememberToolbarEffect())?.button

@@ -73,6 +73,7 @@ private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
     val entry = entries.value
     val route = entry?.destination?.route ?: MainRoute
     val multiple = spec.hasPrimaryNavigation
+    PreserveSinglePageToolbarChoice(binding.store, multiple)
     val settingsTitle = stringResource(R.string.fuyao_settings)
     val destinations = spec.pages.mapIndexed { index, page ->
         Destination(page.route(), page.title,

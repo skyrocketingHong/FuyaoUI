@@ -67,6 +67,8 @@ data class Appearance(
     @param:IntroducedAt("27.0.0") val backAnimation: BackAnimation = BackAnimation.Miuix,
     @param:IntroducedAt("27.0.0") val customSeed: Int? = null,
     @param:IntroducedAt("27.0.0") val contrast: ColorContrast = ColorContrast.Standard,
+    /** Toolbar lenses are independent of the navigation bar and scroll blur. */
+    @param:IntroducedAt("27.0.1") val toolbarGlass: Boolean = true,
 )
 
 class ThemeCatalog(
@@ -99,6 +101,7 @@ class ThemeCatalog(
         motion = store.getBoolean("motion", defaults.motion),
         blur = store.getBoolean("more_blur", defaults.blur),
         glass = store.getBoolean("liquid_glass_navigation_bar", defaults.glass),
+        toolbarGlass = store.getBoolean("liquid_glass_toolbar", defaults.toolbarGlass),
         transparentBar = store.getBoolean("transparent_navigation", store.getBoolean("more_blur", defaults.transparentBar)),
         accent = Accent.entries.firstOrNull { it.name == store.getString("accent", null) } ?: defaults.accent,
         palette = Palette.entries.firstOrNull { it.name == store.getString("palette", null) } ?: defaults.palette,
@@ -133,6 +136,7 @@ class ThemeCatalog(
         if (before.motion != after.motion) editor.putBoolean("motion", after.motion)
         if (before.blur != after.blur) editor.putBoolean("more_blur", after.blur)
         if (before.glass != after.glass) editor.putBoolean("liquid_glass_navigation_bar", after.glass)
+        if (before.toolbarGlass != after.toolbarGlass) editor.putBoolean("liquid_glass_toolbar", after.toolbarGlass)
         if (before.transparentBar != after.transparentBar || before.blur != after.blur) {
             editor.putBoolean("transparent_navigation", after.transparentBar)
         }

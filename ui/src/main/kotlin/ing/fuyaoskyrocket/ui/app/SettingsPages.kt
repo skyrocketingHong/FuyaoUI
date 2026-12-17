@@ -131,11 +131,11 @@ internal fun MotionSettings(binding: SettingsBinding, destinations: List<Destina
         }
         Sections(binding.motionOptions, open)
         if (!value.style.effects) return@SettingsPage
-        if (!multiple && LocalGlassButtonFactory.current != null &&
+        if (LocalGlassButtonFactory.current != null &&
             Build.VERSION.SDK_INT >= 33 && androidx.compose.ui.platform.LocalView.current.isHardwareAccelerated) {
             FuyaoSettingsGroup("") {
-                FuyaoSwitchPreference(stringResource(R.string.fuyao_glass_toolbar), value.glass,
-                    { change(value.copy(glass = it)) }, materialIcon = Icons.TwoTone.WaterDrop)
+                FuyaoSwitchPreference(stringResource(R.string.fuyao_glass_toolbar), value.toolbarGlass,
+                    { change(value.copy(toolbarGlass = it)) }, materialIcon = Icons.TwoTone.WaterDrop)
             }
         }
         if (multiple) {

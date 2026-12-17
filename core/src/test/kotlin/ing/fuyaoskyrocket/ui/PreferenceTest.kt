@@ -19,6 +19,21 @@ class PreferenceTest {
         }
     } as SharedPreferences
 
+    @Test fun toolbarIsOnByDefaultAndIndependentOfDockBlurAndMotion() {
+        val catalog = ThemeCatalog()
+        values["liquid_glass_navigation_bar"] = false
+        val initial = catalog.read(store)
+        assertTrue(initial.toolbarGlass)
+        catalog.save(store, initial, initial.copy(toolbarGlass = false))
+        val off = catalog.read(store)
+        assertFalse(off.toolbarGlass)
+        catalog.save(store, off, off.copy(glass = true, blur = true, motion = false))
+        val changed = catalog.read(store)
+        assertFalse(changed.toolbarGlass)
+        catalog.save(store, changed, changed.copy(toolbarGlass = true))
+        assertEquals(changed.copy(toolbarGlass = true), catalog.read(store))
+    }
+
     @Test fun splashKeepsOnlyTheRequestedMinimum() {
         assertEquals(0L, LaunchDuration.remaining(0, 0))
         assertEquals(600L, LaunchDuration.remaining(800, 200))

@@ -151,6 +151,7 @@ fun FuyaoSettings(
             val currentRoot by rememberUpdatedState(root)
             val latestBack by rememberUpdatedState(onBack)
             val hasNavigation = destinations.size > 1
+            PreserveSinglePageToolbarChoice(store, hasNavigation)
             FuyaoNavHost(controller, SettingsRoute) {
                 fun NavBackStackEntry.request(target: String) {
                     if (controller.currentBackStackEntry !== this) return
@@ -168,6 +169,17 @@ fun FuyaoSettings(
                 }
                 settingsDestinations(binding, destinations, about) { entry, target -> entry.request(target) }
             }
+        }
+    }
+}
+
+/** Only single-page hosts previously used the dock key for their toolbar switch.
+ * Never infer a multi-page toolbar choice from a saved dock style. */
+@Composable
+internal fun PreserveSinglePageToolbarChoice(store: SharedPreferences, multiple: Boolean) {
+    LaunchedEffect(store, multiple) {
+        if (!multiple && !store.contains("liquid_glass_toolbar") && store.contains("liquid_glass_navigation_bar")) {
+            store.edit().putBoolean("liquid_glass_toolbar", store.getBoolean("liquid_glass_navigation_bar", true)).apply()
         }
     }
 }

@@ -40,9 +40,9 @@ internal val LocalTitleScroll = compositionLocalOf<TopAppBarScrollBehavior?> { n
 
 @Composable
 internal fun MiuixBackButton(back: () -> Unit) {
-    val glass = LocalGlassButton.current
+    val glass = toolbarLens()
     MiIconButton(onClick = back, modifier = Modifier.size(48.dp), backgroundColor = Color.Transparent) {
-        Box(Modifier.size(44.dp).then(glass?.button ?: Modifier), contentAlignment = androidx.compose.ui.Alignment.Center) {
+        Box(Modifier.size(44.dp).then(glass ?: Modifier), contentAlignment = androidx.compose.ui.Alignment.Center) {
             AppSymbolIcon(AppSymbol.Back, stringResource(R.string.fuyao_back), Modifier.size(24.dp))
         }
     }

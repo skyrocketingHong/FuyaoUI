@@ -6,7 +6,7 @@ import ing.fuyaoskyrocket.ui.AppControlFamily
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.Alignment
-import ing.fuyaoskyrocket.ui.LocalGlassButton
+import ing.fuyaoskyrocket.ui.toolbarLens
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -99,9 +99,9 @@ fun FuyaoToolbarAction(
 private fun ToolbarButton(
     onClick: () -> Unit, modifier: Modifier, enabled: Boolean, icon: @Composable () -> Unit,
 ) {
-    val lens = LocalGlassButton.current
+    val lens = toolbarLens()
     FuyaoIconButton(onClick, modifier.size(48.dp), enabled) {
         if (lens == null) icon()
-        else Box(Modifier.size(44.dp).then(lens.button), contentAlignment = Alignment.Center) { icon() }
+        else Box(Modifier.size(44.dp).then(lens), contentAlignment = Alignment.Center) { icon() }
     }
 }
