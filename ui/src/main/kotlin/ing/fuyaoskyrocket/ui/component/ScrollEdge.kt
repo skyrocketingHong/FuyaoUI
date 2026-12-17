@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import ing.fuyaoskyrocket.ui.LocalGlassButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -164,12 +165,21 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
  * Apply once to the list, outside its scrolling content and below its fixed actions. */
 @Composable
 fun Modifier.FuyaoScrollEdge(height: Dp, state: LazyListState, safe: Boolean = true): Modifier {
-    val source = if (safe) LocalGlassButton.current?.source ?: Modifier else Modifier
-    return lazyScrollEdge(height, state, safe).then(source).verticalFeedback()
+    return viewportEdge(height, safe) {
+        if (state.firstVisibleItemIndex > 0) Float.MAX_VALUE else state.firstVisibleItemScrollOffset.toFloat()
+    }
 }
 
 @Composable
-fun Modifier.FuyaoScrollEdge(height: Dp, state: ScrollState, safe: Boolean = true): Modifier {
+fun Modifier.FuyaoScrollEdge(height: Dp, state: ScrollState, safe: Boolean = true): Modifier =
+    viewportEdge(height, safe) { state.value.toFloat() }
+
+@Composable
+private fun Modifier.viewportEdge(height: Dp, safe: Boolean, distance: () -> Float): Modifier {
     val source = if (safe) LocalGlassButton.current?.source ?: Modifier else Modifier
-    return FuyaoScrollEdge(height, { state.value.toFloat() }, safe).then(source).verticalFeedback()
+    // A short Miuix page can move under the toolbar while its logical scroll
+    // position stays at zero. Follow the actual damped displacement through rebound.
+    val offset = remember { mutableFloatStateOf(0f) }
+    return FuyaoScrollEdge(height, { distance() - offset.floatValue }, safe)
+        .then(source).verticalFeedback { offset.floatValue = it }
 }

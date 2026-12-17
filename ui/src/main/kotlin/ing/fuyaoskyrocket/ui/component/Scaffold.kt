@@ -187,8 +187,14 @@ internal fun ScaffoldLayout(
         room >= 480.dp * density.fontScale.coerceAtLeast(1f)
     // Empty and contextual bars have zero travel. Only the title in this
     // scaffold can activate its own scroll range.
-    val scroll = if (flexible) TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
-        rememberTopAppBarState(initialHeightOffsetLimit = 0f)) else null
+    val scroll = if (flexible) {
+        val state = rememberTopAppBarState(initialHeightOffsetLimit = 0f)
+        // Miuix rebound consumes unhandled post-scroll deltas. Expand during
+        // pre-scroll so even a slow drag on a short page reaches the title.
+        if (AppUiTheme.policy.controls == AppControlFamily.Miuix)
+            TopAppBarDefaults.enterAlwaysScrollBehavior(state)
+        else TopAppBarDefaults.exitUntilCollapsedScrollBehavior(state)
+    } else null
     val frame = if (scroll == null) modifier else modifier.nestedScroll(scroll.nestedScrollConnection)
     val dock = LocalDockHeight.current
     val background = LocalHoloWindowBackground.current
@@ -235,10 +241,10 @@ internal fun ScaffoldLayout(
 // Match InstallerX and Keyboard: the haptic node sees the residual fling after
 // miuix rebound. Attach once to each actual viewport, never to a scaffold or blur layer.
 @Composable
-internal fun Modifier.verticalFeedback(): Modifier {
+internal fun Modifier.verticalFeedback(onOffsetChanged: ((Float) -> Unit)? = null): Modifier {
     val feedback = scrollEndHaptic()
     return if (AppUiTheme.policy.controls == AppControlFamily.Miuix && LocalAppMotionEnabled.current)
-        feedback.overScrollVertical() else feedback
+        feedback.overScrollVertical(onOffsetChanged = onOffsetChanged) else feedback
 }
 
 @Composable
@@ -268,12 +274,6 @@ fun FuyaoLazyPage(
         )
     }
 }
-
-@Composable
-internal fun Modifier.lazyScrollEdge(height: Dp, state: LazyListState, safe: Boolean = true) =
-    FuyaoScrollEdge(height, {
-        if (state.firstVisibleItemIndex > 0) Float.MAX_VALUE else state.firstVisibleItemScrollOffset.toFloat()
-    }, safe)
 
 @Composable
 fun FuyaoPage(
