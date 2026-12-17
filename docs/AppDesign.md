@@ -200,7 +200,7 @@ fun Preferences(store: SharedPreferences, catalog: ThemeCatalog, destinations: L
 
 - `FuyaoScaffold` measures system bars and `FuyaoTopAppBar`; pass its padding into `FuyaoPage` or `FuyaoLazyPage` once (custom lists apply `Modifier.FuyaoScrollEdge(padding.calculateTopPadding(), state)` on the same viewport).
 - Top blur extends behind the status bar to the top pixel, fades out over `32 dp` below the bar, stays active mid-list, and clears at scroll top. Titles, actions, and fixed previews always remain sharp.
-- Glass toolbar buttons come from `FuyaoGlassActivity`, `FuyaoGlassNavigation`, or `LocalGlassButtonFactory` (`rememberGlassButtonEffect()`). `FuyaoToolbarAction` gives a `44 dp` lens a `48 dp` touch target. Single-workspace apps can toggle toolbar glass under **Page motion**. Never sample original HDR photos, cameras, video, exports, private editors, or independent viewports.
+- Glass toolbar buttons come from `FuyaoGlassActivity`, `FuyaoGlassNavigation`, or `LocalGlassButtonFactory` (`rememberGlassButtonEffect()`). `FuyaoToolbarAction` gives a `44 dp` lens a `48 dp` touch target. Toolbar glass defaults to on for supported themes. Only the toolbar switch in motion settings changes `Appearance.toolbarGlass`. Changing dock style, blur or motion leaves it unchanged. Use a fixed compact title for pinned keyboard previews. A private viewport supplies no backdrop, so the lens uses the theme surface. Never sample original HDR photos, cameras, video, exports, private editors, or independent viewports.
 
 ## Page Models & Interaction Rules
 

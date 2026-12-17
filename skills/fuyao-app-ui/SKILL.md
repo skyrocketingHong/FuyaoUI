@@ -14,7 +14,7 @@ Fuyao Android 应用、Catalog 和所有 FuyaoUI 消费端共用本节。新页�
 
 **[整应用接入与页面位置](references/fuyaoui.md#app-shell)**　先用 `AppSpec` 声明数据和事件，让库生成通用界面。已有导航栈用 `SettingsPages` 挂载公共子页，或用 `FuyaoSettings` 直接嵌入设置页、分组和单行。新需求先检查现有组件、平台和原项目能否复用，通用能力缺失时优先补库，应用只写专用内容。单入口在顶栏进入设置。多入口使用平级主 Tab，设置放末项。点按和左右滑动共用分页状态，切换不压栈。按宿主声明提供本应用的界面语言。外观、设计风格、主题色和导航动效按能力分设入口。关于在设置末项，许可与致谢在关于页。组件预览限定当前面板，样例与实现信息分区，后者直接展开。
 
-1. **[玻璃导航](references/liquid-glass.md)**　使用 `FuyaoGlassNavigation` 或 `FuyaoGlassActivity` 共用顶部返回和操作按钮。`FuyaoNavigationHost` 直接调用 Photos 的 `LiquidBottomTabs`、`LiquidBottomTab`。默认采用 Locale 尺寸和 InstallerX-Revived dev 光效，对照与复位读取同一默认值，不提供 Photos 预设。禁止在应用或库内另画胶囊、指示器和折射。只登记安全的普通界面与 SDR 图层，条件不足回退普通导航。检查点击、拖动取消、拒绝跳转和唯一选中项。
+1. **[玻璃导航](references/liquid-glass.md)**　使用 `FuyaoGlassNavigation` 或 `FuyaoGlassActivity` 共用顶部返回和操作按钮。支持的主题默认开启顶部玻璃，只跟随“顶部液态玻璃按钮”开关。禁止采样的工作区改用安全底色，保留按钮。`FuyaoNavigationHost` 直接调用 Photos 的 `LiquidBottomTabs`、`LiquidBottomTab`。默认采用 Locale 尺寸和 InstallerX-Revived dev 光效，对照与复位读取同一默认值，不提供 Photos 预设。禁止在应用或库内另画胶囊、指示器和折射。只登记安全的普通界面与 SDR 图层，条件不足回退普通导航。检查点击、拖动取消、拒绝跳转和唯一选中项。
 2. **[年代设计](references/fuyaoui.md#era-layout)**　按年代选择真实资源、栏位、菜单、多选操作位置、列表、配色、窗口和反馈。Android 2 至 9 主题的上下系统栏用不透明底色，滚动时正文不得穿透。仅换色、字体或圆角不能通过验收。用同一任务切换主题，核对操作仍可达、状态不丢失。
 3. **[顶部渐进式模糊](references/android.md#top-edge)**　支持时默认开启，保留已保存的选择。正文滚入时，强模糊覆盖到状态栏最上沿，向正文连续减弱。不得把顶部样本淡成空白。中段停留保持效果，回顶归零。标题、操作和固定预览保持清晰。关闭底栏玻璃后单独复核顶部效果。
 4. **[预测性返回](references/android.md#predictive-back)**　接入真实返回栈，手势跟随进度预览上一页。缩放模式跟随触点收圆，松手保留滑出时间。先处理临时模式和未保存编辑。中途取消保留当前页及草稿，完成只退一层，恢复列表位置。回到设置后连续打开其他入口。

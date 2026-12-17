@@ -200,7 +200,7 @@ fun Preferences(store: SharedPreferences, catalog: ThemeCatalog, destinations: L
 
 - `FuyaoScaffold` 统一测量系统边栏和 `FuyaoTopAppBar`，把返回的 `padding` 传给 `FuyaoPage` 或 `FuyaoLazyPage` 即可（自有列表在同一视口加 `Modifier.FuyaoScrollEdge(padding.calculateTopPadding(), state)`，不要重复留状态栏间距）。
 - 顶部模糊向上延伸至状态栏最顶行像素，在顶栏下方 `32 dp` 内渐隐，停在列表中段时保持生效、回顶归零；标题、顶栏操作和固定预览始终清晰。
-- 玻璃按钮由 `FuyaoGlassActivity`、`FuyaoGlassNavigation` 或 `LocalGlassButtonFactory`（`rememberGlassButtonEffect()`）提供；`FuyaoToolbarAction` 为 `44 dp` 镜片保留 `48 dp` 触控区。单入口可在“页面动效”中开关顶部玻璃。禁止采样 HDR 原图、相机、视频、导出画布、私密编辑区或多个独立视口。
+- 玻璃按钮由 `FuyaoGlassActivity`、`FuyaoGlassNavigation` 或 `LocalGlassButtonFactory`（`rememberGlassButtonEffect()`）提供；`FuyaoToolbarAction` 为 `44 dp` 镜片保留 `48 dp` 触控区。支持的主题默认开启顶部玻璃。动效设置中的“顶部液态玻璃按钮”单独控制 `Appearance.toolbarGlass`，切换底栏、模糊或动画不会联动。固定键盘预览使用收缩标题。私密视口只使用主题底色绘制按钮。禁止采样 HDR 原图、相机、视频、导出画布、私密编辑区或多个独立视口。
 
 ## 页面模型与交互规则
 

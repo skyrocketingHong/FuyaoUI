@@ -44,7 +44,7 @@ The runner verifies compile and runtime miuix versions, the three common artifac
 
 Key host notes:
 
-- `FuyaoGlassNavigation` supplies top glass buttons and an optional dock (pass the exact same destination list to navigation and settings; single-workspace apps expose only the toolbar toggle).
+- `FuyaoGlassNavigation` supplies top glass buttons and an optional dock (pass the exact same destination list to navigation and settings; all hosts expose a separate toolbar toggle, even without a dock).
 - Locale uses `SettingsPages` with its own preference commits/error handling; Photos installs settings routes into its graph; Keyboard embeds `FuyaoSettings` both before and after initialization; Color and Catalog use the full app entry point. All four apps and Catalog offer all 11 themes.
 - Keep miuix compile/runtime versions aligned (Locale pairs matching UI/symbol/blur artifacts with KSP-only Kotlin metadata; Photos uses the shared MaterialKolor palette).
 - To benchmark Photos or Locale with Release shrinking under the Debug package ID, run `-PfuyaoOptimizedPreview=true :app:assembleDebug`. Check package ID, ABI, signer, and versionCode before manual installs—never uninstall or downgrade over user data.
@@ -73,7 +73,7 @@ Publishing `core` also stages the APK plugin and the `diagnostics` library. Dist
 | releaseUnsigned | .unsigned | Unsigned, for independent signing |
 | debugUnsigned | .debug.unsigned | Unsigned, debug features after signing |
 
-Run `./gradlew :catalog:assembleRelease :catalog:assembleDebug` from the root to build five APKs per type. Append `:catalog:assembleReleaseUnsigned :catalog:assembleDebugUnsigned` to include unsigned variants. The local development signing fallback is for testing only. The debug dependency stays out of Release. Uncaught main-process errors open a copyable dialog in a separate process. If Android blocks a background launch, the dialog appears on the next launch. One bounded record contains exception types and stack frames, excluding input, audio and exception messages. The temporary file is deleted after display.
+Run `./gradlew :catalog:assembleRelease :catalog:assembleDebug` from the root to build five APKs per type. Append `:catalog:assembleReleaseUnsigned :catalog:assembleDebugUnsigned` to include unsigned variants. The local development signing fallback is for testing only. The debug dependency stays out of Release. Uncaught main-process errors open a themed `FuyaoDialog` in a separate process. The report blocks screenshots and keeps copy and dismissal controls outside the scrollable trace. If Android blocks a background launch, the dialog appears on the next launch. One bounded record contains exception types and stack frames, excluding input, audio and exception messages. The temporary file is deleted after display.
 
 ### GitHub Actions
 

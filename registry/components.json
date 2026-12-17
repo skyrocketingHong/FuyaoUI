@@ -572,7 +572,7 @@
       "MATERIAL3_EXPRESSIVE": "ExpressiveIconButton",
       "MIUIX": "GlassIconButton 或 IconButton"
     },
-    "check": "图标与读屏标签同步。现代主题在安全页面使用同一玻璃导航层，原生回退后保持启用状态和点击区域。"
+    "check": "图标与读屏标签同步。顶部玻璃默认开启，独立开关可持久化。切换底栏、模糊和动画不改变开关。私密页面只用安全底色，回退保留触控区。"
   },
   "FuyaoFloatingAction": {
     "group": "操作",
@@ -1272,7 +1272,7 @@
       "MATERIAL3_EXPRESSIVE": "适配：Expressive 标题栏",
       "MIUIX": "GlassTopAppBar 或普通标题栏"
     },
-    "check": "主页面标题与操作同排，子页保留返回。单标题连续缩放且字重一致。安全区只计一次，首组无空栏，固定工作区不随结果滚动。"
+    "check": "主页面标题与操作同排，子页保留返回。单标题连续缩放且字重一致。安全区只计一次，首组无空栏，固定预览工作区的标题保持收缩，滑动时预览高度不变。"
   },
   "FuyaoSearchTopBar": {
     "group": "导航",
@@ -2047,7 +2047,7 @@
       "MATERIAL3_EXPRESSIVE": "BasicAlertDialog",
       "MIUIX": "OverlayDialog 或 WindowDialog"
     },
-    "check": "窗口独立于页面采样。检查输入框、键盘焦点、重复确认、取消与关闭完成的单次回调。"
+    "check": "窗口独立于页面采样。检查错误报告的主题、长文本滚动、复制及关闭。检查输入框、键盘焦点、重复确认、取消与关闭完成的单次回调。"
   },
   "FuyaoConfirmDialog": {
     "group": "弹层",

@@ -44,7 +44,7 @@ python3 tools/consumers.py Keyboard
 
 接入要点：
 
-- `FuyaoGlassNavigation` 统一提供顶部玻璃按钮与可选底栏（多页应用把同一份目的地列表传给导航和设置；单工作区应用只展示顶部开关）。
+- `FuyaoGlassNavigation` 统一提供顶部玻璃按钮与可选底栏（多页应用把同一份目的地列表传给导航和设置；各应用均单独提供顶部开关，单工作区不展示底栏设置）。
 - Locale 通过 `SettingsPages` 保留偏好提交与错误反馈；Photos 将设置路由并入现有导航图；Keyboard 在初始化前后都可嵌入 `FuyaoSettings`；Color 和 Catalog 直接使用整应用入口。四款应用与 Catalog 均支持完整 11 套主题。
 - 保持 miuix 编译与运行时版本一致（Locale 同步 UI/符号/模糊模块且 Kotlin 元数据仅放 KSP；Photos 通过公共主题使用 MaterialKolor）。
 - 如需在保留调试包名的前提下测试 Release 混淆优化，可对 Photos 或 Locale 执行 `-PfuyaoOptimizedPreview=true :app:assembleDebug`。手动安装前务必核对包名、ABI、签名和版本码，不要卸载覆盖用户数据。
@@ -73,7 +73,7 @@ python3 tools/consumers.py Keyboard
 | releaseUnsigned | .unsigned | 未签名，供自行签署 |
 | debugUnsigned | .debug.unsigned | 未签名，签署后有调试能力 |
 
-在 Catalog 工程根目录运行 `./gradlew :catalog:assembleRelease :catalog:assembleDebug`，两类各生成 5 个 APK。额外构建未签名包时追加 `:catalog:assembleReleaseUnsigned :catalog:assembleDebugUnsigned`。本地缺少项目签名时的开发证书回退只供测试。Debug 依赖单独声明，正式版不含调试组件。调试版的主进程发生未捕获异常时，独立进程弹出可复制的错误报告。后台禁止弹窗时，下一次打开应用再显示。只保存一条有长度上限的异常类型与栈帧，不读取输入、录音或异常消息。显示后删除临时文件。
+在 Catalog 工程根目录运行 `./gradlew :catalog:assembleRelease :catalog:assembleDebug`，两类各生成 5 个 APK。额外构建未签名包时追加 `:catalog:assembleReleaseUnsigned :catalog:assembleDebugUnsigned`。本地缺少项目签名时的开发证书回退只供测试。Debug 依赖单独声明，正式版不含调试组件。调试版的主进程发生未捕获异常时，独立进程使用跟随主题的 `FuyaoDialog` 展示错误报告。报告禁止截屏，复制和关闭按钮固定在可滚动的错误详情下方。后台禁止弹窗时，下一次打开应用再显示。只保存一条有长度上限的异常类型与栈帧，不读取输入、录音或异常消息。显示后删除临时文件。
 
 ### GitHub Actions
 
