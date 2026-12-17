@@ -122,10 +122,10 @@ private fun DirectoryRow(item: AppEntry, index: Int, count: Int, state: Director
             if (state.selecting) change(!checked) else open(item.id)
         }
     } else if (!state.selecting) {
-        FuyaoListRow(item.title, item.summary, { open(item.id) }, item.enabled, index, count)
+        FuyaoListRow(item.title, item.summary, { open(item.id) }, item.enabled, index, count, item.materialIcon)
     } else {
         FuyaoPreference(item.title, Modifier.toggleable(checked, enabled = item.enabled, role = Role.Checkbox,
-            onValueChange = change), summary = item.summary, trailing = {
+            onValueChange = change), summary = item.summary, leading = preferenceLeading(item.materialIcon, item.enabled), trailing = {
             Box(Modifier.clearAndSetSemantics {}) { FuyaoCheckbox(checked, null, enabled = item.enabled) }
         })
     }

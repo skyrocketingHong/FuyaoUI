@@ -17,6 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.AppUiTheme
 import ing.fuyaoskyrocket.ui.R
+import ing.fuyaoskyrocket.ui.FuyaoStyle
 import ing.fuyaoskyrocket.ui.component.*
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
@@ -68,7 +69,8 @@ internal fun Licenses(about: About, back: () -> Unit, read: (License) -> Unit) {
             for (repo in listOf("LibChecker/LibChecker", "wxxsfxyzm/InstallerX-Revived",
                 "Kyant0/AndroidLiquidGlass", "compose-miuix-ui/miuix", "NextAlone/Nagram",
                 "concord-net/FlClash", "chen08209/prism_ui")) {
-                add(Credit(repo.substringAfter('/'), repo, "https://github.com/$repo"))
+                val name = if (repo == "compose-miuix-ui/miuix") FuyaoStyle.MIUIX.label else repo.substringAfter('/')
+                add(Credit(name, repo, "https://github.com/$repo"))
             }
         }.distinctBy { it.url ?: it.name }
     }

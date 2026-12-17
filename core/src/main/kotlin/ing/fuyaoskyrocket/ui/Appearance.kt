@@ -45,7 +45,7 @@ enum class FuyaoStyle(val label: String, internal val legacyKey: String, val eff
     MATERIAL_ROUNDED("Android 9 Material Design 2", "MATERIAL_ROUNDED"),
     MATERIAL_YOU("Android 12 Material You", "MATERIAL_YOU", true),
     MATERIAL3_EXPRESSIVE("Android 16 Material 3 Expressive", "EXPRESSIVE", true),
-    MIUIX("miuix", "MIUIX", true),
+    MIUIX("Miuix", "MIUIX", true),
 }
 
 @OptIn(ExperimentalVersionOverloading::class)

@@ -8,12 +8,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.AppComponentDefaults
 import ing.fuyaoskyrocket.ui.AppUiTheme
 import ing.fuyaoskyrocket.ui.holo.HoloSettingsRow
 import ing.fuyaoskyrocket.ui.material.MaterialPreference
+import ing.fuyaoskyrocket.ui.material.materialLeading
+import ing.fuyaoskyrocket.ui.miuix.MiuixPreferenceIcon
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /**
@@ -121,3 +124,12 @@ fun FuyaoPreference(
             onClick, leading, trailing)
     }
 }
+
+@Composable
+internal fun preferenceLeading(icon: ImageVector?, enabled: Boolean = true): (@Composable () -> Unit)? =
+    when {
+        icon == null -> null
+        AppUiTheme.policy.controls == AppControlFamily.Miuix ->
+            ({ MiuixPreferenceIcon(icon, enabled) })
+        else -> materialLeading(icon)
+    }

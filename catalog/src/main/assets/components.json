@@ -1417,7 +1417,10 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
     ],
     "group": "页面",
     "title": "可选列表行",
@@ -2227,7 +2230,10 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
-      "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
     ],
     "group": "设置",
     "title": "普通设置行",
@@ -2376,7 +2382,8 @@
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
       "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
-      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00"
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
     ],
     "group": "设置",
     "title": "应用界面语言",
@@ -2443,7 +2450,10 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
-      "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
     ],
     "group": "设置",
     "title": "数值设置",
@@ -2477,7 +2487,10 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
-      "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
+      "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
     ],
     "group": "设置",
     "title": "文本设置",
@@ -2645,7 +2658,8 @@
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
       "top.yukonga.miuix.kmp:miuix-material:0.9.5-rc06",
-      "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
     ],
     "group": "设置",
     "title": "关于",
@@ -3249,7 +3263,8 @@
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
       "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
-      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00"
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
     ],
     "group": "页面",
     "title": "整应用接入",
@@ -3325,7 +3340,8 @@
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
       "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
-      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00"
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
     ],
     "group": "设置",
     "title": "嵌入应用设置",
@@ -3359,7 +3375,8 @@
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
       "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
-      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00"
+      "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
     ],
     "group": "设置",
     "title": "启动屏时长",

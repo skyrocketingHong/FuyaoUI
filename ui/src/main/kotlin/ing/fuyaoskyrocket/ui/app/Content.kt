@@ -23,7 +23,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
-import ing.fuyaoskyrocket.ui.material.materialLeading
 import ing.fuyaoskyrocket.ui.material.MaterialRadioRow
 import ing.fuyaoskyrocket.ui.material.MaterialPreference
 import ing.fuyaoskyrocket.ui.component.*
@@ -66,7 +65,7 @@ internal fun Sections(sections: List<AppSection>, open: (String) -> Unit) {
                 FuyaoSettingsGroup("") {
                     val status = stringResource(if (expanded) R.string.fuyao_expanded else R.string.fuyao_collapsed)
                     FuyaoPreference(section.title, Modifier.semantics { stateDescription = status },
-                        leading = materialLeading(Icons.TwoTone.Info),
+                        leading = preferenceLeading(Icons.TwoTone.Info),
                         onClick = { expanded = !expanded }, trailing = { DisclosureArrow(expanded) })
                     DisclosureContent(expanded) { SectionRows(section, open) }
                 }
@@ -88,12 +87,12 @@ private fun SectionRows(section: AppSection, open: (String) -> Unit) {
 private fun RenderRow(row: AppRow, open: (String) -> Unit) {
     when (row) {
         is AppRow.Check -> FuyaoPreference(row.title, Modifier.toggleable(row.checked, role = Role.Checkbox,
-            onValueChange = row.change), leading = materialLeading(row.materialIcon), trailing = {
+            onValueChange = row.change), leading = preferenceLeading(row.materialIcon), trailing = {
             Box(Modifier.clearAndSetSemantics {}) { FuyaoCheckbox(row.checked, null) }
         })
         is AppRow.Radio -> if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
-            MaterialRadioRow(row.title, row.selected, row.choose, leading = materialLeading(row.materialIcon))
-        } else FuyaoChoiceRow(row.title, null, row.selected, row.choose)
+            MaterialRadioRow(row.title, row.selected, row.choose, leading = preferenceLeading(row.materialIcon))
+        } else FuyaoChoiceRow(row.title, null, row.selected, row.choose, leading = preferenceLeading(row.materialIcon))
         is AppRow.Toggle -> FuyaoSwitchPreference(row.title, row.checked, row.change,
             summary = row.summary, enabled = row.enabled, materialIcon = row.materialIcon)
         is AppRow.Choice -> FuyaoChoicePreference(row.title, row.selected, row.options,
@@ -109,13 +108,13 @@ private fun RenderRow(row: AppRow, open: (String) -> Unit) {
         is AppRow.Link -> FuyaoNavigationPreference(row.title, { open(row.target) }, row.summary, row.materialIcon)
         is AppRow.Info -> when {
             row.technical && AppUiTheme.policy.controls == AppControlFamily.Material3 ->
-                MaterialPreference(row.title, leading = materialLeading(row.materialIcon), supporting = {
+                MaterialPreference(row.title, leading = preferenceLeading(row.materialIcon), supporting = {
                     SelectionContainer {
                         Text(row.value, style = AppUiTheme.textStyles.body, fontFamily = FontFamily.Monospace)
                     }
                 })
-            row.technical -> FuyaoInfoRow(row.title, row.value)
-            else -> FuyaoPreference(row.title, summary = row.value, summaryMaxLines = Int.MAX_VALUE, leading = materialLeading(row.materialIcon))
+            row.technical -> InfoRow(row.title, row.value, row.materialIcon)
+            else -> FuyaoPreference(row.title, summary = row.value, summaryMaxLines = Int.MAX_VALUE, leading = preferenceLeading(row.materialIcon))
         }
         is AppRow.Button -> ActionEntry(row.action)
         is AppRow.Custom -> row.content()

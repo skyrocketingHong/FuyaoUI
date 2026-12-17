@@ -288,15 +288,17 @@ private fun AppInformation(app: Identity, actions: List<AppAction>) {
         if (AppUiTheme.policy.continuousLists) {
             Box(Modifier.appListDivider()) { FuyaoInfoRow(stringResource(R.string.fuyao_version), app.version) }
         }
-        author?.let { FuyaoPreference(stringResource(R.string.fuyao_author), summary = it) }
+        author?.let { FuyaoPreference(stringResource(R.string.fuyao_author), summary = it,
+            leading = preferenceLeading(Icons.Outlined.Person)) }
         app.packageName?.let {
-            Box(Modifier.appListDivider()) { FuyaoInfoRow(stringResource(R.string.fuyao_package), it) }
+            Box(Modifier.appListDivider()) { InfoRow(stringResource(R.string.fuyao_package), it, Icons.Outlined.Code) }
         }
         actions.forEachIndexed { index, action ->
             ActionHandler(action) { enabled, click ->
                 val subtitle = action.busy ?: summary.takeIf { index == actions.lastIndex }
                 if (family == AppControlFamily.Miuix) {
-                    ArrowPreference(title = action.label, summary = subtitle, enabled = enabled, onClick = click)
+                    ArrowPreference(title = action.label, summary = subtitle, enabled = enabled, onClick = click,
+                        startAction = preferenceLeading(action.image ?: AppSymbolVector(action.icon), enabled))
                 } else {
                     val modifier = if (enabled) Modifier else Modifier.alpha(.5f).semantics { disabled() }
                     FuyaoPreference(action.label, modifier, subtitle, onClick = click.takeIf { enabled })

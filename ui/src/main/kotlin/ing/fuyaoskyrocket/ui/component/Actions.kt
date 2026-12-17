@@ -87,8 +87,9 @@ fun FuyaoListRow(
     when {
         AppUiTheme.policy.controls == AppControlFamily.Material3 ->
             MaterialDirectoryRow(title, value, enabled, groupIndex, groupSize, materialIcon, null, onClick)
-        enabled && AppUiTheme.policy.controls == AppControlFamily.Miuix ->
-            FuyaoNavigationPreference(title, onClick, value)
+        AppUiTheme.policy.controls == AppControlFamily.Miuix ->
+            top.yukonga.miuix.kmp.preference.ArrowPreference(title = title, summary = value, enabled = enabled,
+                startAction = preferenceLeading(materialIcon, enabled), onClick = onClick)
         else -> FuyaoPreference(title, if (enabled) Modifier else Modifier.semantics { disabled() },
             value, onClick = if (enabled) onClick else null)
     }

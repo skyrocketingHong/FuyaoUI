@@ -31,7 +31,7 @@ def versions():
 
 def aliases(key):
     if key in ('FuyaoApp', 'FuyaoSettings', 'FuyaoAppLanguagePreference'):
-        return ['activity', 'navigation', 'foundation', 'material3', 'materialKolor', 'miuix', 'preferences', 'icons', 'extended']
+        return ['activity', 'navigation', 'foundation', 'material3', 'materialKolor', 'miuix', 'preferences', 'icons', 'extended', 'miuixIcons']
     if key.startswith('FuyaoALWave'):
         return ['foundation', 'material3']
     if key == 'FuyaoTheme':
@@ -39,13 +39,13 @@ def aliases(key):
     if key == 'FuyaoSplashScreen':
         return ['splash']
     if key == 'FuyaoLaunchChoice':
-        return ['splash', 'material3', 'miuix', 'preferences', 'extended']
+        return ['splash', 'material3', 'miuix', 'preferences', 'extended', 'miuixIcons']
     if key in ('FuyaoBackHandler', 'FuyaoNavHost'):
         return ['activity', 'navigation']
     if key in ('FuyaoGlassNavigation', 'FuyaoLiquidGlassBar', 'FuyaoDockGesture', 'FuyaoNavigationIndicator'):
         return ['foundation', 'material3', 'backdrop', 'shapes', 'miuixMaterial']
     if key == 'FuyaoAboutPage':
-        return ['foundation', 'material', 'material3', 'extended', 'miuix', 'miuixMaterial', 'preferences']
+        return ['foundation', 'material', 'material3', 'extended', 'miuix', 'miuixMaterial', 'preferences', 'miuixIcons']
     if key in ('FuyaoAppearanceHost', 'FuyaoSystemBars', 'FuyaoStyleHost'):
         return ['activity', 'foundation']
     if key in ('FuyaoScrollEdge', 'FuyaoNavigationBackdrop', 'FuyaoDockGeometry'):
@@ -56,7 +56,8 @@ def aliases(key):
     if key in ('FuyaoAppearancePage', 'FuyaoScreen'):
         result.append('materialKolor')
     if (key in ('FuyaoSwitch', 'FuyaoSwitchPreference', 'FuyaoAppearancePage', 'FuyaoChoicePreference',
-                'FuyaoSettingsPage', 'FuyaoStylePreference', 'FuyaoScreen') or
+                'FuyaoSettingsPage', 'FuyaoStylePreference', 'FuyaoScreen', 'FuyaoSliderPreference',
+                'FuyaoTextPreference', 'FuyaoChoiceRow', 'FuyaoPreference') or
             any(k in key for k in ('Icon', 'Action', 'Navigation', 'Bar', 'Search', 'ListRow', 'Affordance'))):
         result += ['icons', 'extended', 'miuixIcons']
     return result

@@ -42,7 +42,6 @@ import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.GlassParameter.*
 import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.component.*
-import ing.fuyaoskyrocket.ui.material.materialLeading
 
 private val styleSaver = Saver<GlassStyle, IntArray>(save = { it.snapshot() }, restore = GlassStyle::restore)
 private val clear = GlassStyle.Default.with(Opacity, 32).with(Blur, 4).with(LensAmount, 30)
@@ -161,7 +160,7 @@ internal fun GlassEditor(
                                         enabled = draft != GlassStyle.Default)
                                     var copied by remember(draft) { mutableStateOf(false) }
                                     FuyaoPreference(stringResource(if (copied) R.string.fuyao_glass_copied
-                                        else R.string.fuyao_glass_copy), leading = materialLeading(
+                                        else R.string.fuyao_glass_copy), leading = preferenceLeading(
                                             if (copied) Icons.TwoTone.Check else Icons.TwoTone.ContentCopy),
                                         onClick = {
                                             val parameters = GlassParameter.entries.joinToString("\n") { "${it.key}=${draft[it]}" }

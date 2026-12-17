@@ -23,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import ing.fuyaoskyrocket.ui.AppControlFamily
 import ing.fuyaoskyrocket.ui.material.MaterialRadioRow
-import ing.fuyaoskyrocket.ui.material.materialLeading
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.InputMode
@@ -94,7 +93,7 @@ internal fun <T : Any> ChoicePreference(
         // WindowDropdownPreference also works inside sheets and embedded pages.
         top.yukonga.miuix.kmp.preference.WindowDropdownPreference(
             title = title, items = options.map { it.title }, selectedIndex = options.indexOfFirst { it.value == selected },
-            modifier = modifier.focusRequester(trigger),
+            modifier = modifier.focusRequester(trigger), startAction = preferenceLeading(materialIcon),
             onSelectedIndexChange = { index ->
                 options.getOrNull(index)?.takeIf { it.value != selected }?.let { onSelected(it.value, trigger) }
             },
@@ -118,7 +117,7 @@ internal fun <T : Any> ChoicePreference(
             keyboardFocus.open(inputMode.inputMode)
             visible = true
         },
-        leading = if (preview == null) materialLeading(materialIcon) else ({ LiveThumbnail { preview(selected) } }),
+        leading = if (preview == null) preferenceLeading(materialIcon) else ({ LiveThumbnail { preview(selected) } }),
         trailing = if (continuousRows || AppUiTheme.policy.controls == AppControlFamily.Material3) null else {
             {
                 FuyaoIcon(

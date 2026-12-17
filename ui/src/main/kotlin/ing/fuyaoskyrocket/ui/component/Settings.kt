@@ -85,7 +85,7 @@ fun FuyaoSwitchPreference(
     val submit: (Boolean) -> Unit = { if (enabled && it != checked) onChange(it) }
     if (AppUiTheme.policy.controls == AppControlFamily.Miuix) {
         SwitchPreference(title = title, summary = summary, checked = checked, enabled = enabled,
-            modifier = modifier, onCheckedChange = submit)
+            modifier = modifier, startAction = preferenceLeading(materialIcon, enabled), onCheckedChange = submit)
         return
     }
     val role = if (AppUiTheme.policy.toggleUsesCheckbox) Role.Checkbox else Role.Switch
@@ -110,7 +110,8 @@ fun FuyaoNavigationPreference(title: String, onOpen: () -> Unit, summary: String
         MaterialPreference(title, summary = summary, onClick = onOpen, leading = materialLeading(materialIcon),
             trailing = { MaterialForwardIcon() })
     } else if (AppUiTheme.policy.controls == AppControlFamily.Miuix) {
-        top.yukonga.miuix.kmp.preference.ArrowPreference(title = title, summary = summary, onClick = onOpen)
+        top.yukonga.miuix.kmp.preference.ArrowPreference(title = title, summary = summary,
+            startAction = preferenceLeading(materialIcon), onClick = onOpen)
     } else {
         FuyaoPreference(title, summary = summary, onClick = onOpen,
             trailing = { AppSymbolIcon(AppSymbol.Forward, null) })
@@ -135,7 +136,8 @@ private fun TextFieldBody(value: String, onChange: (String) -> Unit, label: Stri
             value, onChange, modifier, label = { Text(label) },
             leadingIcon = materialLeading(materialIcon), singleLine = true)
         AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.TextField(
-            value = value, onValueChange = onChange, modifier = modifier, label = label, singleLine = true)
+            value = value, onValueChange = onChange, modifier = modifier, label = label,
+            leadingIcon = preferenceLeading(materialIcon), singleLine = true)
     }
 }
 
@@ -256,6 +258,7 @@ internal fun SliderSetting(
         .padding(top = 16.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (family == AppControlFamily.Miuix) preferenceLeading(materialIcon)?.invoke()
             if (material && materialIcon != null) androidx.compose.material3.Icon(
                 materialIcon, null, Modifier.size(24.dp),
                 tint = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant)
@@ -281,13 +284,21 @@ internal fun TextPreference(title: String, value: String, onChange: (String) -> 
 }
 
 @Composable
-fun FuyaoInfoRow(title: String, value: String) {
-    Column(Modifier.fillMaxWidth().settingSurface().padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)) {
+fun FuyaoInfoRow(title: String, value: String) = InfoRow(title, value, null)
+
+@Composable
+internal fun InfoRow(title: String, value: String, icon: ImageVector?) {
+    val text: @Composable () -> Unit = {
         FuyaoText(title, style = AppUiTheme.textStyles.itemTitle)
         SelectionContainer {
             FuyaoText(value, style = AppUiTheme.textStyles.body.copy(fontFamily = FontFamily.Monospace))
         }
+    }
+    if (icon != null && AppUiTheme.policy.controls == AppControlFamily.Miuix) {
+        top.yukonga.miuix.kmp.basic.BasicComponent(startAction = preferenceLeading(icon)) { text() }
+    } else {
+        Column(Modifier.fillMaxWidth().settingSurface().padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)) { text() }
     }
 }
 
@@ -509,7 +520,7 @@ private fun FontChoice(value: Appearance, onChange: (Appearance) -> Unit) {
             }
         }
     } else {
-        FuyaoSwitchPreference(title, value.systemFont, fontChange, summary = hint)
+        FuyaoSwitchPreference(title, value.systemFont, fontChange, Icons.TwoTone.FontDownload, summary = hint)
         FuyaoText(sample, Modifier.fillMaxWidth().padding(horizontal = AppUiTheme.spacing.contentInset)
             .padding(bottom = 12.dp), style = sampleStyle, color = AppUiTheme.palette.muted)
     }

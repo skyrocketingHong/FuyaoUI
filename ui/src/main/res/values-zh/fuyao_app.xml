@@ -116,7 +116,7 @@
     <string name="fuyao_predictive_animation">预测性返回动画</string>
     <string name="fuyao_back_animation">返回动画</string>
     <string-array name="fuyao_back_animations">
-        <item>miuix</item>
+        <item>Miuix</item>
         <item>Android</item>
         <item>缩放</item>
         <item>经典</item>

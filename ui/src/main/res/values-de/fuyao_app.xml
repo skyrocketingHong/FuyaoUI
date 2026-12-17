@@ -116,7 +116,7 @@
     <string name="fuyao_predictive_animation">Vorausschauende Zurück-Animation</string>
     <string name="fuyao_back_animation">Zurück-Animation</string>
     <string-array name="fuyao_back_animations">
-        <item>miuix</item>
+        <item>Miuix</item>
         <item>Android</item>
         <item>Skalieren</item>
         <item>Klassisch</item>

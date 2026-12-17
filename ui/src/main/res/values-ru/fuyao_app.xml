@@ -116,7 +116,7 @@
     <string name="fuyao_predictive_animation">Анимация предиктивного возврата</string>
     <string name="fuyao_back_animation">Анимация возврата</string>
     <string-array name="fuyao_back_animations">
-        <item>miuix</item>
+        <item>Miuix</item>
         <item>Android</item>
         <item>Масштаб</item>
         <item>Классика</item>

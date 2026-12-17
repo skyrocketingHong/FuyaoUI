@@ -116,7 +116,7 @@
     <string name="fuyao_predictive_animation">Animação de retorno preditivo</string>
     <string name="fuyao_back_animation">Animação de retorno</string>
     <string-array name="fuyao_back_animations">
-        <item>miuix</item>
+        <item>Miuix</item>
         <item>Android</item>
         <item>Escala</item>
         <item>Clássica</item>

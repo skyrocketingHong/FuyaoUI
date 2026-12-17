@@ -72,17 +72,18 @@ class MainActivity : FuyaoGlassActivity() {
         val affected = data?.getOrNull()?.second.orEmpty()
         val zh = chinese
         val style = LocalAppearance.current.style
-        val material = AppUiTheme.policy.controls == AppControlFamily.Material3
+        val showIcons = AppUiTheme.policy.controls == AppControlFamily.Material3 ||
+            AppUiTheme.policy.controls == AppControlFamily.Miuix
         val library = when {
             data == null -> PageBody.Loading(label("Loading components", "正在加载组件"))
             data?.isFailure == true -> PageBody.Error(label("Could not read components", "无法读取组件"),
                 AppAction(label("Retry", "重试")) { retry++ })
             else -> PageBody.Directory(
-                entries = remember(items, zh, material) {
+                entries = remember(items, zh, showIcons) {
                     items.map { item ->
                         AppEntry(item.id, item.displayName(zh),
                             if (zh) item.group else groupNames[item.group] ?: item.group,
-                            keywords = item.search, materialIcon = if (material) componentIcon(item.id) else null)
+                            keywords = item.search, materialIcon = if (showIcons) componentIcon(item.id) else null)
                     }
                 },
                 searchHint = label("Search components", "搜索组件"),
