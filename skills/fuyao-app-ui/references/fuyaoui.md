@@ -62,7 +62,7 @@
 | `material2` | `MATERIAL_ROUNDED` | Material 2，原生单选行、分级配色与弹层行为。 |
 | `material3` | `MATERIAL_YOU` | 官方 Compose Material 3，原生颜色、字体、形状、动态取色及对应前景。 |
 | `expressive` | `MATERIAL3_EXPRESSIVE` | 官方 Expressive 主题与 MotionScheme，核实实际可用的形变和导航组件。 |
-| `Miuix` | `MIUIX` | 参考 Keyboard 应用设置，使用原生 MiuixTheme、SmallTitle、Card 和 Preference。 |
+| `miuix` | `MIUIX` | 参考 Keyboard 应用设置，使用原生 MiuixTheme、SmallTitle、Card 和 Preference。 |
 
 读取既有 `app_theme/style` 和 `last_variant.*` 时保留有效旧值及历史选择。缺失或未知值临时回退，初始化不改写原值。旧家族只为兼容使用。主题身份、深浅模式、字体和特效偏好互相独立。应用独立持久化，切换不触发另一个应用变化。
 
