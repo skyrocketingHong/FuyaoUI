@@ -1,0 +1,6 @@
+<resources>
+    <!-- Applications using the shared APK plugin supply these values at build time. -->
+    <string name="fuyao_product_version" translatable="false"></string>
+    <string name="fuyao_build_revision" translatable="false"></string>
+    <string name="fuyao_build_epoch" translatable="false"></string>
+</resources>

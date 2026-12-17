@@ -15,4 +15,6 @@
     <string name="fuyao_build_name">Build-Nummer</string>
     <string name="fuyao_version_code">Versionscode</string>
     <string name="fuyao_sdk">Mindest- / Ziel-SDK</string>
+    <string name="fuyao_build_git_hash">Git-Hash des Builds</string>
+    <string name="fuyao_build_time">Build-Zeitpunkt</string>
 </resources>

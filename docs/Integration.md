@@ -53,6 +53,7 @@ Key host notes:
 
 - **Business controls**: Keep state and callbacks in the host. Use `FuyaoFormField` (keyboard options & validation), `FuyaoValueTable` (compact tables), `FuyaoValueSheet` (standalone panels), and `FuyaoSheetViewport` (inside native save sheets). Apply title height and bottom clearance to list `contentPadding` once.
 - **About & motion**: Bind one `About` model (`version`, `projectUrl`, `features`, `usage`, `buildInfo`, `credits`, `sections`, `licenses`, `loadLibraries`); check search, grouping, multi-license display, and scroll restoration. Pass host-specific gestures/effects through `SettingsPages.motionOptions`.
+- The APK plugin supplies the product version, application commit and build timestamp. About reads the remaining fields from the installed package and formats time in the app language and local time zone. For a source archive, pass the verified full hash via `-PbuildCommitHash`. Without a known revision the hash row stays hidden. `-PbuildTimestamp` accepts epoch milliseconds.
 - **ALWave**: Built from a pinned Kotlin snapshot with no sibling checkout required for normal builds. Confirm only explicit consumers bundle the analyzer and declare recording permissions.
 - **API compatibility**: Recompile consumers against matching versions of all four modules. Obtain `SettingsScope` via `FuyaoSettings` or `SettingsPages.rows(entry)` (internal constructor changed). Update exhaustive `when` branches for `SettingsItem.Language` and `BackAnimation.Disabled` (both appended at the end so existing ordinals stay stable).
 

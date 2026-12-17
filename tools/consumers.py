@@ -90,7 +90,8 @@ def build(name, sources, directory, repo):
         raise ValueError(f'{name} does not accept the FuyaoUI repository override')
     variant = 'fuyaoLiteRelease' if name == 'Keyboard' else 'release'
     task = ':app:assemble' + variant[0].upper() + variant[1:]
-    args = ['./gradlew', '-PfuyaoRepository=' + repo.resolve().as_uri(), '--no-daemon']
+    args = ['./gradlew', '-PfuyaoRepository=' + repo.resolve().as_uri(),
+            '-PbuildCommitHash=' + PINS[name], '--no-daemon']
     def graph(scope, filename):
         report = directory / filename
         with report.open('w') as stream:

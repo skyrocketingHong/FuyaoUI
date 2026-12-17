@@ -53,6 +53,7 @@ python3 tools/consumers.py Keyboard
 
 - **业务控件**：状态与回调留在宿主。表单用 `FuyaoFormField`（保留键盘类型与校验），短表用 `FuyaoValueTable`，独立面板用 `FuyaoValueSheet`，原生保存弹窗内可嵌 `FuyaoSheetViewport`。标题高度与底部避让只传给列表 `contentPadding` 一次。
 - **关于与动效**：绑定单一 `About` 模型（`version`、`projectUrl`、`features`、`usage`、`buildInfo`、`credits`、`sections`、`licenses`、`loadLibraries`），核对搜索、分组、多许可选择与滚动恢复；宿主专属手势与动效通过 `SettingsPages.motionOptions` 传入。
+- APK 插件写入产品版本、应用仓库的提交哈希和构建时间。关于页从安装包读取其余字段，按应用语言和本地时区显示时间。使用源码归档时可通过 `-PbuildCommitHash` 传入已核验的完整哈希，缺失时隐藏该行。`-PbuildTimestamp` 接受 Unix 时间戳，单位为毫秒。
 - **ALWave**：使用固定 Kotlin 快照构建，普通消费端无需同级音频仓库；核对 Release 包只有显式引入方才打包分析器，录音权限由使用方声明。
 - **接口升级**：四个模块需保持同版本并重新编译消费端。`SettingsScope` 内部构造参数已变更，请经由 `FuyaoSettings` 或 `SettingsPages.rows(entry)` 获取；穷举枚举的 `when` 分支请补齐末尾新增的 `SettingsItem.Language` 与 `BackAnimation.Disabled`（旧项顺序不变）。
 

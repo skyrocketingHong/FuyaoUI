@@ -1,6 +1,7 @@
 package ing.fuyaoskyrocket.packaging
 
 import org.gradle.api.*
+import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.provider.Property
@@ -71,7 +72,38 @@ abstract class LintFuyaoCopy extends DefaultTask {
     }
 }
 
+/** One resource set per application build, shared by its variants and ABI splits. */
+@DisableCachingByDefault(because = 'The timestamp belongs to this invocation')
+abstract class WriteFuyaoBuildInfo extends DefaultTask {
+    @Input abstract Property<String> getMarketingVersion()
+    @Input abstract Property<String> getRevision()
+    @Input @Optional abstract Property<String> getTimestamp()
+    @OutputDirectory abstract DirectoryProperty getOutputDir()
+
+    WriteFuyaoBuildInfo() { outputs.upToDateWhen { false } }
+
+    @TaskAction
+    void writeInfo() {
+        def version = marketingVersion.get()
+        def hash = revision.get()
+        def time = timestamp.getOrElse(System.currentTimeMillis().toString())
+        if (!(version ==~ /[0-9]+(\.[0-9]+){1,2}/)) throw new GradleException('Invalid marketing version')
+        if (hash && !(hash ==~ /(?i)[0-9a-f]{40}([0-9a-f]{24})?/)) throw new GradleException('Expected a full Git commit hash')
+        if (!(time ==~ /[0-9]{13}/)) throw new GradleException('Expected a build timestamp in epoch milliseconds')
+        def file = outputDir.file('values/fuyao_build.xml').get().asFile
+        file.parentFile.mkdirs()
+        file.setText("""<resources>
+    <string name="fuyao_product_version" translatable="false">${version}</string>
+    <string name="fuyao_build_revision" translatable="false">${hash}</string>
+    <string name="fuyao_build_epoch" translatable="false">${time}</string>
+</resources>
+""", 'UTF-8')
+    }
+}
+
 abstract class FuyaoApk {
+    abstract Property<String> getRevision()
+    abstract Property<String> getTimestamp()
     abstract Property<String> getProduct()
     abstract Property<String> getMarketingVersion()
     abstract Property<String> getTrain()
@@ -109,6 +141,28 @@ class FuyaoApkPlugin implements Plugin<Project> {
             task.floor.set(project.providers.gradleProperty('fuyaoBuildFloor').map { Integer.parseInt(it) }.orElse(0))
         }
         def sequence = reservation.map { it.allocated }
+        // Never attribute an exported source tree to a surrounding checkout (e.g. build/consumers).
+        def root = project.rootProject.projectDir
+        if (root.name == 'android' && !new File(root, '.git').exists()) root = root.parentFile
+        def revision = project.providers.environmentVariable('BUILD_COMMIT_HASH')
+            .orElse(project.providers.gradleProperty('buildCommitHash'))
+        if (new File(root, '.git').exists()) {
+            def head = project.providers.exec {
+                workingDir(root)
+                commandLine('git', 'rev-parse', '--verify', 'HEAD')
+                ignoreExitValue = true
+            }
+            revision = revision.orElse(head.standardOutput.asText.map { it.trim() })
+        }
+        spec.revision.convention(revision.orElse(''))
+        spec.timestamp.convention(project.providers.environmentVariable('BUILD_TIMESTAMP')
+            .orElse(project.providers.gradleProperty('buildTimestamp')))
+        def buildInfo = project.tasks.register('writeFuyaoBuildInfo', WriteFuyaoBuildInfo) { task ->
+            task.marketingVersion.set(spec.marketingVersion)
+            task.revision.set(spec.revision)
+            task.timestamp.set(spec.timestamp)
+            task.outputDir.set(project.layout.buildDirectory.dir('generated/fuyaoBuildInfo/res'))
+        }
         def components = project.extensions.getByName('androidComponents')
         def requested = project.providers.gradleProperty('buildABI')
             .orElse(project.providers.environmentVariable('BUILD_ABI')).orNull
@@ -133,6 +187,7 @@ class FuyaoApkPlugin implements Plugin<Project> {
             }
         } as Action)
         components.onVariants(components.selector().all(), { variant ->
+            variant.sources.res.addGeneratedSourceDirectory(buildInfo, { it.outputDir } as kotlin.jvm.functions.Function1)
             String product = spec.product.get()
             String marketing = spec.marketingVersion.get()
             String name = variant.name

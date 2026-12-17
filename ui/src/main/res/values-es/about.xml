@@ -15,4 +15,6 @@
     <string name="fuyao_build_name">Número de compilación</string>
     <string name="fuyao_version_code">Código de versión</string>
     <string name="fuyao_sdk">SDK mínimo / objetivo</string>
+    <string name="fuyao_build_git_hash">Hash de Git de la compilación</string>
+    <string name="fuyao_build_time">Fecha y hora de compilación</string>
 </resources>

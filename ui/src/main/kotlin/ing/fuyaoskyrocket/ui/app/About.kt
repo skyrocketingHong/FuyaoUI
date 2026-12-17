@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -39,6 +40,8 @@ import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.component.*
 import top.yukonga.miuix.kmp.preference.ArrowPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
+import java.text.DateFormat
+import java.util.Date
 
 private class Identity(
     val name: String, val version: String, val license: String, val openLicense: () -> Unit,
@@ -48,13 +51,14 @@ private class Identity(
 @Composable
 internal fun appVersion(marketing: String? = null): String {
     val context = LocalContext.current
-    return remember(context, marketing) {
+    val product = marketing ?: stringResource(R.string.fuyao_product_version).takeIf(String::isNotBlank)
+    return remember(context, product) {
         val info = context.packageManager.getPackageInfo(context.packageName, 0)
         val name = info.versionName?.takeIf(String::isNotBlank)
         when {
-            marketing == null -> listOfNotNull(name, "(${PackageInfoCompat.getLongVersionCode(info)})").joinToString(" ")
-            name.isNullOrBlank() || name == marketing || marketing.contains('(') -> marketing
-            else -> "$marketing ($name)"
+            product == null -> listOfNotNull(name, "(${PackageInfoCompat.getLongVersionCode(info)})").joinToString(" ")
+            name.isNullOrBlank() || name == product || product.contains('(') -> product
+            else -> "$product ($name)"
         }
     }
 }
@@ -312,6 +316,12 @@ private fun AppInformation(app: Identity, actions: List<AppAction>) {
 private fun BuildInformation(about: About, open: (String) -> Unit) {
     val context = LocalContext.current
     val info = remember(context) { context.packageManager.getPackageInfo(context.packageName, 0) }
+    val revision = stringResource(R.string.fuyao_build_revision)
+    val epoch = stringResource(R.string.fuyao_build_epoch).toLongOrNull()
+    val locale = LocalConfiguration.current.locales[0]
+    val builtAt = remember(epoch, locale) {
+        epoch?.let { DateFormat.getDateTimeInstance(DateFormat.DEFAULT, DateFormat.DEFAULT, locale).format(Date(it)) }
+    }
     val rows = buildList {
         info.versionName?.takeIf(String::isNotBlank)?.let {
             add(AppRow.Info("fuyao.versionName", stringResource(R.string.fuyao_build_name), it, true))
@@ -321,6 +331,12 @@ private fun BuildInformation(about: About, open: (String) -> Unit) {
         val app = context.applicationInfo
         add(AppRow.Info("fuyao.sdk", stringResource(R.string.fuyao_sdk),
             "API ${app.minSdkVersion} / ${app.targetSdkVersion}", true))
+        if (revision.isNotBlank()) {
+            add(AppRow.Info("fuyao.commit", stringResource(R.string.fuyao_build_git_hash), revision, true))
+        }
+        if (builtAt != null) {
+            add(AppRow.Info("fuyao.time", stringResource(R.string.fuyao_build_time), builtAt, true))
+        }
         addAll(about.buildInfo)
     }
     Sections(listOf(AppSection(stringResource(R.string.fuyao_build_info), rows)), open)

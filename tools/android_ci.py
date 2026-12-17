@@ -163,10 +163,8 @@ def collect(app, repo, mode, destination=None, release_tag=None):
                 require(m, f'Unexpected APK name: {source.name}')
                 marketing, number = m.groups()
                 code = item['versionCode']
-                if repo == 'FuyaoColorPicker':
-                    require(number == str(code) and item['versionName'].split('-')[0] == marketing, 'Color version mismatch')
-                else:
-                    require(item['versionName'].split('-')[0] == number, f'Build number mismatch in {variant}')
+                require(re.fullmatch(r'[0-9]+[A-Z]+[1-9][0-9]*', number)
+                        and item['versionName'].split('-')[0] == number, f'Build number mismatch in {variant}')
                 versions.add((marketing, number, code))
                 if release_tag:
                     require(marketing == release_tag[1:].removesuffix('.0'), 'Release tag does not match app version')
