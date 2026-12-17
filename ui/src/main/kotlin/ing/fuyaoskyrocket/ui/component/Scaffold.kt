@@ -78,11 +78,16 @@ fun FuyaoTopAppBar(
     }
     val navigation: @Composable () -> Unit = {
         if (back != null) Box(backModifier) {
-            when (AppUiTheme.policy.controls) {
-                AppControlFamily.Material3 -> MaterialBackButton(back)
-                AppControlFamily.Miuix -> MiuixBackButton(back)
-                else -> FuyaoToolbarAction(AppSymbol.Back, stringResource(R.string.fuyao_back), back)
+            val button: @Composable () -> Unit = {
+                when (AppUiTheme.policy.controls) {
+                    AppControlFamily.Material3 -> MaterialBackButton(back)
+                    AppControlFamily.Miuix -> MiuixBackButton(back)
+                    else -> FuyaoToolbarAction(AppSymbol.Back, stringResource(R.string.fuyao_back), back)
+                }
             }
+            // Fixed workspaces can use the lens on its base surface. Scope it to
+            // the button so no preview, IME or media layer can register as its source.
+            if (fixed && LocalGlassButton.current == null) PageGlass(true, button) else button()
         }
     }
     when (AppUiTheme.policy.controls) {
