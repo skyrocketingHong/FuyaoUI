@@ -1,8 +1,8 @@
 # Android 页面配方
 
-本篇说明 Android 共用交互，并保留 Fuyao Photos 的 Material 3 页面样例。整应用默认入口和设置位置见[统一页面规范](fuyaoui.md#app-shell)。跨应用选型先读 [主题与组件](fuyaoui.md)，底栏迁移读 [液态玻璃底栏](liquid-glass.md)。下文的任务卡、20 dp 边界、48 dp 工具栏和媒体布局只用于匹配的场景。Locale 的无框页头、年代列表、官方 MD3 和 miuix 使用各自的标题与尺寸。
+本篇说明 Android 共用交互，并保留 Fuyao Photos 的 Material 3 页面样例。整应用默认入口和设置位置见[统一页面规范](fuyaoui.md#app-shell)。跨应用选型先读 [主题与组件](fuyaoui.md)，底栏迁移读 [液态玻璃底栏](liquid-glass.md)。下文的任务卡、20 dp 边界、48 dp 工具栏和媒体布局只用于匹配的场景。Locale 的无框页头、年代列表、官方 MD3 和 Miuix 使用各自的标题与尺寸。
 
-FuyaoPhotos 使用 Compose Material 3。本参考提炼页面构图、任务顺序和状态边界；其动态配色、底栏模糊和可选液态底栏都属于这套主题。目标 App 已有 miuix、Hyperion 或其他后端时，以对应后端的真实原生组件表达相同结构，不以 Material 3 控件换色冒充，也不删除已接受的主题体系。
+FuyaoPhotos 使用 Compose Material 3。本参考提炼页面构图、任务顺序和状态边界；其动态配色、底栏模糊和可选液态底栏都属于这套主题。目标 App 已有 Miuix、Hyperion 或其他后端时，以对应后端的真实原生组件表达相同结构，不以 Material 3 控件换色冒充，也不删除已接受的主题体系。
 
 <a id="splash-screen"></a>
 ## 启动屏（Splash Screen）
@@ -10,13 +10,13 @@ FuyaoPhotos 使用 Compose Material 3。本参考提炼页面构图、任务顺�
 FuyaoUI 的 `Activity.FuyaoSplashScreen()` 封装 AndroidX 安装调用。参考 Catalog 的 `MainActivity`、清单及 `Theme.FuyaoCatalog.Starting`。未使用 core 的应用保留其平台调用，同一入口只安装一次。
 
 1. 查实际启动 Activity、别名、各变体合并清单及主题继承链。按 [Android 官方指南](https://developer.android.com/develop/ui/views/launch/splash-screen/migrate) 复用系统启动窗口。API 31 起由平台呈现，较低版本核对 AndroidX Core SplashScreen 兼容路径与静态图标。不要另建启动 Activity、Compose 倒计时页或路由。
-2. 核对 `Theme.SplashScreen`、`windowSplashScreenBackground`、`windowSplashScreenAnimatedIcon`、`postSplashScreenTheme` 和 `installSplashScreen()` 在 `super.onCreate()` 之前的调用顺序。启动图标取当前应用及变体的资源，核对遮罩安全区。系统读取日夜资源时应用偏好可能尚未就绪，首帧按已恢复外观检查底色、系统栏前景和边距。
-3. 整应用基类已在 `super.onCreate` 前调用一次启动屏安装。默认最短显示 800 ms，可选 0 至 3000 ms，0 为不额外等待。保存状态重建时跳过额外时长。已有无参入口仍随首帧退出。确需短暂等待本地启动状态时，保留条件只读已就绪标志并有明确退出上限。不要在逐帧判断中执行 I/O，或等待网络、授权、媒体解码和输入方案部署。长任务及失败重试留在目标页。
+2. 启动主题继承 `Theme.FuyaoUI.Starting`，在 Android 13 及以后请求 `icon_preferred`，使用透明前景图。核对 `windowSplashScreenBackground`、`windowSplashScreenAnimatedIcon`、`postSplashScreenTheme` 和 `installSplashScreen()` 在 `super.onCreate()` 之前的调用顺序。启动图标取当前应用及变体的资源，核对遮罩安全区。系统读取日夜资源时应用偏好可能尚未就绪，首帧按已恢复外观检查底色、系统栏前景和边距。
+3. 独立入口调用 `FuyaoSplashScreen(store, savedInstanceState)`。整应用基类已在 `super.onCreate` 前调用一次启动屏安装。默认最短显示 800 ms，可选 0 至 3000 ms，0 为不额外等待。保存状态重建时跳过额外时长。已有无参入口仍随首帧退出。确需短暂等待本地启动状态时，保留条件只读已就绪标志并有明确退出上限。不要在逐帧判断中执行 I/O，或等待网络、授权、媒体解码和输入方案部署。长任务及失败重试留在目标页。
 4. 分别验收桌面、分享、快捷磁贴和系统设置入口。保留 Intent、恢复状态及返回栈，配置重建不重复执行导入。热启动和输入法服务唤起不主动显示启动屏。Catalog 内的静态样例不能替代真实冷、温启动验收。
 
 ## 标题由谁拥有
 
-所有 FuyaoUI 页面共用 `FuyaoScaffold` 和 `FuyaoTopAppBar`。标题随滚动移动和缩放，保持一个文本布局、同一字重及一个读屏标题。按首个可见字形对齐分组文字。以当前窗口实测高度为准，短窗、字号增大或减弱动效时保留紧凑栏和全部动作。
+所有 FuyaoUI 页面共用 `FuyaoScaffold` 和 `FuyaoTopAppBar`。Miuix 先响应向下慢拖，再交给回弹。滚动距离须计入 `overScrollVertical` 的实际偏移，验收短页上拉、停住与回弹时文字不穿透标题。标题随滚动移动和缩放，保持一个文本布局、同一字重及一个读屏标题。按首个可见字形对齐分组文字。以当前窗口实测高度为准，短窗、字号增大或减弱动效时保留紧凑栏和全部动作。
 
 | 场景 | 标题和操作 | 正文 |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ FuyaoUI 的 `Activity.FuyaoSplashScreen()` 封装 AndroidX 安装调用。参考
 
 ## 单层内容分组与边界
 
-使用 `FuyaoSettingsGroup` 处理标题、容器、连接角和组外边距。MD3 分组外距 16 dp，顶部和标题各留 4 dp，标题下留 10 dp。miuix 使用原生标题与偏好组件。卡片内只给裸文字和裸控件补齐主题边界，完整偏好行不再加第二层。年代主题使用对应的连续列表和原版资源。
+使用 `FuyaoSettingsGroup` 处理标题、容器、连接角和组外边距。MD3 分组外距 16 dp，顶部和标题各留 4 dp，标题下留 10 dp。Miuix 使用原生标题与偏好组件。卡片内只给裸文字和裸控件补齐主题边界，完整偏好行不再加第二层。年代主题使用对应的连续列表和原版资源。
 
 长名称、技术值和单位按宽度换行。数值、滑杆和复位操作各有独立槽位，标签和数值按基线对齐。拖动预览与最终提交分离，编辑时保留选区、组合文本及焦点。说明放在对应组或控件旁。平台安全区和键盘避让交给内容内距。检查大字、窄屏、横屏和双栏。
 
@@ -61,7 +61,7 @@ Photos 卡片、元数据和色彩未选图时保留统一标题、任务卡和�
 
 核对消费端合并清单、实际入口 Activity、导航依赖和返回栈。支持预测性返回的系统上由现有导航框架处理手势，Catalog 使用 AndroidX Navigation Compose 的 `NavHost`。系统不支持时保留常规返回。禁止用固定动画模拟进度，或用常驻 `BackHandler` 截走页面返回。
 
-FuyaoUI 现代主题提供 miuix、Android、缩放、经典、视差滑动、交叉淡化和纵向升降转场，均沿用真实返回栈。用 `FuyaoNavHost` 和 `fuyaoPage` 共享转场。缩放以手指高度为中心收圆，前页压暗 50%，松手预留 200 ms 按手势或指定方向滑出。取消原路复位。照片、镜头和应用身份的共享元素按路由提供原变换，避免双重形变。按阅读方向镜像，关闭动画后即时切换，保留已选动效。预组合的页面用自身返回栈条目核对点击来源，执行时读取最新回调。检查外观侧滑返回后，关于、风格、主题色和玻璃设置仍可打开。
+FuyaoUI 现代主题提供 Miuix、Android、缩放、经典、视差滑动、交叉淡化和纵向升降转场，均沿用真实返回栈。用 `FuyaoNavHost` 和 `fuyaoPage` 共享转场。缩放以手指高度为中心收圆，前页压暗 50%，松手预留 200 ms 按手势或指定方向滑出。取消原路复位。照片、镜头和应用身份的共享元素按路由提供原变换，避免双重形变。按阅读方向镜像，关闭动画后即时切换，保留已选动效。预组合的页面用自身返回栈条目核对点击来源，执行时读取最新回调。检查外观侧滑返回后，关于、风格、主题色和玻璃设置仍可打开。
 
 只在输入法、浮层、临时搜索、多选或编辑确需优先返回时接管事件。未保存编辑沿用宿主的确认流程。手势取消不得清空输入、提交保存或触发导航。分别检查侧滑取消、侧滑完成、工具栏返回和系统返回键。转场中遵守宿主既有的请求排队、生命周期和重复导航保护。
 

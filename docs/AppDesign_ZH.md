@@ -2,7 +2,7 @@
 
 # 整应用接入与页面规范
 
-相关文档：[项目说明](../README_ZH.md) · [接入、本地发布与验收](Integration_ZH.md)
+相关文档：[项目说明](../README_ZH.md)、[接入、本地发布与验收](Integration_ZH.md)
 
 宿主应用只需声明页面结构、业务数据和事件回调，由 FuyaoUI 负责拼装界面。更新共享库后，所有接入同一入口的应用会同步获得一致行为；仅添加依赖不会替换已有的 Activity 或页面。
 
@@ -20,7 +20,7 @@
 | **设置 → 主题色** | 按主题能力提供实时色块、壁纸或手动色源、色板和颜色规范说明。 |
 | **设置 → 导航与动效** | 多入口现代应用配置底栏样式与返回转场（单入口称“页面动效”，年代主题为单个动画开关）。 |
 | **设置 → 调节液态玻璃** | 接入 `liquidglass`、当前主题支持且含多个业务页时可用；预览区拥有独立选中项，操作不跳出编辑页。 |
-| **设置 → 启动屏时长** | 默认 `800 ms`（可选 `0`、`300`、`500`、`800`、`1000`、`1500`、`2000`、`3000 ms`），控制下次冷启动最短停留时间，`0` 表示不额外等待。 |
+| **设置 → 启动屏时长** | 默认 `800 ms`（可选 `0`、`300`、`500`、`800`、`1000`、`1500`、`2000`、`3000 ms`），控制下次冷启动或温启动新窗口的最短停留时间，`0` 表示不额外等待。 |
 | **设置 → 关于 → 许可与致谢** | 公共页展示应用信息、功能说明、使用说明和构建信息。传入 `features`、`usage` 和可选的 `buildInfo`。项目来源、`credits`、原生库及许可文件集中在可搜索目录。 |
 | **详情页** | 从列表或设置行进入，隐藏主导航，仅保留单个标题、返回和相关操作；组件样例与常展开的实现说明分区展示。 |
 
@@ -32,13 +32,16 @@
 - **弹层与安全区**：可滚面板使用 `FuyaoScrollableSheet`，并将 `FuyaoScrollEdge` 绑定到实际滚动视口。背景铺至屏幕边缘，手势区、底栏和输入法留白放在滚动内容内部。键盘、照片与频谱预览固定在上方，媒体、导出和私密编辑默认排除在采样之外。
 - **横向分页器**：主页面（含设置）共用一个横向分页器，点按切换可选 `540 ms` 滑动或 `220 ms` 淡化，正文横滑与玻璃拖动逐帧跟手且共用页坐标，取消即回退原页。有效点按即时轻触，横滑或玻璃拖动每次实际跨格轻触一次（含快速甩入下一格），重选、复原与动画结束保持静音，无障碍选中态在页面停稳后更新。各页独立记住搜索、筛选和滚动位置；详情返回原 Tab，根页返回不重放 Tab 历史。离页前先退多选，未保存草稿点击目标 Tab 确认离开，页内分组筛选仅响应点按以免抢走正文横滑。
 - **Android 2 至 9 系统栏**：状态栏和导航区保留不透明底色（含横屏侧栏和无底栏详情页）：2.0/2.2 用浅灰状态栏，2.3 至 4.4 用黑色，5.0 用深主色，9 随明暗用深主色或暗色表面并延续导航区。Android 5 与 9 提供默认色加 18 组固定配色；现代主题保留独立的模糊与导航设置。
-- **关于页**：[About.kt](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/About.kt) 适配自 [InstallerX-Revived dev](https://github.com/wxxsfxyzm/InstallerX-Revived/tree/f1750a1cc1381dfa7b94af03fd746a097564227b)。MD3 和 Expressive 采用可折叠大标题、流动卡片和分段列表；miuix 采用动态背景、随滚动淡出的标识与原生偏好组（减少动效时保留信息，不支持着色器时回退主题表面）。经典/Holo/Lollipop 使用各年代标题栏与连续列表，Material 2 使用居中标识与原生列表。仅传入真实宿主资料，未配置项不显示。
+- **关于页**：[About.kt](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/About.kt) 适配自 [InstallerX-Revived dev](https://github.com/wxxsfxyzm/InstallerX-Revived/tree/f1750a1cc1381dfa7b94af03fd746a097564227b)。MD3 和 Expressive 采用可折叠大标题、流动卡片和分段列表；Miuix 采用动态背景、随滚动淡出的标识与原生偏好组（减少动效时保留信息，不支持着色器时回退主题表面）。经典/Holo/Lollipop 使用各年代标题栏与连续列表，Material 2 使用居中标识与原生列表。仅传入真实宿主资料，未配置项不显示。
 
 ### Material 3 设置尺寸与图标
 
 - 每个主页面与子页面保持单一语义标题和稳定字重：单行 MD3 根页基准为收起 `48 dp`、展开 `64 dp`（操作按钮同排），子页面标题连续移入 `56 dp` 返回行。长标题自动测高，短窗口、大字号或减少动效自动切为紧凑栏。
 - 设置分组采用 `16 dp` 外边距与外圆角、`5 dp` 行间连接角；分组标题与前置图标对齐（上方 `4 dp + 4 dp`，下方 `10 dp`）。页面底色用 `surfaceContainer`，设置行用 `surfaceBright`。整行点击、开关点击或拖动松手只提交一次，取消和状态恢复不提交。
 - 内建页面自带图标（[CatalogIcons.kt](../catalog/src/main/kotlin/CatalogIcons.kt)）。宿主可在 `AppEntry`、各类 `AppRow` 或低层控件（`FuyaoSwitchPreference`、`FuyaoChoicePreference`、`FuyaoNavigationPreference`、`FuyaoListRow`）传入可选 `materialIcon: ImageVector`。装饰图标不单独朗读，其他主题沿用原生控件，未传图标不占空位。
+
+- Miuix 使用 `miuix-icons-symbol`，在原生控件的前置槽显示对应符号。保留宿主专用图标和实时预览。慢速下拉时标题先展开，短页回弹按实际位移更新顶部模糊。
+- 所有语言的界面文案禁用 U+00B7。补充信息用括注，独立字段分行，状态用短句。共享打包插件在构建时运行 `lintFuyaoCopy`。
 
 ## 新应用最小接入示例
 
@@ -97,7 +100,7 @@ dependencies { implementation("ing.fuyaoskyrocket.ui:ui:27.0.0") }
 ```xml
 <resources>
     <style name="Theme.Example.Starting" parent="Theme.FuyaoUI.Starting">
-        <item name="windowSplashScreenAnimatedIcon">@drawable/app_icon</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
     </style>
 </resources>
 ```
@@ -158,7 +161,7 @@ class MainActivity : FuyaoActivity() {
 }
 ```
 
-请将 `@drawable/app_icon` 替换为实际启动图标。`FuyaoActivity` 在 `super.onCreate` 前安装一次系统启动屏并使用单调时钟计时，横竖屏重建或恢复时不额外等待；自行调用 Compose 的已有 Activity 需保留启动屏、全屏安全区、系统栏对比度和 `adjustResize` 配置，并将业务设置持久化到宿主存储。
+桌面图标与启动前景图分别配置。启动主题使用透明前景图，Android 13 及以上请求温启动图标。独立入口在 `super.onCreate` 前调用 `FuyaoSplashScreen(store, savedInstanceState)`。`FuyaoActivity` 在 `super.onCreate` 前安装一次系统启动屏并使用单调时钟计时，横竖屏重建或恢复时不额外等待；自行调用 Compose 的已有 Activity 需保留启动屏、全屏安全区、系统栏对比度和 `adjustResize` 配置，并将业务设置持久化到宿主存储。
 
 ## 在既有导航图中嵌入设置
 
@@ -204,13 +207,13 @@ fun Preferences(store: SharedPreferences, catalog: ThemeCatalog, destinations: L
 - **页面类型**：[Model.kt](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/Model.kt) 提供目录、分组表单、分页、加载、空态、错误与独立工作区（`Workspace`）。页面、行和目录项 ID 需保持稳定唯一；详情工厂只负责声明界面，不要在构造时触发网络请求或数据提交。
 - **双栏风格对比**：`PageBody.Form(compareStyles = true, details = …)` 为每个面板独立保存预览风格，仅样例本身进入局部主题，选择器、标题与常展开实现信息保持宿主风格。
 - **弹层、滑杆与表单**：单选列表延伸至底边并把手势区放进末项内距；滑杆文字按基线对齐，轨道独享至少 `48 dp` 触控高度；无模糊时裁掉滚入标题区的文字。`AppRow` 把校验和持久化交给宿主，编辑时保留非法中间值与提示，破坏性操作和脏页面配确认弹窗与 `discard`。
-- **触觉与搜索**：`FuyaoPage`、`FuyaoLazyPage`、可滚单选面板及带滚动状态的 `FuyaoScrollEdge` 均在快甩抵边时调用 `scrollEndHaptic()`（按系统触觉偏好执行，抵边按住、短页和恢复位置不额外震动，miuix 使用单层回弹）。MD3 与 miuix 目录搜索对前台聚焦的新空结果仅提示一次（自管结果时把 `resultsEmpty` 传给 `FuyaoSearchField`，加载中保持关闭）。
+- **触觉与搜索**：`FuyaoPage`、`FuyaoLazyPage`、可滚单选面板及带滚动状态的 `FuyaoScrollEdge` 均在快甩抵边时调用 `scrollEndHaptic()`（按系统触觉偏好执行，抵边按住、短页和恢复位置不额外震动，Miuix 使用单层回弹）。MD3 与 Miuix 目录搜索对前台聚焦的新空结果仅提示一次（自管结果时把 `resultsEmpty` 传给 `FuyaoSearchField`，加载中保持关闭）。
 - **返回与工作区**：离页前先收起输入法、弹层与多选；预测性返回预览真实上一页，取消保留草稿。`PageBody.Workspace` 和 `AppRow.Custom` 默认不采样，仅确认为安全 SDR 控件时可设 `safeUi = true`。
-- **主题布局差异**：年代主题用原版资源与连续列表；miuix 页面底色用 `surface`、分组用 `surfaceContainer`、`12 dp` 外距及 `16 dp` 标题/行内距；双栏布局只扣除一次物理边缘。
+- **主题布局差异**：年代主题用原版资源与连续列表；Miuix 页面底色用 `surface`、分组用 `surfaceContainer`、`12 dp` 外距及 `16 dp` 标题/行内距；双栏布局只扣除一次物理边缘。
 
 ## 外观、返回动效与液态玻璃调节
 
-- **配色与对比度**：深浅模式与设计风格独立保存，纯黑仅在深色模式生效。MD3 支持 6 位 RGB 十六进制种子、标准/中等/高对比度、18 种手动色和 Android 12+ 壁纸动态色（关闭动态色恢复上次手动色，首次默认靛蓝；点选预设清除自定义覆盖）。miuix 在选定壁纸或预设后展示色板。
+- **配色与对比度**：深浅模式与设计风格独立保存，纯黑仅在深色模式生效。MD3 支持 6 位 RGB 十六进制种子、标准/中等/高对比度、18 种手动色和 Android 12+ 壁纸动态色（关闭动态色恢复上次手动色，首次默认靛蓝；点选预设清除自定义覆盖）。Miuix 在选定壁纸或预设后展示色板。
 
 | 色板 | 支持的颜色规范 |
 | --- | --- |
@@ -220,7 +223,7 @@ fun Preferences(store: SharedPreferences, catalog: ThemeCatalog, destinations: L
 
 初始规范保持 `2021` 以延续既有配色；仅支持单一规范的色板会说明原因，并在切回兼容色板时恢复已保存偏好（宿主代码若穷举 `Palette` 请同步检查分支）。
 
-- **返回转场**：MD3、Expressive 与 miuix 提供 **miuix**、**Android**、**缩放**、**经典**、**视差滑动**、**交叉淡化**、**纵向升降**以及关闭选项。Android 14+ 驱动真实返回栈；**缩放**围绕触点高度收圆、前页压暗 50%、取消还原、松手按 `200 ms` 滑出。自定义共享元素可在 `FuyaoNavHost` 的 `transition` 回调返回变换，返回 `null` 则沿用库默认转场。
+- **返回转场**：MD3、Expressive 与 Miuix 提供 **Miuix**、**Android**、**缩放**、**经典**、**视差滑动**、**交叉淡化**、**纵向升降**以及关闭选项。Android 14+ 驱动真实返回栈；**缩放**围绕触点高度收圆、前页压暗 50%、取消还原、松手按 `200 ms` 滑出。自定义共享元素可在 `FuyaoNavHost` 的 `transition` 回调返回变换，返回 `null` 则沿用库默认转场。
 - **底栏模式**：单一入口切换普通、透明（独立模糊与不透明度，模糊严格裁在栏内）和液态玻璃；空间不足、缺少安全层或硬件不支持时自动回退普通栏，关闭顶部模糊不影响单独配置的底栏模糊。
 - **玻璃编辑器**：[GlassEditor.kt](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/GlassEditor.kt) 内置**均衡**（默认：InstallerX-Revived dev 光效 + Locale 尺寸）、**清透**、**磨砂**和**宽幅晶透**四个预设。均衡默认值：`65 dp` 胶囊高、`4 dp` 内缩、`16 dp` 两侧边距（设为 `0` 时按最宽标签均分，每项至少 `76 dp`）、`0 dp` 附加纵距、`40%` 表面不透明度、`4 dp` 模糊、`24 dp` 底层折射宽度与强度、`10 dp`/`14 dp` 按压指示器折射与 `0.5` 色散，长按时镜片由 `57 dp` 增高至 `79 dp` 并放大图文 `20%`。支持调节全部 **19 项参数**（[GlassStyle.kt](../core/src/main/kotlin/ing/fuyaoskyrocket/ui/GlassStyle.kt)），固定预览卡可在色彩与网格间切换而不晃动列表，支持与默认对照、复制参数、重置与应用（离开未保存草稿前弹出确认）。
 
