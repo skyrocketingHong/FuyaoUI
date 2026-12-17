@@ -6,6 +6,8 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.twotone.FilterList
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.ui.Alignment
@@ -161,7 +163,7 @@ private fun DirectoryControls(body: PageBody.Directory, state: DirectoryState, e
             }
             AppUiTheme.policy.controls == AppControlFamily.Miuix -> FuyaoSettingsGroup("") {
                 FuyaoChoicePreference(stringResource(R.string.fuyao_filter), selected.value, filters,
-                    { id, _ -> state.filter = id })
+                    { id, _ -> state.filter = id }, materialIcon = Icons.TwoTone.FilterList)
             }
             else -> Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = gutter),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)) {
