@@ -1,10 +1,12 @@
-<resources>
-    <color name="fuyao_startup_background">#FFFBFE</color>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <color name="fuyao_startup_background">#FAFAFC</color>
     <style name="Theme.FuyaoUI" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/fuyao_startup_background</item>
         <item name="android:windowNoTitle">true</item>
     </style>
     <style name="Theme.FuyaoUI.Starting" parent="Theme.SplashScreen">
+        <!-- Android 13+ may otherwise supply just a solid color on warm starts. -->
+        <item name="android:windowSplashScreenBehavior" tools:targetApi="33">icon_preferred</item>
         <item name="windowSplashScreenBackground">@color/fuyao_startup_background</item>
         <item name="postSplashScreenTheme">@style/Theme.FuyaoUI</item>
     </style>

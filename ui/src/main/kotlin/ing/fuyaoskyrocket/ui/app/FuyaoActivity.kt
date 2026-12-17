@@ -24,7 +24,7 @@ abstract class FuyaoActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: Context) = super.attachBaseContext(newBase.fuyaoLanguageContext())
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        FuyaoSplashScreen(if (savedInstanceState == null) LaunchDuration.read(appearanceStore) else 0)
+        FuyaoSplashScreen(appearanceStore, savedInstanceState)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         if (Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
