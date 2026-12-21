@@ -35,6 +35,7 @@ internal const val SettingsRoute = "settings"
 internal const val AppearanceRoute = "appearance"
 internal const val StylesRoute = "styles"
 internal const val ColorsRoute = "colors"
+internal const val AppIconRoute = "app_icon"
 internal const val MotionRoute = "motion"
 internal const val GlassRoute = "glass"
 internal const val AboutRoute = "about"
@@ -57,9 +58,10 @@ fun FuyaoApp(
     glassBar: GlassBar? = null,
     app: @Composable () -> AppSpec,
 ) {
-    SettingsEnvironment(store, catalog, defaults, glassBar) { binding ->
+    val app = app()
+    SettingsEnvironment(store, catalog, defaults, glassBar, appIcons = app.appIcons) { binding ->
         LocalActivity.current?.window?.let { FuyaoSystemBars(it) }
-        AppGraph(app(), binding)
+        AppGraph(app, binding)
     }
 }
 

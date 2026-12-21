@@ -203,4 +203,11 @@
         <item>Всегда вправо</item>
         <item>Всегда влево</item>
     </string-array>
+    <string name="fuyao_app_icon">Значок приложения</string>
+    <string name="fuyao_app_icon_preview">Предпросмотр значка</string>
+    <string name="fuyao_app_icon_styles">Стили значка</string>
+    <string name="fuyao_app_icon_shape_rounded">Скруглённый</string>
+    <string name="fuyao_app_icon_shape_circle">Круг</string>
+    <string name="fuyao_app_icon_shape_themed">Тематический</string>
+    <string name="fuyao_app_icon_hint">Обновление значка на главном экране может занять немного времени, а некоторые лаунчеры могут закрыть приложение при переключении.</string>
 </resources>

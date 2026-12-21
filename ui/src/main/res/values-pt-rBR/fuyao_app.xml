@@ -201,4 +201,11 @@
         <item>Sempre à direita</item>
         <item>Sempre à esquerda</item>
     </string-array>
+    <string name="fuyao_app_icon">Ícone do aplicativo</string>
+    <string name="fuyao_app_icon_preview">Prévia do ícone</string>
+    <string name="fuyao_app_icon_styles">Estilos de ícone</string>
+    <string name="fuyao_app_icon_shape_rounded">Arredondado</string>
+    <string name="fuyao_app_icon_shape_circle">Circular</string>
+    <string name="fuyao_app_icon_shape_themed">Temático</string>
+    <string name="fuyao_app_icon_hint">O inicializador da tela inicial pode levar um momento para atualizar o ícone e alguns inicializadores podem fechar o aplicativo ao aplicar a alteração.</string>
 </resources>

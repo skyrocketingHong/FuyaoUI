@@ -201,4 +201,11 @@
         <item>始終向右</item>
         <item>始終向左</item>
     </string-array>
+    <string name="fuyao_app_icon">應用程式圖示</string>
+    <string name="fuyao_app_icon_preview">圖示預覽</string>
+    <string name="fuyao_app_icon_styles">圖示樣式</string>
+    <string name="fuyao_app_icon_shape_rounded">圓角方形</string>
+    <string name="fuyao_app_icon_shape_circle">圓形</string>
+    <string name="fuyao_app_icon_shape_themed">主題單色</string>
+    <string name="fuyao_app_icon_hint">主畫面啟動器更新圖示可能需要片刻，部分啟動器在切換圖示時可能會短暫關閉應用程式。</string>
 </resources>

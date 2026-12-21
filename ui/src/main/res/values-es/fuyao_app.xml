@@ -203,4 +203,11 @@
         <item>Siempre hacia la derecha</item>
         <item>Siempre hacia la izquierda</item>
     </string-array>
+    <string name="fuyao_app_icon">Icono de la aplicación</string>
+    <string name="fuyao_app_icon_preview">Vista previa del icono</string>
+    <string name="fuyao_app_icon_styles">Estilos de icono</string>
+    <string name="fuyao_app_icon_shape_rounded">Redondeado</string>
+    <string name="fuyao_app_icon_shape_circle">Circular</string>
+    <string name="fuyao_app_icon_shape_themed">Temático</string>
+    <string name="fuyao_app_icon_hint">El lanzador de inicio puede tardar un momento en actualizar el icono y algunos lanzadores pueden cerrar la aplicación al aplicar el cambio.</string>
 </resources>

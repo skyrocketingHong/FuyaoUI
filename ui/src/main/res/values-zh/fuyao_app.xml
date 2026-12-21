@@ -201,4 +201,11 @@
         <item>始终向右</item>
         <item>始终向左</item>
     </string-array>
+    <string name="fuyao_app_icon">应用图标</string>
+    <string name="fuyao_app_icon_preview">图标预览</string>
+    <string name="fuyao_app_icon_styles">图标样式</string>
+    <string name="fuyao_app_icon_shape_rounded">圆角方形</string>
+    <string name="fuyao_app_icon_shape_circle">圆形</string>
+    <string name="fuyao_app_icon_shape_themed">主题单色</string>
+    <string name="fuyao_app_icon_hint">桌面启动器更新图标可能需要片刻，部分启动器在切换图标时可能会短暂关闭应用。</string>
 </resources>

@@ -64,11 +64,14 @@ internal fun appVersion(marketing: String? = null): String {
 }
 
 @Composable
-internal fun AboutScreen(about: About, back: () -> Unit, licenses: () -> Unit) {
+internal fun AboutScreen(about: About, iconRevision: Int = 0, back: () -> Unit, licenses: () -> Unit) {
     val context = LocalContext.current
     val pm = context.packageManager
     val version = appVersion(about.version)
-    val icon = remember(context) { pm.getApplicationIcon(context.applicationInfo).toBitmap(256, 256).asImageBitmap() }
+    val uiMode = LocalConfiguration.current.uiMode
+    val icon = remember(context, iconRevision, uiMode) {
+        AppIconSwitcher.activeLauncherIcon(context).toBitmap(256, 256).asImageBitmap()
+    }
     val app = Identity(pm.getApplicationLabel(context.applicationInfo).toString(), version,
         stringResource(R.string.fuyao_licenses), licenses, about, icon, context.packageName)
     val title = stringResource(R.string.fuyao_about)

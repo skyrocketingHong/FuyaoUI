@@ -19,7 +19,7 @@ import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.component.*
 
 /** Individual entries for an existing settings layout. Unsupported items reserve no space. */
-enum class SettingsItem { Appearance, Style, Color, Motion, Glass, Splash, About, Licenses, Language }
+enum class SettingsItem { Appearance, Style, Color, AppIcon, Motion, Glass, Splash, About, Licenses, Language }
 
 /** Use inside [FuyaoSettings]. The host owns its root layout, the library owns these
  * rows and their destination pages. An item is always bound to the visible root. */
@@ -32,6 +32,7 @@ class SettingsScope internal constructor(
     fun available(item: SettingsItem): Boolean = when (item) {
         SettingsItem.Style -> binding.catalog.styles.size > 1
         SettingsItem.Color -> binding.value.style.hasAccent
+        SettingsItem.AppIcon -> binding.appIcons.size > 1
         SettingsItem.Glass -> multiple && binding.glassBar != null && binding.value.style.effects
         else -> true
     }
@@ -48,6 +49,15 @@ class SettingsScope internal constructor(
                 { navigate(StylesRoute) }, value.style.label, Icons.TwoTone.Style)
             SettingsItem.Color -> FuyaoNavigationPreference(stringResource(R.string.fuyao_accent),
                 { navigate(ColorsRoute) }, accentSummary(value), Icons.TwoTone.ColorLens)
+            SettingsItem.AppIcon -> {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                val rev = binding.iconRevision()
+                val activeLabel = remember(context, binding.appIcons, rev) {
+                    AppIconSwitcher.active(context, binding.appIcons)?.label
+                }
+                FuyaoNavigationPreference(stringResource(R.string.fuyao_app_icon),
+                    { navigate(AppIconRoute) }, activeLabel, Icons.TwoTone.Widgets)
+            }
             SettingsItem.Motion -> if (value.style.effects || binding.motionOptions.isNotEmpty()) {
                 val title = if (multiple) R.string.fuyao_navigation_motion else R.string.fuyao_motion_only
                 val motion = when {
@@ -87,6 +97,7 @@ class SettingsScope internal constructor(
             Item(SettingsItem.Appearance)
             Item(SettingsItem.Style)
             Item(SettingsItem.Color)
+            Item(SettingsItem.AppIcon)
         }
     }
 
@@ -123,10 +134,11 @@ fun FuyaoSettings(
     destinations: List<Destination> = emptyList(),
     glassBar: GlassBar? = null,
     glassButtons: GlassButtonFactory? = LocalGlassButtonFactory.current,
+    appIcons: List<AppIconOption> = emptyList(),
     root: (@Composable SettingsScope.() -> Unit)? = null,
 ) {
     FuyaoSettings(rememberNavController(), store, modifier, onBack, catalog, defaults, about, destinations,
-        glassBar, glassButtons, root)
+        glassBar, glassButtons, appIcons, root)
 }
 
 /** Supply a dedicated controller to coordinate the host dock with embedded settings details. */
@@ -142,11 +154,12 @@ fun FuyaoSettings(
     destinations: List<Destination> = emptyList(),
     glassBar: GlassBar? = null,
     glassButtons: GlassButtonFactory? = LocalGlassButtonFactory.current,
+    appIcons: List<AppIconOption> = emptyList(),
     root: (@Composable SettingsScope.() -> Unit)? = null,
 ) {
     require(destinations.all { it.id.isNotBlank() } && destinations.distinctBy { it.id }.size == destinations.size)
     CompositionLocalProvider(LocalGlassButtonFactory provides glassButtons) {
-        SettingsEnvironment(store, catalog, defaults, glassBar, modifier) { binding ->
+        SettingsEnvironment(store, catalog, defaults, glassBar, modifier, appIcons = appIcons) { binding ->
             val latest by rememberUpdatedState(binding)
             val currentRoot by rememberUpdatedState(root)
             val latestBack by rememberUpdatedState(onBack)
@@ -188,13 +201,19 @@ internal class SettingsBinding(
     val store: SharedPreferences, val catalog: ThemeCatalog, val value: Appearance,
     val change: (Appearance) -> Unit, val glassBar: GlassBar?, val saveGlass: (GlassStyle) -> Unit,
     val motionOptions: List<AppSection> = emptyList(),
+    val appIcons: List<AppIconOption> = emptyList(),
+    val iconRevision: () -> Int = { 0 },
+    val onIconChanged: () -> Unit = {},
 )
 
 @Composable
 internal fun SettingsEnvironment(
     store: SharedPreferences, catalog: ThemeCatalog, defaults: Appearance,
-    glassBar: GlassBar?, modifier: Modifier = Modifier, content: @Composable (SettingsBinding) -> Unit,
+    glassBar: GlassBar?, modifier: Modifier = Modifier,
+    appIcons: List<AppIconOption> = emptyList(),
+    content: @Composable (SettingsBinding) -> Unit,
 ) {
+    val iconRevision = remember { mutableIntStateOf(0) }
     FuyaoAppearanceHost(store, catalog, defaults) { value, change ->
         CompositionLocalProvider(LocalGlassStyle provides (LocalGlassStyle.current ?: GlassStyle.Default)) {
             FuyaoThemeReveal {
@@ -202,7 +221,7 @@ internal fun SettingsEnvironment(
                     content(SettingsBinding(store, catalog, value, change, glassBar, { style ->
                         style.save(store)
                         change(value.copy(glass = true, transparentBar = false))
-                    }))
+                    }, appIcons = appIcons, iconRevision = { iconRevision.intValue }, onIconChanged = { iconRevision.intValue++ }))
                 }
             }
         }
@@ -227,11 +246,13 @@ class SettingsPages(
     glassBar: GlassBar? = null,
     private val about: About = About(),
     @param:IntroducedAt("27.0.0") motionOptions: List<AppSection> = emptyList(),
+    @param:IntroducedAt("27.0.1") appIcons: List<AppIconOption> = emptyList(),
 ) {
+    private val iconRevision = mutableIntStateOf(0)
     private val binding = SettingsBinding(store, catalog, appearance, onChange, glassBar, { style ->
         style.save(store)
         onChange(appearance.copy(glass = true, transparentBar = false))
-    }, motionOptions)
+    }, motionOptions, appIcons, { iconRevision.intValue }, { iconRevision.intValue++ })
 
     private fun request(entry: NavBackStackEntry, route: String) {
         if (entry !== controller.currentBackStackEntry) return
@@ -258,6 +279,11 @@ internal fun NavGraphBuilder.settingsDestinations(
     fuyaoPage(prefix + ColorsRoute) { entry ->
         ColorSettings(value, binding.catalog, binding.store, binding.change) { request(entry, Back) }
     }
+    fuyaoPage(prefix + AppIconRoute) { entry ->
+        if (binding.appIcons.size > 1) {
+            AppIconSettings(binding.appIcons, binding.onIconChanged) { request(entry, Back) }
+        } else MissingPage { request(entry, Back) }
+    }
     fuyaoPage(prefix + MotionRoute) { entry ->
         MotionSettings(binding, destinations, { request(entry, it) }) { request(entry, Back) }
     }
@@ -267,7 +293,7 @@ internal fun NavGraphBuilder.settingsDestinations(
         } else MissingPage { request(entry, Back) }
     }
     fuyaoPage(prefix + AboutRoute) { entry ->
-        AboutScreen(about, { request(entry, Back) }) { request(entry, LicenseRoute) }
+        AboutScreen(about, binding.iconRevision(), { request(entry, Back) }) { request(entry, LicenseRoute) }
     }
     fuyaoPage(prefix + LicenseRoute) { entry ->
         Licenses(about, { request(entry, Back) }) { file ->

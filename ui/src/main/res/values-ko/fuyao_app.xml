@@ -203,4 +203,11 @@
         <item>항상 오른쪽</item>
         <item>항상 왼쪽</item>
     </string-array>
+    <string name="fuyao_app_icon">앱 아이콘</string>
+    <string name="fuyao_app_icon_preview">아이콘 미리보기</string>
+    <string name="fuyao_app_icon_styles">아이콘 스타일</string>
+    <string name="fuyao_app_icon_shape_rounded">둥근 사각형</string>
+    <string name="fuyao_app_icon_shape_circle">원형</string>
+    <string name="fuyao_app_icon_shape_themed">테마 단색</string>
+    <string name="fuyao_app_icon_hint">홈 화면 런처에서 아이콘이 갱신되기까지 잠시 걸릴 수 있으며 일부 런처에서는 변경 중 앱이 닫힐 수 있습니다.</string>
 </resources>

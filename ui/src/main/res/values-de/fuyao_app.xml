@@ -203,4 +203,11 @@
         <item>Immer nach rechts</item>
         <item>Immer nach links</item>
     </string-array>
+    <string name="fuyao_app_icon">App-Symbol</string>
+    <string name="fuyao_app_icon_preview">Symbolvorschau</string>
+    <string name="fuyao_app_icon_styles">Symbolstile</string>
+    <string name="fuyao_app_icon_shape_rounded">Abgerundet</string>
+    <string name="fuyao_app_icon_shape_circle">Kreis</string>
+    <string name="fuyao_app_icon_shape_themed">Thema</string>
+    <string name="fuyao_app_icon_hint">Der Startbildschirm benötigt möglicherweise einen Moment zur Aktualisierung des Symbols und manche Launcher schließen die App beim Wechsel.</string>
 </resources>

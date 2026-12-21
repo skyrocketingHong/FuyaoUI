@@ -201,4 +201,11 @@
         <item>Always right</item>
         <item>Always left</item>
     </string-array>
+    <string name="fuyao_app_icon">App icon</string>
+    <string name="fuyao_app_icon_preview">Icon preview</string>
+    <string name="fuyao_app_icon_styles">Icon styles</string>
+    <string name="fuyao_app_icon_shape_rounded">Rounded</string>
+    <string name="fuyao_app_icon_shape_circle">Circle</string>
+    <string name="fuyao_app_icon_shape_themed">Themed</string>
+    <string name="fuyao_app_icon_hint">Your home screen launcher may take a moment to update the icon and some launchers may close the app while applying the change.</string>
 </resources>

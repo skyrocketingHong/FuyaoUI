@@ -6,6 +6,7 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
+import ing.fuyaoskyrocket.ui.AppIconOption
 import ing.fuyaoskyrocket.ui.FuyaoStyle
 import ing.fuyaoskyrocket.ui.component.AppPreferenceOption
 import ing.fuyaoskyrocket.ui.component.AppSymbol
@@ -16,6 +17,7 @@ class AppSpec(
     val settings: List<AppSection> = emptyList(),
     val about: About = About(),
     val detail: (String) -> AppPage? = { null },
+    @param:IntroducedAt("27.0.1") val appIcons: List<AppIconOption> = emptyList(),
 ) {
     val hasPrimaryNavigation get() = pages.size > 1
 

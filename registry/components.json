@@ -2457,7 +2457,7 @@
       "Color": "FuyaoGlassActivity",
       "Locale": "SettingsPages、SettingsScreen",
       "Photos": "SettingsPages、SettingsScreen",
-      "Keyboard": "KeyboardPreferences、FirstInstallScreen"
+      "Keyboard": "KeyboardPreferences、FirstInstallScreen、keyboardAppIcons"
     },
     "themes": {
       "ECLAIR": "整页、分组或单行接入，使用宿主偏好",

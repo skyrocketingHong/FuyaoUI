@@ -201,4 +201,11 @@
         <item>常に右</item>
         <item>常に左</item>
     </string-array>
+    <string name="fuyao_app_icon">アプリアイコン</string>
+    <string name="fuyao_app_icon_preview">アイコンのプレビュー</string>
+    <string name="fuyao_app_icon_styles">アイコンのスタイル</string>
+    <string name="fuyao_app_icon_shape_rounded">角丸</string>
+    <string name="fuyao_app_icon_shape_circle">円形</string>
+    <string name="fuyao_app_icon_shape_themed">テーマ</string>
+    <string name="fuyao_app_icon_hint">ホーム画面のアイコンが更新されるまで少し時間がかかる場合があり、一部のランチャーでは切り替え時にアプリが閉じることがあります。</string>
 </resources>
