@@ -68,6 +68,7 @@
 | [FuyaoDockGesture](../navigation/liquidglass/src/main/kotlin/photos/LiquidBottomTabs.kt) | `LiquidBottomTabs` | foundation, material3, backdrop, shapes, miuixMaterial |
 | [FuyaoSettingsPage](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Scaffold.kt) | `FuyaoSettingsPage` | foundation, material, material3, miuix, icons, extended, miuixIcons |
 | [FuyaoSettingsGroup](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoSettingsGroup` | foundation, material, material3, miuix |
+| [FuyaoSettingsSurface](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoSettingsSurface` | foundation, material, material3, miuix |
 | [FuyaoSectionHeading](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppListAppearance.kt) | `FuyaoSectionHeading` | foundation, material, material3, miuix |
 | [FuyaoPreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/AppSettingsRow.kt) | `FuyaoPreference` | foundation, material, material3, miuix, preferences, icons, extended, miuixIcons |
 | [FuyaoNavigationPreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt) | `FuyaoNavigationPreference` | foundation, material, material3, miuix, preferences, icons, extended, miuixIcons |

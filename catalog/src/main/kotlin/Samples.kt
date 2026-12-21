@@ -201,6 +201,16 @@ private fun SampleContent(id: String, state: DemoState) {
             "Haptics" -> FuyaoButton(title, haptics)
             "Refresh" -> FuyaoRefresh(false, toggle) { FuyaoButton(label("Refresh", "刷新"), toggle) }
             "SwitchPreference" -> FuyaoSwitchPreference(title, checked, onChange, materialIcon = componentIcon(id))
+            "SettingsSurface" -> FuyaoSettingsGroup(title) {
+                FuyaoSwitchPreference(title, checked, onChange, materialIcon = componentIcon(id))
+                Row(Modifier.fillMaxWidth().FuyaoSettingsSurface().padding(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    FuyaoTonalButton(label("Reset", "重置"), { state.draft = state.saved }, Modifier.weight(1f), checked)
+                    FuyaoButton(save, { state.saved = state.draft }, Modifier.weight(1f), checked)
+                }
+                FuyaoTextPreference(save, state.draft) { state.draft = it }
+            }
             "SettingsGroup" -> FuyaoSettingsGroup(title) {
                 FuyaoSwitchPreference(title, checked, onChange, materialIcon = componentIcon(id))
                 FuyaoTextPreference(save, state.draft) { state.draft = it }

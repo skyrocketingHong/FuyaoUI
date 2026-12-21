@@ -382,7 +382,7 @@
       "Color": "",
       "Locale": "AppFilledTonalButton、FilledTonalButton",
       "Photos": "FilledTonalButton",
-      "Keyboard": ""
+      "Keyboard": "SettingsAction、RimeHomeScreen"
     },
     "themes": {
       "ECLAIR": "替代：普通按钮",
@@ -397,7 +397,7 @@
       "MATERIAL3_EXPRESSIVE": "FilledTonalButton",
       "MIUIX": "适配：Button"
     },
-    "check": "与主操作保持明确层级"
+    "check": "次级操作有底色，与主操作层级分明。窄屏和大字号下，多行文字居中。"
   },
   "FuyaoOutlinedButton": {
     "group": "操作",
@@ -1648,6 +1648,31 @@
       "MIUIX": "SmallTitle + Card"
     },
     "check": "MD3 外角 16 dp、连接角 5 dp，分组标题与行内图标对齐。展开和收起允许快速反向，年代连续列表保持原生。"
+  },
+  "FuyaoSettingsSurface": {
+    "group": "设置",
+    "title": "自定义设置行背景",
+    "source": "FuyaoSettingsSurface",
+    "hosts": {
+      "Color": "",
+      "Locale": "",
+      "Photos": "",
+      "Keyboard": "SettingsAction、ReorderRows"
+    },
+    "themes": {
+      "ECLAIR": "沿用分组背景",
+      "FROYO": "沿用分组背景",
+      "GINGERBREAD": "沿用分组背景",
+      "HOLO_HONEYCOMB": "沿用分组背景",
+      "HOLO_ICS": "沿用分组背景",
+      "HOLO_KITKAT": "沿用分组背景",
+      "MATERIAL_LOLLIPOP": "沿用分组背景",
+      "MATERIAL_ROUNDED": "沿用分组背景",
+      "MATERIAL_YOU": "沿用分段行底色和连接圆角",
+      "MATERIAL3_EXPRESSIVE": "沿用分段行底色和连接圆角",
+      "MIUIX": "沿用分组背景"
+    },
+    "check": "把组合按钮放在开关与输入框之间，检查底色、圆角和行距。禁用按钮仍有轮廓，组外内容不变。"
   },
   "FuyaoSectionHeading": {
     "group": "设置",

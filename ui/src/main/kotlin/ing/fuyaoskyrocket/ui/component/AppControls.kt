@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.takeOrElse
@@ -140,7 +141,7 @@ fun FuyaoTextButton(
             small = true,
         )
 
-        AppControlFamily.Material2 -> androidx.compose.material.TextButton(onClick = onClick, modifier = modifier, enabled = enabled) { androidx.compose.material.Text(text) }
+        AppControlFamily.Material2 -> androidx.compose.material.TextButton(onClick = onClick, modifier = modifier, enabled = enabled) { androidx.compose.material.Text(text, textAlign = TextAlign.Center) }
 
         AppControlFamily.Material3 -> if (AppUiTheme.motion.feedback == ing.fuyaoskyrocket.ui.TouchFeedback.ShapeMorph) {
             ExpressiveButton(text, onClick, modifier, enabled, ExpressiveButtonKind.Text)
@@ -149,7 +150,7 @@ fun FuyaoTextButton(
             modifier = modifier,
             enabled = enabled,
         ) {
-            Text(text = text)
+            Text(text = text, textAlign = TextAlign.Center)
         }
     }
 }
@@ -180,7 +181,7 @@ fun FuyaoTonalButton(
             enabled = enabled,
             colors = top.yukonga.miuix.kmp.basic.ButtonDefaults.buttonColors(),
         ) {
-            top.yukonga.miuix.kmp.basic.Text(text = text)
+            top.yukonga.miuix.kmp.basic.Text(text = text, textAlign = TextAlign.Center)
         }
 
         AppControlFamily.Lollipop -> LollipopButton(text, onClick, modifier, enabled)
@@ -197,7 +198,7 @@ fun FuyaoTonalButton(
         AppControlFamily.Material2 -> androidx.compose.material.Button(onClick = onClick, modifier = modifier, enabled = enabled,
             colors = androidx.compose.material.ButtonDefaults.buttonColors(
                 backgroundColor = AppUiTheme.palette.quietContainer, contentColor = AppUiTheme.palette.foreground,
-            )) { androidx.compose.material.Text(text) }
+            )) { androidx.compose.material.Text(text, textAlign = TextAlign.Center) }
 
         AppControlFamily.Material3 -> if (AppUiTheme.motion.feedback == ing.fuyaoskyrocket.ui.TouchFeedback.ShapeMorph) {
             ExpressiveButton(text, onClick, modifier, enabled, ExpressiveButtonKind.Tonal)
@@ -206,7 +207,7 @@ fun FuyaoTonalButton(
             modifier = modifier,
             enabled = enabled,
         ) {
-            Text(text = text)
+            Text(text = text, textAlign = TextAlign.Center)
         }
     }
 }
@@ -285,7 +286,7 @@ private fun ThemeActionButton(
                     disabledContentColor = colors.disabledOnSecondaryVariant,
                 ) else top.yukonga.miuix.kmp.basic.ButtonDefaults.buttonColorsPrimary(),
             ) {
-                top.yukonga.miuix.kmp.basic.Text(text, modifier = labelModifier)
+                top.yukonga.miuix.kmp.basic.Text(text, modifier = labelModifier, textAlign = TextAlign.Center)
             }
         }
 
@@ -297,11 +298,11 @@ private fun ThemeActionButton(
 
         AppControlFamily.Material2 -> if (outlined) {
             androidx.compose.material.OutlinedButton(onClick, modifier, enabled) {
-                androidx.compose.material.Text(text, modifier = labelModifier)
+                androidx.compose.material.Text(text, modifier = labelModifier, textAlign = TextAlign.Center)
             }
         } else {
             androidx.compose.material.Button(onClick, modifier, enabled) {
-                androidx.compose.material.Text(text, modifier = labelModifier)
+                androidx.compose.material.Text(text, modifier = labelModifier, textAlign = TextAlign.Center)
             }
         }
 
@@ -313,11 +314,11 @@ private fun ThemeActionButton(
             )
         } else if (outlined) {
             androidx.compose.material3.OutlinedButton(onClick, modifier, enabled) {
-                Text(text, modifier = labelModifier)
+                Text(text, modifier = labelModifier, textAlign = TextAlign.Center)
             }
         } else {
             androidx.compose.material3.Button(onClick, modifier, enabled) {
-                Text(text, modifier = labelModifier)
+                Text(text, modifier = labelModifier, textAlign = TextAlign.Center)
             }
         }
     }

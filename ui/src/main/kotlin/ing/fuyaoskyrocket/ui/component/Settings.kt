@@ -46,6 +46,13 @@ import ing.fuyaoskyrocket.ui.material.*
 import ing.fuyaoskyrocket.ui.material2.roundedColors
 import top.yukonga.miuix.kmp.preference.SwitchPreference
 
+/**
+ * Give a custom row the same connected surface as its siblings in [FuyaoSettingsGroup].
+ * Apply before content padding. Leaves ungrouped content and continuous lists unchanged.
+ */
+@Composable
+fun Modifier.FuyaoSettingsSurface(): Modifier = settingSurface()
+
 @Composable
 fun FuyaoSettingsGroup(title: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val spacing = AppUiTheme.spacing

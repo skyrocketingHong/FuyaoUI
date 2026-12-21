@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
 internal enum class ExpressiveButtonKind { Filled, Tonal, Outlined, Text }
@@ -31,10 +32,10 @@ internal fun ExpressiveButton(
     val padding = ButtonDefaults.contentPaddingFor(48.dp)
     val buttonModifier = modifier.heightIn(min = 48.dp)
     when (kind) {
-        ExpressiveButtonKind.Filled -> Button(onClick, shapes, buttonModifier, enabled, contentPadding = padding) { Text(text, labelModifier) }
-        ExpressiveButtonKind.Tonal -> FilledTonalButton(onClick, shapes, buttonModifier, enabled, contentPadding = padding) { Text(text, labelModifier) }
-        ExpressiveButtonKind.Outlined -> OutlinedButton(onClick, shapes, buttonModifier, enabled, contentPadding = padding) { Text(text, labelModifier) }
-        ExpressiveButtonKind.Text -> TextButton(onClick, shapes, buttonModifier, enabled, contentPadding = padding) { Text(text, labelModifier) }
+        ExpressiveButtonKind.Filled -> Button(onClick, shapes, buttonModifier, enabled, contentPadding = padding) { Text(text, labelModifier, textAlign = TextAlign.Center) }
+        ExpressiveButtonKind.Tonal -> FilledTonalButton(onClick, shapes, buttonModifier, enabled, contentPadding = padding) { Text(text, labelModifier, textAlign = TextAlign.Center) }
+        ExpressiveButtonKind.Outlined -> OutlinedButton(onClick, shapes, buttonModifier, enabled, contentPadding = padding) { Text(text, labelModifier, textAlign = TextAlign.Center) }
+        ExpressiveButtonKind.Text -> TextButton(onClick, shapes, buttonModifier, enabled, contentPadding = padding) { Text(text, labelModifier, textAlign = TextAlign.Center) }
     }
 }
 

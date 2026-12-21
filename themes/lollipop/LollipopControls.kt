@@ -17,6 +17,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.takeOrElse
@@ -50,7 +51,7 @@ internal fun LollipopButton(text: String, onClick: () -> Unit, modifier: Modifie
             .then(if (borderless) Modifier else Modifier.legacyBackground(inner, state))
             .indication(interaction, LollipopRipple(colors.ripple)))
         BasicText(text.uppercase(LocalConfiguration.current.locales[0]), labelModifier.padding(horizontal = 12.dp, vertical = 10.dp),
-            style = lollipopTextStyle(14, FontWeight.Medium).copy(color = labelColor.copy(alpha = labelColor.alpha * if (enabled) 1f else .3f)))
+            style = lollipopTextStyle(14, FontWeight.Medium).copy(textAlign = TextAlign.Center, color = labelColor.copy(alpha = labelColor.alpha * if (enabled) 1f else .3f)))
     }
 }
 
