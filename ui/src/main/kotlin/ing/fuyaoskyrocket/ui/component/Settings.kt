@@ -4,6 +4,8 @@ import android.os.Build
 import kotlin.math.roundToInt
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.text.BasicSecureTextField
+import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldState
@@ -174,6 +176,32 @@ fun FuyaoTextField(
             },
         )
     }
+}
+
+/** The caller owns a non-saveable draft. Never expose cleartext to selection or previews. */
+@Composable
+fun FuyaoPasswordField(
+    state: TextFieldState,
+    label: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    val ink = AppUiTheme.palette.foreground
+    BasicSecureTextField(
+        state = state,
+        modifier = modifier.semantics { contentDescription = label },
+        enabled = enabled,
+        textStyle = AppUiTheme.textStyles.body.copy(color = ink),
+        cursorBrush = androidx.compose.ui.graphics.SolidColor(ink),
+        textObfuscationMode = TextObfuscationMode.Hidden,
+        decorator = { inner ->
+            Column(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                FuyaoText(label, style = AppUiTheme.textStyles.metadata)
+                inner()
+                FuyaoDivider()
+            }
+        },
+    )
 }
 
 @Composable

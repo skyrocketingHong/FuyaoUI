@@ -838,6 +838,39 @@
     "check": "切换主题、布局和输入法后保留组合文本、选区、校验及只读状态。敏感编辑区禁止采样。"
   },
   {
+    "id": "FuyaoPasswordField",
+    "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Settings.kt",
+    "coords": [
+      "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+      "androidx.compose.material:material @ BOM 2026.12.00",
+      "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+    ],
+    "group": "输入",
+    "title": "密码输入",
+    "source": "FuyaoPasswordField",
+    "hosts": {
+      "Color": "",
+      "Locale": "",
+      "Photos": "",
+      "Keyboard": "备份口令"
+    },
+    "themes": {
+      "ECLAIR": "适配：安全输入与主题标签",
+      "FROYO": "适配：安全输入与主题标签",
+      "GINGERBREAD": "适配：安全输入与主题标签",
+      "HOLO_HONEYCOMB": "适配：安全输入与主题标签",
+      "HOLO_ICS": "适配：安全输入与主题标签",
+      "HOLO_KITKAT": "适配：安全输入与主题标签",
+      "MATERIAL_LOLLIPOP": "适配：安全输入与主题标签",
+      "MATERIAL_ROUNDED": "适配：安全输入与主题标签",
+      "MATERIAL_YOU": "适配：安全输入与主题标签",
+      "MATERIAL3_EXPRESSIVE": "适配：安全输入与主题标签",
+      "MIUIX": "适配：安全输入与主题标签"
+    },
+    "check": "全程掩码、禁用复制和剪切。切换主题时保留内存草稿，禁止进入可保存状态或界面采样。"
+  },
+  {
     "id": "FuyaoFormField",
     "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/FormField.kt",
     "coords": [
