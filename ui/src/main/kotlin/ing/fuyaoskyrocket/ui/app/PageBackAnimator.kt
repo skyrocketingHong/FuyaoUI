@@ -8,28 +8,23 @@ import android.content.SharedPreferences
 import android.graphics.Color
 import android.graphics.Outline
 import android.graphics.drawable.ColorDrawable
-import android.os.Build
 import android.view.RoundedCorner
 import android.view.View
 import android.view.ViewOutlineProvider
 import android.view.animation.LinearInterpolator
-import androidx.activity.BackEventCompat
+import androidx.annotation.RequiresApi
 import ing.fuyaoskyrocket.ui.Appearance
 import ing.fuyaoskyrocket.ui.BackAnimation
 import kotlin.math.roundToInt
 
 /** A seekable pop effect for a host that keeps its own AndroidX FragmentManager.
- * Return [animator] from onCreateAnimator. Forward stack progress and commit for
- * the touch pivot and direction. The manager alone owns back, cancellation and removal. */
-class PageBackAnimator(view: View, appearance: Appearance, store: SharedPreferences, entering: Boolean) {
-    private var gesture: ScaleGesture? = null
-    private var committed = false
-
-    fun progress(event: BackEventCompat) {
-        gesture = ScaleGesture(event.progress, event.swipeEdge == BackEventCompat.EDGE_LEFT, event.touchY)
-    }
-
-    fun commit() { committed = true }
+ * Return [animator] from onCreateAnimator. Only the manager seeks, reverses,
+ * and removes the views. The two pages retain the same drag until they settle. */
+@RequiresApi(36)
+class PageBackAnimator(
+    view: View, appearance: Appearance, store: SharedPreferences, entering: Boolean, input: PageBackInput?,
+) {
+    private val drag = input?.drag
 
     val animator: Animator = ValueAnimator.ofFloat(0f, 1f).apply {
         interpolator = LinearInterpolator()
@@ -52,24 +47,24 @@ class PageBackAnimator(view: View, appearance: Appearance, store: SharedPreferen
                 view.alpha = layer.opacity(fraction, entering)
             }
         } else {
-            duration = ScaleCommitMillis.toLong()
+            duration = if (drag == null) ScaleCommitMillis.toLong() else ScaleCommitMillis * 2L
             val direction = readExitDirection(store)
             val previousForeground = view.foreground
             val shade = ColorDrawable(Color.TRANSPARENT)
             val previousOutline = view.outlineProvider
             val clipped = view.clipToOutline
-            val radius = if (Build.VERSION.SDK_INT >= 31)
-                view.rootWindowInsets?.getRoundedCorner(RoundedCorner.POSITION_TOP_LEFT)?.radius?.toFloat() else null
+            val radius = view.rootWindowInsets?.getRoundedCorner(RoundedCorner.POSITION_TOP_LEFT)?.radius?.toFloat()
             val corners = object : ViewOutlineProvider() {
                 override fun getOutline(v: View, outline: Outline) {
                     outline.setRoundRect(0, 0, v.width, v.height, radius ?: 32f * density)
                 }
             }
             addUpdateListener {
-                val touch = gesture
-                val phase = it.animatedFraction
-                val pose = scalePose(view.width.toFloat(), view.height.toFloat(), phase, touch,
-                    committed || touch == null, direction)
+                val touch = drag?.touch
+                val committed = drag?.committed ?: true
+                val phase = if (touch == null) it.animatedFraction
+                    else scaleProgress(it.animatedFraction, touch.progress, committed)
+                val pose = scalePose(view.width.toFloat(), view.height.toFloat(), phase, touch, committed, direction)
                 if (entering) {
                     shade.color = Color.argb((pose.shade * 255).roundToInt(), 0, 0, 0)
                     if (view.foreground !== shade) view.foreground = shade
@@ -92,7 +87,7 @@ class PageBackAnimator(view: View, appearance: Appearance, store: SharedPreferen
                     if (view.outlineProvider === corners) {
                         view.outlineProvider = previousOutline
                         view.clipToOutline = clipped
-                        if (Build.VERSION.SDK_INT >= 28) view.resetPivot()
+                        view.resetPivot()
                     }
                 }
             })
