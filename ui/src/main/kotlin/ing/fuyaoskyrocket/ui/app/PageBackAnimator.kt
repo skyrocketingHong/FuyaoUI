@@ -25,6 +25,14 @@ class PageBackAnimator(
     view: View, appearance: Appearance, store: SharedPreferences, entering: Boolean, input: PageBackInput?,
 ) {
     private val drag = input?.drag
+    private var restore: (() -> Unit)? = null
+
+    /** Once this page resumes the FragmentManager has settled or cancelled the pop.
+     * A cancelled special effect may never deliver its child's terminal frame. */
+    fun onPageResumed() {
+        restore?.invoke()
+        restore = null
+    }
 
     val animator: Animator = ValueAnimator.ofFloat(0f, 1f).apply {
         interpolator = LinearInterpolator()
@@ -37,7 +45,15 @@ class PageBackAnimator(
         } else if (path != null) {
             val layer = if (entering) path.previous else path.current
             duration = layer.millis.toLong()
+            restore = {
+                view.translationX = 0f
+                view.translationY = 0f
+                view.scaleX = 1f
+                view.scaleY = 1f
+                view.alpha = 1f
+            }
             addUpdateListener {
+                if (restore == null) return@addUpdateListener
                 val fraction = it.animatedFraction
                 val amount = layer.amount(fraction, entering)
                 view.translationX = (layer.x?.invoke(view.width) ?: 0) * amount
@@ -67,7 +83,18 @@ class PageBackAnimator(
                     view.resetPivot()
                 }
             }
+            restore = {
+                releaseSurface()
+                if (!entering) {
+                    view.scaleX = 1f
+                    view.scaleY = 1f
+                    view.translationX = 0f
+                    view.translationY = 0f
+                    view.resetPivot()
+                }
+            }
             addUpdateListener {
+                if (restore == null) return@addUpdateListener
                 val touch = drag?.touch
                 val committed = drag?.committed ?: true
                 val phase = if (touch == null) it.animatedFraction
@@ -84,9 +111,8 @@ class PageBackAnimator(
                     view.scaleY = pose.scale
                     view.translationX = pose.x
                     view.translationY = pose.y
-                    // AnimatorSet can seek the child to zero again after its end callback.
-                    // A cancelled page must render full-bleed on that last frame too.
-                    if (phase <= 0f) releaseSurface()
+                    // FragmentManager clamps the first and last seek frames to 1 ms.
+                    if (it.animatedFraction * duration <= 1f) releaseSurface()
                     else if (view.outlineProvider !== corners) {
                         view.outlineProvider = corners
                         view.clipToOutline = true
