@@ -207,9 +207,10 @@ internal fun MaterialSwitchRow(
 internal fun MaterialRadioRow(
     title: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier,
     summary: String? = null, leading: (@Composable () -> Unit)? = null,
+    titleMaxLines: Int = Int.MAX_VALUE, summaryMaxLines: Int = Int.MAX_VALUE,
 ) {
     val interaction = remember { MutableInteractionSource() }
-    MaterialPreference(title, modifier, summary, onClick = onClick, selected = selected,
+    MaterialPreference(title, modifier, summary, titleMaxLines, summaryMaxLines, onClick = onClick, selected = selected,
         leading = leading, interaction = interaction, trailing = {
             RadioButton(selected, onClick = null, modifier = Modifier.clearAndSetSemantics {},
                 colors = RadioButtonDefaults.colors(selectedColor = LocalContentColor.current),

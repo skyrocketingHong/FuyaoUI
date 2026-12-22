@@ -3,6 +3,8 @@ package ing.fuyaoskyrocket.ui.component
 import ing.fuyaoskyrocket.ui.lollipop.*
 import ing.fuyaoskyrocket.ui.eclair.*
 import ing.fuyaoskyrocket.ui.AppControlFamily
+import ing.fuyaoskyrocket.ui.material.LocalMaterialGroup
+import ing.fuyaoskyrocket.ui.material.MaterialRadioRow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -73,6 +75,10 @@ fun FuyaoChoiceRow(
     titleMaxLines: Int = 2,
     subtitleMaxLines: Int = 2,
 ) {
+    if (AppUiTheme.policy.controls == AppControlFamily.Material3 && LocalMaterialGroup.current && trailingAction == null) {
+        MaterialRadioRow(title, selected, onSelect, modifier, subtitle, leading, titleMaxLines, subtitleMaxLines)
+        return
+    }
     if (AppUiTheme.policy.controls == AppControlFamily.Material2) {
         FuyaoPreference(
             title = title,
