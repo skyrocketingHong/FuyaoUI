@@ -59,6 +59,14 @@ class PageBackAnimator(
                     outline.setRoundRect(0, 0, v.width, v.height, radius ?: 32f * density)
                 }
             }
+            fun releaseSurface() {
+                if (view.foreground === shade) view.foreground = previousForeground
+                if (view.outlineProvider === corners) {
+                    view.outlineProvider = previousOutline
+                    view.clipToOutline = clipped
+                    view.resetPivot()
+                }
+            }
             addUpdateListener {
                 val touch = drag?.touch
                 val committed = drag?.committed ?: true
@@ -67,7 +75,8 @@ class PageBackAnimator(
                 val pose = scalePose(view.width.toFloat(), view.height.toFloat(), phase, touch, committed, direction)
                 if (entering) {
                     shade.color = Color.argb((pose.shade * 255).roundToInt(), 0, 0, 0)
-                    if (view.foreground !== shade) view.foreground = shade
+                    if (pose.shade == 0f) releaseSurface()
+                    else if (view.foreground !== shade) view.foreground = shade
                 } else {
                     view.pivotX = pose.pivot.pivotFractionX * view.width
                     view.pivotY = pose.pivot.pivotFractionY * view.height
@@ -75,21 +84,17 @@ class PageBackAnimator(
                     view.scaleY = pose.scale
                     view.translationX = pose.x
                     view.translationY = pose.y
-                    if (view.outlineProvider !== corners) {
+                    // AnimatorSet can seek the child to zero again after its end callback.
+                    // A cancelled page must render full-bleed on that last frame too.
+                    if (phase <= 0f) releaseSurface()
+                    else if (view.outlineProvider !== corners) {
                         view.outlineProvider = corners
                         view.clipToOutline = true
                     }
                 }
             }
             addListener(object : AnimatorListenerAdapter() {
-                override fun onAnimationEnd(animation: Animator) {
-                    if (view.foreground === shade) view.foreground = previousForeground
-                    if (view.outlineProvider === corners) {
-                        view.outlineProvider = previousOutline
-                        view.clipToOutline = clipped
-                        view.resetPivot()
-                    }
-                }
+                override fun onAnimationEnd(animation: Animator) = releaseSurface()
             })
         }
     }
