@@ -1,6 +1,7 @@
 package ing.fuyaoskyrocket.ui.component
 
-import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.SideEffect
+import androidx.navigationevent.NavigationEventDispatcherOwner
 import androidx.compose.ui.platform.LocalView
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import androidx.navigationevent.findViewTreeNavigationEventDispatcherOwner
@@ -272,42 +273,42 @@ internal fun SheetWindow(
             }
         }
         if (mounted) {
-            androidx.compose.material3.ModalBottomSheet(
-                onDismissRequest = onDismiss,
-                modifier = modifier,
-                sheetState = sheetState,
-                contentWindowInsets = {
-                    if (scrollable) WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
-                    else androidx.compose.material3.BottomSheetDefaults.modalWindowInsets
-                },
-            ) {
-                // The sheet lives in its own window, where the wallpaper backdrop recorded
-                // in the main window would refract with the wrong coordinates. Clearing the
-                // backdrop makes the glass widgets fall back to their Material rendering.
-                // Material's dialog owns a separate dispatcher. A parent with a scoped
-                // predictive transition must not steal Back from this window.
-                val windowOwner = LocalView.current.findViewTreeNavigationEventDispatcherOwner()
-                if (windowOwner != null && windowOwner !== LocalNavigationEventDispatcherOwner.current) {
-                    CompositionLocalProvider(LocalNavigationEventDispatcherOwner provides windowOwner) {
-                        BackHandler(enabled = visible, onBack = onDismiss)
+            // A scoped page dispatcher survives across the dialog composition. Bind the
+            // whole Material sheet (including its predictive handler) to its own window.
+            var dialogOwner by remember { mutableStateOf<NavigationEventDispatcherOwner?>(null) }
+            val dispatcher = dialogOwner?.let { arrayOf(LocalNavigationEventDispatcherOwner provides it) }
+                ?: emptyArray()
+            CompositionLocalProvider(*dispatcher) {
+                androidx.compose.material3.ModalBottomSheet(
+                    onDismissRequest = onDismiss,
+                    modifier = modifier,
+                    sheetState = sheetState,
+                    contentWindowInsets = {
+                        if (scrollable) WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
+                        else androidx.compose.material3.BottomSheetDefaults.modalWindowInsets
+                    },
+                ) {
+                    val owner = LocalView.current.findViewTreeNavigationEventDispatcherOwner()
+                    if (owner != null && owner !== LocalNavigationEventDispatcherOwner.current) {
+                        SideEffect { dialogOwner = owner }
                     }
-                }
-                OverlayContent {
-                    if (title != null) {
-                        Text(
-                            text = title,
-                            style = MaterialTheme.typography.titleLarge,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                // Match the horizontal inset of the sheet's row content.
-                                .padding(
-                                    start = choiceSheetTextInset(),
-                                    end = choiceSheetTextInset(),
-                                    bottom = AppSpacing.lg,
-                                ),
-                        )
+                    OverlayContent {
+                        if (title != null) {
+                            Text(
+                                text = title,
+                                style = MaterialTheme.typography.titleLarge,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    // Match the horizontal inset of the sheet's row content.
+                                    .padding(
+                                        start = choiceSheetTextInset(),
+                                        end = choiceSheetTextInset(),
+                                        bottom = AppSpacing.lg,
+                                    ),
+                            )
+                        }
+                        content()
                     }
-                    content()
                 }
             }
         }
