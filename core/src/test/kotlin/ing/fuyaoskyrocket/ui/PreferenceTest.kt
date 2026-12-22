@@ -38,6 +38,11 @@ class PreferenceTest {
         assertEquals(0L, LaunchDuration.remaining(0, 0))
         assertEquals(600L, LaunchDuration.remaining(800, 200))
         assertEquals(0L, LaunchDuration.remaining(800, 850))
+        assertEquals(220L, LaunchDuration.iconRemaining(1000, 720, 1500))
+        assertEquals(0L, LaunchDuration.iconRemaining(1000, 720, 1800))
+        assertEquals(0L, LaunchDuration.iconRemaining(0, 720, 300))
+        assertEquals(0L, LaunchDuration.iconRemaining(1000, 720, 999))
+        assertEquals(3000L, LaunchDuration.iconRemaining(1000, Long.MAX_VALUE, 1000))
         LaunchDuration.save(store, Int.MAX_VALUE)
         assertEquals(3000, LaunchDuration.read(store))
     }
