@@ -28,6 +28,31 @@ class PageTransitionsTest {
         }
     }
 
+    @Test fun fragmentAndComposePathsSeekAndRestoreBothLayers() {
+        for (sign in listOf(-1, 1)) for (animation in BackAnimation.entries) {
+            val path = popPath(FuyaoStyle.MATERIAL_YOU, animation, sign, 96)
+            if (animation == BackAnimation.Disabled || animation == BackAnimation.Scale) {
+                assertNull(path)
+                continue
+            }
+            val pair = requireNotNull(path)
+            assertEquals(pair.previous.millis, pair.current.millis)
+            assertEquals(1f, pair.current.opacity(0f, false), .001f)
+            assertEquals(1f, pair.previous.opacity(1f, true), .001f)
+            assertEquals(0f, pair.current.amount(0f, false), .001f)
+            assertEquals(0f, pair.previous.amount(1f, true), .001f)
+            assertNotEquals(EnterTransition.None, pair.previous.restore())
+            assertNotEquals(ExitTransition.None, pair.current.dismiss())
+        }
+        val android = requireNotNull(popPath(FuyaoStyle.MATERIAL_YOU, BackAnimation.Android, -1, 96))
+        assertEquals(-96, android.current.x?.invoke(480))
+        assertEquals(1f, android.current.opacity(.2f, false), .001f)
+        assertEquals(0f, android.current.opacity(1f, false), .001f)
+        val lift = requireNotNull(popPath(FuyaoStyle.MATERIAL_YOU, BackAnimation.Lift, 1, 96))
+        assertTrue(lift.current.lift)
+        assertEquals(.96f, lift.previous.scale)
+    }
+
     @Test fun easingCanBeSoughtForwardAndBackwardWithoutRinging() {
         for (curve in listOf(MiuixNavEasing, FastOutExtraSlowIn)) {
             val values = (0..1000).map { curve.transform(it / 1000f) }

@@ -24,6 +24,11 @@ internal const val BackExitKey = "back_exit_direction"
 val LocalTabAnimation = compositionLocalOf { TabAnimation.Slide }
 internal val LocalExitDirection = compositionLocalOf { ExitDirection.Follow }
 
+internal fun readExitDirection(store: SharedPreferences): ExitDirection {
+    val saved = store.getString(BackExitKey, null)
+    return ExitDirection.entries.firstOrNull { it.name == saved } ?: ExitDirection.Follow
+}
+
 /** One preference listener per appearance host, including hosts with their own graph. */
 internal class StoredEffects(private val store: SharedPreferences) {
     var tabs by mutableStateOf(TabAnimation.Slide)
@@ -41,8 +46,7 @@ internal class StoredEffects(private val store: SharedPreferences) {
             tabs = TabAnimation.entries.firstOrNull { it.name == saved } ?: TabAnimation.Slide
         }
         if (key == null || key == BackExitKey) {
-            val saved = store.getString(BackExitKey, null)
-            direction = ExitDirection.entries.firstOrNull { it.name == saved } ?: ExitDirection.Follow
+            direction = readExitDirection(store)
         }
         val glassKey = key?.startsWith("glass.") == true
         if (key == null || glassKey) {

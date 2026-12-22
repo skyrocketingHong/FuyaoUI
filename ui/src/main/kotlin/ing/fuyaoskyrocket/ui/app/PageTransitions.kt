@@ -7,6 +7,7 @@ package ing.fuyaoskyrocket.ui.app
 import androidx.compose.animation.*
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Easing
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.unit.IntOffset
@@ -36,79 +37,112 @@ internal class PageTransitions(
     val dismiss: ExitTransition = ExitTransition.None,
 )
 
+// Compose and FragmentManager seek the same pair of paths, in opposite directions
+// for restore (the page underneath) and dismiss (the outgoing page).
+internal class PopLayer(
+    val millis: Int,
+    val easing: Easing = LinearEasing,
+    val x: ((Int) -> Int)? = null,
+    val lift: Boolean = false,
+    val scale: Float = 1f,
+    val alpha: Float = 1f,
+    val fadeMillis: Int = millis,
+    val delay: Int = 0,
+) {
+    private val travel get() = tween<IntOffset>(millis, easing = easing)
+    private val zoom get() = tween<Float>(millis, easing = easing)
+    private val fade get() = tween<Float>(fadeMillis, delay, easing)
+
+    fun restore(): EnterTransition {
+        var effect = EnterTransition.None
+        if (x != null) effect += slideInHorizontally(travel, x)
+        if (scale != 1f) effect += scaleIn(zoom, initialScale = scale)
+        if (alpha != 1f) effect += fadeIn(fade, initialAlpha = alpha)
+        return effect
+    }
+
+    fun dismiss(): ExitTransition {
+        var effect = ExitTransition.None
+        if (x != null) effect += slideOutHorizontally(travel, x)
+        if (lift) effect += slideOutVertically(travel) { it }
+        if (scale != 1f) effect += scaleOut(zoom, targetScale = scale)
+        if (alpha != 1f) effect += fadeOut(fade, targetAlpha = alpha)
+        return effect
+    }
+}
+
+internal class PopPath(val previous: PopLayer, val current: PopLayer)
+
+internal fun popPath(style: FuyaoStyle, animation: BackAnimation, sign: Int, drift: Int): PopPath? {
+    if (animation == BackAnimation.Disabled) return null
+    if (!style.effects) return PopPath(
+        PopLayer(280, FastOutSlowInEasing, x = { -sign * it / 4 }),
+        PopLayer(280, FastOutSlowInEasing, x = { sign * it }),
+    )
+    return when (animation) {
+        BackAnimation.Android -> PopPath(
+            PopLayer(450, FastOutExtraSlowIn, x = { -sign * drift }),
+            PopLayer(450, x = { sign * drift }, scale = .9f, alpha = 0f, fadeMillis = 333, delay = 95),
+        )
+        BackAnimation.Classic -> PopPath(
+            PopLayer(200, AppMotion.ExpressiveEasing, x = { -sign * it }),
+            PopLayer(200, AppMotion.ExpressiveEasing, scale = .9f, alpha = 0f),
+        )
+        BackAnimation.Parallax -> PopPath(
+            PopLayer(320, x = { -sign * drift / 2 }),
+            PopLayer(320, x = { sign * drift }, alpha = 0f),
+        )
+        BackAnimation.Crossfade -> PopPath(PopLayer(260, alpha = .95f), PopLayer(260, alpha = 0f))
+        BackAnimation.Lift -> PopPath(PopLayer(320, scale = .96f), PopLayer(320, lift = true))
+        BackAnimation.Miuix -> PopPath(
+            PopLayer(280, x = { -sign * it / 4 }, alpha = .9f),
+            PopLayer(280, x = { sign * it }),
+        )
+        BackAnimation.Scale, BackAnimation.Disabled -> null
+    }
+}
+
 /** NavHost seeks the pop pair during predictive back. Do not start a separate gesture clock. */
 internal fun pageTransitions(
     style: FuyaoStyle, animation: BackAnimation, motion: Boolean, rtl: Boolean, drift: Int,
 ): PageTransitions {
     if (!motion) return PageTransitions()
-    if (animation == BackAnimation.Disabled) {
-        val forward = pageTransitions(style, BackAnimation.Miuix, true, rtl, drift)
-        return PageTransitions(forward.enter, forward.exit)
-    }
     val sign = if (rtl) -1 else 1
-    if (!style.effects) return PageTransitions(
+    val path = popPath(style, animation, sign, drift)
+    val scale = style.effects && animation == BackAnimation.Scale
+    val settle = tween<Float>(ScaleCommitMillis, easing = AppMotion.ExpressiveEasing)
+    // Scale owns its own geometry. Keep both native entries opaque during the handoff.
+    fun pair(enter: EnterTransition, exit: ExitTransition) = PageTransitions(
+        enter, exit,
+        if (scale) fadeIn(settle, initialAlpha = 1f) else path?.previous?.restore() ?: EnterTransition.None,
+        if (scale) fadeOut(settle, targetAlpha = 1f) else path?.current?.dismiss() ?: ExitTransition.None,
+    )
+    if (!style.effects) return pair(
         slideInHorizontally(tween(280)) { sign * it },
         slideOutHorizontally(tween(280)) { -sign * it / 4 },
-        slideInHorizontally(tween(280)) { -sign * it / 4 },
-        slideOutHorizontally(tween(280)) { sign * it },
     )
-
-    // AOSP's 96 dp cross-activity drift, with a short delayed opening fade and a
-    // progressive closing fade so the previous page remains visible while seeking.
-    if (animation == BackAnimation.Android) {
-        val lateral = tween<IntOffset>(450, easing = FastOutExtraSlowIn)
-        return PageTransitions(
-            slideInHorizontally(lateral) { sign * drift } + fadeIn(tween(83, delayMillis = 50)),
-            slideOutHorizontally(lateral) { -sign * drift },
-            slideInHorizontally(lateral) { -sign * drift },
-            slideOutHorizontally(tween(450, easing = LinearEasing)) { sign * drift } +
-                scaleOut(tween(450, easing = LinearEasing), targetScale = .9f) +
-                fadeOut(tween(333, delayMillis = 95, easing = LinearEasing)),
-        )
-    }
-
-    // miuix-nav 0.9.5-rc06: full-width entry, quarter-width parallax and 10% dimming.
-    val enter = slideInHorizontally(tween(500, easing = MiuixNavEasing)) { sign * it }
-    val exit = slideOutHorizontally(tween(500, easing = MiuixNavEasing)) { -sign * it / 4 } +
-        fadeOut(tween(500, easing = MiuixNavEasing), targetAlpha = .9f)
-    val settle = tween<Float>(200, easing = AppMotion.ExpressiveEasing)
-    val slide = tween<IntOffset>(200, easing = AppMotion.ExpressiveEasing)
     return when (animation) {
-        // The page layer seeks the scale, pivot, scrim and four corners. Hold
-        // both native entries opaque through the same 200 ms transition.
-        BackAnimation.Scale -> PageTransitions(
-            enter, exit, fadeIn(settle, initialAlpha = 1f), fadeOut(settle, targetAlpha = 1f),
-        )
-        BackAnimation.Classic -> PageTransitions(
-            enter, exit, slideInHorizontally(slide) { -sign * it },
-            scaleOut(settle, targetScale = .9f) + fadeOut(settle),
-        )
+        // AOSP's 96 dp cross-activity drift, with a short delayed opening fade.
+        BackAnimation.Android -> {
+            val lateral = tween<IntOffset>(450, easing = FastOutExtraSlowIn)
+            pair(slideInHorizontally(lateral) { sign * drift } + fadeIn(tween(83, delayMillis = 50)),
+                slideOutHorizontally(lateral) { -sign * drift })
+        }
         BackAnimation.Parallax -> {
             val travel = tween<IntOffset>(360, easing = AppMotion.StateEasing)
-            val seek = tween<IntOffset>(320, easing = LinearEasing)
-            PageTransitions(
-                slideInHorizontally(travel) { sign * drift } + fadeIn(settle),
-                slideOutHorizontally(travel) { -sign * drift / 2 },
-                slideInHorizontally(seek) { -sign * drift / 2 },
-                slideOutHorizontally(seek) { sign * drift } + fadeOut(tween(320, easing = LinearEasing)),
-            )
+            pair(slideInHorizontally(travel) { sign * drift } + fadeIn(settle),
+                slideOutHorizontally(travel) { -sign * drift / 2 })
         }
-        BackAnimation.Crossfade -> PageTransitions(
-            fadeIn(tween(260)), ExitTransition.None,
-            fadeIn(tween(260, easing = LinearEasing), initialAlpha = .95f),
-            fadeOut(tween(260, easing = LinearEasing)),
-        )
-        BackAnimation.Lift -> PageTransitions(
+        BackAnimation.Crossfade -> pair(fadeIn(tween(260)), ExitTransition.None)
+        BackAnimation.Lift -> pair(
             slideInVertically(tween(400, easing = AppMotion.StateEasing)) { it },
             scaleOut(tween(400, easing = AppMotion.StateEasing), targetScale = .96f),
-            scaleIn(tween(320, easing = LinearEasing), initialScale = .96f),
-            slideOutVertically(tween(320, easing = LinearEasing)) { it },
         )
-        else -> PageTransitions(
-            enter, exit,
-            slideInHorizontally(tween(280, easing = LinearEasing)) { -sign * it / 4 } +
-                fadeIn(tween(280, easing = LinearEasing), initialAlpha = .9f),
-            slideOutHorizontally(tween(280, easing = LinearEasing)) { sign * it },
+        // miuix-nav 0.9.5-rc06: full-width entry, quarter-width parallax and 10% dimming.
+        else -> pair(
+            slideInHorizontally(tween(500, easing = MiuixNavEasing)) { sign * it },
+            slideOutHorizontally(tween(500, easing = MiuixNavEasing)) { -sign * it / 4 } +
+                fadeOut(tween(500, easing = MiuixNavEasing), targetAlpha = .9f),
         )
     }
 }

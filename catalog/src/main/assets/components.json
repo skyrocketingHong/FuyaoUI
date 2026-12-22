@@ -1661,7 +1661,7 @@
       "Color": "FuyaoApp",
       "Locale": "LocaleGraph",
       "Photos": "EditorScreen",
-      "Keyboard": "KeyboardPreferences"
+      "Keyboard": "KeyboardPreferences、ComposeFragment（PageBackAnimator）"
     },
     "themes": {
       "ECLAIR": "AndroidX 导航与主题转场",
@@ -1676,7 +1676,7 @@
       "MATERIAL3_EXPRESSIVE": "AndroidX 导航与主题转场",
       "MIUIX": "AndroidX 导航与主题转场"
     },
-    "check": "缩放围绕触点收圆，前页压暗 50%。取消后草稿与焦点不丢，确认后保留 200 ms 滑出。共享元素可单独接管匹配路由。"
+    "check": "Compose 与 Fragment 页面共用返回样式。缩放围绕触点收圆，前页压暗 50%。取消后草稿与焦点不丢，确认后保留 200 ms 滑出。共享元素可单独接管匹配路由。"
   },
   {
     "id": "FuyaoNavigationHost",
