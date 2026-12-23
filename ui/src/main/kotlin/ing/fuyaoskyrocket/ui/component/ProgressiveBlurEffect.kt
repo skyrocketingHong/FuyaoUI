@@ -11,15 +11,15 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 
 internal const val PROGRESSIVE_BLUR_RADIUS_DP = 10f
-internal const val PROGRESSIVE_CURVE = 2.4f
-internal const val PROGRESSIVE_SURFACE_TINT_ALPHA = 0.3f
+internal const val PROGRESSIVE_CURVE = 2.1f
+internal const val PROGRESSIVE_SURFACE_TINT_ALPHA = 0.38f
 
 /** Crossfade LibChecker's three blur levels with the sharp input. A toolbar keeps
  * the strongest sample through y=0, including the status bar. Only the blur radius
  * falls toward the content edge. Never fade the entire backdrop away like a dialog. */
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 internal class ProgressiveBlurEffect(radius: Float) {
-  private val layers = floatArrayOf(1f, 0.4f, 0.13f).map { fraction ->
+  private val layers = floatArrayOf(1f, 0.45f, 0.16f).map { fraction ->
     RenderEffect.createBlurEffect(radius * fraction, radius * fraction, Shader.TileMode.CLAMP)
   }
   private val shader = RuntimeShader(LEVEL_MASK)

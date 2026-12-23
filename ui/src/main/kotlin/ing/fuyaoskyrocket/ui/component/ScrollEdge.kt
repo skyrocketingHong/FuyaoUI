@@ -65,10 +65,12 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
                     return@drawWithContent
                 }
                 val bar = height.toPx().coerceAtMost(size.height)
-                val edge = ceil(bar + 32.dp.toPx()).coerceAtMost(size.height)
                 // Anchor the ramp to the toolbar, independent of the status bar,
                 // cutout and expanded title height. A tall inset must not dilute it.
-                val start = (bar - 48.dp.toPx()).coerceAtLeast(0f)
+                // Start inside the bar so a short tab bar keeps the strongest blur
+                // over its upper part and still has it at the lower edge.
+                val start = (bar - minOf(bar * 0.45f, 24.dp.toPx())).coerceAtLeast(0f)
+                val edge = ceil(bar + 32.dp.toPx()).coerceAtMost(size.height).coerceAtLeast(start + 1f)
                 val sampledHeight = ceil(edge + 3f * radiusPx).coerceAtMost(size.height).toInt()
                 input.record { this@drawWithContent.drawContent() }
                 band.renderEffect = native.create(start, edge, blendIntoSurface = true).asComposeRenderEffect()
@@ -80,8 +82,11 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
                         band.blendMode = BlendMode.SrcOver
                         drawLayer(band)
                     } else {
+                        // Keep the sharp input through the bar as well. Clipping it
+                        // away cut the top edge at the first scrolled pixel, before
+                        // the blurred sample had faded in.
                         drawContext.canvas.withSaveLayer(Rect(0f, 0f, size.width, edge), Paint()) {
-                            clipRect(top = bar) { drawLayer(input) }
+                            drawLayer(input)
                             drawRect(Color.Black.copy(alpha = progress), blendMode = BlendMode.DstOut)
                             band.alpha = progress
                             band.blendMode = BlendMode.Plus
@@ -118,13 +123,15 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
         val bar = height.toPx().coerceAtMost(size.height)
         // Start the transition below the measured bar. A fade confined to the
         // bar is already transparent where the first line starts scrolling under it.
-        val edge = ceil(bar + 32.dp.toPx()).coerceAtMost(size.height)
+        // Keep the same anchor as the shader path for short tab bars.
+        val start = (bar - minOf(bar * 0.45f, 24.dp.toPx())).coerceAtLeast(0f)
+        val edge = ceil(bar + 32.dp.toPx()).coerceAtMost(size.height).coerceAtLeast(start + 1f)
         val bounds = Rect(0f, 0f, size.width, edge)
         source.record { this@drawWithContent.drawContent() }
         clipRect(top = edge) { drawLayer(source) }
         clipRect(bottom = edge) {
             drawContext.canvas.withSaveLayer(bounds, Paint()) {
-                clipRect(top = bar) { drawLayer(source) }
+                drawLayer(source)
                 levels.forEachIndexed { i, layer ->
                     val (radius, effect) = blurs[i]
                     val extent = edge - minOf(12.dp.toPx(), edge * .19f) * i
@@ -150,9 +157,11 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
                 }
                 // Match the shader's non-zero upper bound on Android 12. This is
                 // an alpha mask on the sampled content, never a painted background.
+                // It follows progress like the shader, so the first scrolled pixel
+                // keeps the sharp content instead of dimming the top at once.
                 val fade = Brush.verticalGradient(
-                    listOf(Color.Black.copy(alpha = 1f - PROGRESSIVE_SURFACE_TINT_ALPHA), Color.Black),
-                    startY = (bar - 48.dp.toPx()).coerceAtLeast(0f),
+                    listOf(Color.Black.copy(alpha = 1f - PROGRESSIVE_SURFACE_TINT_ALPHA * progress), Color.Black),
+                    startY = start,
                     endY = edge,
                 )
                 drawRect(fade, blendMode = BlendMode.DstIn)
