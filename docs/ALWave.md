@@ -4,7 +4,7 @@
 
 Related: [Integration Guide](Integration.md) · [Catalog Demo](../catalog/src/main/kotlin/WaveDemo.kt)
 
-Try the live demo in Catalog under **Components → Audio → ALWave spectrum** or **Preview → Spectrum and controls**. The spectrum stays pinned at the top while controls and implementation notes scroll underneath. Both the bundled voice clip and the 60 Hz–7 kHz sweep run silently with no permissions. Recording permission is requested only if you select **Microphone** and tap **Start** (offline sources keep working if denied). Capture stops as soon as you leave the page or background the app, and nothing is saved or uploaded.
+Try the live demo in Catalog under **Components → Audio → ALWave spectrum and controls** or **Preview → Spectrum and controls**. The spectrum stays pinned at the top while controls and implementation notes scroll underneath. Both the bundled voice clip and the 60 Hz–7 kHz sweep run silently with no permissions. Recording permission is requested only if you select **Microphone** and tap **Start** (offline sources keep working if denied). Capture stops as soon as you leave the page or background the app, and nothing is saved or uploaded.
 
 ## Integration
 

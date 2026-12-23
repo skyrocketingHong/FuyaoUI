@@ -46,10 +46,32 @@ private val groupNames = mapOf(
     "弹层" to "Overlays", "反馈" to "Feedback",
 )
 
-private fun Example.displayName(zh: Boolean): String = if (zh) title
-    else if (id == "FuyaoALWave") "ALWave spectrum"
-    else if (id == "FuyaoALWaveSettings") "ALWave controls" else
-    id.removePrefix("Fuyao").replace(Regex("(?<=[a-z])(?=[A-Z])"), " ")
+/** The spectrum and its controls stay registered as two entries but open one page. */
+private const val WavePage = "FuyaoALWave"
+private const val WaveControls = "FuyaoALWaveSettings"
+private const val WavePageTitleEn = "ALWave spectrum and controls"
+private const val WaveControlsTitleEn = "ALWave controls"
+private val waveIds = setOf(WavePage, WaveControls)
+
+private fun Example.displayName(zh: Boolean): String = when {
+    id == WavePage -> if (zh) "ALWave 胶囊频谱与调节" else WavePageTitleEn
+    zh -> title
+    else -> id.removePrefix("Fuyao").replace(Regex("(?<=[a-z])(?=[A-Z])"), " ")
+}
+
+/** Fold the removed duplicate into the remaining entry so its names still match. */
+private fun List<Example>.mergeWaveKeywords(): List<Example> {
+    val controls = firstOrNull { it.id == WaveControls } ?: return this
+    return filterNot { it.id == WaveControls }.map { item ->
+        if (item.id != WavePage) item else item.copy(search = listOf(
+            item.search, controls.search, controls.id, controls.title, WaveControlsTitleEn,
+        ).joinToString("\n"))
+    }
+}
+
+/** One implementation note for both registry IDs, listing every source file once. */
+private fun List<Example>.waveSource(): String =
+    filter { it.id in waveIds }.map { it.path }.distinct().joinToString("\n")
 
 class MainActivity : FuyaoGlassActivity() {
     @Composable
@@ -69,6 +91,7 @@ class MainActivity : FuyaoGlassActivity() {
         }
         val sample = rememberSaveable(saver = DemoState.Saver) { DemoState() }
         val items = data?.getOrNull()?.first.orEmpty()
+        val listed = remember(items) { items.mergeWaveKeywords() }
         val affected = data?.getOrNull()?.second.orEmpty()
         val zh = chinese
         val style = LocalAppearance.current.style
@@ -79,8 +102,8 @@ class MainActivity : FuyaoGlassActivity() {
             data?.isFailure == true -> PageBody.Error(label("Could not read components", "无法读取组件"),
                 AppAction(label("Retry", "重试")) { retry++ })
             else -> PageBody.Directory(
-                entries = remember(items, zh, showIcons) {
-                    items.map { item ->
+                entries = remember(listed, zh, showIcons) {
+                    listed.map { item ->
                         AppEntry(item.id, item.displayName(zh),
                             if (zh) item.group else groupNames[item.group] ?: item.group,
                             keywords = item.search, materialIcon = if (showIcons) componentIcon(item.id) else null)
@@ -124,17 +147,19 @@ class MainActivity : FuyaoGlassActivity() {
                 licenses = ing.fuyaoskyrocket.ui.alwave.alWaveLicenses +
                     License("ALWave", "PCM", "alwave/NOTICE.txt")),
             detail = { id ->
-                items.firstOrNull { it.id == id }?.let { example ->
+                val wave = id in waveIds
+                items.firstOrNull { it.id == if (wave) WavePage else id }?.let { example ->
+                    val path = if (wave) items.waveSource() else example.path
                     val details: (ing.fuyaoskyrocket.ui.FuyaoStyle) -> List<AppRow.Info> = { preview ->
                         listOf(
-                            AppRow.Info("source", source, example.path, technical = true, materialIcon = Icons.TwoTone.Code),
+                            AppRow.Info("source", source, path, technical = true, materialIcon = Icons.TwoTone.Code),
                             AppRow.Info("deps", dependencies, example.coordinates, technical = true, materialIcon = Icons.TwoTone.Layers),
                             AppRow.Info("target", target, example.themes.getValue(preview.name), materialIcon = Icons.TwoTone.Style),
                             AppRow.Info("manual", manual, example.check, materialIcon = Icons.AutoMirrored.TwoTone.FactCheck),
                         )
                     }
-                    if (id == "FuyaoALWave" || id == "FuyaoALWaveSettings") {
-                        AppPage(id, example.displayName(zh), PageBody.Workspace { padding -> WaveDemo(padding, details) })
+                    if (wave) {
+                        AppPage(WavePage, example.displayName(zh), PageBody.Workspace { padding -> WaveDemo(padding, details) })
                     } else AppPage(id, example.displayName(zh), PageBody.Form(listOf(
                         AppSection("", listOf(AppRow.Custom("example", safeUi = true) {
                             if (id == "FuyaoSplashScreen" || id == "FuyaoLaunchChoice") {
