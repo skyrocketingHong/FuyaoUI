@@ -58,10 +58,11 @@ fun FuyaoApp(
     glassBar: GlassBar? = null,
     app: @Composable () -> AppSpec,
 ) {
-    val app = app()
-    SettingsEnvironment(store, catalog, defaults, glassBar, appIcons = app.appIcons) { binding ->
+    SettingsEnvironment(store, catalog, defaults, glassBar) { binding ->
+        // The app description can read the active theme and appearance while building its pages.
+        val spec = app()
         LocalActivity.current?.window?.let { FuyaoSystemBars(it) }
-        AppGraph(app, binding)
+        AppGraph(spec, binding.copy(appIcons = spec.appIcons))
     }
 }
 

@@ -197,7 +197,7 @@ internal fun PreserveSinglePageToolbarChoice(store: SharedPreferences, multiple:
     }
 }
 
-internal class SettingsBinding(
+internal data class SettingsBinding(
     val store: SharedPreferences, val catalog: ThemeCatalog, val value: Appearance,
     val change: (Appearance) -> Unit, val glassBar: GlassBar?, val saveGlass: (GlassStyle) -> Unit,
     val motionOptions: List<AppSection> = emptyList(),
