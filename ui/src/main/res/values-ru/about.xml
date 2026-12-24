@@ -13,7 +13,6 @@
     <string name="fuyao_features">Возможности</string>
     <string name="fuyao_usage">Как пользоваться</string>
     <string name="fuyao_build_name">Номер сборки</string>
-    <string name="fuyao_version_code">Код версии</string>
     <string name="fuyao_sdk">Минимальный / целевой SDK</string>
     <string name="fuyao_build_git_hash">Хеш коммита Git</string>
     <string name="fuyao_build_time">Время сборки</string>

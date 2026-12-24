@@ -6,6 +6,14 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class AppSpecTest {
+    @Test fun displaysTheInstalledBuildAlongsideTheProductVersion() {
+        assertEquals("27 (1A9123)", formatAppVersion("27", "1A9123"))
+        assertEquals("27.1 (1B3)", formatAppVersion("27.1", "1B3"))
+        assertEquals("1A9", formatAppVersion(null, "1A9"))
+        assertEquals("27.1", formatAppVersion("27.1", "27.1"))
+        assertEquals("27 (1A9)", formatAppVersion("27 (1A9)", "1A9"))
+    }
+
     private fun page(id: String) = AppPage(id, "Page", PageBody.Form(emptyList()))
 
     @Test fun singleWorkspaceDoesNotGetAPrimaryBar() {

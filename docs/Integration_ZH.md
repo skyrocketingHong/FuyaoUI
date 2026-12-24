@@ -47,7 +47,7 @@ python3 tools/consumers.py Keyboard
 - `FuyaoGlassNavigation` 统一提供顶部玻璃按钮与可选底栏（多页应用把同一份目的地列表传给导航和设置；各应用均单独提供顶部开关，单工作区不展示底栏设置）。
 - Locale 通过 `SettingsPages` 保留偏好提交与错误反馈；Photos 将设置路由并入现有导航图；Keyboard 在初始化前后都可嵌入 `FuyaoSettings`；Color 和 Catalog 直接使用整应用入口。四款应用与 Catalog 均支持完整 11 套主题。
 - 保持 miuix 编译与运行时版本一致（Locale 同步 UI/符号/模糊模块且 Kotlin 元数据仅放 KSP；Photos 通过公共主题使用 MaterialKolor）。
-- 如需在保留调试包名的前提下测试 Release 混淆优化，可对 Photos 或 Locale 执行 `-PfuyaoOptimizedPreview=true :app:assembleDebug`。手动安装前务必核对包名、ABI、签名和版本码，不要卸载覆盖用户数据。
+- Photos 和 Locale 使用 `:app:assembleDebug` 构建独立 Beta 包，沿用 Release 优化。手动安装前核对包名、ABI、签名和版本码，禁止卸载清数据或强制降级。
 
 ## 共享控件与升级检查
 
@@ -69,19 +69,29 @@ python3 tools/consumers.py Keyboard
 | 类型 | 包名后缀 | 签名与用途 |
 |---|---|---|
 | release | 无 | 发布证书，正式版 |
-| debug | .debug | 独立开发证书，右上角显示 DEBUG |
+| debug | .beta | 独立开发证书，应用名加 Beta |
 | releaseUnsigned | .unsigned | 未签名，供自行签署 |
-| debugUnsigned | .debug.unsigned | 未签名，签署后有调试能力 |
+| debugUnsigned | .beta.unsigned | 未签名的 Beta |
 
-在 Catalog 工程根目录运行 `./gradlew :catalog:assembleRelease :catalog:assembleDebug`，两类各生成 5 个 APK。额外构建未签名包时追加 `:catalog:assembleReleaseUnsigned :catalog:assembleDebugUnsigned`。本地缺少项目签名时的开发证书回退只供测试。Debug 依赖单独声明，正式版不含调试组件。调试版的主进程发生未捕获异常时，独立进程使用跟随主题的 `FuyaoDialog` 展示错误报告。报告禁止截屏，复制和关闭按钮固定在可滚动的错误详情下方。后台禁止弹窗时，下一次打开应用再显示。只保存一条有长度上限的异常类型与栈帧，不读取输入、录音或异常消息。显示后删除临时文件。
+从本仓库根目录执行 `./gradlew :catalog:assembleRelease :catalog:assembleDebug`，一次构建 Fuyao UI Catalog 正式版和 Beta，各 5 个 APK。未签名变体可追加 `:catalog:assembleReleaseUnsigned :catalog:assembleDebugUnsigned`。两种渠道共用源码、优化与依赖，均不启用调试或打入诊断组件。本地回退到开发证书的正式包只供测试。使用 `python3 tools/android_ci.py check FuyaoUI . both` 核对实际包，需设置 `ANDROID_HOME`。
+
+### 新应用接入与换版
+
+以 [Catalog](../catalog/build.gradle.kts) 为参考，向 `fuyaoApk.productVersion` 传完整 SemVer。Gradle 根目录的 [build-baseline.properties](../build-baseline.properties) 记录上次正式版本、构建号、累计计数和版本码。若已有跨平台配置，用 `fuyaoApk.baselineFile` 指定同样的四项。不要把本机迁移起点当作正式发布证明。
+
+插件加锁预约一次序号。上次正式序号为 r，第 k 批 n=r+k−1，Beta 使用原 Train 拼接 9 和 n。升补丁沿用 Train 和 n（至少 r+1），升功能版字母加一，Z 后为 AA，换年时数字加一、字母回到 A。后两种均从本周期批次数取序号。未升产品版本的本地 Release 试包用 n+1。源版本和 Train 不从应用名称反推。
+
+APK 的 `versionName` 保存完整 Build Number。FuyaoUI 公共“关于”页读取它与插件提供的产品版本，展示为“产品版本 (构建号)”。`versionCode` 只供 Android 比较安装顺序，低五位与构建号数字部分一致，包含 Beta 标记。以上次正式版本码整除 100000 为基数，Beta 和同版试包取下一档，升版正式包再进一档。同一包名的版本码须递增。n 超过 9999 或版本码超过 2100000000 时中止，先规划迁移。
+
+确认正式发布后，按同一份回执更新 `LAST_VERSION`、`LAST_BUILD`、`LAST_COUNTER`、`LAST_CODE`。累计计数取该次预约值，即原累计基线加 n−r+1。保留 `.build-counter`，不因重试回拨。
 
 ### GitHub Actions
 
-应用工作流固定调用 FuyaoUI 的同一提交，调用方需要对库仓库有读取权限。普通提交和 PR 不触发发布。手动运行可选 `both`（默认）、四种单独类型或 `all`，只保留工作流产物。推送与产品版本一致的 `vY.M.P` 标签时，发布附件包含签名 Release、签名 Debug 及 `SHA256SUMS`。未签名包不进入 Release。Keyboard 另保留维护者签署的发布草稿和源码提交、原生组件与附件摘要复核。
+应用工作流固定调用 FuyaoUI 的同一提交，调用方需要对库仓库有读取权限。普通提交和 PR 不触发发布。手动运行可选 `both`（默认）、四种单独类型或 `all`，只保留工作流产物。推送与产品版本一致的 `vY.M.P` 标签时，发布附件包含签名 Release、签名 Beta 及 `SHA256SUMS`。未签名包不进入 Release。Keyboard 另保留维护者签署的发布草稿和源码提交、原生组件与附件摘要复核。
 
 为每个应用仓库分别配置下面两套身份。不要提交密钥文件，也不要在构建日志输出凭据。
 
-| GitHub 配置 | 正式版 | 调试版 |
+| GitHub 配置 | 正式版 | Beta |
 |---|---|---|
 | Secret，Base64 密钥库 | RELEASE_KEYSTORE_BASE64 | DEBUG_KEYSTORE_BASE64 |
 | Secret，密钥库密码 | RELEASE_STORE_PASSWORD | DEBUG_STORE_PASSWORD |
@@ -89,7 +99,7 @@ python3 tools/consumers.py Keyboard
 | Secret，私钥密码 | RELEASE_KEY_PASSWORD | DEBUG_KEY_PASSWORD |
 | Variable，证书 SHA-256 | RELEASE_CERT_SHA256 | DEBUG_CERT_SHA256 |
 
-CI 在编译结束后按包分别签名，并检查真实清单、证书、ABI、调试组件和 16 KB 对齐。证书缺失、指纹不符或两套身份相同时停止交付。工作流使用仓库变量 `ANDROID_BUILD_BASE` 加运行号作为构建序号下限。首次配置或更换工作流时，按已发布和本地已分配的最高序号设定该变量，检查覆盖安装兼容性。
+CI 在编译结束后按包分别签名，并检查真实清单、证书、ABI、调试组件和 16 KB 对齐。证书缺失、指纹不符或两套身份相同时停止交付。工作流按发布基线和运行号预约，仓库变量 `ANDROID_BUILD_BASE` 加运行号提供额外的序号下限。首次配置或更换工作流时，按已发布和本地已分配的最高序号设定该变量，检查覆盖安装兼容性。
 
 <a id="app-language"></a>
 ## 本应用界面语言

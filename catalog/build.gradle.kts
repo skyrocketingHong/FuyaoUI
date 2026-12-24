@@ -8,9 +8,7 @@ plugins {
 
 fuyaoApk {
     product.set("FuyaoUICatalog")
-    marketingVersion.set(project.version.toString().removeSuffix(".0"))
-    train.set("1A")
-    codeBase.set(270)
+    productVersion.set(project.version.toString())
 }
 
 android {
@@ -20,13 +18,10 @@ android {
     defaultConfig {
         minSdk = 26
         targetSdk = 37
-        versionCode = 270001
-        versionName = "1A1"
-        buildConfigField("String", "MARKETING_VERSION", "\"${project.version.toString().removeSuffix(".0")}\"")
+        buildConfigField("String", "MARKETING_VERSION", "\"${fuyaoApk.marketingVersion.get()}\"")
     }
     buildFeatures.buildConfig = true
     buildFeatures.compose = true
-    buildFeatures.resValues = true
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -50,31 +45,31 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            manifestPlaceholders["appLabel"] = "Fuyao UI Catalog"
         }
         debug {
-            applicationIdSuffix = ".debug"
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            applicationIdSuffix = ".beta"
+            manifestPlaceholders["appLabel"] = "Fuyao UI Catalog Beta"
+        }
+        create("debugUnsigned") {
+            initWith(getByName("debug"))
+            signingConfig = null
+            applicationIdSuffix = ".beta.unsigned"
+            manifestPlaceholders["appLabel"] = "Fuyao UI Catalog Beta Unsigned"
+            matchingFallbacks += "release"
         }
         create("releaseUnsigned") {
             initWith(getByName("release"))
             signingConfig = null
             applicationIdSuffix = ".unsigned"
-            resValue("string", "app_name", "FuyaoUI Catalog Unsigned")
+            manifestPlaceholders["appLabel"] = "Fuyao UI Catalog Unsigned"
             matchingFallbacks += "release"
         }
-        create("debugUnsigned") {
-            initWith(getByName("debug"))
-            signingConfig = null
-            applicationIdSuffix = ".debug.unsigned"
-            resValue("string", "app_name", "FuyaoUI Catalog Debug Unsigned")
-            matchingFallbacks += "debug"
-        }
-        release { resValue("string", "app_name", "FuyaoUI Catalog") }
-        debug { resValue("string", "app_name", "FuyaoUI Catalog Debug") }
     }
 }
 dependencies {
-    debugImplementation(project(":diagnostics"))
-    add("debugUnsignedImplementation", project(":diagnostics"))
     implementation(project(":liquidglass"))
     implementation(project(":alwave"))
     implementation(libs.icons)

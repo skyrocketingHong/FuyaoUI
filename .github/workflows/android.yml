@@ -98,14 +98,8 @@ jobs:
         env:
           BASE: ${{ vars.ANDROID_BUILD_BASE }}
         run: |
-          if [[ -z "$BASE" ]]; then
-            case "$REPO" in
-              FuyaoLocale) BASE=80 ;;
-              FuyaoPhotos) BASE=460 ;;
-              *) BASE=20 ;;
-            esac
-          fi
-          [[ "$BASE" =~ ^[0-9]{1,6}$ ]]
+          BASE=${BASE:-0}
+          [[ "$BASE" =~ ^[0-9]{1,4}$ ]]
           python3 FuyaoUI/tools/android_ci.py build "$REPO" "$APP" "$MODE" --floor "$((10#$BASE + GITHUB_RUN_NUMBER))"
       - name: Sign each identity and verify every APK
         env:
@@ -151,12 +145,12 @@ jobs:
         with:
           name: android-apks
           path: packages
-      - name: Verify the signed Release and Debug set
+      - name: Verify the signed Release and Beta set
         working-directory: packages
         run: |
           sha256sum --strict -c SHA256SUMS
           [[ -n "$(find . -name '*[rR]elease.apk')" ]]
-          [[ -n "$(find . -name '*[dD]ebug.apk')" ]]
+          [[ -n "$(find . -name '*Beta.apk')" ]]
           [[ -z "$(find . -iname '*unsigned*.apk')" ]]
       - name: Publish signed APKs for the version tag
         if: github.event.repository.name != 'FuyaoKeyboard'

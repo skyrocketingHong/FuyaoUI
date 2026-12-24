@@ -13,7 +13,6 @@
     <string name="fuyao_features">기능 소개</string>
     <string name="fuyao_usage">사용 방법</string>
     <string name="fuyao_build_name">빌드 번호</string>
-    <string name="fuyao_version_code">버전 코드</string>
     <string name="fuyao_sdk">최소 / 대상 SDK</string>
     <string name="fuyao_build_git_hash">빌드 Git 해시</string>
     <string name="fuyao_build_time">빌드 일시</string>

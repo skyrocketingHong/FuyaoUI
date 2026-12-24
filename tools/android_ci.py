@@ -12,7 +12,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-TYPES = {'release': '', 'debug': '.debug', 'releaseUnsigned': '.unsigned', 'debugUnsigned': '.debug.unsigned'}
+TYPES = {'release': '', 'debug': '.beta', 'releaseUnsigned': '.unsigned', 'debugUnsigned': '.beta.unsigned'}
 ABIS = ('arm64-v8a', 'armeabi-v7a', 'x86', 'x86_64')
 APPLICATIONS = {
     'FuyaoUI': 'ing.fuyaoskyrocket.ui.catalog',
@@ -53,7 +53,8 @@ def run_gradle(app, repo, mode, floor):
         subprocess.run(['bash', 'voice-native/fetch-qnn.sh'], cwd=app.parent, check=True)
     args = ['./gradlew', '--no-daemon', '--max-workers=3', '--no-build-cache', '--console=plain',
             '-Dorg.gradle.jvmargs=-Xmx4g -Dfile.encoding=UTF-8',
-            f'-PfuyaoBuildFloor={floor}', '-PfuyaoExternalSigning=true']
+            f'-PfuyaoBuildFloor={floor}', '-PfuyaoExternalSigning=true',
+            '-PfuyaoBuildRound=' + os.environ.get('GITHUB_RUN_NUMBER', '1')]
     if repo != 'FuyaoUI':
         args.append('-PfuyaoRepository=' + (ROOT / 'build/repository').as_uri())
     if repo == 'FuyaoPhotos':
@@ -113,10 +114,13 @@ def verify_apk(tools, apk, identity, abi, kind, meta):
     header = info.splitlines()[0]
     require(all(f"{k}='{v}'" in header for k, v in [('name', identity), ('versionCode', meta['versionCode']),
                 ('versionName', meta['versionName'])]), f'Manifest mismatch for {apk.name}')
-    require(('application-debuggable' in info) == kind.startswith('debug'), f'Wrong build type in {apk.name}')
+    require('application-debuggable' not in info, f'Debuggable APK: {apk.name}')
+    label = re.search(r"^application-label:'([^']+)'", info, re.M)
+    require(label and ('Beta' in label[1].split()) == kind.startswith('debug')
+            and 'Debug' not in label[1].split(), f'Wrong channel label in {apk.name}')
     tree = subprocess.check_output([tools / 'aapt2', 'dump', 'xmltree', apk, '--file', 'AndroidManifest.xml'], text=True)
     for component in ('DebugInitializer', 'ReportActivity'):
-        require(('ing.fuyaoskyrocket.ui.diagnostics.' + component in tree) == kind.startswith('debug'),
+        require('ing.fuyaoskyrocket.ui.diagnostics.' + component not in tree,
                 f'Incorrect debug component {component} in {apk.name}')
     expected = set(ABIS) if abi == 'universal' else {abi}
     with zipfile.ZipFile(apk) as z:
@@ -127,19 +131,55 @@ def verify_apk(tools, apk, identity, abi, kind, meta):
     return certificate(tools / 'apksigner', apk, kind.endswith('Unsigned'))
 
 
+def check_number(number, code, beta, baseline, n, marketing):
+    """Independently verify both channel IDs against one Gradle reservation."""
+    last = re.fullmatch(r'([1-9][0-9]*)([A-Z]+)([1-9][0-9]*)', baseline['LAST_BUILD'])
+    require(last and int(last[3]) <= n <= 9999, 'Invalid build reservation')
+    year, letters, serial = last.groups()
+    core = marketing.split('+', 1)[0].split('-', 1)[0].split('.')
+    current = tuple(map(int, core + ['0'] * (3 - len(core))))
+    previous = tuple(map(int, baseline['LAST_VERSION'].split('.')))
+    require(current >= previous, 'Product version regressed')
+    if current[0] != previous[0]:
+        require(current[1:] == (0, 0), 'Annual change must reset minor and patch')
+    elif current[1] != previous[1]:
+        require(current[2] == 0, 'Minor change must reset patch')
+    prefix = (int(baseline['LAST_CODE']) // 100000 + 1) * 100000
+    if beta:
+        digits = '9' + str(n)
+    elif current == previous:
+        digits = str(n + 1)
+    else:
+        prefix += 100000
+        digits = str(n - int(serial) + 1)
+        if current[0] != previous[0]:
+            year, letters = str(int(year) + 1), 'A'
+        elif current[1] != previous[1]:
+            stem = letters.rstrip('Z')
+            letters = (stem[:-1] + chr(ord(stem[-1]) + 1) if stem else 'A') + 'A' * (len(letters) - len(stem))
+        else:
+            digits = str(max(int(serial) + 1, n))
+    require(number == year + letters + digits and code == prefix + int(digits)
+            and 0 < code <= 2100000000, f'Build number or versionCode mismatch: {number}')
+
+
 def collect(app, repo, mode, destination=None, release_tag=None):
     tools = Path(os.environ['ANDROID_HOME']) / 'build-tools/37.0.0'
     pins = {k: os.environ.get(k.upper() + '_CERT_SHA256', '').lower().replace(':', '')
             for k in ('release', 'debug')}
     if release_tag:
-        require(mode == 'both' and re.fullmatch(r'v\d+\.\d+\.\d+', release_tag), 'Invalid Release request')
+        require(mode == 'both' and re.fullmatch(r'v(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}', release_tag), 'Invalid Release request')
     if destination:
         for kind in pins:
             if mode in (kind, 'both', 'all'):
                 require(re.fullmatch('[0-9a-f]{64}', pins[kind]), f'Missing or invalid {kind} fingerprint')
-        require(not pins['release'] or pins['release'] != pins['debug'], 'Release and Debug keys must differ')
+        require(not pins['release'] or pins['release'] != pins['debug'], 'Release and Beta keys must differ')
         destination.mkdir(parents=True, exist_ok=False)
-    versions, files, signers = set(), [], {}
+    path = (app.parent.parent / 'shared/Version.xcconfig' if repo == 'FuyaoPhotos'
+            else app.parent / 'build-baseline.properties')
+    baseline = dict(re.findall(r'^\s*(LAST_\w+)\s*=\s*(\S+)', path.read_text(), re.M))
+    n = int((app / 'build/intermediates/build-number/sequence.txt').read_text())
+    versions, files, signers = {}, [], {}
     commit = None
     if repo == 'FuyaoKeyboard':
         commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=app, text=True).strip()
@@ -158,20 +198,25 @@ def collect(app, repo, mode, destination=None, release_tag=None):
                 found.add(abi)
                 source = folder / item['outputFile']
                 require(source.parent == folder and source.is_file() and not source.is_symlink(), 'Unsafe output path')
-                m = re.fullmatch(r'[A-Za-z]+-' + re.escape(identity) + r'-(\d+\.\d+(?:\.\d+)?)\(([0-9A-Z]+)\)-'
+                m = re.fullmatch(r'[A-Za-z]+-' + re.escape(identity) + r'-([0-9]+(?:\.[0-9]+){0,2}(?:[-+][0-9A-Za-z.+-]+)?)\(([0-9A-Z]+)\)-'
                                  + re.escape(abi + '-' + variant) + r'\.apk', source.name)
                 require(m, f'Unexpected APK name: {source.name}')
                 marketing, number = m.groups()
                 code = item['versionCode']
-                require(re.fullmatch(r'[0-9]+[A-Z]+[1-9][0-9]*', number)
-                        and item['versionName'].split('-')[0] == number, f'Build number mismatch in {variant}')
-                versions.add((marketing, number, code))
+                beta = kind.startswith('debug')
+                check_number(number, code, beta, baseline, n, marketing)
+                suffix = '-unsigned' if kind.endswith('Unsigned') else ''
+                require(item['versionName'] == number + suffix, f'Build number mismatch in {variant}')
+                key = (marketing, number, code)
+                require(versions.setdefault(beta, key) == key, 'Mixed builds within a channel')
                 if release_tag:
-                    require(marketing == release_tag[1:].removesuffix('.0'), 'Release tag does not match app version')
+                    require(marketing == release_tag[1:].removesuffix('.0').removesuffix('.0'),
+                            'Release tag does not match app version')
                 target = source
                 if destination:
                     # GitHub normalizes parentheses in uploaded asset names.
-                    target = destination / source.name.replace('(', '-').replace(')', '')
+                    filename = source.name.replace('(', '-').replace(')', '')
+                    target = destination / re.sub(r'[dD]ebug(?=(?:Unsigned)?\.apk$)', 'Beta', filename)
                     if kind in pins:
                         certificate(tools / 'apksigner', source, True)
                         sign(tools / 'apksigner', source, target, Path(tmp) / (kind + '.store'), kind)
@@ -184,12 +229,12 @@ def collect(app, repo, mode, destination=None, release_tag=None):
                 files.append(target)
             require(found == {*ABIS, 'universal'}, f'Missing ABI for {variant}')
             print(f'{variant}: verified four ABIs and universal', flush=True)
-    require(len(versions) == 1, 'Mixed build numbers across variants')
+    require(len({v[0] for v in versions.values()}) == 1, 'Mixed product versions')
     if destination:
         if 'release' in signers:
-            require(signers['release'] != signers.get('debug'), 'Release and Debug must use distinct keys')
+            require(signers['release'] != signers.get('debug'), 'Release and Beta must use distinct keys')
         (destination / 'SHA256SUMS').write_text(''.join(f'{sha(f)}  {f.name}\n' for f in sorted(files)))
-    print(repo, len(files), 'APKs', versions.pop(), flush=True)
+    print(repo, len(files), 'APKs', list(versions.values()), flush=True)
 
 
 if __name__ == '__main__':

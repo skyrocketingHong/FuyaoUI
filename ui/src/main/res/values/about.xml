@@ -13,7 +13,6 @@
     <string name="fuyao_features">Features</string>
     <string name="fuyao_usage">Usage</string>
     <string name="fuyao_build_name">Build number</string>
-    <string name="fuyao_version_code">Version code</string>
     <string name="fuyao_sdk">Minimum / target SDK</string>
     <string name="fuyao_build_git_hash">Build Git hash</string>
     <string name="fuyao_build_time">Build time</string>

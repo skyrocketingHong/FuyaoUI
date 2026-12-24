@@ -49,7 +49,7 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 
 未配置私钥时，本地 Release 默认使用 Android 调试证书签名。如需私有签名，可将 [signing.properties.example](signing.properties.example) 复制为已忽略的 `signing.properties` 并填写全部四项。未签名变体使用独立包名；覆盖安装本地版本时需保持证书一致。
 
-按 `output-metadata.json` 选择 ABI。签名、四种构建类型、Debug 角标与报错弹窗、GitHub Release 见[打包说明](docs/Integration_ZH.md#packaging)。
+按 `output-metadata.json` 选择 ABI。签名、四种构建类型、Fuyao UI Catalog 及独立 Beta 包、GitHub Release 见[打包说明](docs/Integration_ZH.md#packaging)。
 
 ## 快速接入
 

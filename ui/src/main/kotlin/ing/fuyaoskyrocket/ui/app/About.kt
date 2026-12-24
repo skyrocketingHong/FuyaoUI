@@ -33,7 +33,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.content.pm.PackageInfoCompat
 import androidx.core.graphics.drawable.toBitmap
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
@@ -48,19 +47,26 @@ private class Identity(
     val about: About = About(), val icon: ImageBitmap? = null, val packageName: String? = null,
 )
 
+/** The installed APK carries the build number. Never infer it from the upgrade code. */
+@Composable
+private fun installedBuildNumber(): String? {
+    val context = LocalContext.current
+    return remember(context) {
+        context.packageManager.getPackageInfo(context.packageName, 0).versionName
+            ?.removeSuffix("-unsigned")?.takeIf(String::isNotBlank)
+    }
+}
+
+internal fun formatAppVersion(product: String?, number: String?): String = when {
+    product.isNullOrBlank() -> number.orEmpty()
+    number.isNullOrBlank() || number == product || product.contains('(') -> product
+    else -> "$product ($number)"
+}
+
 @Composable
 internal fun appVersion(marketing: String? = null): String {
-    val context = LocalContext.current
-    val product = marketing ?: stringResource(R.string.fuyao_product_version).takeIf(String::isNotBlank)
-    return remember(context, product) {
-        val info = context.packageManager.getPackageInfo(context.packageName, 0)
-        val name = info.versionName?.takeIf(String::isNotBlank)
-        when {
-            product == null -> listOfNotNull(name, "(${PackageInfoCompat.getLongVersionCode(info)})").joinToString(" ")
-            name.isNullOrBlank() || name == product || product.contains('(') -> product
-            else -> "$product ($name)"
-        }
-    }
+    val product = marketing?.takeIf(String::isNotBlank) ?: stringResource(R.string.fuyao_product_version)
+    return formatAppVersion(product, installedBuildNumber())
 }
 
 @Composable
@@ -318,7 +324,7 @@ private fun AppInformation(app: Identity, actions: List<AppAction>) {
 @Composable
 private fun BuildInformation(about: About, open: (String) -> Unit) {
     val context = LocalContext.current
-    val info = remember(context) { context.packageManager.getPackageInfo(context.packageName, 0) }
+    val build = installedBuildNumber()
     val revision = stringResource(R.string.fuyao_build_revision)
     val epoch = stringResource(R.string.fuyao_build_epoch).toLongOrNull()
     val locale = LocalConfiguration.current.locales[0]
@@ -326,11 +332,9 @@ private fun BuildInformation(about: About, open: (String) -> Unit) {
         epoch?.let { DateFormat.getDateTimeInstance(DateFormat.DEFAULT, DateFormat.DEFAULT, locale).format(Date(it)) }
     }
     val rows = buildList {
-        info.versionName?.takeIf(String::isNotBlank)?.let {
+        build?.let {
             add(AppRow.Info("fuyao.versionName", stringResource(R.string.fuyao_build_name), it, true))
         }
-        add(AppRow.Info("fuyao.versionCode", stringResource(R.string.fuyao_version_code),
-            PackageInfoCompat.getLongVersionCode(info).toString(), true))
         val app = context.applicationInfo
         add(AppRow.Info("fuyao.sdk", stringResource(R.string.fuyao_sdk),
             "API ${app.minSdkVersion} / ${app.targetSdkVersion}", true))

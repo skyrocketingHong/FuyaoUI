@@ -140,7 +140,7 @@ private fun SampleContent(id: String, state: DemoState) {
                 val version = remember(context) {
                     context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
                 }
-                FuyaoAboutPage("FuyaoUI", version, "Apache 2.0", show)
+                FuyaoAboutPage(context.applicationInfo.loadLabel(context.packageManager).toString(), version, "Apache 2.0", show)
                 FuyaoScrollableSheet(open, close, title = "Apache License") { padding ->
                     FuyaoPage(padding = padding) { FuyaoLicensePage("Gradle", "https://gradle.org", license()) }
                 }

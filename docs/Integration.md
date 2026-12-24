@@ -47,7 +47,7 @@ Key host notes:
 - `FuyaoGlassNavigation` supplies top glass buttons and an optional dock (pass the exact same destination list to navigation and settings; all hosts expose a separate toolbar toggle, even without a dock).
 - Locale uses `SettingsPages` with its own preference commits/error handling; Photos installs settings routes into its graph; Keyboard embeds `FuyaoSettings` both before and after initialization; Color and Catalog use the full app entry point. All four apps and Catalog offer all 11 themes.
 - Keep miuix compile/runtime versions aligned (Locale pairs matching UI/symbol/blur artifacts with KSP-only Kotlin metadata; Photos uses the shared MaterialKolor palette).
-- To benchmark Photos or Locale with Release shrinking under the Debug package ID, run `-PfuyaoOptimizedPreview=true :app:assembleDebug`. Check package ID, ABI, signer, and versionCode before manual installs—never uninstall or downgrade over user data.
+- Photos and Locale build the Beta package with Release optimization via `:app:assembleDebug`. Check the package ID, ABI, signer, and version code before manual installation. Never uninstall or force a downgrade over user data.
 
 ## Shared Controls & Upgrade Checks
 
@@ -69,19 +69,29 @@ Publishing `core` also stages the APK plugin and the `diagnostics` library. Dist
 | Type | Package suffix | Signing and purpose |
 |---|---|---|
 | release | None | Release key, production |
-| debug | .debug | Separate development key, DEBUG ribbon |
+| debug | .beta | Independent development key, Beta label |
 | releaseUnsigned | .unsigned | Unsigned, for independent signing |
-| debugUnsigned | .debug.unsigned | Unsigned, debug features after signing |
+| debugUnsigned | .beta.unsigned | Unsigned Beta |
 
-Run `./gradlew :catalog:assembleRelease :catalog:assembleDebug` from the root to build five APKs per type. Append `:catalog:assembleReleaseUnsigned :catalog:assembleDebugUnsigned` to include unsigned variants. The local development signing fallback is for testing only. The debug dependency stays out of Release. Uncaught main-process errors open a themed `FuyaoDialog` in a separate process. The report blocks screenshots and keeps copy and dismissal controls outside the scrollable trace. If Android blocks a background launch, the dialog appears on the next launch. One bounded record contains exception types and stack frames, excluding input, audio and exception messages. The temporary file is deleted after display.
+Run `./gradlew :catalog:assembleRelease :catalog:assembleDebug` from this repository root for a paired Fuyao UI Catalog Release and Beta build, five APKs each. Append `:catalog:assembleReleaseUnsigned :catalog:assembleDebugUnsigned` for unsigned builds. Both channels use the same sources, optimizations and dependencies, without debugging or diagnostics. Local development signing fallback is for testing only. Set `ANDROID_HOME` and run `python3 tools/android_ci.py check FuyaoUI . both` to verify the packages.
+
+### Integration and release checkpoints
+
+Follow [Catalog](../catalog/build.gradle.kts) and set `fuyaoApk.productVersion` to the full SemVer. The Gradle root [build-baseline.properties](../build-baseline.properties) holds the previous production version, build number, lifetime counter and version code. Use `fuyaoApk.baselineFile` to supply those fields from a shared configuration. A local migration checkpoint does not prove publication.
+
+The plugin locks one reservation per invocation. For previous serial r and batch k, n=r+k−1. Beta joins the existing train, marker 9 and n. A patch keeps the train and uses n (at least r+1). A minor release advances the letters, with AA after Z. An annual release advances the generation and resets the letters to A. Both use the batch count. Local Release rehearsals without a product change use n+1.
+
+APK `versionName` stores the Build Number. FuyaoUI About shows the product version from the plugin followed by the installed build in parentheses. Android uses `versionCode` for update ordering. Its last five digits encode the numeric suffix including the Beta marker. Divide the last production code by 100000, round down and advance one block for Beta and local rehearsals, two for promoted releases. Ensure increasing codes per application ID. Plan a migration before n exceeds 9999 or a code exceeds 2100000000.
+
+After verifying publication, update `LAST_VERSION`, `LAST_BUILD`, `LAST_COUNTER` and `LAST_CODE` from the same release. The reserved counter is the prior checkpoint plus n−r+1. Keep `.build-counter` across retries.
 
 ### GitHub Actions
 
-The app workflows call a pinned FuyaoUI revision and require access to the library repository. Ordinary commits and pull requests do not trigger publishing. Manual runs offer `both` (default), any of the four types, or `all` as workflow artifacts only. A matching `vY.M.P` tag publishes signed Release and Debug APKs and `SHA256SUMS`. Unsigned builds never enter GitHub Releases. Keyboard retains the maintainer-signed draft gate with commit, native library and digest checks.
+The app workflows call a pinned FuyaoUI revision and require access to the library repository. Ordinary commits and pull requests do not trigger publishing. Manual runs offer `both` (default), any of the four types, or `all` as workflow artifacts only. A matching `vY.M.P` tag publishes signed Release and Beta APKs and `SHA256SUMS`. Unsigned builds never enter GitHub Releases. Keyboard retains the maintainer-signed draft gate with commit, native library and digest checks.
 
 Configure two identities per application repository. Keep keys out of Git and credentials out of logs.
 
-| GitHub setting | Release | Debug |
+| GitHub setting | Release | Beta |
 |---|---|---|
 | Secret, Base64 keystore | RELEASE_KEYSTORE_BASE64 | DEBUG_KEYSTORE_BASE64 |
 | Secret, store password | RELEASE_STORE_PASSWORD | DEBUG_STORE_PASSWORD |
@@ -89,7 +99,7 @@ Configure two identities per application repository. Keep keys out of Git and cr
 | Secret, private key password | RELEASE_KEY_PASSWORD | DEBUG_KEY_PASSWORD |
 | Variable, certificate SHA-256 | RELEASE_CERT_SHA256 | DEBUG_CERT_SHA256 |
 
-CI signs after compilation and checks the manifest, certificate, ABI set, debug components and 16 KB alignment. Missing credentials, unexpected fingerprints and identical keys stop delivery. Set the `ANDROID_BUILD_BASE` repository variable to the highest allocated sequence before starting or replacing a workflow. The run number is added to that base to set a build floor. Verify update compatibility with existing installations.
+CI signs after compilation and checks the manifest, certificate, ABI set, debug components and 16 KB alignment. Missing credentials, unexpected fingerprints and identical keys stop delivery. Set the `ANDROID_BUILD_BASE` repository variable to the highest allocated sequence before starting or replacing a workflow. The run number advances the checkpoint and adds to the configured base as an additional floor. Verify update compatibility with existing installations.
 
 <a id="app-language"></a>
 ## App Language

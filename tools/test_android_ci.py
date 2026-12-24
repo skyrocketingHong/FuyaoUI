@@ -4,7 +4,7 @@ import os
 import unittest
 from unittest.mock import patch
 
-from android_ci import APPLICATIONS, collect, variants
+from android_ci import APPLICATIONS, check_number, collect, variants
 
 
 class ArtifactPolicyTest(unittest.TestCase):
@@ -14,10 +14,22 @@ class ArtifactPolicyTest(unittest.TestCase):
             self.assertEqual(len(signed), 8 if repo == 'FuyaoKeyboard' else 2)
             self.assertEqual({row[0] for row in signed}, {'release', 'debug'})
             for kind, flavor, name, app_id in signed:
-                self.assertEqual(app_id.endswith('.debug'), kind == 'debug')
+                self.assertEqual(app_id.endswith('.beta'), kind == 'debug')
                 self.assertNotIn('unsigned', app_id)
                 self.assertEqual(app_id.startswith('com.baidu.input_mi'), flavor.startswith('miui'))
             self.assertEqual(len(list(variants(repo, 'all'))), 2 * len(signed))
+
+    def test_release_pair_and_channel_marker(self):
+        baseline = {'LAST_VERSION': '27.0.0', 'LAST_BUILD': '1A123', 'LAST_CODE': '27000123'}
+        check_number('1A9125', 27109125, True, baseline, 125, '27')
+        check_number('1A125', 27200125, False, baseline, 125, '27.0.1')
+        check_number('1B3', 27200003, False, baseline, 125, '27.1')
+        check_number('2A3', 27200003, False, baseline, 125, '28')
+        check_number('1A900', 27200900, False, baseline, 900, '27.0.1')
+        with self.assertRaises(ValueError):
+            check_number('1A9125', 27100125, True, baseline, 125, '27')
+        with self.assertRaises(ValueError):
+            check_number('1B3', 27200003, False, baseline, 126, '27.1')
 
     @patch.dict(os.environ, {'ANDROID_HOME': '/sdk'}, clear=True)
     def test_tag_rejects_partial_and_unsigned_builds_before_opening_files(self):

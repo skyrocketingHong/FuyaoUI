@@ -13,7 +13,6 @@
     <string name="fuyao_features">Recursos</string>
     <string name="fuyao_usage">Como usar</string>
     <string name="fuyao_build_name">Número da compilação</string>
-    <string name="fuyao_version_code">Código da versão</string>
     <string name="fuyao_sdk">SDK mínimo / de destino</string>
     <string name="fuyao_build_git_hash">Hash do Git da compilação</string>
     <string name="fuyao_build_time">Data e hora da compilação</string>

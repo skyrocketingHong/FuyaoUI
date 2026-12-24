@@ -13,7 +13,6 @@
     <string name="fuyao_features">機能</string>
     <string name="fuyao_usage">使い方</string>
     <string name="fuyao_build_name">ビルド番号</string>
-    <string name="fuyao_version_code">バージョンコード</string>
     <string name="fuyao_sdk">最小 / ターゲット SDK</string>
     <string name="fuyao_build_git_hash">ビルドの Git ハッシュ</string>
     <string name="fuyao_build_time">ビルド日時</string>

@@ -5,6 +5,7 @@ import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.provider.Property
+import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.*
 import org.gradle.work.DisableCachingByDefault
 
@@ -16,24 +17,28 @@ abstract class ReserveBuildNumber extends DefaultTask {
     @Internal int allocated
     @Internal abstract RegularFileProperty getCounterFile()
     @OutputFile abstract RegularFileProperty getReceiptFile()
-    @Input abstract Property<Integer> getOffset()
+    @Input abstract Property<Integer> getBaselineCounter()
+    @Input abstract Property<Integer> getBaselineSerial()
     @Input abstract Property<Integer> getFloor()
 
     ReserveBuildNumber() { outputs.upToDateWhen { false } }
 
     @TaskAction
     void reserve() {
-        int baseline = offset.get()
+        int baseline = baselineCounter.get()
+        int r = baselineSerial.get()
         int minimum = floor.get()
         if (baseline < 0 || minimum < 0) throw new GradleException('Invalid build baseline')
         int sequence
         new RandomAccessFile(counterFile.get().asFile, 'rw').withCloseable { counter ->
             counter.channel.lock().withCloseable {
                 if (counter.length() > 16) throw new GradleException('Invalid build counter')
-                int previous = counter.length() == 0 ? baseline : Integer.parseInt(counter.readLine().trim())
-                if (previous < baseline) throw new GradleException('Build counter precedes the train baseline')
-                sequence = Math.max(Math.addExact(previous - baseline, 1), minimum)
-                int next = Math.addExact(baseline, sequence)
+                String raw = counter.length() == 0 ? baseline.toString() : counter.readLine().trim()
+                if (!(raw ==~ /[0-9]+/) || counter.filePointer != counter.length()) throw new GradleException('Invalid build counter')
+                int previous = Math.max(baseline, Integer.parseInt(raw))
+                sequence = Math.max(Math.addExact(previous - baseline, r), minimum)
+                if (sequence > 9999) throw new GradleException('Beta sequence exhausted for this train')
+                int next = Math.addExact(baseline, sequence - r + 1)
                 counter.seek(0)
                 counter.writeBytes(next.toString() + '\n')
                 counter.setLength(counter.filePointer)
@@ -87,7 +92,6 @@ abstract class WriteFuyaoBuildInfo extends DefaultTask {
         def version = marketingVersion.get()
         def hash = revision.get()
         def time = timestamp.getOrElse(System.currentTimeMillis().toString())
-        if (!(version ==~ /[0-9]+(\.[0-9]+){1,2}/)) throw new GradleException('Invalid marketing version')
         if (hash && !(hash ==~ /(?i)[0-9a-f]{40}([0-9a-f]{24})?/)) throw new GradleException('Expected a full Git commit hash')
         if (!(time ==~ /[0-9]{13}/)) throw new GradleException('Expected a build timestamp in epoch milliseconds')
         def file = outputDir.file('values/fuyao_build.xml').get().asFile
@@ -105,11 +109,9 @@ abstract class FuyaoApk {
     abstract Property<String> getRevision()
     abstract Property<String> getTimestamp()
     abstract Property<String> getProduct()
-    abstract Property<String> getMarketingVersion()
-    abstract Property<String> getTrain()
-    abstract Property<Integer> getCodeBase()
-    abstract Property<Integer> getSequenceWidth()
-    abstract Property<Integer> getSequenceOffset()
+    abstract Property<String> getProductVersion()
+    abstract RegularFileProperty getBaselineFile()
+    Provider<String> getMarketingVersion() { productVersion.map { BuildNumbers.display(it) } }
 }
 
 class FuyaoApkPlugin implements Plugin<Project> {
@@ -132,13 +134,20 @@ class FuyaoApkPlugin implements Plugin<Project> {
             dependsOn(copyLint)
         }
         spec.product.convention(project.rootProject.name)
-        spec.sequenceWidth.convention(3)
-        spec.sequenceOffset.convention(0)
+        spec.baselineFile.convention(project.rootProject.layout.projectDirectory.file('build-baseline.properties'))
+        def baseline = project.providers.fileContents(spec.baselineFile).asText
+        def numbers = spec.productVersion.zip(baseline) { version, contents -> new BuildNumbers(version, contents) }
         def reservation = project.tasks.register('reserveBuildNumber', ReserveBuildNumber) { task ->
             task.counterFile.set(project.rootProject.layout.projectDirectory.file('.build-counter'))
             task.receiptFile.set(project.layout.buildDirectory.file('intermediates/build-number/sequence.txt'))
-            task.offset.set(spec.sequenceOffset)
-            task.floor.set(project.providers.gradleProperty('fuyaoBuildFloor').map { Integer.parseInt(it) }.orElse(0))
+            task.baselineCounter.set(numbers.map { it.counter })
+            task.baselineSerial.set(numbers.map { it.serial })
+            def floor = project.providers.gradleProperty('fuyaoBuildFloor').map { Integer.parseInt(it) }.orElse(0)
+            def run = project.providers.gradleProperty('fuyaoBuildRound').map { Integer.parseInt(it) }.orElse(1)
+            task.floor.set(floor.zip(run) { minimum, round ->
+                if (minimum < 0 || round < 1) throw new GradleException('Invalid build floor or round')
+                Math.max(minimum, Math.addExact(numbers.get().serial, round - 1))
+            })
         }
         def sequence = reservation.map { it.allocated }
         // Never attribute an exported source tree to a surrounding checkout (e.g. build/consumers).
@@ -191,29 +200,15 @@ class FuyaoApkPlugin implements Plugin<Project> {
             String product = spec.product.get()
             String marketing = spec.marketingVersion.get()
             String name = variant.name
-            String suffix = [debug: '-debug', debugUnsigned: '-debug-unsigned', releaseUnsigned: '-unsigned'][variant.buildType] ?: ''
+            boolean beta = variant.buildType.startsWith('debug')
+            String suffix = variant.buildType.endsWith('Unsigned') ? '-unsigned' : ''
             def appId = variant.applicationId
-            def build
-            if (spec.train.present) {
-                String train = spec.train.get()
-                int base = spec.codeBase.get()
-                int width = spec.sequenceWidth.get()
-                if (!(train ==~ /[0-9]+[A-Z]+/) || width < 3 || width > 6 || base < 1) {
-                    throw new GradleException('Invalid APK build train or version base')
-                }
-                build = sequence.map { train + it }
-                def code = sequence.map { int number ->
-                    long value = Long.parseLong(base.toString() + number.toString().padLeft(width, '0'))
-                    if (value > 2100000000L) throw new GradleException('APK version code exceeds the Android limit')
-                    (int) value
-                }
-                variant.outputs.each { output ->
-                    output.versionName.set(build.map { it + suffix })
-                    output.versionCode.set(code)
-                }
-            } else {
-                // Apps with an existing fixed version use their current code in the filename.
-                build = variant.outputs.first().versionCode.map { it.toString() }
+            def plan = numbers.get()
+            def build = sequence.map { int n -> (beta ? plan.train : plan.releaseTrain) + plan.digits(n, beta) }
+            def code = sequence.map { int n -> plan.code(n, beta) }
+            variant.outputs.each { output ->
+                output.versionName.set(build.map { it + suffix })
+                output.versionCode.set(code)
             }
             def stem = appId.zip(build) { id, number -> "${product}-${id}-${marketing}(${number})".toString() }
             variant.outputs.each { output ->
