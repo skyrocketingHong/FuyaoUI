@@ -47,7 +47,7 @@ python3 tools/consumers.py Keyboard
 - `FuyaoGlassNavigation` 统一提供顶部玻璃按钮与可选底栏（多页应用把同一份目的地列表传给导航和设置；各应用均单独提供顶部开关，单工作区不展示底栏设置）。
 - Locale 通过 `SettingsPages` 保留偏好提交与错误反馈；Photos 将设置路由并入现有导航图；Keyboard 在初始化前后都可嵌入 `FuyaoSettings`；Color 和 Catalog 直接使用整应用入口。四款应用与 Catalog 均支持完整 11 套主题。
 - 保持 miuix 编译与运行时版本一致（Locale 同步 UI/符号/模糊模块且 Kotlin 元数据仅放 KSP；Photos 通过公共主题使用 MaterialKolor）。
-- Photos 和 Locale 使用 `:app:assembleDebug` 构建独立 Beta 包，沿用 Release 优化。手动安装前核对包名、ABI、签名和版本码，禁止卸载清数据或强制降级。
+- Photos 和 Locale 使用 `:app:assembleDebug` 构建可调试的独立 Beta 包。手动安装前核对包名、ABI、签名和版本码，禁止卸载清数据或强制降级。
 
 ## 共享控件与升级检查
 
@@ -73,13 +73,13 @@ python3 tools/consumers.py Keyboard
 | releaseUnsigned | .unsigned | 未签名，供自行签署 |
 | debugUnsigned | .beta.unsigned | 未签名的 Beta |
 
-从本仓库根目录执行 `./gradlew :catalog:assembleRelease :catalog:assembleDebug`，一次构建 Fuyao UI Catalog 正式版和 Beta，各 5 个 APK。未签名变体可追加 `:catalog:assembleReleaseUnsigned :catalog:assembleDebugUnsigned`。两种渠道共用源码、优化与依赖，均不启用调试或打入诊断组件。本地回退到开发证书的正式包只供测试。使用 `python3 tools/android_ci.py check FuyaoUI . both` 核对实际包，需设置 `ANDROID_HOME`。
+从本仓库根目录执行 `./gradlew :catalog:assembleRelease :catalog:assembleDebug`，一次构建 Fuyao UI Catalog 正式版和 Beta，各 5 个 APK。未签名变体可追加 `:catalog:assembleReleaseUnsigned :catalog:assembleDebugUnsigned`。两种渠道共用业务源码。Beta 保留 Debug 编译配置和调试能力，包含 BETA 角标及独立进程的异常报告。正式版关闭调试，不包含诊断组件。本地回退到开发证书的正式包只供测试。使用 `python3 tools/android_ci.py check FuyaoUI . both` 核对实际包，需设置 `ANDROID_HOME`。
 
 ### 新应用接入与换版
 
 以 [Catalog](../catalog/build.gradle.kts) 为参考，向 `fuyaoApk.productVersion` 传完整 SemVer。Gradle 根目录的 [build-baseline.properties](../build-baseline.properties) 记录上次正式版本、构建号、累计计数和版本码。若已有跨平台配置，用 `fuyaoApk.baselineFile` 指定同样的四项。不要把本机迁移起点当作正式发布证明。
 
-插件加锁预约一次序号。上次正式序号为 r，第 k 批 n=r+k−1，Beta 使用原 Train 拼接 9 和 n。升补丁沿用 Train 和 n（至少 r+1），升功能版字母加一，Z 后为 AA，换年时数字加一、字母回到 A。后两种均从本周期批次数取序号。未升产品版本的本地 Release 试包用 n+1。源版本和 Train 不从应用名称反推。
+插件加锁预约一次序号。上次正式序号为 r，第 k 批 n=r+k−1，Beta 使用原 Train 拼接 9 和 n。升版后单独运行 `assembleRelease` 或 `bundleRelease` 复用最后一批预约。两渠道一起构建时共同预约新一批。升补丁沿用 Train 和 n（至少 r+1），升功能版字母加一，Z 后为 AA，换年时数字加一、字母回到 A。后两种均从本周期批次数取序号。未升产品版本的本地 Release 试包用 n+1。源版本和 Train 不从应用名称反推。
 
 APK 的 `versionName` 保存完整 Build Number。FuyaoUI 公共“关于”页读取它与插件提供的产品版本，展示为“产品版本 (构建号)”。`versionCode` 只供 Android 比较安装顺序，低五位与构建号数字部分一致，包含 Beta 标记。以上次正式版本码整除 100000 为基数，Beta 和同版试包取下一档，升版正式包再进一档。同一包名的版本码须递增。n 超过 9999 或版本码超过 2100000000 时中止，先规划迁移。
 

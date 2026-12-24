@@ -114,13 +114,14 @@ def verify_apk(tools, apk, identity, abi, kind, meta):
     header = info.splitlines()[0]
     require(all(f"{k}='{v}'" in header for k, v in [('name', identity), ('versionCode', meta['versionCode']),
                 ('versionName', meta['versionName'])]), f'Manifest mismatch for {apk.name}')
-    require('application-debuggable' not in info, f'Debuggable APK: {apk.name}')
+    beta = kind.startswith('debug')
+    require(('application-debuggable' in info) == beta, f'Wrong debug flag in {apk.name}')
     label = re.search(r"^application-label:'([^']+)'", info, re.M)
-    require(label and ('Beta' in label[1].split()) == kind.startswith('debug')
+    require(label and ('Beta' in label[1].split()) == beta
             and 'Debug' not in label[1].split(), f'Wrong channel label in {apk.name}')
     tree = subprocess.check_output([tools / 'aapt2', 'dump', 'xmltree', apk, '--file', 'AndroidManifest.xml'], text=True)
     for component in ('DebugInitializer', 'ReportActivity'):
-        require('ing.fuyaoskyrocket.ui.diagnostics.' + component not in tree,
+        require(('ing.fuyaoskyrocket.ui.diagnostics.' + component in tree) == beta,
                 f'Incorrect debug component {component} in {apk.name}')
     expected = set(ABIS) if abi == 'universal' else {abi}
     with zipfile.ZipFile(apk) as z:

@@ -47,7 +47,7 @@ Key host notes:
 - `FuyaoGlassNavigation` supplies top glass buttons and an optional dock (pass the exact same destination list to navigation and settings; all hosts expose a separate toolbar toggle, even without a dock).
 - Locale uses `SettingsPages` with its own preference commits/error handling; Photos installs settings routes into its graph; Keyboard embeds `FuyaoSettings` both before and after initialization; Color and Catalog use the full app entry point. All four apps and Catalog offer all 11 themes.
 - Keep miuix compile/runtime versions aligned (Locale pairs matching UI/symbol/blur artifacts with KSP-only Kotlin metadata; Photos uses the shared MaterialKolor palette).
-- Photos and Locale build the Beta package with Release optimization via `:app:assembleDebug`. Check the package ID, ABI, signer, and version code before manual installation. Never uninstall or force a downgrade over user data.
+- Photos and Locale build a debuggable Beta package via `:app:assembleDebug`. Check the package ID, ABI, signer, and version code before manual installation. Never uninstall or force a downgrade over user data.
 
 ## Shared Controls & Upgrade Checks
 
@@ -73,13 +73,13 @@ Publishing `core` also stages the APK plugin and the `diagnostics` library. Dist
 | releaseUnsigned | .unsigned | Unsigned, for independent signing |
 | debugUnsigned | .beta.unsigned | Unsigned Beta |
 
-Run `./gradlew :catalog:assembleRelease :catalog:assembleDebug` from this repository root for a paired Fuyao UI Catalog Release and Beta build, five APKs each. Append `:catalog:assembleReleaseUnsigned :catalog:assembleDebugUnsigned` for unsigned builds. Both channels use the same sources, optimizations and dependencies, without debugging or diagnostics. Local development signing fallback is for testing only. Set `ANDROID_HOME` and run `python3 tools/android_ci.py check FuyaoUI . both` to verify the packages.
+Run `./gradlew :catalog:assembleRelease :catalog:assembleDebug` from this repository root for a paired Fuyao UI Catalog Release and Beta build, five APKs each. Append `:catalog:assembleReleaseUnsigned :catalog:assembleDebugUnsigned` for unsigned builds. Both channels use the same application sources. Beta keeps Debug compilation, debugger access, the BETA ribbon and crash reports in a separate process. Release disables debugging and excludes diagnostic components. Local development signing fallback is for testing only. Set `ANDROID_HOME` and run `python3 tools/android_ci.py check FuyaoUI . both` to verify the packages.
 
 ### Integration and release checkpoints
 
 Follow [Catalog](../catalog/build.gradle.kts) and set `fuyaoApk.productVersion` to the full SemVer. The Gradle root [build-baseline.properties](../build-baseline.properties) holds the previous production version, build number, lifetime counter and version code. Use `fuyaoApk.baselineFile` to supply those fields from a shared configuration. A local migration checkpoint does not prove publication.
 
-The plugin locks one reservation per invocation. For previous serial r and batch k, n=r+k−1. Beta joins the existing train, marker 9 and n. A patch keeps the train and uses n (at least r+1). A minor release advances the letters, with AA after Z. An annual release advances the generation and resets the letters to A. Both use the batch count. Local Release rehearsals without a product change use n+1.
+The plugin locks one reservation per invocation. For previous serial r and batch k, n=r+k−1. Beta joins the existing train, marker 9 and n. A standalone `assembleRelease` or `bundleRelease` after a product bump promotes the latest reserved batch. A paired invocation creates a Beta and Release together. A patch keeps the train and uses n (at least r+1). A minor release advances the letters, with AA after Z. An annual release advances the generation and resets the letters to A. Both use the batch count. Local Release rehearsals without a product change use n+1.
 
 APK `versionName` stores the Build Number. FuyaoUI About shows the product version from the plugin followed by the installed build in parentheses. Android uses `versionCode` for update ordering. Its last five digits encode the numeric suffix including the Beta marker. Divide the last production code by 100000, round down and advance one block for Beta and local rehearsals, two for promoted releases. Ensure increasing codes per application ID. Plan a migration before n exceeds 9999 or a code exceeds 2100000000.
 

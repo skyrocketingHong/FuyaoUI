@@ -37,7 +37,7 @@ internal class DebugBadge(private val host: View) : Drawable(), View.OnLayoutCha
         canvas.translate(if (rtl) 0f else bounds.right.toFloat(), 0f)
         canvas.rotate(if (rtl) -45f else 45f)
         canvas.drawRect(-40f * scale, 28f * scale, 40f * scale, 40f * scale, ribbon)
-        canvas.drawText("DEBUG", 0f, 34f * scale - (label.ascent() + label.descent()) / 2f, label)
+        canvas.drawText("BETA", 0f, 34f * scale - (label.ascent() + label.descent()) / 2f, label)
         canvas.restoreToCount(save)
     }
 

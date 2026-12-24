@@ -20,6 +20,7 @@ abstract class ReserveBuildNumber extends DefaultTask {
     @Input abstract Property<Integer> getBaselineCounter()
     @Input abstract Property<Integer> getBaselineSerial()
     @Input abstract Property<Integer> getFloor()
+    @Input abstract Property<Boolean> getPromoteLastBatch()
 
     ReserveBuildNumber() { outputs.upToDateWhen { false } }
 
@@ -36,7 +37,10 @@ abstract class ReserveBuildNumber extends DefaultTask {
                 String raw = counter.length() == 0 ? baseline.toString() : counter.readLine().trim()
                 if (!(raw ==~ /[0-9]+/) || counter.filePointer != counter.length()) throw new GradleException('Invalid build counter')
                 int previous = Math.max(baseline, Integer.parseInt(raw))
-                sequence = Math.max(Math.addExact(previous - baseline, r), minimum)
+                // A release-only promotion does not create one more development batch.
+                int batches = previous - baseline
+                if (promoteLastBatch.get() && batches > 0) batches--
+                sequence = Math.max(Math.addExact(batches, r), minimum)
                 if (sequence > 9999) throw new GradleException('Beta sequence exhausted for this train')
                 int next = Math.addExact(baseline, sequence - r + 1)
                 counter.seek(0)
@@ -137,11 +141,15 @@ class FuyaoApkPlugin implements Plugin<Project> {
         spec.baselineFile.convention(project.rootProject.layout.projectDirectory.file('build-baseline.properties'))
         def baseline = project.providers.fileContents(spec.baselineFile).asText
         def numbers = spec.productVersion.zip(baseline) { version, contents -> new BuildNumbers(version, contents) }
+        def packages = project.gradle.startParameter.taskNames.collect { it.tokenize(':').last() }
+            .findAll { it ==~ /(?:assemble|bundle|install|build).*/ }
+        boolean releaseOnly = !packages.isEmpty() && packages.every { it.endsWith('Release') }
         def reservation = project.tasks.register('reserveBuildNumber', ReserveBuildNumber) { task ->
             task.counterFile.set(project.rootProject.layout.projectDirectory.file('.build-counter'))
             task.receiptFile.set(project.layout.buildDirectory.file('intermediates/build-number/sequence.txt'))
             task.baselineCounter.set(numbers.map { it.counter })
             task.baselineSerial.set(numbers.map { it.serial })
+            task.promoteLastBatch.set(numbers.map { releaseOnly && it.promoted })
             def floor = project.providers.gradleProperty('fuyaoBuildFloor').map { Integer.parseInt(it) }.orElse(0)
             def run = project.providers.gradleProperty('fuyaoBuildRound').map { Integer.parseInt(it) }.orElse(1)
             task.floor.set(floor.zip(run) { minimum, round ->

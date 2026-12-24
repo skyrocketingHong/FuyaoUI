@@ -12,7 +12,7 @@ description: 设计、实现、迁移或审查 Fuyao 系列 Android 和 Apple �
 
 Fuyao Android 应用、Catalog 和所有 FuyaoUI 消费端共用本节。新页面、已有页面修改和局部接入都要核对涉及的条目。先查宿主实际解析的依赖、页面调用和偏好读写，验收覆盖宿主中的真实入口。保留业务路由、草稿、权限和最低系统版本。单一工作区无需新增主导航，Apple 沿用系统原生方案。
 
-**[整应用接入与页面位置](references/fuyaoui.md#app-shell)**　先用 `AppSpec` 声明数据和事件，让库生成通用界面。已有导航栈用 `SettingsPages` 挂载公共子页，或用 `FuyaoSettings` 直接嵌入设置页、分组和单行。新需求先检查现有组件、平台和原项目能否复用，通用能力缺失时优先补库，应用只写专用内容。单入口在顶栏进入设置。多入口使用平级主 Tab，设置放末项。点按和左右滑动共用分页状态，切换不压栈。按宿主声明提供本应用的界面语言。外观、设计风格、主题色和导航动效按能力分设入口。关于在设置末项，许可与致谢在关于页。Android 构建号由 FuyaoUI 打包插件写入 versionName，公共关于页统一展示，versionCode 只用于安装顺序。组件预览限定当前面板，样例与实现信息分区，后者直接展开。
+**[整应用接入与页面位置](references/fuyaoui.md#app-shell)**　先用 `AppSpec` 声明数据和事件，让库生成通用界面。已有导航栈用 `SettingsPages` 挂载公共子页，或用 `FuyaoSettings` 直接嵌入设置页、分组和单行。新需求先检查现有组件、平台和原项目能否复用，通用能力缺失时优先补库，应用只写专用内容。单入口在顶栏进入设置。多入口使用平级主 Tab，设置放末项。点按和左右滑动共用分页状态，切换不压栈。按宿主声明提供本应用的界面语言。外观、设计风格、主题色和导航动效按能力分设入口。关于在设置末项，许可与致谢在关于页。Android 构建号由 FuyaoUI 打包插件写入 versionName，公共关于页统一展示，versionCode 只用于安装顺序。Beta 沿用 Debug 的调试能力、BETA 角标与异常报告，正式版关闭调试。组件预览限定当前面板，样例与实现信息分区，后者直接展开。
 
 1. **[玻璃导航](references/liquid-glass.md)**　使用 `FuyaoGlassNavigation` 或 `FuyaoGlassActivity` 共用顶部返回和操作按钮。支持的主题默认开启顶部玻璃，只跟随“顶部液态玻璃按钮”开关。禁止采样的工作区改用安全底色，保留按钮。`FuyaoNavigationHost` 直接调用 Photos 的 `LiquidBottomTabs`、`LiquidBottomTab`。默认采用 Locale 尺寸和 InstallerX-Revived dev 光效，对照与复位读取同一默认值，不提供 Photos 预设。禁止在应用或库内另画胶囊、指示器和折射。只登记安全的普通界面与 SDR 图层，条件不足回退普通导航。检查点击、拖动取消、拒绝跳转和唯一选中项。
 2. **[年代设计](references/fuyaoui.md#era-layout)**　按年代选择真实资源、栏位、菜单、多选操作位置、列表、配色、窗口和反馈。Android 2 至 9 主题的上下系统栏用不透明底色，滚动时正文不得穿透。仅换色、字体或圆角不能通过验收。用同一任务切换主题，核对操作仍可达、状态不丢失。
