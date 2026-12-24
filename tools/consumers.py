@@ -11,10 +11,10 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = {
-    'FuyaoLocale': 'ec240466dbce5525028de606e7e523bb128637cd',
-    'FuyaoPhotos': '8e4bee420512f4b997d601c23da03fb52da984b6',
-    'FuyaoColorPicker': '0f8d68259d36281e4e142895cd7de722067799bd',
-    'Keyboard': '8f045ec1200023f145e4090475768113dd1e011b',
+    'FuyaoLocale': 'dc842b9adc7f1c11352036916e1f2ca260575bff',
+    'FuyaoPhotos': '13b7c2bf49bb2a690e6c5012932677d44d53e531',
+    'FuyaoColorPicker': '4f28f299789c949cb2084a0de31c2859efb1df4e',
+    'Keyboard': '41d12eabe6c6321409e8d32fed09c69468c17057',
 }
 CLIENTS = tuple(PINS)
 ANDROID = '{http://schemas.android.com/apk/res/android}'
