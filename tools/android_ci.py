@@ -6,13 +6,13 @@ import json
 import os
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-TYPES = {'release': '', 'debug': '.beta', 'releaseUnsigned': '.unsigned', 'debugUnsigned': '.beta.unsigned'}
+TYPES = {'release': '', 'debug': '.beta'}
+MODES = {'release': ('release',), 'beta': ('debug',), 'both': ('release', 'debug')}
 ABIS = ('arm64-v8a', 'armeabi-v7a', 'x86', 'x86_64')
 APPLICATIONS = {
     'FuyaoUI': 'ing.fuyaoskyrocket.ui.catalog',
@@ -41,7 +41,8 @@ def module(repo, root):
 
 
 def variants(repo, mode):
-    for kind in TYPES if mode == 'all' else (('release', 'debug') if mode == 'both' else [mode]):
+    require(mode in MODES, 'Unsupported APK mode')
+    for kind in MODES[mode]:
         for flavor in FLAVORS if repo == 'FuyaoKeyboard' else ['']:
             variant = flavor + kind[0].upper() + kind[1:] if flavor else kind
             identity = 'com.baidu.input_mi' if flavor.startswith('miui') else APPLICATIONS[repo]
@@ -49,6 +50,7 @@ def variants(repo, mode):
 
 
 def run_gradle(app, repo, mode, floor):
+    require(mode in MODES, 'Unsupported APK mode')
     if repo == 'FuyaoKeyboard' and not (app / 'voice-pack').exists():
         subprocess.run(['bash', 'voice-native/fetch-qnn.sh'], cwd=app.parent, check=True)
     args = ['./gradlew', '--no-daemon', '--max-workers=3', '--no-build-cache', '--console=plain',
@@ -129,7 +131,7 @@ def verify_apk(tools, apk, identity, abi, kind, meta):
         actual = {n.split('/')[1] for n in names if n.startswith('lib/') and n.endswith('.so')}
         require(actual == expected, f'Wrong ABIs for {apk.name}: {actual}')
         require(any(n.startswith('assets/fuyaoui/NOTICE') for n in names), 'Missing FuyaoUI notices')
-    return certificate(tools / 'apksigner', apk, kind.endswith('Unsigned'))
+    return certificate(tools / 'apksigner', apk, False)
 
 
 def check_number(number, code, beta, baseline, n, marketing):
@@ -170,9 +172,10 @@ def collect(app, repo, mode, destination=None, release_tag=None):
             for k in ('release', 'debug')}
     if release_tag:
         require(mode == 'both' and re.fullmatch(r'v(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}', release_tag), 'Invalid Release request')
+    require(mode in MODES, 'Unsupported APK mode')
     if destination:
         for kind in pins:
-            if mode in (kind, 'both', 'all'):
+            if kind in MODES[mode]:
                 require(re.fullmatch('[0-9a-f]{64}', pins[kind]), f'Missing or invalid {kind} fingerprint')
         require(not pins['release'] or pins['release'] != pins['debug'], 'Release and Beta keys must differ')
         destination.mkdir(parents=True, exist_ok=False)
@@ -182,6 +185,7 @@ def collect(app, repo, mode, destination=None, release_tag=None):
     n = int((app / 'build/intermediates/build-number/sequence.txt').read_text())
     versions, files, signers = {}, [], {}
     commit = None
+    timestamps = set()
     if repo == 'FuyaoKeyboard':
         commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=app, text=True).strip()
     with tempfile.TemporaryDirectory() as tmp:
@@ -191,7 +195,10 @@ def collect(app, repo, mode, destination=None, release_tag=None):
             require(meta['variantName'] == variant and meta['applicationId'] == identity, 'Wrong variant metadata')
             if flavor:
                 build = json.loads((folder / 'build-metadata.json').read_text())
-                require(build['commitHash'] == commit, f'Stale keyboard metadata in {variant}')
+                timestamps.add(build['timestamp'])
+                require(len(timestamps) == 1 and build['commitHash'] == commit, f'Stale keyboard metadata in {variant}')
+                if release_tag:
+                    require(build['versionName'] == release_tag[1:], 'Keyboard version mismatch')
             found = set()
             for item in meta['elements']:
                 abi = next((x['value'] for x in item['filters'] if x['filterType'] == 'ABI'), 'universal')
@@ -206,8 +213,7 @@ def collect(app, repo, mode, destination=None, release_tag=None):
                 code = item['versionCode']
                 beta = kind.startswith('debug')
                 check_number(number, code, beta, baseline, n, marketing)
-                suffix = '-unsigned' if kind.endswith('Unsigned') else ''
-                require(item['versionName'] == number + suffix, f'Build number mismatch in {variant}')
+                require(item['versionName'] == number, f'Build number mismatch in {variant}')
                 key = (marketing, number, code)
                 require(versions.setdefault(beta, key) == key, 'Mixed builds within a channel')
                 if release_tag:
@@ -217,14 +223,11 @@ def collect(app, repo, mode, destination=None, release_tag=None):
                 if destination:
                     # GitHub normalizes parentheses in uploaded asset names.
                     filename = source.name.replace('(', '-').replace(')', '')
-                    target = destination / re.sub(r'[dD]ebug(?=(?:Unsigned)?\.apk$)', 'Beta', filename)
-                    if kind in pins:
-                        certificate(tools / 'apksigner', source, True)
-                        sign(tools / 'apksigner', source, target, Path(tmp) / (kind + '.store'), kind)
-                    else:
-                        shutil.copyfile(source, target)
+                    target = destination / re.sub(r'[dD]ebug(?=\.apk$)', 'Beta', filename)
+                    certificate(tools / 'apksigner', source, True)
+                    sign(tools / 'apksigner', source, target, Path(tmp) / (kind + '.store'), kind)
                 fingerprint = verify_apk(tools, target, identity, abi, kind, item)
-                if destination and kind in pins:
+                if destination:
                     require(fingerprint == pins[kind], f'Wrong {kind} certificate')
                 require(signers.setdefault(kind, fingerprint) == fingerprint, 'Mixed signers')
                 files.append(target)
@@ -243,7 +246,7 @@ if __name__ == '__main__':
     parser.add_argument('command', choices=['build', 'collect', 'check'])
     parser.add_argument('repo', choices=APPLICATIONS)
     parser.add_argument('root', type=Path)
-    parser.add_argument('mode', choices=[*TYPES, 'both', 'all'])
+    parser.add_argument('mode', choices=MODES)
     parser.add_argument('--out', type=Path)
     parser.add_argument('--tag')
     parser.add_argument('--floor', type=int, default=0)

@@ -70,10 +70,8 @@ python3 tools/consumers.py Keyboard
 |---|---|---|
 | release | 无 | 发布证书，正式版 |
 | debug | .beta | 独立开发证书，应用名加 Beta |
-| releaseUnsigned | .unsigned | 未签名，供自行签署 |
-| debugUnsigned | .beta.unsigned | 未签名的 Beta |
 
-从本仓库根目录执行 `./gradlew :catalog:assembleRelease :catalog:assembleDebug`，一次构建 Fuyao UI Catalog 正式版和 Beta，各 5 个 APK。未签名变体可追加 `:catalog:assembleReleaseUnsigned :catalog:assembleDebugUnsigned`。两种渠道共用业务源码。Beta 保留 Debug 编译配置和调试能力，包含 BETA 角标及独立进程的异常报告。正式版关闭调试，不包含诊断组件。本地回退到开发证书的正式包只供测试。使用 `python3 tools/android_ci.py check FuyaoUI . both` 核对实际包，需设置 `ANDROID_HOME`。
+本地默认打包签名 Release。推送到 `main`、`beta`、`beta/**` 或推送 `vY.M.P-beta…` 标签时，GitHub Actions 仅打包可调试的签名 Beta，产物保存在 Actions，不创建 Release。只有正式版本标签 `vY.M.P` 进入发布流程。 通过 `./gradlew :catalog:assembleRelease` 生成正式包，再用 `python3 tools/android_ci.py check FuyaoUI . release` 验签。需设置 `ANDROID_HOME`。缺少正式签名配置时的本机开发证书回退只供测试。
 
 ### 新应用接入与换版
 
@@ -87,7 +85,7 @@ APK 的 `versionName` 保存完整 Build Number。FuyaoUI 公共“关于”页�
 
 ### GitHub Actions
 
-应用工作流固定调用 FuyaoUI 的同一提交，调用方需要对库仓库有读取权限。普通提交和 PR 不触发发布。手动运行可选 `both`（默认）、四种单独类型或 `all`，只保留工作流产物。推送与产品版本一致的 `vY.M.P` 标签时，发布附件包含签名 Release、签名 Beta 及 `SHA256SUMS`。未签名包不进入 Release。Keyboard 另保留维护者签署的发布草稿和源码提交、原生组件与附件摘要复核。
+手动构建默认选择 Beta，也可选 Release 或两者。仅签名步骤接触该渠道所需的密钥。正式标签校验版本后发布签名正式版、Beta 和 SHA256SUMS。Keyboard 另须核对草稿、提交、原生组件及摘要。
 
 为每个应用仓库分别配置下面两套身份。不要提交密钥文件，也不要在构建日志输出凭据。
 

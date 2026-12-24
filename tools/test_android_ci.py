@@ -1,4 +1,4 @@
-"""Publishing must include exactly the two signed types; unsigned builds stay separate."""
+"""Publishing must include exactly the two signed types; Beta pushes must never build Release."""
 from pathlib import Path
 import os
 import unittest
@@ -17,7 +17,11 @@ class ArtifactPolicyTest(unittest.TestCase):
                 self.assertEqual(app_id.endswith('.beta'), kind == 'debug')
                 self.assertNotIn('unsigned', app_id)
                 self.assertEqual(app_id.startswith('com.baidu.input_mi'), flavor.startswith('miui'))
-            self.assertEqual(len(list(variants(repo, 'all'))), 2 * len(signed))
+            self.assertEqual(list(variants(repo, 'beta')), [row for row in signed if row[0] == 'debug'])
+            self.assertEqual(list(variants(repo, 'release')), [row for row in signed if row[0] == 'release'])
+            for removed in ['debugUnsigned', 'releaseUnsigned', 'all']:
+                with self.assertRaises(ValueError):
+                    list(variants(repo, removed))
 
     def test_release_pair_and_channel_marker(self):
         baseline = {'LAST_VERSION': '27.0.0', 'LAST_BUILD': '1A123', 'LAST_CODE': '27000123'}
@@ -33,7 +37,7 @@ class ArtifactPolicyTest(unittest.TestCase):
 
     @patch.dict(os.environ, {'ANDROID_HOME': '/sdk'}, clear=True)
     def test_tag_rejects_partial_and_unsigned_builds_before_opening_files(self):
-        for mode in ['debug', 'release', 'debugUnsigned', 'releaseUnsigned', 'all']:
+        for mode in ['beta', 'release', 'debugUnsigned', 'releaseUnsigned', 'all']:
             with self.assertRaisesRegex(ValueError, 'Invalid Release request'):
                 collect(Path('unused'), 'FuyaoUI', mode, Path('unused'), 'v27.0.0')
 

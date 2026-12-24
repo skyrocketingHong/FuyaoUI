@@ -53,25 +53,10 @@ android {
             applicationIdSuffix = ".beta"
             manifestPlaceholders["appLabel"] = "Fuyao UI Catalog Beta"
         }
-        create("debugUnsigned") {
-            initWith(getByName("debug"))
-            signingConfig = null
-            applicationIdSuffix = ".beta.unsigned"
-            manifestPlaceholders["appLabel"] = "Fuyao UI Catalog Beta Unsigned"
-            matchingFallbacks += "debug"
-        }
-        create("releaseUnsigned") {
-            initWith(getByName("release"))
-            signingConfig = null
-            applicationIdSuffix = ".unsigned"
-            manifestPlaceholders["appLabel"] = "Fuyao UI Catalog Unsigned"
-            matchingFallbacks += "release"
-        }
     }
 }
 dependencies {
     debugImplementation(project(":diagnostics"))
-    add("debugUnsignedImplementation", project(":diagnostics"))
     implementation(project(":liquidglass"))
     implementation(project(":alwave"))
     implementation(libs.icons)

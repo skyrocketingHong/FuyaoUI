@@ -26,7 +26,7 @@
 - 宿主已有语言切换事务时，用 `Content { … }` 传入带回调的同一选择器。窗口退出后只提交一次，取消、重选和预览不写入。保留原语言标记，别名只用于展示。跟随系统及已选项应在首屏，数字地区不绘制旗帜。检查键盘焦点、日夜配色与长文本。
 - 对照旧设置的存储键、读取方和生效范围。相同功能只留一个控件与提交路径，用旧值作迁移默认，不能在重组或预览时重写。应用主题与输入法皮肤分别标明作用对象。通过 `SettingsPages(motionOptions = …)` 把专用手势和动效放进同一页。关闭预测性返回不影响翻页或其他动效。
 - 关于页由 FuyaoUI 统一展示应用信息、功能说明、使用说明及真实构建信息。宿主通过 `About.features` 和 `usage` 补充说明。产品版本与 APK 的完整 Build Number 由库统一展示。共享打包插件写入 versionName，versionCode 只用于安装顺序。构建信息还包括最低和目标 SDK、完整 Git 哈希和构建时间。`buildInfo` 只追加专用字段。逐包核对所属应用提交和构建时间，不用库提交或安装时间代替。`projectUrl`、`credits`、原生库、第三方库和声明进入同一可搜索的“许可与致谢”。保留原始归属和许可证，清除宿主已迁移的素材副本、废弃演示和调试流水账。
-- FuyaoUI 的 docs/Integration_ZH.md 打包节与 catalog 是 Android 接入参考。debug 任务产出独立 .beta 包，名称加 Beta，构建号数字部分带 9。Beta 和正式版共用业务源码。Beta 保留可调试配置与 diagnostics 的 BETA 角标和异常报告。正式版关闭调试，禁止打入诊断组件。发布前核对两套证书、包名、应用名、ABI、内部版本码和构建号。未签名包不作为发布附件。角标不能占位或拦截点击。调试报告在独立进程使用 FuyaoDialog，只含受限栈帧，显示后删除。禁止截屏，长文本可选择、滚动、复制，关闭操作始终可达。日志和固定预览不参与玻璃采样。
+- FuyaoUI 的 docs/Integration_ZH.md 打包节与 catalog 是 Android 接入参考。debug 任务产出独立 .beta 包，名称加 Beta，构建号数字部分带 9。Beta 和正式版共用业务源码。Beta 保留可调试配置与 diagnostics 的 BETA 角标和异常报告。正式版关闭调试，禁止打入诊断组件。发布前核对两套证书、包名、应用名、ABI、内部版本码和构建号。本地默认只打签名 Release。Beta 推送由 CI 仅打签名 Beta，作为工作流产物保存，不创建 Release。禁止提供未签名变体。角标不能占位或拦截点击。调试报告在独立进程使用 FuyaoDialog，只含受限栈帧，显示后删除。禁止截屏，长文本可选择、滚动、复制，关闭操作始终可达。日志和固定预览不参与玻璃采样。
 - 先核对宿主的数据、回调与专用渲染，再选择公共控件。参数和色值用 `FuyaoValueTable`、`FuyaoValueSheet`、`FuyaoColorSample`，表单用 `FuyaoFormField`。宿主只做取色、单位和业务校验，保留焦点、键盘类型和未提交值。跨应用复用时检查旧页面及导入是否仍有入口。
 - 可选的 `alwave` 提供 `FuyaoALWave`、`ALWaveStyle` 和 `FuyaoALWaveSettings`。复用 AppleLikeWavesKotlin 的分析器、弹簧、Voice Glow 与原生 View。只保留一份算法和两份 MIT 声明。校验原始六组参考向量以及独立消费端。
 

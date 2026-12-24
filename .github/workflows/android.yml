@@ -5,10 +5,11 @@ on:
       mode:
         description: APK variants
         type: choice
-        options: [both, release, debug, releaseUnsigned, debugUnsigned, all]
-        default: both
+        options: [beta, release, both]
+        default: beta
   push:
-    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+    branches: [main, beta, 'beta/**']
+    tags: ['v[0-9]+.[0-9]+.[0-9]+', 'v[0-9]+.[0-9]+.[0-9]+-beta*']
   workflow_call:
     inputs:
       library:
@@ -16,7 +17,7 @@ on:
         required: true
       mode:
         type: string
-        default: both
+        default: beta
     secrets:
       RELEASE_KEYSTORE_BASE64:
         required: false
@@ -44,7 +45,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
-      MODE: ${{ github.ref_type == 'tag' && 'both' || inputs.mode || 'both' }}
+      MODE: ${{ github.event_name == 'push' && github.ref_type == 'tag' && !contains(github.ref_name, '-') && 'both' || inputs.mode || 'beta' }}
       REPO: ${{ github.event.repository.name }}
       APP: ${{ github.event.repository.name == 'FuyaoUI' && 'FuyaoUI' || 'project' }}
     steps:
@@ -93,8 +94,8 @@ jobs:
         if: env.REPO == 'FuyaoKeyboard'
         run: |
           (cd AppleLikeWavesKotlin && ./gradlew --max-workers=3 testReleaseUnitTest)
-          if [[ "$GITHUB_REF_TYPE" == tag ]]; then (cd project && python3 tools/release.py check-tag); fi
-      - name: Build without signing keys
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != *-* ]]; then (cd project && python3 tools/release.py check-tag); fi
+      - name: Compile in isolation before signing
         env:
           BASE: ${{ vars.ANDROID_BUILD_BASE }}
         run: |
@@ -105,21 +106,21 @@ jobs:
         env:
           RELEASE_CERT_SHA256: ${{ vars.RELEASE_CERT_SHA256 }}
           DEBUG_CERT_SHA256: ${{ vars.DEBUG_CERT_SHA256 }}
-          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
-          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
-          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
-          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
-          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
-          DEBUG_STORE_PASSWORD: ${{ secrets.DEBUG_STORE_PASSWORD }}
-          DEBUG_KEY_ALIAS: ${{ secrets.DEBUG_KEY_ALIAS }}
-          DEBUG_KEY_PASSWORD: ${{ secrets.DEBUG_KEY_PASSWORD }}
+          RELEASE_KEYSTORE_BASE64: ${{ env.MODE != 'beta' && secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_STORE_PASSWORD: ${{ env.MODE != 'beta' && secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ env.MODE != 'beta' && secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ env.MODE != 'beta' && secrets.RELEASE_KEY_PASSWORD }}
+          DEBUG_KEYSTORE_BASE64: ${{ env.MODE != 'release' && secrets.DEBUG_KEYSTORE_BASE64 }}
+          DEBUG_STORE_PASSWORD: ${{ env.MODE != 'release' && secrets.DEBUG_STORE_PASSWORD }}
+          DEBUG_KEY_ALIAS: ${{ env.MODE != 'release' && secrets.DEBUG_KEY_ALIAS }}
+          DEBUG_KEY_PASSWORD: ${{ env.MODE != 'release' && secrets.DEBUG_KEY_PASSWORD }}
         run: |
           args=()
-          if [[ "$GITHUB_REF_TYPE" == tag ]]; then args+=(--tag "$GITHUB_REF_NAME"); fi
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != *-* ]]; then args+=(--tag "$GITHUB_REF_NAME"); fi
           python3 FuyaoUI/tools/android_ci.py collect "$REPO" "$APP" "$MODE" --out packages "${args[@]}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: android-apks
+          name: android-${{ env.MODE }}
           path: packages/
           if-no-files-found: error
           compression-level: 0
@@ -132,7 +133,7 @@ jobs:
           if-no-files-found: ignore
 
   publish:
-    if: github.event_name == 'push' && github.ref_type == 'tag'
+    if: github.event_name == 'push' && github.ref_type == 'tag' && !contains(github.ref_name, '-')
     needs: build
     runs-on: ubuntu-24.04
     permissions:
@@ -143,7 +144,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: android-apks
+          name: android-both
           path: packages
       - name: Verify the signed Release and Beta set
         working-directory: packages
@@ -158,7 +159,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           test "$(git rev-parse HEAD)" = "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)"
-          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes packages/*.apk packages/SHA256SUMS
+          version="${GITHUB_REF_NAME#v}"
+          version="${version%.0}"
+          version="${version%.0}"
+          for lang in ZH EN; do
+            if [[ "$lang" == ZH ]]; then file=CHANGELOG_ZH.md; echo '## 简体中文'; else file=CHANGELOG.md; echo '## English'; fi
+            awk -v v="$version" '/^## / {if (active) exit; active=($2==v || index($2,v "（")==1); next} active {print; if (NF) ok=1} END {if (!ok) exit 1}' "$file"
+          done > release-notes.md
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "${GITHUB_REPOSITORY#*/} $version" --notes-file release-notes.md packages/*.apk packages/SHA256SUMS
       - name: Verify and publish the maintainer-signed keyboard draft
         if: github.event.repository.name == 'FuyaoKeyboard'
         env:
@@ -167,4 +175,4 @@ jobs:
           DEBUG_CERT_SHA256: ${{ vars.DEBUG_CERT_SHA256 }}
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;37.0.0'
-          python3 tools/release.py publish
+          python3 tools/release.py publish --signed-packages packages

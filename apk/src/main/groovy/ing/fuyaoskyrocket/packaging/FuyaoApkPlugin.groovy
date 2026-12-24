@@ -187,9 +187,11 @@ class FuyaoApkPlugin implements Plugin<Project> {
         def targets = requested ? requested.split(',')*.trim().unique() : supported
         if (!targets || !supported.containsAll(targets)) throw new GradleException('Invalid APK ABI selection')
         def bundle = project.gradle.startParameter.taskNames.any { it.tokenize(':').last().startsWith('bundle') }
-        // CI signs the real application ID after Gradle exits. The explicitly
-        // unsigned variants still have their independent application ID suffix.
+        // Only the CI signing step can access the publishing credentials.
         def external = project.providers.gradleProperty('fuyaoExternalSigning').orNull == 'true'
+        if (external && project.providers.environmentVariable('GITHUB_ACTIONS').orNull != 'true') {
+            throw new GradleException('External signing is reserved for GitHub Actions')
+        }
         components.finalizeDsl({ android ->
             if (external) {
                 android.buildTypes.getByName('release').signingConfig = null
@@ -209,13 +211,12 @@ class FuyaoApkPlugin implements Plugin<Project> {
             String marketing = spec.marketingVersion.get()
             String name = variant.name
             boolean beta = variant.buildType.startsWith('debug')
-            String suffix = variant.buildType.endsWith('Unsigned') ? '-unsigned' : ''
             def appId = variant.applicationId
             def plan = numbers.get()
             def build = sequence.map { int n -> (beta ? plan.train : plan.releaseTrain) + plan.digits(n, beta) }
             def code = sequence.map { int n -> plan.code(n, beta) }
             variant.outputs.each { output ->
-                output.versionName.set(build.map { it + suffix })
+                output.versionName.set(build)
                 output.versionCode.set(code)
             }
             def stem = appId.zip(build) { id, number -> "${product}-${id}-${marketing}(${number})".toString() }

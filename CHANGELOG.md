@@ -4,9 +4,9 @@ English | [简体中文](./CHANGELOG_ZH.md)
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## 27.0 (2026-12-17)
+## 27 (2026-12-17)
 
-Initial release of Fuyao UI (`27.0.0` library artifacts and `27.0` Catalog APK) for Android 8.0 (API 26) and later.
+Initial release of Fuyao UI (`27.0.0` library artifacts and `27` Catalog APK) for Android 8.0 (API 26) and later.
 
 ### Added
 
@@ -18,8 +18,8 @@ Initial release of Fuyao UI (`27.0.0` library artifacts and `27.0` Catalog APK) 
 - **Progressive top-edge blur**: Added scroll-reactive progressive blur reaching the status-bar edge on Android 13+ (with a layered fallback on Android 12) that persists mid-list and clears at the top without dividers, hard shadows, or solid masks.
 - **Optional liquid-glass navigation**: Added the `liquidglass` module (API 33+, explicit SDR sampling only) with independent toolbar glass lenses, a surface-only glass back button for fixed workspaces, a liquid-glass bottom dock with haptic feedback, and a live 19-parameter glass editor.
 - **ALWave audio spectrum**: Added the standalone `alwave` module providing the Kotlin `CapsuleSpectrumView`, `FuyaoALWave` panel, and `FuyaoALWaveSettings` tuning controls without declaring microphone permissions in the library.
-- **Interactive Catalog app**: Added the companion Catalog app (`ing.fuyaoskyrocket.ui.catalog`, `27.0`) indexing 103 UI behaviors across all 11 themes (1,133 mappings) with search, filters, editable examples, local theme comparison, and an ALWave spectrum demo with offline voice/sweep sources and optional microphone capture.
-- **Shared APK packaging, diagnostics, and CI**: Added `release`, `debug`, `releaseUnsigned`, and `debugUnsigned` build types with four ABI splits (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`) plus universal APKs, per-invocation build counters, debug-only ribbon and secure scrollable crash reports (`diagnostics`), and GitHub Actions verification and tag-triggered release publishing (`vY.M.P`).
+- **Interactive Catalog app**: Added the companion Catalog app (`ing.fuyaoskyrocket.ui.catalog`, `27`) indexing 103 UI behaviors across all 11 themes (1,133 mappings) with search, filters, editable examples, local theme comparison, and an ALWave spectrum demo with offline voice/sweep sources and optional microphone capture.
+- **Shared APK packaging, diagnostics, and CI**: Added signed Release and Beta build types with four ABI splits (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`) plus universal APKs, per-invocation build counters, debug-only ribbon and secure scrollable crash reports (`diagnostics`), and GitHub Actions verification and tag-triggered release publishing (`vY.M.P`).
 - **Registry and maintenance tooling**: Added single-source component registry generation and verification (`registry/components.json`), vintage asset manifest auditing (`tools/assets.py`), ALWave source verification (`tools/alwave.py`), isolated four-app consumer checks (`tools/consumers.py`), and read-only/validated upstream dependency management (`checkUpstream`, `updateUpstream`, `rollbackUpstream`).
 
 ### Compatibility and limitations
@@ -27,5 +27,5 @@ Initial release of Fuyao UI (`27.0.0` library artifacts and `27.0` Catalog APK) 
 - Requires Android 8.0 (API 26) or later at runtime; library builds target Android SDK `37.2` (`37.0` for `core`), Build Tools `37.0.0`, Kotlin `2.4.21`, AGP `9.5.3`, Compose BOM `2026.12.00`, Miuix `0.9.5-rc06`, and JDK 17+.
 - RenderEffect progressive top-edge blur and liquid-glass navigation require Android 13 (API 33) or later; Android 12 uses a layered blur fallback, and plain navigation works without visual effects on all supported API levels. Glass sampling is restricted to explicitly registered SDR layers and never samples HDR originals, video, or export canvases.
 - Library artifacts publish to the local staging Maven repository (`build/repository`); no public Maven repository is configured.
-- Local Release builds fall back to the Android debug certificate unless `signing.properties` is configured. GitHub Releases publish signed Release and Debug APKs with `SHA256SUMS`; unsigned variants are excluded from releases.
+- Local builds default to signed Release APKs. Pushes to `main`, `beta`, `beta/**` or `vY.M.P-beta…` tags build only signed, debuggable Beta APKs as Actions artifacts. Only stable `vY.M.P` tags enter the release workflow.
 - Multiple open-source licenses apply across modules (`AGPL-3.0-only`, `GPL-3.0-only`, `Apache-2.0`, `MIT`, and AOSP notices). Review `NOTICE` and `LICENSES/` before redistributing artifacts.

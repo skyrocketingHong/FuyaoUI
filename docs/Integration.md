@@ -70,10 +70,8 @@ Publishing `core` also stages the APK plugin and the `diagnostics` library. Dist
 |---|---|---|
 | release | None | Release key, production |
 | debug | .beta | Independent development key, Beta label |
-| releaseUnsigned | .unsigned | Unsigned, for independent signing |
-| debugUnsigned | .beta.unsigned | Unsigned Beta |
 
-Run `./gradlew :catalog:assembleRelease :catalog:assembleDebug` from this repository root for a paired Fuyao UI Catalog Release and Beta build, five APKs each. Append `:catalog:assembleReleaseUnsigned :catalog:assembleDebugUnsigned` for unsigned builds. Both channels use the same application sources. Beta keeps Debug compilation, debugger access, the BETA ribbon and crash reports in a separate process. Release disables debugging and excludes diagnostic components. Local development signing fallback is for testing only. Set `ANDROID_HOME` and run `python3 tools/android_ci.py check FuyaoUI . both` to verify the packages.
+Local builds default to signed Release APKs. Pushes to `main`, `beta`, `beta/**` or `vY.M.P-beta…` tags build only signed, debuggable Beta APKs as Actions artifacts. Only stable `vY.M.P` tags enter the release workflow. Run `./gradlew :catalog:assembleRelease`, then `python3 tools/android_ci.py check FuyaoUI . release` with `ANDROID_HOME` set. Local development certificate fallback is for testing only.
 
 ### Integration and release checkpoints
 
@@ -87,7 +85,7 @@ After verifying publication, update `LAST_VERSION`, `LAST_BUILD`, `LAST_COUNTER`
 
 ### GitHub Actions
 
-The app workflows call a pinned FuyaoUI revision and require access to the library repository. Ordinary commits and pull requests do not trigger publishing. Manual runs offer `both` (default), any of the four types, or `all` as workflow artifacts only. A matching `vY.M.P` tag publishes signed Release and Beta APKs and `SHA256SUMS`. Unsigned builds never enter GitHub Releases. Keyboard retains the maintainer-signed draft gate with commit, native library and digest checks.
+Manual runs default to Beta and also support Release or both. Only the signing step receives the selected channel credentials. A stable tag publishes signed Release and Beta APKs and SHA256SUMS after version validation. Keyboard also checks draft attachments, commit, native libraries and digests.
 
 Configure two identities per application repository. Keep keys out of Git and credentials out of logs.
 

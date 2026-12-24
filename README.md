@@ -47,7 +47,7 @@ Outputs:
 - Library AARs under each module's `build/outputs/aar/` directory
 - Catalog APK at `catalog/build/outputs/apk/release/`
 
-Local Release builds fall back to the Android debug certificate when no private keystore is configured. To sign with a private key, copy [signing.properties.example](signing.properties.example) to gitignored `signing.properties` and fill in all four values. Unsigned variants use a separate application ID; keep the same certificate when updating an existing local install.
+Local Release builds fall back to the Android debug certificate when no private keystore is configured. To sign with a private key, copy [signing.properties.example](signing.properties.example) to gitignored `signing.properties` and fill in all four values. Keep the same certificate when updating an existing local install.
 
 Select an ABI using `output-metadata.json`. See [packaging](docs/Integration.md#packaging) for signing, build types, Fuyao UI Catalog and its independent Beta channel, and GitHub Releases.
 

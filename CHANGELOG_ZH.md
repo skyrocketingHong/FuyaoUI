@@ -4,9 +4,9 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。
 
-## 27.0（2026-12-17）
+## 27（2026-12-17）
 
-Fuyao UI 首次发布（库制品版本 `27.0.0`，Catalog 演示应用版本 `27.0`），支持 Android 8.0（API 26）及以上。
+Fuyao UI 首次发布（库制品版本 `27.0.0`，Catalog 演示应用版本 `27`），支持 Android 8.0（API 26）及以上。
 
 ### 新增
 
@@ -18,8 +18,8 @@ Fuyao UI 首次发布（库制品版本 `27.0.0`，Catalog 演示应用版本 `2
 - **顶部渐进式模糊**：在 Android 13 及以上提供延伸至状态栏边缘、跟随滚动位移的顶部渐进模糊（Android 12 提供分层回退），列表滚动中持续生效、回到顶部自动清除，不使用分割线、硬阴影或纯色遮罩。
 - **可选液态玻璃导航**：提供独立 `liquidglass` 模块（API 33+，仅采样显式登记的安全 SDR 层），支持独立开关的顶栏玻璃按钮、固定工作区纯表面玻璃返回按钮、带触觉反馈的液态玻璃底栏及 19 项参数实时玻璃编辑器。
 - **ALWave 胶囊频谱**：提供独立 `alwave` 模块，封装 Kotlin `CapsuleSpectrumView`、`FuyaoALWave` 面板与 `FuyaoALWaveSettings` 调参控件，库本身不声明录音权限。
-- **交互式 Catalog 演示应用**：配套发布 Catalog 应用（`ing.fuyaoskyrocket.ui.catalog`，版本 `27.0`），收录全部 11 套主题下的 103 类组件行为（共 1,133 项映射），支持搜索、筛选、可编辑样例、局部主题对照，以及内置离线语音/扫频与可选麦克风输入的 ALWave 频谱演示。
-- **统一 APK 打包、调试诊断与 CI**：提供 `release`、`debug`、`releaseUnsigned` 与 `debugUnsigned` 四种构建类型，输出四架构分包（`arm64-v8a`、`armeabi-v7a`、`x86`、`x86_64`）与通用包、按次递增构建编号、仅调试版启用的角标与防截屏可滚动异常报告（`diagnostics`），以及支持 `vY.M.P` 标签触发的 GitHub Actions 校验与发布流水线。
+- **交互式 Catalog 演示应用**：配套发布 Catalog 应用（`ing.fuyaoskyrocket.ui.catalog`，版本 `27`），收录全部 11 套主题下的 103 类组件行为（共 1,133 项映射），支持搜索、筛选、可编辑样例、局部主题对照，以及内置离线语音/扫频与可选麦克风输入的 ALWave 频谱演示。
+- **统一 APK 打包、调试诊断与 CI**：提供 签名 Release 和 Beta 两种构建类型，输出四架构分包（`arm64-v8a`、`armeabi-v7a`、`x86`、`x86_64`）与通用包、按次递增构建编号、仅调试版启用的角标与防截屏可滚动异常报告（`diagnostics`），以及支持 `vY.M.P` 标签触发的 GitHub Actions 校验与发布流水线。
 - **注册表与维护工具**：提供单一来源组件注册表生成与校验（`registry/components.json`）、年代资源清单核对（`tools/assets.py`）、ALWave 上游校验（`tools/alwave.py`）、四端应用隔离验证（`tools/consumers.py`）以及只读检查与隔离验证的上游依赖更新任务（`checkUpstream`、`updateUpstream`、`rollbackUpstream`）。
 
 ### 兼容性与限制
@@ -27,5 +27,5 @@ Fuyao UI 首次发布（库制品版本 `27.0.0`，Catalog 演示应用版本 `2
 - 运行最低要求为 Android 8.0（API 26）；构建工具链使用 Android SDK `37.2`（`core` 模块为 `37.0`）、Build Tools `37.0.0`、Kotlin `2.4.21`、AGP `9.5.3`、Compose BOM `2026.12.00`、Miuix `0.9.5-rc06` 与 JDK 17 及以上。
 - RenderEffect 顶部渐进式模糊与液态玻璃导航需要 Android 13（API 33）及以上；Android 12 使用分层模糊回退，其余系统自动使用无特效基础导航。玻璃采样严格限定在显式登记的 SDR 层，不采样 HDR 原图、视频或导出画布。
 - 库制品当前发布到本地 Maven 仓库（`build/repository`），暂未配置公开 Maven 仓库。
-- 未配置 `signing.properties` 时，本地 Release 构建会回退至 Android 调试证书签名；GitHub Releases 仅发布正式签名的 Release 与 Debug 安装包及 `SHA256SUMS`，不包含未签名变体。
+- 本地默认打包签名 Release。推送到 `main`、`beta`、`beta/**` 或推送 `vY.M.P-beta…` 标签时，GitHub Actions 仅打包可调试的签名 Beta，产物保存在 Actions，不创建 Release。只有正式版本标签 `vY.M.P` 进入发布流程。
 - 各模块涉及多项开源许可（`AGPL-3.0-only`、`GPL-3.0-only`、`Apache-2.0`、`MIT` 及 AOSP 声明），对外分发制品前请查阅 `NOTICE` 与 `LICENSES/`。
