@@ -1,10 +1,13 @@
 package ing.fuyaoskyrocket.ui
 
+import android.app.Activity
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
+import android.os.Build
+import android.util.Log
 
 /** One launcher icon entry backed by a manifest <activity-alias>. */
 data class AppIconOption(
@@ -37,10 +40,7 @@ object AppIconSwitcher {
     fun active(context: Context, options: List<AppIconOption>): AppIconOption? {
         if (options.isEmpty()) return null
         val pm = context.packageManager
-        val states = options.map { option ->
-            option to pm.getComponentEnabledSetting(componentName(context, option.aliasName))
-        }
-        return resolveActive(states)
+        return resolveActive(options.map { it to pm.getComponentEnabledSetting(componentName(context, it.aliasName)) })
     }
 
     internal fun resolveActive(states: List<Pair<AppIconOption, Int>>): AppIconOption? {
@@ -55,46 +55,89 @@ object AppIconSwitcher {
         return states.firstOrNull { it.first.isDefault }?.first ?: states.first().first
     }
 
-    /**
-     * Switch the active launcher icon to [targetId].
-     * Returns true when component states changed, false if already active or unknown.
-     */
+    private const val SPLASH_THEME = "ing.fuyaoskyrocket.ui.SPLASH_THEME"
+
+    /** The launcher alias is the single binding for its adaptive icon and startup theme. */
+    fun splashTheme(context: Context, option: AppIconOption): Int {
+        val flags = PackageManager.GET_META_DATA or PackageManager.MATCH_DISABLED_COMPONENTS
+        val info = context.packageManager.getActivityInfo(componentName(context, option.aliasName), flags)
+        return info.metaData?.getInt(SPLASH_THEME) ?: 0
+    }
+
+    private fun launcher(context: Context, flags: Int = 0) = context.packageManager.queryIntentActivities(
+        Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setPackage(context.packageName),
+        flags,
+    ).firstOrNull()
+
+    internal fun prepareLaunch(activity: Activity) {
+        // Also reconcile aliases selected before the app supported per-icon splash screens.
+        try {
+            val info = launcher(activity, PackageManager.GET_META_DATA)?.activityInfo ?: return
+            val theme = info.metaData?.getInt(SPLASH_THEME) ?: return
+            if (theme == 0 || theme == info.themeResource) return
+            activity.setTheme(theme)
+            if (Build.VERSION.SDK_INT >= 31) activity.splashScreen.setSplashScreenTheme(theme)
+        } catch (failure: RuntimeException) {
+            Log.w("AppIconSwitcher", "Could not restore the launcher theme", failure)
+        }
+    }
+
+    internal fun changesFor(states: Map<AppIconOption, Int>, targetId: String) =
+        states.keys.filter { option ->
+            val enabled = when (states.getValue(option)) {
+                PackageManager.COMPONENT_ENABLED_STATE_DEFAULT -> option.isDefault
+                PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true
+                else -> false
+            }
+            enabled != (option.id == targetId)
+        }.sortedByDescending { it.id == targetId }
+
+    /** Persist the starting-window theme before the launcher can relaunch the activity. */
     fun apply(context: Context, options: List<AppIconOption>, targetId: String): Boolean {
-        if (options.isEmpty()) return false
         val target = options.firstOrNull { it.id == targetId } ?: return false
         val pm = context.packageManager
-        val current = active(context, options)
-        val alreadySoleActive = current?.id == target.id && options.all { option ->
-            val state = pm.getComponentEnabledSetting(componentName(context, option.aliasName))
-            if (option.id == target.id) {
-                state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED ||
-                    (option.isDefault && state == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT)
-            } else {
-                state == PackageManager.COMPONENT_ENABLED_STATE_DISABLED ||
-                    (!option.isDefault && state == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT)
-            }
+        val states = options.associateWith { pm.getComponentEnabledSetting(componentName(context, it.aliasName)) }
+        val previous = resolveActive(states.toList())
+        val changes = changesFor(states, targetId)
+        val theme = splashTheme(context, target)
+        if (Build.VERSION.SDK_INT >= 31 && theme != 0) {
+            require(context is Activity) { "Changing the startup theme requires an Activity" }
+            context.splashScreen.setSplashScreenTheme(theme)
         }
-        if (alreadySoleActive) return false
+        if (changes.isEmpty()) return false
 
-        // Enable the target alias first so the package never exposes zero launcher entries.
-        val targetComponent = componentName(context, target.aliasName)
-        if (pm.getComponentEnabledSetting(targetComponent) != PackageManager.COMPONENT_ENABLED_STATE_ENABLED) {
-            pm.setComponentEnabledSetting(
-                targetComponent,
-                PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
-                PackageManager.DONT_KILL_APP,
-            )
-        }
-        for (option in options) {
-            if (option.id == target.id) continue
-            val component = componentName(context, option.aliasName)
-            if (pm.getComponentEnabledSetting(component) != PackageManager.COMPONENT_ENABLED_STATE_DISABLED) {
-                pm.setComponentEnabledSetting(
-                    component,
-                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
-                    PackageManager.DONT_KILL_APP,
-                )
+        val updated = mutableListOf<AppIconOption>()
+        try {
+            val enabled = PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+            val disabled = PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+            if (Build.VERSION.SDK_INT >= 33) {
+                pm.setComponentEnabledSettings(changes.map { option ->
+                    PackageManager.ComponentEnabledSetting(componentName(context, option.aliasName),
+                        if (option.id == targetId) enabled else disabled, PackageManager.DONT_KILL_APP)
+                })
+                updated.addAll(changes)
+            } else {
+                // On older systems the new entry must be enabled before deactivating the old one.
+                for (option in changes) {
+                    pm.setComponentEnabledSetting(componentName(context, option.aliasName),
+                        if (option.id == targetId) enabled else disabled, PackageManager.DONT_KILL_APP)
+                    updated.add(option)
+                }
             }
+            check(active(context, options)?.id == targetId)
+        } catch (failure: RuntimeException) {
+            for (option in updated.asReversed()) {
+                runCatching {
+                    pm.setComponentEnabledSetting(componentName(context, option.aliasName),
+                        states.getValue(option), PackageManager.DONT_KILL_APP)
+                }.onFailure(failure::addSuppressed)
+            }
+            if (Build.VERSION.SDK_INT >= 31 && context is Activity && theme != 0) {
+                runCatching {
+                    context.splashScreen.setSplashScreenTheme(previous?.let { splashTheme(context, it) } ?: 0)
+                }.onFailure(failure::addSuppressed)
+            }
+            throw failure
         }
         return true
     }
@@ -102,11 +145,7 @@ object AppIconSwitcher {
     /** Resolve the currently enabled launcher component icon, falling back to the application icon. */
     fun activeLauncherIcon(context: Context): Drawable {
         val pm = context.packageManager
-        val launcherIntent = Intent(Intent.ACTION_MAIN)
-            .addCategory(Intent.CATEGORY_LAUNCHER)
-            .setPackage(context.packageName)
-        val resolved = runCatching { pm.queryIntentActivities(launcherIntent, 0) }.getOrNull()
-        val match = resolved?.firstOrNull()
+        val match = runCatching { launcher(context) }.getOrNull()
         if (match != null) {
             runCatching { match.loadIcon(pm) }.getOrNull()?.let { return it }
         }

@@ -1,14 +1,22 @@
 package ing.fuyaoskyrocket.ui.app
 
+import android.animation.ValueAnimator
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
 import android.graphics.drawable.AdaptiveIconDrawable
+import android.graphics.drawable.AnimatedVectorDrawable
 import android.graphics.drawable.Drawable
 import android.os.Build
+import android.view.ContextThemeWrapper
+import android.widget.ImageView
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -16,6 +24,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -31,7 +40,10 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
+import androidx.core.splashscreen.R as SplashR
+import androidx.core.view.doOnAttach
 import androidx.core.graphics.createBitmap
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
@@ -48,6 +60,9 @@ internal fun AppIconSettings(
     var activeId by remember(context, options) {
         mutableStateOf(AppIconSwitcher.active(context, options)?.id ?: options.firstOrNull()?.id.orEmpty())
     }
+    val activity = LocalActivity.current
+    var pendingId by rememberSaveable { mutableStateOf<String?>(null) }
+    var failed by remember { mutableStateOf(false) }
     val selected = options.firstOrNull { it.id == activeId } ?: options.firstOrNull()
     SettingsPage(stringResource(R.string.fuyao_app_icon), back) {
         if (selected != null) {
@@ -59,11 +74,8 @@ internal fun AppIconSettings(
             options.forEach { option ->
                 val isSelected = option.id == activeId
                 val choose = {
-                    if (option.id != activeId) {
-                        AppIconSwitcher.apply(context, options, option.id)
-                        activeId = option.id
-                        onIconChanged()
-                    }
+                    failed = false
+                    pendingId = option.id
                 }
                 val leading: @Composable () -> Unit = {
                     AdaptiveIconBadge(option.previewRes, size = 44.dp, shape = RoundedCornerShape(12.dp))
@@ -89,6 +101,102 @@ internal fun AppIconSettings(
             color = AppUiTheme.palette.muted,
             style = AppUiTheme.textStyles.metadata,
         )
+    }
+    val pending = options.firstOrNull { it.id == pendingId }
+    FuyaoDialog(
+        show = pending != null,
+        title = pending?.label,
+        onDismissRequest = { pendingId = null },
+    ) {
+        if (pending != null) {
+            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                IconComparison(pending)
+                if (failed) FuyaoText(stringResource(R.string.fuyao_icon_failed))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FuyaoTextButton(stringResource(R.string.fuyao_cancel), { pendingId = null }, Modifier.weight(1f))
+                    FuyaoButton(stringResource(R.string.fuyao_icon_apply), {
+                        if (pendingId != pending.id) return@FuyaoButton
+                        val result = runCatching { AppIconSwitcher.apply(activity ?: context, options, pending.id) }
+                        if (result.isSuccess) {
+                            pendingId = null
+                            activeId = pending.id
+                            if (result.getOrThrow()) onIconChanged()
+                        } else {
+                            failed = true
+                        }
+                    }, Modifier.weight(1f))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun IconComparison(option: AppIconOption) {
+    val context = LocalContext.current
+    val config = LocalConfiguration.current
+    val theme = remember(context, option.aliasName) { AppIconSwitcher.splashTheme(context, option) }
+    val motion = LocalAppMotionEnabled.current && ValueAnimator.areAnimatorsEnabled()
+    var replay by remember(option.id) { mutableIntStateOf(0) }
+    val modes = listOf(Configuration.UI_MODE_NIGHT_NO, Configuration.UI_MODE_NIGHT_YES)
+    val previews = modes.map { mode ->
+        remember(context, config, mode, theme) {
+            val override = Configuration().apply { uiMode = mode }
+            val localized = context.createConfigurationContext(override)
+            ContextThemeWrapper(localized, theme.takeIf { it != 0 } ?: android.R.style.Theme_DeviceDefault)
+        }
+    }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        previews.forEachIndexed { i, themed ->
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                FuyaoText(stringResource(if (i == 0) R.string.fuyao_light else R.string.fuyao_dark),
+                    style = AppUiTheme.textStyles.metadata)
+                CompositionLocalProvider(LocalContext provides themed) {
+                    AdaptiveIconBadge(option.previewRes, 64.dp, RoundedCornerShape(16.dp))
+                }
+            }
+        }
+    }
+    FuyaoText(stringResource(R.string.fuyao_icon_splash), style = AppUiTheme.textStyles.metadata)
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        previews.forEach { themed ->
+            key(themed, option.id, motion, replay) {
+                AndroidView(
+                    modifier = Modifier.weight(1f).height(120.dp).clip(RoundedCornerShape(16.dp)),
+                    factory = {
+                        ImageView(themed).apply {
+                            val background = SplashR.attr.windowSplashScreenBackground
+                            val iconAttr = SplashR.attr.windowSplashScreenAnimatedIcon
+                            val ids = intArrayOf(background, iconAttr).apply { sort() }
+                            val attrs = themed.obtainStyledAttributes(ids)
+                            val animation = try {
+                                setBackgroundColor(attrs.getColor(ids.indexOf(background), android.graphics.Color.TRANSPARENT))
+                                attrs.getDrawable(ids.indexOf(iconAttr)) as? AnimatedVectorDrawable
+                            } finally {
+                                attrs.recycle()
+                            }
+                            scaleType = ImageView.ScaleType.FIT_CENTER
+                            if (motion && animation != null) {
+                                setImageDrawable(animation)
+                                doOnAttach { postOnAnimation { if (isAttachedToWindow) animation.start() } }
+                            } else {
+                                val icon = themed.getDrawable(option.previewRes)
+                                setImageDrawable((icon as? AdaptiveIconDrawable)?.foreground ?: icon)
+                            }
+                        }
+                    },
+                    onRelease = { view ->
+                        (view.drawable as? AnimatedVectorDrawable)?.stop()
+                        view.setImageDrawable(null)
+                    },
+                )
+            }
+        }
+    }
+    if (motion) {
+        FuyaoTextButton(stringResource(R.string.fuyao_icon_replay), { replay++ }, Modifier.fillMaxWidth())
     }
 }
 

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:name="rear" android:pivotX="47" android:pivotY="47">
+        <path android:pathData="M38,29.4 H55.5 a10,10 0 0 1 10,10 V56.900000000000006 a10,10 0 0 1 -10,10 H38 a10,10 0 0 1 -10,-10 V39.4 a10,10 0 0 1 10,-10 Z" android:fillColor="#39A00B38"/>
+        <path android:pathData="M38,28 H55.5 a10,10 0 0 1 10,10 V55.5 a10,10 0 0 1 -10,10 H38 a10,10 0 0 1 -10,-10 V38 a10,10 0 0 1 10,-10 Z" android:strokeWidth="0.65" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeColor="#72FFFFFF">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="32" android:startY="28" android:endX="55" android:endY="66">
+                    <item android:offset="0.0" android:color="@color/fuyao_classic_light"/>
+                    <item android:offset="0.5" android:color="@color/fuyao_classic_main"/>
+                    <item android:offset="1.0" android:color="@color/fuyao_classic_deep"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M38.1,29.6 H55.4 a8.5,8.5 0 0 1 8.5,8.5 V55.4 a8.5,8.5 0 0 1 -8.5,8.5 H38.1 a8.5,8.5 0 0 1 -8.5,-8.5 V38.1 a8.5,8.5 0 0 1 8.5,-8.5 Z" android:strokeWidth="0.48" android:strokeLineCap="round" android:strokeLineJoin="round">
+            <aapt:attr name="android:strokeColor">
+                <gradient android:type="linear" android:startX="31" android:startY="30" android:endX="38" android:endY="54">
+                    <item android:offset="0.0" android:color="#A1FFFFFF"/>
+                    <item android:offset="1.0" android:color="#00FFFFFF"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M34.4,32.95 H34.400000000000006 a1.05,1.05 0 0 1 1.05,1.05 V34.00000000000001 a1.05,1.05 0 0 1 -1.05,1.05 H34.4 a1.05,1.05 0 0 1 -1.05,-1.05 V34.0 a1.05,1.05 0 0 1 1.05,-1.05 Z" android:fillColor="#88FFFFFF"/>
+        <path android:pathData="M37.9,32.95 H37.900000000000006 a1.05,1.05 0 0 1 1.05,1.05 V34.00000000000001 a1.05,1.05 0 0 1 -1.05,1.05 H37.9 a1.05,1.05 0 0 1 -1.05,-1.05 V34.0 a1.05,1.05 0 0 1 1.05,-1.05 Z" android:fillColor="#88FFFFFF"/>
+        <path android:pathData="M40.9,33.1 H48.1 a0.9,0.9 0 0 1 0.9,0.9 V34.0 a0.9,0.9 0 0 1 -0.9,0.9 H40.9 a0.9,0.9 0 0 1 -0.9,-0.9 V34.0 a0.9,0.9 0 0 1 0.9,-0.9 Z" android:fillColor="#88FFFFFF"/>
+    </group>
+    <group android:name="panel" android:pivotX="61" android:pivotY="61">
+        <path android:pathData="M51,43 H70.5 a9,9 0 0 1 9,9 V71.5 a9,9 0 0 1 -9,9 H51 a9,9 0 0 1 -9,-9 V52 a9,9 0 0 1 9,-9 Z" android:fillColor="#30191A37"/>
+        <path android:pathData="M51,42 H70.5 a9,9 0 0 1 9,9 V70.5 a9,9 0 0 1 -9,9 H51 a9,9 0 0 1 -9,-9 V51 a9,9 0 0 1 9,-9 Z" android:strokeWidth="0.85" android:strokeLineCap="round" android:strokeLineJoin="round">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="42" android:startY="42" android:endX="79.5" android:endY="79.5">
+                    <item android:offset="0.0" android:color="@color/fuyao_classic_glass"/>
+                    <item android:offset="1.0" android:color="@color/fuyao_classic_edge"/>
+                </gradient>
+            </aapt:attr>
+            <aapt:attr name="android:strokeColor">
+                <gradient android:type="linear" android:startX="42" android:startY="42" android:endX="79.5" android:endY="79.5">
+                    <item android:offset="0.0" android:color="#DCFFFFFF"/>
+                    <item android:offset="1.0" android:color="#58FFFFFF"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M53.35,50.6 H68.05000000000001 a5.85,5.85 0 0 1 5.85,5.85 V56.449999999999996 a5.85,5.85 0 0 1 -5.85,5.85 H53.35 a5.85,5.85 0 0 1 -5.85,-5.85 V56.45 a5.85,5.85 0 0 1 5.85,-5.85 Z" android:strokeWidth="0.48" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeColor="#B5FFFFFF">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="50" android:startY="51" android:endX="66" android:endY="62">
+                    <item android:offset="0.0" android:color="@color/fuyao_classic_main"/>
+                    <item android:offset="1.0" android:color="@color/fuyao_classic_deep"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M52.8,55 V57.8" android:strokeWidth="1.2" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeColor="#D7FFFFFF"/>
+        <group android:name="knob" android:pivotX="68" android:pivotY="56">
+            <path android:pathData="M68.0,52.0 H68.0 a4.9,4.9 0 0 1 4.9,4.9 V56.9 a4.9,4.9 0 0 1 -4.9,4.9 H68.0 a4.9,4.9 0 0 1 -4.9,-4.9 V56.9 a4.9,4.9 0 0 1 4.9,-4.9 Z" android:fillColor="#580C0C16"/>
+            <path android:pathData="M68.0,51.599999999999994 H68.0 a4.7,4.7 0 0 1 4.7,4.7 V56.29999999999999 a4.7,4.7 0 0 1 -4.7,4.7 H68.0 a4.7,4.7 0 0 1 -4.7,-4.7 V56.3 a4.7,4.7 0 0 1 4.7,-4.7 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="linear" android:startX="66" android:startY="52" android:endX="70" android:endY="61">
+                        <item android:offset="0.0" android:color="#FFFFFF"/>
+                        <item android:offset="0.5" android:color="#FFFFFF"/>
+                        <item android:offset="1.0" android:color="#ECD6E0"/>
+                    </gradient>
+                </aapt:attr>
+            </path>
+        </group>
+        <path android:pathData="M50.0,66.2 H71.4 a2.5,2.5 0 0 1 2.5,2.5 V68.7 a2.5,2.5 0 0 1 -2.5,2.5 H50.0 a2.5,2.5 0 0 1 -2.5,-2.5 V68.7 a2.5,2.5 0 0 1 2.5,-2.5 Z" android:strokeWidth="0.42" android:strokeLineCap="round" android:strokeLineJoin="round" android:strokeColor="#4EFFFFFF">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="55" android:startY="66" android:endX="55" android:endY="71">
+                    <item android:offset="0.0" android:color="#36290617"/>
+                    <item android:offset="1.0" android:color="#06FFFFFF"/>
+                </gradient>
+            </aapt:attr>
+        </path>
+        <group android:name="progress" android:pivotX="48" android:pivotY="68.7">
+            <path android:pathData="M49.75,67 H62.650000000000006 a1.75,1.75 0 0 1 1.75,1.75 V68.75 a1.75,1.75 0 0 1 -1.75,1.75 H49.75 a1.75,1.75 0 0 1 -1.75,-1.75 V68.75 a1.75,1.75 0 0 1 1.75,-1.75 Z">
+                <aapt:attr name="android:fillColor">
+                    <gradient android:type="linear" android:startX="49" android:startY="66" android:endX="62" android:endY="72">
+                        <item android:offset="0.0" android:color="@color/fuyao_classic_light"/>
+                        <item android:offset="0.5" android:color="@color/fuyao_classic_main"/>
+                        <item android:offset="1.0" android:color="@color/fuyao_classic_deep"/>
+                    </gradient>
+                </aapt:attr>
+            </path>
+        </group>
+    </group>
+</vector>

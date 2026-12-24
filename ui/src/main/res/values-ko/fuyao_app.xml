@@ -209,5 +209,9 @@
     <string name="fuyao_app_icon_shape_rounded">둥근 사각형</string>
     <string name="fuyao_app_icon_shape_circle">원형</string>
     <string name="fuyao_app_icon_shape_themed">테마 단색</string>
+    <string name="fuyao_icon_splash">시작 화면</string>
+    <string name="fuyao_icon_replay">다시 재생</string>
+    <string name="fuyao_icon_apply">변경</string>
+    <string name="fuyao_icon_failed">아이콘을 변경할 수 없습니다. 다시 시도하세요.</string>
     <string name="fuyao_app_icon_hint">홈 화면 런처에서 아이콘이 갱신되기까지 잠시 걸릴 수 있으며 일부 런처에서는 변경 중 앱이 닫힐 수 있습니다.</string>
 </resources>

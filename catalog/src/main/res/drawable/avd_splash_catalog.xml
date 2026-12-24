@@ -1,88 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:drawable="@drawable/ic_launcher_artwork">
-    <target android:name="deck">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:duration="420" android:interpolator="@android:anim/linear_interpolator">
-                <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
-                    <keyframe android:fraction="0.0" android:value="0.91"/>
-                    <keyframe android:fraction="0.69" android:value="1.015" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                    <keyframe android:fraction="1.0" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                </propertyValuesHolder>
-                <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
-                    <keyframe android:fraction="0.0" android:value="0.91"/>
-                    <keyframe android:fraction="0.69" android:value="1.015" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                    <keyframe android:fraction="1.0" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                </propertyValuesHolder>
-            </objectAnimator>
-        </aapt:attr>
-    </target>
-    <target android:name="switchGlow">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:duration="330" android:interpolator="@android:anim/linear_interpolator">
-                <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
-                    <keyframe android:fraction="0" android:value="0"/>
-                    <keyframe android:fraction="0.16667" android:value="0"/>
-                    <keyframe android:fraction="1.0" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                </propertyValuesHolder>
-            </objectAnimator>
-        </aapt:attr>
-    </target>
-    <target android:name="switchPower">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:duration="342" android:interpolator="@android:anim/linear_interpolator">
-                <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
-                    <keyframe android:fraction="0" android:value="0"/>
-                    <keyframe android:fraction="0.20468" android:value="0"/>
-                    <keyframe android:fraction="1.0" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                </propertyValuesHolder>
-            </objectAnimator>
-        </aapt:attr>
-    </target>
-    <target android:name="onMark">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:duration="360" android:interpolator="@android:anim/linear_interpolator">
-                <propertyValuesHolder android:propertyName="trimPathEnd" android:valueType="floatType">
-                    <keyframe android:fraction="0" android:value="0"/>
-                    <keyframe android:fraction="0.5" android:value="0"/>
-                    <keyframe android:fraction="1.0" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                </propertyValuesHolder>
-            </objectAnimator>
-        </aapt:attr>
-    </target>
-    <target android:name="toggle">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:duration="400" android:interpolator="@android:anim/linear_interpolator">
-                <propertyValuesHolder android:propertyName="translateX" android:valueType="floatType">
-                    <keyframe android:fraction="0" android:value="-20.4"/>
-                    <keyframe android:fraction="0.0625" android:value="-20.4"/>
-                    <keyframe android:fraction="0.80312" android:value="0.5" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                    <keyframe android:fraction="1.0" android:value="0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                </propertyValuesHolder>
-            </objectAnimator>
-        </aapt:attr>
-    </target>
-    <target android:name="level">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:duration="720" android:interpolator="@android:anim/linear_interpolator">
-                <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
-                    <keyframe android:fraction="0" android:value="0.22"/>
-                    <keyframe android:fraction="0.25" android:value="0.22"/>
-                    <keyframe android:fraction="0.79" android:value="1.12" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                    <keyframe android:fraction="1.0" android:value="1" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                </propertyValuesHolder>
-            </objectAnimator>
-        </aapt:attr>
-    </target>
-    <target android:name="slider">
-        <aapt:attr name="android:animation">
-            <objectAnimator android:duration="720" android:interpolator="@android:anim/linear_interpolator">
-                <propertyValuesHolder android:propertyName="translateX" android:valueType="floatType">
-                    <keyframe android:fraction="0" android:value="-16.926"/>
-                    <keyframe android:fraction="0.25" android:value="-16.926"/>
-                    <keyframe android:fraction="0.79" android:value="2.604" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                    <keyframe android:fraction="1.0" android:value="0.0" android:interpolator="@android:interpolator/fast_out_slow_in"/>
-                </propertyValuesHolder>
-            </objectAnimator>
-        </aapt:attr>
-    </target>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/ic_launcher_artwork">
+    <target android:name="deck" android:animation="@animator/splash_deck"/>
+    <target android:name="switchGlow" android:animation="@animator/splash_switch_glow"/>
+    <target android:name="switchPower" android:animation="@animator/splash_switch_power"/>
+    <target android:name="onMark" android:animation="@animator/splash_on_mark"/>
+    <target android:name="toggle" android:animation="@animator/splash_toggle"/>
+    <target android:name="level" android:animation="@animator/splash_level"/>
+    <target android:name="slider" android:animation="@animator/splash_slider"/>
 </animated-vector>

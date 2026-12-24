@@ -46,9 +46,7 @@ abstract class BetaIconResources extends DefaultTask {
             'android:fillType':'evenOdd'])
         if (animated) {
             face.attributes()['android:name'] = 'betaPlate'
-            face.attributes()['android:scaleX'] = 0
             letters.attributes()['android:name'] = 'betaLetters'
-            letters.attributes()['android:fillAlpha'] = 0
         }
     }
 
@@ -69,9 +67,15 @@ abstract class BetaIconResources extends DefaultTask {
     private static void track(Node avd, String name, String property, int start, int duration) {
         def target = avd.appendNode('target', ['android:name':name])
         def attr = target.appendNode('aapt:attr', [name:'android:animation'])
-        attr.appendNode('objectAnimator', ['android:duration':duration, 'android:startOffset':start,
-            'android:propertyName':property, 'android:valueType':'floatType',
-            'android:valueFrom':'0', 'android:valueTo':'1',
+        // A static renderer sees the complete badge. Animated windows hold the first
+        // keyframe through the delay instead of flashing the final frame on entry.
+        def animator = attr.appendNode('objectAnimator', ['android:duration':start + duration,
+            'android:interpolator':'@android:anim/linear_interpolator'])
+        def values = animator.appendNode('propertyValuesHolder',
+            ['android:propertyName':property, 'android:valueType':'floatType'])
+        values.appendNode('keyframe', ['android:fraction':0, 'android:value':0])
+        values.appendNode('keyframe', ['android:fraction':start / (float)(start + duration), 'android:value':0])
+        values.appendNode('keyframe', ['android:fraction':1, 'android:value':1,
             'android:interpolator':'@android:interpolator/fast_out_slow_in'])
     }
 
@@ -124,12 +128,7 @@ abstract class BetaIconResources extends DefaultTask {
             avd.attributes()['android:drawable'] = '@drawable/' + source + '_beta_art'
             track(avd, 'betaPlate', 'scaleX', 365, 260)
             track(avd, 'betaLetters', 'fillAlpha', 530, 174)
-            // The AndroidX compatibility window on API 26–30 only displays a still.
-            def still = new Node(null, 'layer-list', ['xmlns:android':ANDROID])
-            still.appendNode('item', ['android:drawable':'@drawable/ic_launcher_foreground'])
-            still.appendNode('item', ['android:drawable':'@drawable/fuyao_beta_badge'])
-            write(root, 'drawable/' + name, still)
-            write(root, 'drawable-v31/' + name, avd)
+            write(root, 'drawable/' + name, avd)
         }
     }
 }

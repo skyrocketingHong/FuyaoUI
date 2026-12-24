@@ -5,7 +5,10 @@ import android.content.SharedPreferences
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 
 /** Invoke before super.onCreate. The Activity's starting theme owns icon, background and post theme. */
-fun Activity.FuyaoSplashScreen() = installSplashScreen()
+fun Activity.FuyaoSplashScreen(): androidx.core.splashscreen.SplashScreen {
+    AppIconSwitcher.prepareLaunch(this)
+    return installSplashScreen()
+}
 
 enum class Accent {
     Default, Wallpaper, Indigo, Sky, Jade, Rose, Amber, Violet,

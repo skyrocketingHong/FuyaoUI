@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FuyaoCatalog.Starting.Rose" parent="Theme.FuyaoCatalog.Starting">
+        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_splash_catalog_rose</item>
+    </style>
+    <style name="Theme.FuyaoCatalog.Starting.Obsidian" parent="Theme.FuyaoCatalog.Starting">
+        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_splash_catalog_obsidian</item>
+    </style>
+    <style name="Theme.FuyaoCatalog.Starting.Monet" parent="Theme.FuyaoCatalog.Starting">
+        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_splash_catalog_monet</item>
+    </style>
+    <style name="Theme.FuyaoCatalog.Starting.Classic" parent="Theme.FuyaoCatalog.Starting">
+        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_splash_catalog_classic</item>
+    </style>
+</resources>

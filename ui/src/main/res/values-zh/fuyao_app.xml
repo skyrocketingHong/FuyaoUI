@@ -207,5 +207,9 @@
     <string name="fuyao_app_icon_shape_rounded">圆角方形</string>
     <string name="fuyao_app_icon_shape_circle">圆形</string>
     <string name="fuyao_app_icon_shape_themed">主题单色</string>
+    <string name="fuyao_icon_splash">开屏动画</string>
+    <string name="fuyao_icon_replay">重播动画</string>
+    <string name="fuyao_icon_apply">确认切换</string>
+    <string name="fuyao_icon_failed">图标切换失败，请重试。</string>
     <string name="fuyao_app_icon_hint">桌面启动器更新图标可能需要片刻，部分启动器在切换图标时可能会短暂关闭应用。</string>
 </resources>

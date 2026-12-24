@@ -209,5 +209,9 @@
     <string name="fuyao_app_icon_shape_rounded">Abgerundet</string>
     <string name="fuyao_app_icon_shape_circle">Kreis</string>
     <string name="fuyao_app_icon_shape_themed">Thema</string>
+    <string name="fuyao_icon_splash">Startbildschirm</string>
+    <string name="fuyao_icon_replay">Animation wiederholen</string>
+    <string name="fuyao_icon_apply">Anwenden</string>
+    <string name="fuyao_icon_failed">Das Symbol konnte nicht geändert werden. Erneut versuchen.</string>
     <string name="fuyao_app_icon_hint">Der Startbildschirm benötigt möglicherweise einen Moment zur Aktualisierung des Symbols und manche Launcher schließen die App beim Wechsel.</string>
 </resources>

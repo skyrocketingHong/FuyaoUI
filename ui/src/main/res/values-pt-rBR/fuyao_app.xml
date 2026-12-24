@@ -207,5 +207,9 @@
     <string name="fuyao_app_icon_shape_rounded">Arredondado</string>
     <string name="fuyao_app_icon_shape_circle">Circular</string>
     <string name="fuyao_app_icon_shape_themed">Temático</string>
+    <string name="fuyao_icon_splash">Tela de abertura</string>
+    <string name="fuyao_icon_replay">Repetir animação</string>
+    <string name="fuyao_icon_apply">Aplicar</string>
+    <string name="fuyao_icon_failed">Não foi possível alterar o ícone. Tente novamente.</string>
     <string name="fuyao_app_icon_hint">O inicializador da tela inicial pode levar um momento para atualizar o ícone e alguns inicializadores podem fechar o aplicativo ao aplicar a alteração.</string>
 </resources>

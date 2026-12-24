@@ -207,5 +207,9 @@
     <string name="fuyao_app_icon_shape_rounded">角丸</string>
     <string name="fuyao_app_icon_shape_circle">円形</string>
     <string name="fuyao_app_icon_shape_themed">テーマ</string>
+    <string name="fuyao_icon_splash">起動画面</string>
+    <string name="fuyao_icon_replay">もう一度再生</string>
+    <string name="fuyao_icon_apply">変更</string>
+    <string name="fuyao_icon_failed">アイコンを変更できませんでした。もう一度お試しください。</string>
     <string name="fuyao_app_icon_hint">ホーム画面のアイコンが更新されるまで少し時間がかかる場合があり、一部のランチャーでは切り替え時にアプリが閉じることがあります。</string>
 </resources>

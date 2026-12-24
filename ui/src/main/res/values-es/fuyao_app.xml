@@ -209,5 +209,9 @@
     <string name="fuyao_app_icon_shape_rounded">Redondeado</string>
     <string name="fuyao_app_icon_shape_circle">Circular</string>
     <string name="fuyao_app_icon_shape_themed">Temático</string>
+    <string name="fuyao_icon_splash">Pantalla de inicio</string>
+    <string name="fuyao_icon_replay">Repetir animación</string>
+    <string name="fuyao_icon_apply">Aplicar</string>
+    <string name="fuyao_icon_failed">No se pudo cambiar el icono. Inténtalo de nuevo.</string>
     <string name="fuyao_app_icon_hint">El lanzador de inicio puede tardar un momento en actualizar el icono y algunos lanzadores pueden cerrar la aplicación al aplicar el cambio.</string>
 </resources>

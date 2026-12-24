@@ -17,6 +17,9 @@
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
             android:label="${appLabel}">
+            <meta-data
+                android:name="ing.fuyaoskyrocket.ui.SPLASH_THEME"
+                android:resource="@style/Theme.FuyaoCatalog.Starting" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -30,6 +33,9 @@
             android:icon="@mipmap/ic_launcher_rose"
             android:roundIcon="@mipmap/ic_launcher_rose_round"
             android:label="${appLabel}">
+            <meta-data
+                android:name="ing.fuyaoskyrocket.ui.SPLASH_THEME"
+                android:resource="@style/Theme.FuyaoCatalog.Starting.Rose" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -43,6 +49,9 @@
             android:icon="@mipmap/ic_launcher_obsidian"
             android:roundIcon="@mipmap/ic_launcher_obsidian_round"
             android:label="${appLabel}">
+            <meta-data
+                android:name="ing.fuyaoskyrocket.ui.SPLASH_THEME"
+                android:resource="@style/Theme.FuyaoCatalog.Starting.Obsidian" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -56,6 +65,9 @@
             android:icon="@mipmap/ic_launcher_monet"
             android:roundIcon="@mipmap/ic_launcher_monet_round"
             android:label="${appLabel}">
+            <meta-data
+                android:name="ing.fuyaoskyrocket.ui.SPLASH_THEME"
+                android:resource="@style/Theme.FuyaoCatalog.Starting.Monet" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -69,6 +81,9 @@
             android:icon="@mipmap/ic_launcher_classic"
             android:roundIcon="@mipmap/ic_launcher_classic_round"
             android:label="${appLabel}">
+            <meta-data
+                android:name="ing.fuyaoskyrocket.ui.SPLASH_THEME"
+                android:resource="@style/Theme.FuyaoCatalog.Starting.Classic" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

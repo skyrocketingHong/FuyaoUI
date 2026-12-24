@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/ic_launcher_classic_artwork">
+    <target android:name="rear" android:animation="@animator/splash_classic_rear"/>
+    <target android:name="panel" android:animation="@animator/splash_classic_panel"/>
+    <target android:name="knob" android:animation="@animator/splash_classic_switch"/>
+    <target android:name="progress" android:animation="@animator/splash_classic_progress"/>
+</animated-vector>

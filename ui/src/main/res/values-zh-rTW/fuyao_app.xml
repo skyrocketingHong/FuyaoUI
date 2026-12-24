@@ -207,5 +207,9 @@
     <string name="fuyao_app_icon_shape_rounded">圓角方形</string>
     <string name="fuyao_app_icon_shape_circle">圓形</string>
     <string name="fuyao_app_icon_shape_themed">主題單色</string>
+    <string name="fuyao_icon_splash">啟動畫面</string>
+    <string name="fuyao_icon_replay">重播動畫</string>
+    <string name="fuyao_icon_apply">確認切換</string>
+    <string name="fuyao_icon_failed">無法切換圖示，請再試一次。</string>
     <string name="fuyao_app_icon_hint">主畫面啟動器更新圖示可能需要片刻，部分啟動器在切換圖示時可能會短暫關閉應用程式。</string>
 </resources>

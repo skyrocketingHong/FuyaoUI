@@ -187,7 +187,7 @@ class FuyaoApkPlugin implements Plugin<Project> {
             task.centerY.set(spec.betaBadgeCenterY)
             task.artwork.from(project.fileTree('src/main/res') {
                 include 'mipmap-anydpi*/ic_launcher*.xml', 'drawable/ic_launcher*monochrome.xml',
-                    'drawable/avd_splash_*.xml', 'drawable/ic_splash_*.xml', 'drawable/ic_launcher_artwork.xml'
+                    'drawable/avd_splash_*.xml', 'drawable/ic_splash_*.xml', 'drawable/ic_launcher*_artwork.xml'
             })
             task.outputDir.set(project.layout.buildDirectory.dir('generated/fuyaoBetaIcons/res'))
         }

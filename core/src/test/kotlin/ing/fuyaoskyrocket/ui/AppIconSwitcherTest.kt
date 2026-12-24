@@ -51,6 +51,21 @@ class AppIconSwitcherTest {
         assertNull(AppIconSwitcher.resolveActive(emptyList()))
     }
 
+    @Test
+    fun changesOnlyAffectedAliasesAndEnablesTheNewOneFirst() {
+        val initial = listOf(defaultIcon, darkIcon, emeraldIcon).associateWith {
+            PackageManager.COMPONENT_ENABLED_STATE_DEFAULT
+        }
+        assertEquals(emptyList<AppIconOption>(), AppIconSwitcher.changesFor(initial, defaultIcon.id))
+        assertEquals(listOf(emeraldIcon, defaultIcon), AppIconSwitcher.changesFor(initial, emeraldIcon.id))
+        val switched = initial + mapOf(
+            defaultIcon to PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+            emeraldIcon to PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+        )
+        assertEquals(listOf(defaultIcon, emeraldIcon), AppIconSwitcher.changesFor(switched, defaultIcon.id))
+        assertEquals(listOf(darkIcon, emeraldIcon), AppIconSwitcher.changesFor(switched, darkIcon.id))
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun rejectsRelativeAliasNames() {
         AppIconOption("bad", ".LauncherDefault", "Bad", 1)
