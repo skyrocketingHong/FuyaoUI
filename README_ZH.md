@@ -37,7 +37,7 @@ Fuyao UI 为扶摇系列 Android 应用提供统一组件层、整应用骨架�
 构建、测试并检查全部模块与 Catalog 安装包：
 
 ```sh
-./gradlew :core:test :ui:test :liquidglass:test :alwave:test :core:assembleRelease :ui:assembleRelease :liquidglass:assembleRelease :alwave:assembleRelease :catalog:assembleRelease
+./gradlew :core:test :ui:test :liquidglass:test :alwave:test :core:assembleRelease :ui:assembleRelease :liquidglass:assembleRelease :alwave:assembleRelease :catalog:assembleDebug
 ./gradlew :core:lintRelease :ui:lintRelease :liquidglass:lintRelease :alwave:lintRelease :catalog:lintRelease
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
@@ -45,7 +45,7 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 构建产物：
 
 - 库模块的 AAR 位于各模块的 `build/outputs/aar/` 目录
-- Catalog 安装包位于 `catalog/build/outputs/apk/release/`
+- Catalog 安装包位于 `catalog/build/outputs/apk/debug/`
 
 未配置私钥时，本地 Release 默认使用 Android 调试证书签名。如需私有签名，可将 [signing.properties.example](signing.properties.example) 复制为已忽略的 `signing.properties` 并填写全部四项。覆盖安装本地版本时需保持证书一致。
 

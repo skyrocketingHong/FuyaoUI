@@ -37,7 +37,7 @@ Fuyao UI provides a unified component layer, app shell, settings stack, progress
 Build, test, and lint all modules plus the Catalog APK:
 
 ```sh
-./gradlew :core:test :ui:test :liquidglass:test :alwave:test :core:assembleRelease :ui:assembleRelease :liquidglass:assembleRelease :alwave:assembleRelease :catalog:assembleRelease
+./gradlew :core:test :ui:test :liquidglass:test :alwave:test :core:assembleRelease :ui:assembleRelease :liquidglass:assembleRelease :alwave:assembleRelease :catalog:assembleDebug
 ./gradlew :core:lintRelease :ui:lintRelease :liquidglass:lintRelease :alwave:lintRelease :catalog:lintRelease
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
@@ -45,7 +45,7 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 Outputs:
 
 - Library AARs under each module's `build/outputs/aar/` directory
-- Catalog APK at `catalog/build/outputs/apk/release/`
+- Catalog APK at `catalog/build/outputs/apk/debug/`
 
 Local Release builds fall back to the Android debug certificate when no private keystore is configured. To sign with a private key, copy [signing.properties.example](signing.properties.example) to gitignored `signing.properties` and fill in all four values. Keep the same certificate when updating an existing local install.
 

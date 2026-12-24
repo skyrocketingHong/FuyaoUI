@@ -71,7 +71,7 @@ Publishing `core` also stages the APK plugin and the `diagnostics` library. Dist
 | release | None | Release key, production |
 | debug | .beta | Independent development key, Beta label |
 
-Local builds default to signed Release APKs. Pushes to `main`, `beta`, `beta/**` or `vY.M.P-beta…` tags build only signed, debuggable Beta APKs as Actions artifacts. Only stable `vY.M.P` tags enter the release workflow. Run `./gradlew :catalog:assembleRelease`, then `python3 tools/android_ci.py check FuyaoUI . release` with `ANDROID_HOME` set. Local development certificate fallback is for testing only.
+Use signed Beta APKs (the Gradle debug variant) for local development. Select Release explicitly for production builds. Pushes to `main`, `beta`, `beta/**` or `vY.M.P-beta…` tags build only signed, debuggable Beta APKs as Actions artifacts. Only stable `vY.M.P` tags enter the release workflow. Run `./gradlew :catalog:assembleDebug`, then `python3 tools/android_ci.py check FuyaoUI . beta` with `ANDROID_HOME` set. Local development certificate fallback is for testing only.
 
 ### Integration and release checkpoints
 

@@ -71,7 +71,7 @@ python3 tools/consumers.py Keyboard
 | release | 无 | 发布证书，正式版 |
 | debug | .beta | 独立开发证书，应用名加 Beta |
 
-本地默认打包签名 Release。推送到 `main`、`beta`、`beta/**` 或推送 `vY.M.P-beta…` 标签时，GitHub Actions 仅打包可调试的签名 Beta，产物保存在 Actions，不创建 Release。只有正式版本标签 `vY.M.P` 进入发布流程。 通过 `./gradlew :catalog:assembleRelease` 生成正式包，再用 `python3 tools/android_ci.py check FuyaoUI . release` 验签。需设置 `ANDROID_HOME`。缺少正式签名配置时的本机开发证书回退只供测试。
+本地默认打包签名 Beta（Gradle 的 debug 变体），仅按明确要求或正式发布流程构建 Release。推送到 `main`、`beta`、`beta/**` 或推送 `vY.M.P-beta…` 标签时，GitHub Actions 仅打包可调试的签名 Beta，产物保存在 Actions，不创建 Release。只有正式版本标签 `vY.M.P` 进入发布流程。 通过 `./gradlew :catalog:assembleDebug` 生成 Beta 包，再用 `python3 tools/android_ci.py check FuyaoUI . beta` 验签。需设置 `ANDROID_HOME`。缺少正式签名配置时的本机开发证书回退只供测试。
 
 ### 新应用接入与换版
 
