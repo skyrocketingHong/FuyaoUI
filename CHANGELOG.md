@@ -4,7 +4,9 @@ English | [简体中文](./CHANGELOG_ZH.md)
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## 27 (2026-12-17)
+## 27 (2026-12-24)
+
+> Fuyao UI Catalog now uses the production signing certificate. If you installed a local build signed with a development certificate, record your preferences before removing it and installing this Release APK. The separate Beta package remains debuggable.
 
 Initial release of Fuyao UI (`27.0.0` library artifacts and `27` Catalog APK) for Android 8.0 (API 26) and later.
 

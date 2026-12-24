@@ -4,7 +4,9 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。
 
-## 27（2026-12-17）
+## 27（2026-12-24）
+
+> Fuyao UI Catalog 采用正式签名证书。此前安装过开发证书签名的本地包时，请先记录偏好设置，再卸载旧包并安装正式版 APK。独立的 Beta 包保留调试功能。
 
 Fuyao UI 首次发布（库制品版本 `27.0.0`，Catalog 演示应用版本 `27`），支持 Android 8.0（API 26）及以上。
 
