@@ -13,6 +13,7 @@ FuyaoUI 的 `Activity.FuyaoSplashScreen()` 封装 AndroidX 安装调用。参考
 2. 启动主题继承 `Theme.FuyaoUI.Starting`，在 Android 13 及以后请求 `icon_preferred`，使用透明前景图。核对 `windowSplashScreenBackground`、`windowSplashScreenAnimatedIcon`、`postSplashScreenTheme` 和 `installSplashScreen()` 在 `super.onCreate()` 之前的调用顺序。启动图标取当前应用及变体的资源，核对遮罩安全区。系统读取日夜资源时应用偏好可能尚未就绪，首帧按已恢复外观检查底色、系统栏前景和边距。
 3. 独立入口调用 `FuyaoSplashScreen(store, savedInstanceState)`。整应用基类已在 `super.onCreate` 前调用一次启动屏安装。默认最短显示 800 ms，可选 0 至 3000 ms，0 为不额外等待。保存状态重建时跳过额外时长。已有无参入口仍随首帧退出。确需短暂等待本地启动状态时，保留条件只读已就绪标志并有明确退出上限。不要在逐帧判断中执行 I/O，或等待网络、授权、媒体解码和输入方案部署。长任务及失败重试留在目标页。
 4. 分别验收桌面、分享、快捷磁贴和系统设置入口。保留 Intent、恢复状态及返回栈，配置重建不重复执行导入。热启动和输入法服务唤起不主动显示启动屏。Catalog 内的静态样例不能替代真实冷、温启动验收。
+5. 每款应用的启动图标按真实部件分层编排，终帧对齐静态图形。Beta 由 APK 插件为普通、圆形、主题和经典图标追加右下角圆角铭牌，启动时底板与字母分时入场，避开主体。正式资源不带铭牌。切换图标保留旧选项 ID，新增别名默认禁用。
 
 ## 标题由谁拥有
 

@@ -115,6 +115,8 @@ abstract class FuyaoApk {
     abstract Property<String> getProduct()
     abstract Property<String> getProductVersion()
     abstract RegularFileProperty getBaselineFile()
+    /** Optical vertical center of the Beta mark in the 108-unit adaptive icon. */
+    abstract Property<Float> getBetaBadgeCenterY()
     Provider<String> getMarketingVersion() { productVersion.map { BuildNumbers.display(it) } }
 }
 
@@ -180,6 +182,15 @@ class FuyaoApkPlugin implements Plugin<Project> {
             task.timestamp.set(spec.timestamp)
             task.outputDir.set(project.layout.buildDirectory.dir('generated/fuyaoBuildInfo/res'))
         }
+        spec.betaBadgeCenterY.convention(76.4f)
+        def betaIcons = project.tasks.register('generateBetaIcons', BetaIconResources) { task ->
+            task.centerY.set(spec.betaBadgeCenterY)
+            task.artwork.from(project.fileTree('src/main/res') {
+                include 'mipmap-anydpi*/ic_launcher*.xml', 'drawable/ic_launcher*monochrome.xml',
+                    'drawable/avd_splash_*.xml', 'drawable/ic_splash_*.xml', 'drawable/ic_launcher_artwork.xml'
+            })
+            task.outputDir.set(project.layout.buildDirectory.dir('generated/fuyaoBetaIcons/res'))
+        }
         def components = project.extensions.getByName('androidComponents')
         def requested = project.providers.gradleProperty('buildABI')
             .orElse(project.providers.environmentVariable('BUILD_ABI')).orNull
@@ -211,6 +222,9 @@ class FuyaoApkPlugin implements Plugin<Project> {
             String marketing = spec.marketingVersion.get()
             String name = variant.name
             boolean beta = variant.buildType.startsWith('debug')
+            if (beta) {
+                variant.sources.res.addGeneratedSourceDirectory(betaIcons, { it.outputDir } as kotlin.jvm.functions.Function1)
+            }
             def appId = variant.applicationId
             def plan = numbers.get()
             def build = sequence.map { int n -> (beta ? plan.train : plan.releaseTrain) + plan.digits(n, beta) }

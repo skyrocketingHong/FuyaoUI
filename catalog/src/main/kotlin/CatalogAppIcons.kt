@@ -8,8 +8,9 @@ internal object CatalogLauncherAliases {
     const val Rose = "ing.fuyaoskyrocket.ui.catalog.LauncherRose"
     const val Obsidian = "ing.fuyaoskyrocket.ui.catalog.LauncherObsidian"
     const val Monet = "ing.fuyaoskyrocket.ui.catalog.LauncherMonet"
+    const val Classic = "ing.fuyaoskyrocket.ui.catalog.LauncherClassic"
 
-    val all = listOf(Default, Rose, Obsidian, Monet)
+    val all = listOf(Default, Rose, Obsidian, Monet, Classic)
 }
 
 @Composable
@@ -54,5 +55,12 @@ internal fun catalogAppIcons(): List<AppIconOption> = listOf(
             "Adapts control deck and housing colors to your wallpaper",
             "控件面板与腔体自动跟随系统壁纸配色",
         ),
+    ),
+    AppIconOption(
+        id = "classic",
+        aliasName = CatalogLauncherAliases.Classic,
+        label = label("Classic", "经典"),
+        previewRes = R.mipmap.ic_launcher_classic,
+        summary = label("Original launcher artwork", "使用上一版应用图标"),
     ),
 )
