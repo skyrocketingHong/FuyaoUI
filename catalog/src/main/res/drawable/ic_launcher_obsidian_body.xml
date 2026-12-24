@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer sculpted modular control deck (52x52, r=11) -->
+    <path android:pathData="M 39.00,28.00 L 69.00,28.00 A 11.00,11.00 0 0 1 80.00,39.00 L 80.00,69.00 A 11.00,11.00 0 0 1 69.00,80.00 L 39.00,80.00 A 11.00,11.00 0 0 1 28.00,69.00 L 28.00,39.00 A 11.00,11.00 0 0 1 39.00,28.00 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="34" android:startY="28" android:endX="74" android:endY="80">
+                <item android:color="@color/fuyao_ic_obs_deck_top" android:offset="0.0" />
+                <item android:color="@color/fuyao_ic_obs_deck_mid" android:offset="0.58" />
+                <item android:color="@color/fuyao_ic_obs_deck_bottom" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M 28.0,66.0 L 80.0,66.0 L 80.0,69.0 A 11.0,11.0 0 0 1 69.0,80.0 L 39.0,80.0 A 11.0,11.0 0 0 1 28.0,69.0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="54" android:startY="66" android:endX="54" android:endY="80">
+                <item android:color="#00000000" android:offset="0.0" />
+                <item android:color="#2C000000" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M 39.00,28.60 L 69.00,28.60 A 10.40,10.40 0 0 1 79.40,39.00 L 79.40,69.00 A 10.40,10.40 0 0 1 69.00,79.40 L 39.00,79.40 A 10.40,10.40 0 0 1 28.60,69.00 L 28.60,39.00 A 10.40,10.40 0 0 1 39.00,28.60 Z"
+        android:strokeColor="@color/fuyao_ic_obs_rim" android:strokeWidth="0.9" />
+    <!-- Recessed calm faceplate surface -->
+    <path android:pathData="M 39.60,30.80 L 68.40,30.80 A 8.20,8.20 0 0 1 76.60,39.00 L 76.60,67.20 A 8.20,8.20 0 0 1 68.40,75.40 L 39.60,75.40 A 8.20,8.20 0 0 1 31.40,67.20 L 31.40,39.00 A 8.20,8.20 0 0 1 39.60,30.80 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="34" android:startY="31" android:endX="74" android:endY="75">
+                <item android:color="@color/fuyao_ic_obs_face_top" android:offset="0.0" />
+                <item android:color="@color/fuyao_ic_obs_face_bottom" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Horizontal machined groove separating switch bay & slider bay -->
+    <path android:pathData="M 34.5,56.4 L 73.5,56.4"
+        android:strokeColor="@color/fuyao_ic_obs_groove" android:strokeWidth="1.0" android:strokeLineCap="round" />
+    <path android:pathData="M 34.5,57.3 L 73.5,57.3"
+        android:strokeColor="@color/fuyao_ic_obs_rim" android:strokeAlpha="0.55" android:strokeWidth="0.7" android:strokeLineCap="round" />
+</vector>

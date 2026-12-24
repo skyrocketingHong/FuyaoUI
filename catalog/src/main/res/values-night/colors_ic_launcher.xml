@@ -1,6 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="fuyao_ic_bg_start">#FF24161D</color>
-    <color name="fuyao_ic_bg_end">#FF140C10</color>
-    <color name="fuyao_ic_bg_glow">#33FB7185</color>
+    <!-- Default: Ceramic Modular Control Deck (Night) -->
+    <color name="fuyao_ic_cer_bg_start">#FF1E2228</color>
+    <color name="fuyao_ic_cer_bg_end">#FF101317</color>
+    <color name="fuyao_ic_cer_bg_glow">#16FFFFFF</color>
+    <color name="fuyao_ic_cer_well_fill">#78050608</color>
+    <color name="fuyao_ic_cer_well_rim">#1AFFFFFF</color>
+    <!-- Brand: Rose Acrylic Deck (Night) -->
+    <color name="fuyao_ic_rose_bg_start">#FF24141B</color>
+    <color name="fuyao_ic_rose_bg_end">#FF120A0E</color>
+    <color name="fuyao_ic_rose_bg_glow">#38FB7185</color>
+    <color name="fuyao_ic_rose_well_fill">#640D0509</color>
+    <color name="fuyao_ic_rose_well_rim">#30FB7185</color>
+    <!-- Dynamic Monet (Night fallback) -->
+    <color name="fuyao_ic_monet_bg_start">#FF22181D</color>
+    <color name="fuyao_ic_monet_bg_end">#FF120C0F</color>
+    <color name="fuyao_ic_monet_well_fill">#55000000</color>
+    <color name="fuyao_ic_monet_well_rim">#24FFFFFF</color>
+    <color name="fuyao_ic_monet_deck_top">#FF9C4D6E</color>
+    <color name="fuyao_ic_monet_deck_mid">#FF6B2D48</color>
+    <color name="fuyao_ic_monet_deck_bottom">#FF421A2C</color>
+    <color name="fuyao_ic_monet_face_top">#FF4D2235</color>
+    <color name="fuyao_ic_monet_face_bottom">#FF632D45</color>
+    <color name="fuyao_ic_monet_rim">#33FFFFFF</color>
+    <color name="fuyao_ic_monet_groove">#580B0408</color>
+    <color name="fuyao_ic_monet_accent_start">#FFF49BBE</color>
+    <color name="fuyao_ic_monet_accent_end">#FFC75884</color>
+    <color name="fuyao_ic_monet_knob_top">#FFFFFFFF</color>
+    <color name="fuyao_ic_monet_knob_bottom">#FFEAD8E0</color>
+    <color name="fuyao_ic_monet_rail">#600C0509</color>
 </resources>

@@ -170,6 +170,7 @@ class MainActivity : FuyaoGlassActivity() {
                     ), compareStyles = true, details = details))
                 }
             },
+            appIcons = catalogAppIcons(),
         )
     }
 }

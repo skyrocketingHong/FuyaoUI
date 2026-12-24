@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Soft ambient glow around toggle channel -->
+    <group android:pivotX="54" android:pivotY="44.2" android:scaleX="1.25" android:scaleY="0.72">
+        <path android:pathData="M 34,24 L 74,24 L 74,64 L 34,64 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="radial" android:centerX="54" android:centerY="44.2" android:gradientRadius="16.5">
+                    <item android:color="@color/fuyao_ic_cer_accent_glow" android:offset="0.0" />
+                    <item android:color="@color/fuyao_ic_cer_accent_glow_mid" android:offset="0.45" />
+                    <item android:color="@color/fuyao_ic_cer_accent_glow_end" android:offset="1.0" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+    <!-- Upper control: Recessed tactile toggle track (36.5..71.5, y=37..51.4) -->
+    <path android:pathData="M 43.70,36.50 L 64.30,36.50 A 7.70,7.70 0 0 1 72.00,44.20 L 72.00,44.20 A 7.70,7.70 0 0 1 64.30,51.90 L 43.70,51.90 A 7.70,7.70 0 0 1 36.00,44.20 L 36.00,44.20 A 7.70,7.70 0 0 1 43.70,36.50 Z" android:fillColor="#34000000" />
+    <path android:pathData="M 43.70,37.10 L 64.30,37.10 A 7.10,7.10 0 0 1 71.40,44.20 L 71.40,44.20 A 7.10,7.10 0 0 1 64.30,51.30 L 43.70,51.30 A 7.10,7.10 0 0 1 36.60,44.20 L 36.60,44.20 A 7.10,7.10 0 0 1 43.70,37.10 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="36.6" android:startY="37.1" android:endX="71.4" android:endY="51.3">
+                <item android:color="@color/fuyao_ic_cer_accent_start" android:offset="0.0" />
+                <item android:color="@color/fuyao_ic_cer_accent_end" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Crisp vertical ON mark -->
+    <path android:pathData="M 44.8,41.6 L 44.8,46.8"
+        android:strokeColor="#D8FFFFFF" android:strokeWidth="1.9" android:strokeLineCap="round" />
+    <!-- Sculpted spherical toggle thumb + contact shadow -->
+    <path android:pathData="M 64.20,39.50 A 5.70,5.70 0 1,0 64.20,50.90 A 5.70,5.70 0 1,0 64.20,39.50 Z" android:fillColor="#44000000" />
+    <path android:pathData="M 64.20,38.70 A 5.50,5.50 0 1,0 64.20,49.70 A 5.50,5.50 0 1,0 64.20,38.70 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="61" android:startY="39" android:endX="67" android:endY="50">
+                <item android:color="@color/fuyao_ic_cer_knob_top" android:offset="0.0" />
+                <item android:color="@color/fuyao_ic_cer_knob_bottom" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M 62.80,41.10 A 1.50,1.50 0 1,0 62.80,44.10 A 1.50,1.50 0 1,0 62.80,41.10 Z" android:fillColor="#99FFFFFF" />
+
+    <!-- Lower control: Recessed linear slider rail + active fill + tactile thumb -->
+    <path android:pathData="M 38.90,63.40 L 69.10,63.40 A 2.40,2.40 0 0 1 71.50,65.80 L 71.50,65.80 A 2.40,2.40 0 0 1 69.10,68.20 L 38.90,68.20 A 2.40,2.40 0 0 1 36.50,65.80 L 36.50,65.80 A 2.40,2.40 0 0 1 38.90,63.40 Z"
+        android:fillColor="@color/fuyao_ic_cer_rail" />
+    <path android:pathData="M 38.90,63.40 L 56.10,63.40 A 2.40,2.40 0 0 1 58.50,65.80 L 58.50,65.80 A 2.40,2.40 0 0 1 56.10,68.20 L 38.90,68.20 A 2.40,2.40 0 0 1 36.50,65.80 L 36.50,65.80 A 2.40,2.40 0 0 1 38.90,63.40 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="36.5" android:startY="65.8" android:endX="58.5" android:endY="65.8">
+                <item android:color="@color/fuyao_ic_cer_accent_start" android:offset="0.0" />
+                <item android:color="@color/fuyao_ic_cer_accent_end" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M 58.20,62.30 A 4.20,4.20 0 1,0 58.20,70.70 A 4.20,4.20 0 1,0 58.20,62.30 Z" android:fillColor="#3A000000" />
+    <path android:pathData="M 58.20,61.90 A 3.90,3.90 0 1,0 58.20,69.70 A 3.90,3.90 0 1,0 58.20,61.90 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="56" android:startY="62" android:endX="60" android:endY="70">
+                <item android:color="@color/fuyao_ic_cer_knob_top" android:offset="0.0" />
+                <item android:color="@color/fuyao_ic_cer_knob_bottom" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

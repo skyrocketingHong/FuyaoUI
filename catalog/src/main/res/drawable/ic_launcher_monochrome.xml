@@ -4,36 +4,14 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- 后层主题卡片可见外框 -->
-    <path
-        android:pathData="M42,64.5 L38.5,64.5 A8.5,8.5 0 0 1 30,56 L30,38.5 A8.5,8.5 0 0 1 38.5,30 L56,30 A8.5,8.5 0 0 1 64.5,38.5 L64.5,42"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="3.4"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round" />
-    <!-- 前层液态玻璃控件面板 -->
-    <path
-        android:pathData="M51,42 L69,42 A9,9 0 0 1 78,51 L78,69 A9,9 0 0 1 69,78 L51,78 A9,9 0 0 1 42,69 L42,51 A9,9 0 0 1 51,42 Z"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="3.4"
-        android:strokeLineJoin="round" />
-    <!-- 开关外框与圆钮 -->
-    <path
-        android:pathData="M53.5,50 L66.5,50 A5,5 0 0 1 71.5,55 L71.5,55 A5,5 0 0 1 66.5,60 L53.5,60 A5,5 0 0 1 48.5,55 L48.5,55 A5,5 0 0 1 53.5,50 Z"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="2.4" />
-    <path
-        android:pathData="M66.2,52.2 A2.8,2.8 0 1,0 66.2,57.8 A2.8,2.8 0 1,0 66.2,52.2 Z"
-        android:fillColor="#FFFFFFFF" />
-    <!-- 滑条控件 -->
-    <path
-        android:pathData="M50,68 L63.5,68"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="3.4"
-        android:strokeLineCap="round" />
-    <path
-        android:pathData="M67.5,68 L70,68"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="2.4"
-        android:strokeLineCap="round" />
+    <path android:pathData="M 41.00,31.00 L 67.00,31.00 A 10.00,10.00 0 0 1 77.00,41.00 L 77.00,67.00 A 10.00,10.00 0 0 1 67.00,77.00 L 41.00,77.00 A 10.00,10.00 0 0 1 31.00,67.00 L 31.00,41.00 A 10.00,10.00 0 0 1 41.00,31.00 Z"
+        android:strokeColor="#FFFFFFFF" android:strokeWidth="3.4" />
+    <!-- Pill toggle outline + right thumb -->
+    <path android:pathData="M 45.00,40.00 L 63.00,40.00 A 6.50,6.50 0 0 1 69.50,46.50 L 69.50,46.50 A 6.50,6.50 0 0 1 63.00,53.00 L 45.00,53.00 A 6.50,6.50 0 0 1 38.50,46.50 L 38.50,46.50 A 6.50,6.50 0 0 1 45.00,40.00 Z"
+        android:strokeColor="#FFFFFFFF" android:strokeWidth="2.8" />
+    <path android:pathData="M 63.00,42.70 A 3.80,3.80 0 1,0 63.00,50.30 A 3.80,3.80 0 1,0 63.00,42.70 Z" android:fillColor="#FFFFFFFF" />
+    <!-- Linear slider rail + thumb -->
+    <path android:pathData="M 39.5,64.0 L 52.0,64.0 M 63.0,64.0 L 68.5,64.0"
+        android:strokeColor="#FFFFFFFF" android:strokeWidth="3.0" android:strokeLineCap="round" />
+    <path android:pathData="M 57.50,60.40 A 3.60,3.60 0 1,0 57.50,67.60 A 3.60,3.60 0 1,0 57.50,60.40 Z" android:fillColor="#FFFFFFFF" />
 </vector>
