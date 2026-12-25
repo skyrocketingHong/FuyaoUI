@@ -47,7 +47,7 @@
 
 新应用继承 `FuyaoActivity`（需要玻璃效果用 `FuyaoGlassActivity`）；已有 Activity 可在 Compose 中直接调用 `FuyaoApp` 传入偏好存储和 `AppSpec`；保留已有路由图时可在 `FuyaoTheme` 内使用 `FuyaoScreen`；仅需风格切换时使用 `FuyaoStyleHost` 与 `FuyaoStylePreference`。同一页面始终只有一个导航与安全区负责人。
 
-先按[接入与验收](Integration_ZH.md)发布本地 Maven 仓库并通过 `-PfuyaoRepository=<uri>` 传入路径。下方单模块示例只需 `ing.fuyaoskyrocket.ui:ui:27.0.0`（正式产品请替换示例文案为本地化资源；新工程沿用 Catalog 的 3 GB Gradle 堆内存以通过 Release 混淆缩减）：
+先按[接入与验收](Integration_ZH.md)发布本地 Maven 仓库并通过 `-PfuyaoRepository=<uri>` 传入路径。下方单模块示例只需 `ing.fuyaoskyrocket.ui:ui:27.1.0`（正式产品请替换示例文案为本地化资源；新工程沿用 Catalog 的 3 GB Gradle 堆内存以通过 Release 混淆缩减）：
 
 `gradle.properties`
 
@@ -92,7 +92,7 @@ android {
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
     } }
 }
-dependencies { implementation("ing.fuyaoskyrocket.ui:ui:27.0.0") }
+dependencies { implementation("ing.fuyaoskyrocket.ui:ui:27.1.0") }
 ```
 
 `src/main/res/values/styles.xml`

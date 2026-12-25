@@ -162,7 +162,7 @@
     "id": "FuyaoALWave",
     "path": "alwave/src/main/kotlin/ing/fuyaoskyrocket/ui/alwave/ALWave.kt",
     "coords": [
-      "ing.fuyaoskyrocket.ui:alwave:27.0.0",
+      "ing.fuyaoskyrocket.ui:alwave:27.1.0",
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00"
     ],
@@ -194,7 +194,7 @@
     "id": "FuyaoALWaveSettings",
     "path": "alwave/src/main/kotlin/ing/fuyaoskyrocket/ui/alwave/Controls.kt",
     "coords": [
-      "ing.fuyaoskyrocket.ui:alwave:27.0.0",
+      "ing.fuyaoskyrocket.ui:alwave:27.1.0",
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00"
     ],

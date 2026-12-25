@@ -4,6 +4,31 @@
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。
 
+## 27.1（2026-12-25）
+
+Catalog 新增四款分层启动图标，并在切换前提供图标与启动屏预览确认；启动别名可绑定各自的启动主题。库制品版本更新至 `27.1.0`，最低运行要求仍为 Android 8.0（API 26）。
+
+### 新增
+
+- **分层启动图标**：Catalog 在默认的陶白控件板之外新增「莓红晶面」「暗夜黑曜」「动态莫奈」与「经典」四款图标；`ing.fuyaoskyrocket.ui.apk` 插件为 Beta 构建生成圆角 Beta 铭牌与分层启动动画资源，正式版资源不打包铭牌。
+- **图标与启动屏预览确认**：在共享图标设置页选择图标时，先弹出确认弹窗，展示浅色与深色下的自适应图标和可重播的分层启动动画后再提交。取消不写入任何状态；切换失败时回滚已修改的别名，并在适用时恢复原来的启动主题。动画与重播均遵循系统减少动效设置。
+- **按图标绑定启动主题**：新增公开接口 `AppIconSwitcher.splashTheme(context, option)`，读取启动别名上的 `ing.fuyaoskyrocket.ui.SPLASH_THEME` 元数据。`FuyaoSplashScreen()` 在启动前对齐当前启动图标对应的启动主题；`AppIconSwitcher.apply` 在 Android 12 及以上先写入目标启动主题再切换别名，失败时回滚。
+
+### 变更
+
+- **按当前主题组装应用描述**：`FuyaoApp` 改为在当前主题环境内求值宿主的 `AppSpec`，使应用描述构建页面时能读取当前主题与外观状态，并从该结果读取 `appIcons`。
+- **本地默认构建类型**：日常本地构建默认产出可调试的签名 Beta 包（包名后缀 `.beta`，名称带 `Beta`）；正式 Release 包仅在明确要求或正式版本标签流程中构建。
+
+### 修复
+
+- **冷缓存依赖校验完整性**：补全 `gradle/verification-metadata.xml` 在全新 CI 和消费端发布任务中需要核验的记录，包括父 POM、BOM 元数据、Maven Central 上的 Compose 插件 marker POM 以及 Linux 平台的 `aapt2` 包。
+
+### 兼容性与限制
+
+- 最低运行要求仍为 Android 8.0（API 26）。库制品（`core`、`ui`、`liquidglass`、`alwave` 与 `diagnostics`）版本均为 `27.1.0`，仍仅发布到本地 Maven 暂存仓库（`build/repository`）；构建需 `compileSdk 37.2`（仅使用 `core` 时为 `37.0`）。
+- 既有 `AppIconOption` 标识与公开方法签名保持兼容。在 Android 12（API 31）及以上切换声明了 `ing.fuyaoskyrocket.ui.SPLASH_THEME` 元数据的别名时，`AppIconSwitcher.apply` 需要传入 `Activity` 以更新启动主题；未声明该元数据的别名保持原启动主题，不要求 `Activity`。
+- 正式版与 Beta 仍为相互独立的包名并使用不同证书签名。本地构建 Release 时优先使用 `signing.properties` 指定的证书，缺失时回退到本机开发证书，仅限测试用途。
+
 ## 27（2026-12-24）
 
 > Fuyao UI Catalog 采用正式签名证书。此前安装过开发证书签名的本地包时，请先记录偏好设置，再卸载旧包并安装正式版 APK。独立的 Beta 包保留调试功能。

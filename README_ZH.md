@@ -15,7 +15,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&amp;logoColor=white" alt="Android 8.0+">
   <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4" alt="Jetpack Compose">
-  <img src="https://img.shields.io/badge/version-27.0.0-blue" alt="版本 27.0.0">
+  <img src="https://img.shields.io/badge/version-27.1.0-blue" alt="版本 27.1.0">
   <a href="NOTICE"><img src="https://img.shields.io/badge/licenses-see%20NOTICE-lightgrey" alt="许可见 NOTICE"></a>
 </p>
 
@@ -53,11 +53,11 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 
 ## 快速接入
 
-制品目前发布到本地 `build/repository`（坐标组 `ing.fuyaoskyrocket.ui`，版本 `27.0.0`，未配置公开 Maven 仓库）：
+制品目前发布到本地 `build/repository`（坐标组 `ing.fuyaoskyrocket.ui`，版本 `27.1.0`，未配置公开 Maven 仓库）：
 
-- **常规应用**：引用 `ing.fuyaoskyrocket.ui:ui:27.0.0`，继承 `FuyaoActivity`。
-- **液态玻璃顶栏或底栏**：改用 `ing.fuyaoskyrocket.ui:liquidglass:27.0.0`，继承 `FuyaoGlassActivity`（已包含基础依赖，无需重复声明 `ui`）。
-- **音频频谱**：按需添加 `ing.fuyaoskyrocket.ui:alwave:27.0.0`（依赖 `ui`，详见 [docs/ALWave_ZH.md](docs/ALWave_ZH.md)）。
+- **常规应用**：引用 `ing.fuyaoskyrocket.ui:ui:27.1.0`，继承 `FuyaoActivity`。
+- **液态玻璃顶栏或底栏**：改用 `ing.fuyaoskyrocket.ui:liquidglass:27.1.0`，继承 `FuyaoGlassActivity`（已包含基础依赖，无需重复声明 `ui`）。
+- **音频频谱**：按需添加 `ing.fuyaoskyrocket.ui:alwave:27.1.0`（依赖 `ui`，详见 [docs/ALWave_ZH.md](docs/ALWave_ZH.md)）。
 
 应用只需返回描述页面、设置和回调的 `AppSpec`，由库统一处理导航、安全区、标题、偏好、关于、许可和预测性返回，业务数据、权限与操作仍归应用管理。已有导航栈的应用也可以按需嵌入 `SettingsPages`、`FuyaoSettings`、`FuyaoScreen`、`FuyaoScaffold` 或 `FuyaoGlassNavigation`。
 

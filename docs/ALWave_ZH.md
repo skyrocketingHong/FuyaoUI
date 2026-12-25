@@ -11,7 +11,7 @@
 从本地 Maven 仓库添加依赖：
 
 ```kotlin
-implementation("ing.fuyaoskyrocket.ui:alwave:27.0.0")
+implementation("ing.fuyaoskyrocket.ui:alwave:27.1.0")
 ```
 
 - 仅依赖 `ui`，不需要 `liquidglass`，库内也不声明录音权限。

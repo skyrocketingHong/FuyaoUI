@@ -15,7 +15,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&amp;logoColor=white" alt="Android 8.0+">
   <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4" alt="Jetpack Compose">
-  <img src="https://img.shields.io/badge/version-27.0.0-blue" alt="Version 27.0.0">
+  <img src="https://img.shields.io/badge/version-27.1.0-blue" alt="Version 27.1.0">
   <a href="NOTICE"><img src="https://img.shields.io/badge/licenses-see%20NOTICE-lightgrey" alt="Licenses in NOTICE"></a>
 </p>
 
@@ -53,11 +53,11 @@ Select an ABI using `output-metadata.json`. See [packaging](docs/Integration.md#
 
 ## Quick Integration
 
-Artifacts are published locally to `build/repository` under group `ing.fuyaoskyrocket.ui` (version `27.0.0`; no public Maven repository is configured):
+Artifacts are published locally to `build/repository` under group `ing.fuyaoskyrocket.ui` (version `27.1.0`; no public Maven repository is configured):
 
-- **Standard apps**: Depend on `ing.fuyaoskyrocket.ui:ui:27.0.0` and extend `FuyaoActivity`.
-- **Glass toolbar or dock**: Depend on `ing.fuyaoskyrocket.ui:liquidglass:27.0.0` and extend `FuyaoGlassActivity` (replaces the base coordinate—no duplicate declaration needed).
-- **Audio spectrum**: Add `ing.fuyaoskyrocket.ui:alwave:27.0.0` (depends on `ui`; see [docs/ALWave.md](docs/ALWave.md)).
+- **Standard apps**: Depend on `ing.fuyaoskyrocket.ui:ui:27.1.0` and extend `FuyaoActivity`.
+- **Glass toolbar or dock**: Depend on `ing.fuyaoskyrocket.ui:liquidglass:27.1.0` and extend `FuyaoGlassActivity` (replaces the base coordinate—no duplicate declaration needed).
+- **Audio spectrum**: Add `ing.fuyaoskyrocket.ui:alwave:27.1.0` (depends on `ui`; see [docs/ALWave.md](docs/ALWave.md)).
 
 Return an `AppSpec` describing your pages, settings, and callbacks. The library handles navigation, insets, headings, preferences, About, licenses, and predictive back, while your app owns business data, permissions, and actions. Existing navigation graphs can embed `SettingsPages`, `FuyaoSettings`, `FuyaoScreen`, `FuyaoScaffold`, or `FuyaoGlassNavigation` incrementally.
 
