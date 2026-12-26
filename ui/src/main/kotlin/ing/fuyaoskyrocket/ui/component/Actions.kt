@@ -52,6 +52,10 @@ fun FuyaoFloatingAction(label: String, onClick: () -> Unit, modifier: Modifier =
 
 @Composable
 fun FuyaoBadge(count: Int) {
+    if (count > 0 && AppUiTheme.policy.controls == AppControlFamily.Mochi) {
+        ui.feice.mochi.basic.MochiBadge(count.toString())
+        return
+    }
     if (count > 0) {
         val palette = AppUiTheme.palette
         FuyaoText(count.toString(), Modifier.clip(CircleShape).background(palette.accent)
@@ -87,6 +91,9 @@ fun FuyaoListRow(
     when {
         AppUiTheme.policy.controls == AppControlFamily.Material3 ->
             MaterialDirectoryRow(title, value, enabled, groupIndex, groupSize, materialIcon, null, onClick)
+        AppUiTheme.policy.controls == AppControlFamily.Mochi ->
+            ui.feice.mochi.list.MochiListRow(title, subtitle = value, enabled = enabled, chevron = true,
+                leading = preferenceLeading(materialIcon, enabled), onClick = onClick)
         AppUiTheme.policy.controls == AppControlFamily.Miuix ->
             top.yukonga.miuix.kmp.preference.ArrowPreference(title = title, summary = value, enabled = enabled,
                 startAction = preferenceLeading(materialIcon, enabled), onClick = onClick)
@@ -160,6 +167,10 @@ fun FuyaoConfirmDialog(visible: Boolean, title: String, message: String, accept:
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
 fun FuyaoTooltip(label: String, content: @Composable () -> Unit) {
+    if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
+        ui.feice.mochi.basic.MochiTooltip(label, content = content)
+        return
+    }
     if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
         TooltipBox(TooltipDefaults.rememberPlainTooltipPositionProvider(),
             tooltip = { PlainTooltip { Text(label) } }, state = rememberTooltipState(), content = content)
@@ -182,6 +193,11 @@ fun FuyaoLoading(message: String) {
 
 @Composable
 fun FuyaoEmptyState(message: String, action: String, onClick: () -> Unit) {
+    if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
+        ui.feice.mochi.basic.MochiEmptyState(message, Modifier.padding(16.dp),
+            action = { FuyaoButton(action, onClick) })
+        return
+    }
     Column(Modifier.padding(16.dp)) {
         FuyaoText(message)
         FuyaoButton(action, onClick)

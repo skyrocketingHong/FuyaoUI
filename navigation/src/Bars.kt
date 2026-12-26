@@ -1,5 +1,6 @@
 package ing.fuyaoskyrocket.ui
 
+import ing.fuyaoskyrocket.ui.mochi.MochiDestinations
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.BottomNavigationItem
 import androidx.compose.material3.NavigationBarItem
@@ -42,6 +43,7 @@ fun FuyaoNavigationBar(state: NavigationItems, background: DockBackground? = nul
                     selectedContentColor = AppUiTheme.palette.accent, unselectedContentColor = AppUiTheme.palette.muted)
             }
         }
+        AppControlFamily.Mochi -> MochiDestinations(state, rail = false, modifier = modifier)
         AppControlFamily.Miuix -> MiBar(modifier, color = color, showDivider = background == null) {
             state.forItems { item, selected, click, mod, enabled ->
                 MiItem(selected, click, item.icon, item.label, modifier = mod, enabled = enabled)
@@ -75,6 +77,7 @@ fun FuyaoNavigationRail(state: NavigationItems) {
                     modifier = mod, enabled = enabled, label = { FuyaoText(item.label) })
             }
         }
+        AppControlFamily.Mochi -> MochiDestinations(state, rail = true)
         AppControlFamily.Miuix -> MiRail {
             state.forItems { item, selected, click, mod, enabled ->
                 MiRailItem(selected, click, item.icon, item.label, modifier = mod, enabled = enabled)

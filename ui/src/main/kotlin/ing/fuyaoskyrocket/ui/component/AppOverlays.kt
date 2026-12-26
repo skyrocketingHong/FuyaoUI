@@ -1,5 +1,10 @@
 package ing.fuyaoskyrocket.ui.component
 
+import ing.fuyaoskyrocket.ui.mochi.MochiWindow
+import ing.fuyaoskyrocket.ui.mochi.MochiMenu
+import ui.feice.mochi.basic.MochiToastState
+import ui.feice.mochi.basic.MochiToastHost
+import ui.feice.mochi.basic.rememberMochiToastState
 import ing.fuyaoskyrocket.ui.lollipop.*
 import ing.fuyaoskyrocket.ui.eclair.*
 import ing.fuyaoskyrocket.ui.AppControlFamily
@@ -52,6 +57,7 @@ fun FuyaoDialog(
     val finish by rememberUpdatedState(onDismissFinished)
     val dismiss = { if (current) onDismissRequest() }
     when (AppUiTheme.policy.controls) {
+        AppControlFamily.Mochi -> MochiWindow(show, dismiss, title, summary, onDismissFinished, content = content)
         AppControlFamily.Miuix -> top.yukonga.miuix.kmp.window.WindowDialog(
             show = show, title = title, summary = summary, onDismissRequest = dismiss,
             onDismissFinished = { if (!current) finish() },
@@ -122,6 +128,11 @@ fun FuyaoDialog(
     // buttons only, never by the finished callback.
     val guardedConfirm: () -> Unit = { if (latestVisible) onConfirm() }
     val guardedDismiss: () -> Unit = { if (latestVisible) onDismiss() }
+    if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
+        MochiWindow(visible, guardedDismiss, title, message, onDismissFinished,
+            confirmText, guardedConfirm, dismissText)
+        return
+    }
     if (AppUiTheme.policy.controls == AppControlFamily.Lollipop) {
         OverlayContent {
             LollipopDialog(visible, guardedDismiss, { if (!latestVisible) latestOnDismissFinished() }) {
@@ -257,6 +268,7 @@ fun FuyaoDialog(
 class AppSnackbarHostState(internal var controls: AppControlFamily = AppControlFamily.Material3) {
     internal val materialState = SnackbarHostState()
     internal val material2State = androidx.compose.material.SnackbarHostState()
+    internal var mochiState: MochiToastState? = null
     internal val miuixState = top.yukonga.miuix.kmp.basic.SnackbarHostState()
     internal val holoQueue = HoloToastQueue()
     internal val lollipopQueue = ing.fuyaoskyrocket.ui.legacy.LegacyMessageQueue()
@@ -266,6 +278,7 @@ class AppSnackbarHostState(internal var controls: AppControlFamily = AppControlF
         // Suspends until the active backend finished presenting the message;
         // the holo queue completes waiters even when its host dies mid-show.
         when (controls) {
+            AppControlFamily.Mochi -> mochiState?.enqueue(message)
             AppControlFamily.Miuix -> miuixState.showSnackbar(message)
             AppControlFamily.Lollipop -> lollipopQueue.show(message)
             AppControlFamily.Eclair -> eclairQueue.show(message)
@@ -280,7 +293,9 @@ class AppSnackbarHostState(internal var controls: AppControlFamily = AppControlF
 fun rememberAppSnackbarHostState(): AppSnackbarHostState {
     val controls = AppUiTheme.policy.controls
     val state = remember { AppSnackbarHostState(controls) }
-    SideEffect { state.controls = controls }
+    SideEffect {
+        state.controls = controls
+    }
     return state
 }
 
@@ -302,6 +317,18 @@ fun FuyaoSnackbar(
         modifier.padding(bottom = maxOf(0.dp, glassNavigationBarClearance() - hostSlotBottom))
     } else {
         modifier
+    }
+    if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
+        val toast = rememberMochiToastState()
+        androidx.compose.runtime.DisposableEffect(state, toast) {
+            state.mochiState = toast
+            onDispose {
+                if (state.mochiState === toast) state.mochiState = null
+                toast.dismiss()
+            }
+        }
+        OverlayContent { MochiToastHost(toast, modifier) }
+        return
     }
     if (AppUiTheme.policy.controls == AppControlFamily.Material2) {
         androidx.compose.material.SnackbarHost(state.material2State, clearanceModifier)
@@ -351,6 +378,10 @@ fun FuyaoDropdownMenu(
     onDismiss: () -> Unit,
     items: List<AppDropdownItem>,
 ) {
+    if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
+        if (expanded && items.isNotEmpty()) MochiMenu(items, onDismiss)
+        return
+    }
     if (AppUiTheme.policy.controls == AppControlFamily.Material2) {
         OverlayContent {
             androidx.compose.material.DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {

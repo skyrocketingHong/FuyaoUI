@@ -15,6 +15,7 @@ dependencies {
     api(libs.foundation)
     api(libs.activity)
     api(libs.navigation)
+    implementation(project(":mochi"))
     implementation(libs.materialKolor)
     api(libs.material3)
     implementation(libs.material)

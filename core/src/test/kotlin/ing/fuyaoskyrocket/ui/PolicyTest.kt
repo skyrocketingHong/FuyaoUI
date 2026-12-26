@@ -6,9 +6,13 @@ import org.junit.Test
 class PolicyTest {
     @Test fun stableStylesAndFallbacks() {
         val catalog = ThemeCatalog()
-        assertEquals(11, catalog.styles.size)
+        assertEquals(12, catalog.styles.size)
+        assertEquals(FuyaoStyle.MOCHI, catalog.styles.last())
+        assertEquals(FuyaoStyle.MATERIAL_YOU, catalog.default)
         catalog.styles.forEach { assertSame(it, catalog.resolve(it.name)) }
         val reduced = ThemeCatalog(listOf(FuyaoStyle.MIUIX), FuyaoStyle.MIUIX)
+        assertEquals(FuyaoStyle.MIUIX, reduced.resolve("MOCHI"))
+        assertEquals(FuyaoStyle.MOCHI, catalog.previousVariant(FuyaoStyle.MOCHI, "MIUIX"))
         assertEquals(FuyaoStyle.MIUIX, reduced.resolve("FROYO"))
         assertEquals(FuyaoStyle.MATERIAL_YOU, catalog.resolve("FUTURE"))
         assertEquals(FuyaoStyle.HOLO_KITKAT, catalog.previousVariant(FuyaoStyle.HOLO_ICS, "HOLO_KITKAT"))
@@ -29,6 +33,9 @@ class PolicyTest {
         assertEquals(NavigationForm.Bar, form(blur = false))
         assertEquals(NavigationForm.Bar, form(shader = false))
         assertEquals(NavigationForm.Bar, form(fits = false))
+        assertEquals(NavigationForm.Glass, form(FuyaoStyle.MOCHI))
+        assertEquals(NavigationForm.Bar, form(FuyaoStyle.MOCHI, safe = false))
+        assertEquals(NavigationForm.Rail, form(FuyaoStyle.MOCHI, wide = true))
         assertEquals(NavigationForm.Glass, form())
     }
 

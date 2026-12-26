@@ -1,5 +1,6 @@
 package ing.fuyaoskyrocket.ui.component
 
+import ui.feice.mochi.list.MochiRowLimits
 import ing.fuyaoskyrocket.ui.lollipop.*
 import ing.fuyaoskyrocket.ui.eclair.*
 import ing.fuyaoskyrocket.ui.AppControlFamily
@@ -75,6 +76,20 @@ fun FuyaoChoiceRow(
     titleMaxLines: Int = 2,
     subtitleMaxLines: Int = 2,
 ) {
+    if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
+        MochiRowLimits(titleMaxLines, subtitleMaxLines) {
+            ui.feice.mochi.list.MochiListRow(title, modifier, subtitle = subtitle, onClick = onSelect,
+                leading = leading, selected = selected, role = Role.RadioButton,
+                leadingStyle = ui.feice.mochi.list.MochiListLeadingStyle.Tile, leadingSize = 56.dp,
+                trailing = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        trailingAction?.invoke()
+                        FuyaoRadioButton(selected, null)
+                    }
+                })
+        }
+        return
+    }
     if (AppUiTheme.policy.controls == AppControlFamily.Material3 && LocalMaterialGroup.current && trailingAction == null) {
         MaterialRadioRow(title, selected, onSelect, modifier, subtitle, leading, titleMaxLines, subtitleMaxLines)
         return

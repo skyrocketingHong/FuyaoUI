@@ -52,7 +52,7 @@ fun FuyaoToolbarAction(
                 )
             }
 
-        AppControlFamily.Miuix, AppControlFamily.Material2, AppControlFamily.Material3 ->
+        AppControlFamily.Mochi, AppControlFamily.Miuix, AppControlFamily.Material2, AppControlFamily.Material3 ->
             ToolbarButton(onClick, modifier, enabled) {
                 FuyaoIcon(icon, contentDescription, Modifier.size(AppUiTheme.icons.actionSize))
             }
@@ -88,7 +88,7 @@ fun FuyaoToolbarAction(
             )
         }
 
-        AppControlFamily.Miuix, AppControlFamily.Material2, AppControlFamily.Material3 ->
+        AppControlFamily.Mochi, AppControlFamily.Miuix, AppControlFamily.Material2, AppControlFamily.Material3 ->
             ToolbarButton(onClick, modifier, enabled) {
                 AppSymbolIcon(symbol, contentDescription, Modifier.size(AppUiTheme.icons.actionSize))
             }

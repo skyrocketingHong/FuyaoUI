@@ -21,7 +21,7 @@
 <a id="integration-boundaries"></a>
 ## 合并设置与公共组件
 
-- 新应用使用完整的 `ThemeCatalog()`，只用 `default` 选择启动风格。按年代在一个页面内列出全部 11 套。保留原始标识、草稿和宿主业务状态。导航图和分页状态独立于按主题替换的表面容器。跨 MD3、Miuix 和年代主题往返时，核对路由、滚动位置、草稿和返回目标。没有图案的 Holo 操作用可读文字，空操作列表不显示菜单。
+- 新应用使用完整的 `ThemeCatalog()`，只用 `default` 选择启动风格。按年代在一个页面内列出全部 12 套。保留原始标识、草稿和宿主业务状态。导航图和分页状态独立于按主题替换的表面容器。跨 MD3、Miuix 和年代主题往返时，核对路由、滚动位置、草稿和返回目标。没有图案的 Holo 操作用可读文字，空操作列表不显示菜单。
 - 界面语言用 `SettingsItem.Language` 或 `FuyaoAppLanguagePreference`，完整设置默认提供。只列宿主 `android:localeConfig` 声明的已交付语言。API 33 起使用 `LocaleManager.applicationLocales`。旧系统复用 `ing.fuyaoskyrocket.ui.LOCALES` 元数据和 `fuyaoLanguageContext()`。分包确保目标翻译可用。按本应用语言检查切换、重启和跟随系统，不修改系统、其他应用或输入方案。
 - 宿主已有语言切换事务时，用 `Content { … }` 传入带回调的同一选择器。窗口退出后只提交一次，取消、重选和预览不写入。保留原语言标记，别名只用于展示。跟随系统及已选项应在首屏，数字地区不绘制旗帜。检查键盘焦点、日夜配色与长文本。
 - 对照旧设置的存储键、读取方和生效范围。相同功能只留一个控件与提交路径，用旧值作迁移默认，不能在重组或预览时重写。应用主题与输入法皮肤分别标明作用对象。通过 `SettingsPages(motionOptions = …)` 把专用手势和动效放进同一页。关闭预测性返回不影响翻页或其他动效。
@@ -49,7 +49,7 @@
 
 ## 平级主题与存储
 
-源码在 `themes/` 下直接放置 11 个同级实现。注册和用户可见的选择器采用同一份已装配目录，按下表排序。完整选择器按经典 Android、Holo、Material Design、Material 3 和小米风格加分组标题。所有选项同层直达，分组不进入标识或存储。共享绘制机制可以独立复用。下列标识来自 FuyaoLocale，目录名为设计约定。
+源码在 `themes/` 下直接放置 12 个同级实现。注册和用户可见的选择器采用同一份已装配目录，按下表排序。完整选择器按经典 Android、Holo、Material Design、Material 3、小米风格和 Mochi 风格加分组标题。所有选项同层直达，分组不进入标识或存储。共享绘制机制可以独立复用。下列标识来自 FuyaoLocale，目录名为设计约定。
 
 | 目录 | 稳定标识 | 选型与复核 |
 |---|---|---|
@@ -64,6 +64,7 @@
 | `material3` | `MATERIAL_YOU` | 官方 Compose Material 3，原生颜色、字体、形状、动态取色及对应前景。 |
 | `expressive` | `MATERIAL3_EXPRESSIVE` | 官方 Expressive 主题与 MotionScheme，核实实际可用的形变和导航组件。 |
 | `miuix` | `MIUIX` | 参考 Keyboard 应用设置，使用原生 MiuixTheme、SmallTitle、Card 和 Preference。 |
+| `mochi` | `MOCHI` | MochiHostTheme、MochiListSection、MochiListRow 和原生控件。核对 MaterialKolor 配色链接、长文本与单次提交，关闭玻璃后复测底栏与侧栏。 |
 
 读取既有 `app_theme/style` 和 `last_variant.*` 时保留有效旧值及历史选择。缺失或未知值临时回退，初始化不改写原值。旧家族只为兼容使用。主题身份、深浅模式、字体和特效偏好互相独立。应用独立持久化，切换不触发另一个应用变化。
 

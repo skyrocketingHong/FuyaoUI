@@ -1,5 +1,7 @@
 package ing.fuyaoskyrocket.ui.app
 
+import kotlinx.collections.immutable.toImmutableList
+import ui.feice.mochi.basic.MochiSegmentedControl
 import android.content.ClipData
 import android.content.ClipboardManager
 import androidx.compose.animation.core.animateFloatAsState
@@ -286,6 +288,9 @@ private fun PreviewHeader(material: Boolean, comparing: Boolean, grid: Boolean, 
                         }
                     }
                 }
+            } else if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
+                MochiSegmentedControl(selected, { change(it == 1) }, labels.toImmutableList(),
+                    Modifier.width(if (narrow) 144.dp else 180.dp))
             } else {
                 top.yukonga.miuix.kmp.basic.TabRow(
                     tabs = labels, selectedTabIndex = selected, onTabSelected = { change(it == 1) },

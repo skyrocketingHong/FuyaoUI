@@ -39,6 +39,9 @@ fun FuyaoText(
     softWrap: Boolean = true,
 ) {
     when (AppUiTheme.policy.controls) {
+        AppControlFamily.Mochi -> ui.feice.mochi.basic.Text(text, modifier, color,
+            style.copy(textAlign = textAlign ?: style.textAlign, fontWeight = fontWeight ?: style.fontWeight),
+            maxLines, overflow, softWrap)
         AppControlFamily.Miuix -> MiuixText(
             text = text,
             modifier = modifier,
@@ -104,6 +107,9 @@ fun FuyaoText(
     softWrap: Boolean = true,
 ) {
     when (AppUiTheme.policy.controls) {
+        AppControlFamily.Mochi -> androidx.compose.foundation.text.BasicText(text, modifier,
+            style.copy(color = color, textAlign = textAlign ?: style.textAlign, fontWeight = fontWeight ?: style.fontWeight),
+            overflow = overflow, softWrap = softWrap, maxLines = maxLines)
         AppControlFamily.Miuix -> MiuixText(
             text = text,
             modifier = modifier,
@@ -159,6 +165,7 @@ fun FuyaoText(
 @Composable
 fun FuyaoDivider(modifier: Modifier = Modifier) {
     when (AppUiTheme.policy.controls) {
+        AppControlFamily.Mochi -> ui.feice.mochi.basic.MochiHorizontalDivider(modifier)
         AppControlFamily.Miuix -> MiuixDivider(modifier)
         AppControlFamily.Lollipop -> LollipopDivider(modifier)
         AppControlFamily.Eclair -> EclairDivider(modifier)
@@ -169,5 +176,6 @@ fun FuyaoDivider(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun appDefaultTextColor(): Color = if (AppUiTheme.policy.controls == AppControlFamily.Lollipop)
+private fun appDefaultTextColor(): Color = if (AppUiTheme.policy.controls == AppControlFamily.Mochi)
+    ui.feice.mochi.theme.LocalContentColor.current else if (AppUiTheme.policy.controls == AppControlFamily.Lollipop)
     LocalLollipopContentColor.current.takeOrElse { AppUiTheme.palette.foreground } else AppUiTheme.palette.foreground

@@ -87,6 +87,8 @@ fun FuyaoTopAppBar(
         }
     }
     when (AppUiTheme.policy.controls) {
+        AppControlFamily.Mochi -> ing.fuyaoskyrocket.ui.mochi.MochiToolbar(
+            modifier, back, backModifier, actions, title, titleModifier)
         AppControlFamily.Eclair -> EclairTitleBar(title, modifier, navigation, actions)
         AppControlFamily.Holo -> KitKatChrome {
             HoloActionBar(modifier, navigation, actions) { HoloActionBarTitle(title) }

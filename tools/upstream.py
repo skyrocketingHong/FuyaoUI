@@ -19,7 +19,7 @@ from registry import ROOT, HOSTS, aliases, components, versions
 REPORT = ROOT / 'build/upstream'
 CATALOG = 'gradle/libs.versions.toml'
 LOCKS = ['settings-gradle.lockfile', 'catalog/gradle.lockfile', 'core/gradle.lockfile',
-         'ui/gradle.lockfile', 'navigation/liquidglass/gradle.lockfile', 'alwave/gradle.lockfile', 'diagnostics/gradle.lockfile']
+         'ui/gradle.lockfile', 'mochi/gradle.lockfile', 'navigation/liquidglass/gradle.lockfile', 'alwave/gradle.lockfile', 'diagnostics/gradle.lockfile']
 VERIFICATION = 'gradle/verification-metadata.xml'
 MANAGED = [CATALOG, *LOCKS, VERIFICATION, 'catalog/src/main/assets/components.json']
 VERSION = re.compile(r'(\d+(?:\.\d+){1,3})(?:-(alpha|beta|milestone|m|rc)(\d+))?', re.I)
@@ -65,7 +65,7 @@ def baseline():
                        ROOT/'gradle/wrapper/gradle-wrapper.properties', ROOT/'settings.gradle.kts', ROOT/'registry/host-dependencies.json',
                        ROOT/'tools/registry.py', ROOT/'tools/upstream.py', ROOT/'build.gradle.kts',
                        ROOT/'apk/build.gradle', ROOT/'apk/settings.gradle', *(ROOT/'apk/src').rglob('*.groovy'),
-                       *(ROOT / name / 'build.gradle.kts' for name in ('catalog', 'core', 'ui', 'navigation/liquidglass', 'alwave', 'diagnostics'))]):
+                       *(ROOT / name / 'build.gradle.kts' for name in ('catalog', 'core', 'mochi', 'ui', 'navigation/liquidglass', 'alwave', 'diagnostics'))]):
         digest.update(file.read_bytes())
     return digest.hexdigest()
 
@@ -246,7 +246,7 @@ def update(selections, apply, cross_major):
                 if line.startswith('sdk.dir='):
                     env['ANDROID_HOME'] = line.split('=', 1)[1]
         subprocess.run(['python3', 'tools/registry.py'], check=True, cwd=stage)
-        tasks = ['./gradlew', '--no-daemon', ':core:test', ':ui:test', ':liquidglass:test', ':alwave:test', ':diagnostics:lintRelease',
+        tasks = ['./gradlew', '--no-daemon', ':core:test', ':mochi:test', ':ui:test', ':liquidglass:test', ':alwave:test', ':diagnostics:lintRelease',
                  ':catalog:assembleRelease', ':catalog:lintRelease',
                  ':core:lintRelease', ':ui:lintRelease', ':liquidglass:lintRelease', ':alwave:lintRelease',
                  *(':' + m + ':publishReleasePublicationToStagingRepository' for m in ('core', 'ui', 'liquidglass', 'alwave'))]

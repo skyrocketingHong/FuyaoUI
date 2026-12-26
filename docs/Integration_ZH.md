@@ -8,7 +8,7 @@
 
 ## 本地 Maven 发布与四端联调
 
-四个库模块以同一版本发布到本地 `build/repository`，坐标组为 `ing.fuyaoskyrocket.ui`，制品名分别为 `core`、`ui`、`liquidglass` 和 `alwave`。务必通过 Gradle 坐标引入，让传递依赖、Compose BOM 与资源一起解析——单独复制一个 AAR 会缺失依赖模块。
+五个界面库模块以同一版本发布到本地 `build/repository`，坐标组为 `ing.fuyaoskyrocket.ui`，制品名分别为 `core`、`ui`、`mochi`、`liquidglass` 和 `alwave`。务必通过 Gradle 坐标引入，让传递依赖、Compose BOM 与资源一起解析——单独复制一个 AAR 会缺失依赖模块。
 
 - **SDK 要求**：UI 模块需要 `compileSdk 37.2`（仅用 `core` 需 `37.0`）；所有库均声明 `minSdk 26`。
 
@@ -33,11 +33,19 @@ python3 tools/consumers.py Keyboard
 
 脚本核对 miuix 编译和运行时版本、三个公共制品、Keyboard 的 `alwave` 依赖、Release 构建、启动入口、最低 API、打包语言配置和 APK。生成的 `build/consumers/` 目录不含主仓库的私有签名和历史计数，直接安装可能导致降级或签名冲突。验证后可删除该次生成的目录。
 
+### Mochi 接入与回退
+
+`:ui` 在本地发布时自动生成同版本的 `:mochi` 运行时依赖。宿主继续依赖 `ui` 或 `liquidglass`，无需另加官方 AAR。联调未发布的源码时，在上述命令追加 `-PfuyaoStagingRepository=<独立目录的文件 URI>`，宿主用 `-PfuyaoRepository` 指向同一目录。核对编译与运行时实际解析的版本，旧版宿主仍需在联调副本中对齐依赖版本。验证后可删除独立目录。
+
+升级前补齐 `FuyaoStyle.MOCHI`、`ThemeFamily.MOCHI` 和 `AppControlFamily.Mochi` 的穷举分支。宿主若有自有枚举，按名称取交集后构建 `ThemeCatalog`。切换失败或回退旧版时，暂用默认主题，保留 `style` 和 `last_variant.MOCHI`。
+
+[兼容模块](../mochi/build.gradle.kts) 从校验过的 0.7.0 源码包编译，原 AAR 仅提供资源和混淆规则。适配 MaterialKolor 6 的类路径、Compose 的 nativePaint 和宿主行数限制。构建排除[上游声明](../LICENSES/Mochi-THIRD-PARTY-NOTICES.md)中单独授权的液态玻璃实现，保留纯色表面。更新上游版本前需复核声明、源码布局和配色测试。
+
 ### 四个应用的接入边界
 
 | 应用 | 接入 FuyaoUI 的范围 | 宿主保留的职责 |
 | --- | --- | --- |
-| **Locale** | 应用、系统语言、配置与设置四页共用分页器和原生标签、底栏或侧栏；全部 11 套主题统一搜索、列表、语言行、单选窗、关于与转场。 | 唯一导航控制器、旧主题标识、外观事务、语言顺序草稿、特权操作、磁贴与来源声明。 |
+| **Locale** | 应用、系统语言、配置与设置四页共用分页器和原生标签、底栏或侧栏；全部 12 套主题统一搜索、列表、语言行、单选窗、关于与转场。 | 唯一导航控制器、旧主题标识、外观事务、语言顺序草稿、特权操作、磁贴与来源声明。 |
 | **Photos** | 地图、卡片、元数据、色彩与设置共用分页器；设置、镜头页、导入卡、导出质量与关于使用库组件。 | 地图暂未开放占位、HDR/视频/编辑/导出归属、显式安全 SDR 采样，以及全屏照片与镜头名共享元素。 |
 | **Color** | `FuyaoGlassActivity` 托管设置与关于；固定 48 dp 标题、9 种色彩空间标签、可滚结果列表和照片信息面板复用库组件。 | 取色算法、放大镜、图像视口、广色域与折叠布局；仅结果列表滚动，无主底栏。 |
 | **Keyboard** | 桌面与输入法设置共用启动屏时长；首次安装、引导、设置目录、偏好、滑杆、弹窗、预览标签和关于接入库界面。 | Fragment 业务路由、Rime 方案部署、剪贴板隐私、按键皮肤、语音与输入法服务；输入法系统栏保持独立。 |
@@ -45,7 +53,7 @@ python3 tools/consumers.py Keyboard
 接入要点：
 
 - `FuyaoGlassNavigation` 统一提供顶部玻璃按钮与可选底栏（多页应用把同一份目的地列表传给导航和设置；各应用均单独提供顶部开关，单工作区不展示底栏设置）。
-- Locale 通过 `SettingsPages` 保留偏好提交与错误反馈；Photos 将设置路由并入现有导航图；Keyboard 在初始化前后都可嵌入 `FuyaoSettings`；Color 和 Catalog 直接使用整应用入口。四款应用与 Catalog 均支持完整 11 套主题。
+- Locale 通过 `SettingsPages` 保留偏好提交与错误反馈；Photos 将设置路由并入现有导航图；Keyboard 在初始化前后都可嵌入 `FuyaoSettings`；Color 和 Catalog 直接使用整应用入口。Catalog 提供 12 套主题。各应用需先接入含 Mochi 的库制品，选择器仅展示已装配风格。
 - 保持 miuix 编译与运行时版本一致（Locale 同步 UI/符号/模糊模块且 Kotlin 元数据仅放 KSP；Photos 通过公共主题使用 MaterialKolor）。
 - Photos 和 Locale 使用 `:app:assembleDebug` 构建可调试的独立 Beta 包。手动安装前核对包名、ABI、签名和版本码，禁止卸载清数据或强制降级。
 

@@ -1,5 +1,8 @@
 package ing.fuyaoskyrocket.ui.component
 
+import kotlinx.collections.immutable.toImmutableList
+import ui.feice.mochi.basic.MochiDropdown
+import ui.feice.mochi.basic.MochiItem
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.calculateEndPadding
@@ -87,6 +90,22 @@ internal fun <T : Any> ChoicePreference(
 ) {
     require(options.isNotEmpty() && options.map { it.value }.distinct().size == options.size)
     require(options.any { it.value == selected })
+    if (AppUiTheme.policy.controls == AppControlFamily.Mochi && preview == null &&
+        options.size <= 6 && options.all { it.summary == null && it.section == null }) {
+        val trigger = remember { FocusRequester() }
+        var expanded by remember { mutableStateOf(false) }
+        val index = options.indexOfFirst { it.value == selected }
+        MochiDropdown(expanded, { expanded = it }, options.map { MochiItem(it.title) }.toImmutableList(),
+            onItemClick = { i ->
+                expanded = false
+                if (i != index) onSelected(options[i].value, trigger)
+            }, selectedIndex = index, modifier = modifier.fillMaxWidth().focusRequester(trigger)) {
+            preferenceLeading(materialIcon)?.invoke()
+            FuyaoText(title, Modifier.weight(1f))
+            FuyaoText(options[index].title, color = AppUiTheme.palette.muted)
+        }
+        return
+    }
     if (preview == null && AppUiTheme.policy.controls == AppControlFamily.Miuix && options.all { it.summary == null && it.section == null }) {
         val trigger = remember { FocusRequester() }
         // Our scaffold owns insets and navigation, but it is not a miuix popup host.

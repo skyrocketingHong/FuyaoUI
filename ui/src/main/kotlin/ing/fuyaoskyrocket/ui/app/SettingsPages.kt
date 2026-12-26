@@ -1,5 +1,6 @@
 package ing.fuyaoskyrocket.ui.app
 
+import ing.fuyaoskyrocket.ui.mochi.mochiPalette
 import android.content.SharedPreferences
 import android.os.Build
 import androidx.core.content.edit
@@ -52,14 +53,14 @@ internal fun accentSummary(value: Appearance): String {
     val wallpaper = value.style.effects && Build.VERSION.SDK_INT >= 31
     val accent = when {
         value.accent == Accent.Wallpaper && !wallpaper -> Accent.Default
-        value.accent == Accent.Default && wallpaper && value.style != FuyaoStyle.MIUIX -> Accent.Wallpaper
+        value.accent == Accent.Default && wallpaper && value.style != FuyaoStyle.MIUIX && value.style != FuyaoStyle.MOCHI -> Accent.Wallpaper
         else -> value.accent
     }
     val seed = value.customSeed?.takeIf { AppUiTheme.policy.controls == AppControlFamily.Material3 &&
         value.accent != Accent.Wallpaper }
     val name = if (seed == null) names[accent.ordinal] else "#%06X".format(seed and 0xffffff)
     if (!value.style.effects || value.style == FuyaoStyle.MIUIX && accent == Accent.Default) return name
-    val palette = stringArrayResource(R.array.fuyao_palette_names)[value.palette.ordinal]
+    val palette = stringArrayResource(R.array.fuyao_palette_names)[if (value.style == FuyaoStyle.MOCHI) value.mochiPalette.ordinal else value.palette.ordinal]
     return stringResource(R.string.fuyao_qualified_value, name, palette)
 }
 

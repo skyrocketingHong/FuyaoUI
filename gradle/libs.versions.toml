@@ -11,7 +11,16 @@ shapes = "1.2.0"
 navigation = "2.9.8"
 materialKolor = "6.1.0"
 
+mochi = "0.7.0"
+capsule = "2.1.3"
+immutable = "0.5.2"
+graphicsShapes = "1.1.0"
+
 [libraries]
+mochi = { module = "io.github.feice11:mochi-compose-android", version.ref = "mochi" }
+capsule = { module = "io.github.kyant0:capsule", version.ref = "capsule" }
+immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "immutable" }
+graphicsShapes = { module = "androidx.graphics:graphics-shapes", version.ref = "graphicsShapes" }
 materialKolor = { module = "com.materialkolor:material-color-utilities", version.ref = "materialKolor" }
 backdrop = { module = "io.github.kyant0:backdrop", version.ref = "backdrop" }
 shapes = { module = "io.github.kyant0:shapes", version.ref = "shapes" }

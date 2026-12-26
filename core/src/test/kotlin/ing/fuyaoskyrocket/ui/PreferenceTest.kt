@@ -19,6 +19,21 @@ class PreferenceTest {
         }
     } as SharedPreferences
 
+    @Test fun mochiSurvivesRestrictedCatalogsAndUnrelatedWrites() {
+        val all = ThemeCatalog()
+        val saved = Appearance(style = FuyaoStyle.MOCHI, mode = DisplayMode.DARK,
+            pureBlack = true, palette = Palette.Cmf, colorSpec = ColorSpecVersion.V2026,
+            customSeed = 0xff446688.toInt(), glass = true)
+        all.save(store, all.read(store), saved)
+        assertEquals(saved, all.read(store))
+        assertEquals("MOCHI", values["last_variant.MOCHI"])
+        val restricted = ThemeCatalog(listOf(FuyaoStyle.MATERIAL_YOU))
+        val fallback = restricted.read(store)
+        assertEquals(FuyaoStyle.MATERIAL_YOU, fallback.style)
+        restricted.save(store, fallback, fallback.copy(motion = false))
+        assertEquals(saved.copy(motion = false), all.read(store))
+    }
+
     @Test fun toolbarIsOnByDefaultAndIndependentOfDockBlurAndMotion() {
         val catalog = ThemeCatalog()
         values["liquid_glass_navigation_bar"] = false

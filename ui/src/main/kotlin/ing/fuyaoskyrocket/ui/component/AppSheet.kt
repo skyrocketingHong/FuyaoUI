@@ -134,6 +134,10 @@ internal fun SheetWindow(
 ) {
     val latestVisible by rememberUpdatedState(visible)
     val latestOnDismissFinished by rememberUpdatedState(onDismissFinished)
+    if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
+        ing.fuyaoskyrocket.ui.mochi.MochiPanel(visible, onDismiss, modifier, title, onDismissFinished, scrollable, content)
+        return
+    }
     if (AppUiTheme.policy.controls == AppControlFamily.Material2) {
         ing.fuyaoskyrocket.ui.material2.RoundedModalSheet(
             visible, onDismiss, modifier, title, onDismissFinished, scrollable, content,

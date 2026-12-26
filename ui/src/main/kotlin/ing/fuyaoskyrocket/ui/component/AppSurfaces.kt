@@ -1,5 +1,7 @@
 package ing.fuyaoskyrocket.ui.component
 
+import ui.feice.mochi.basic.MochiSurface
+import ui.feice.mochi.shape.MochiRoundedRectangle
 import ing.fuyaoskyrocket.ui.eclair.*
 import ing.fuyaoskyrocket.ui.lollipop.LollipopSurface
 import ing.fuyaoskyrocket.ui.AppControlFamily
@@ -50,7 +52,11 @@ fun FuyaoCard(
         HoloCard(modifier = modifier, containerColor = containerColor, content = content)
         return
     }
-    if (AppUiTheme.policy.controls == AppControlFamily.Miuix) {
+    if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
+        MochiSurface(modifier, color = containerColor, shape = MochiRoundedRectangle(AppUiTheme.shapes.card.radius)) {
+            androidx.compose.foundation.layout.Column(content = content)
+        }
+    } else if (AppUiTheme.policy.controls == AppControlFamily.Miuix) {
         top.yukonga.miuix.kmp.basic.Card(
             modifier = modifier,
             insideMargin = PaddingValues(0.dp),
@@ -102,7 +108,10 @@ fun FuyaoSurface(
         HoloSurface(modifier = modifier, color = color, content = content)
         return
     }
-    if (AppUiTheme.policy.controls == AppControlFamily.Miuix) {
+    if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
+        MochiSurface(modifier, color = color, contentColor = contentColor,
+            shape = shape ?: ui.feice.mochi.theme.MochiTheme.shapes.medium) { content() }
+    } else if (AppUiTheme.policy.controls == AppControlFamily.Miuix) {
         top.yukonga.miuix.kmp.basic.Surface(
             modifier = modifier,
             shape = shape ?: top.yukonga.miuix.kmp.basic.SurfaceDefaults.Shape,
@@ -154,7 +163,10 @@ fun AppPanel(
         HoloSurface(modifier = modifier, color = color, content = content)
         return
     }
-    if (AppUiTheme.policy.controls == AppControlFamily.Miuix) {
+    if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
+        MochiSurface(modifier, shape = MochiRoundedRectangle(cornerRadius),
+            color = color, contentColor = contentColor) { content() }
+    } else if (AppUiTheme.policy.controls == AppControlFamily.Miuix) {
         top.yukonga.miuix.kmp.basic.Card(
             modifier = modifier,
             cornerRadius = cornerRadius,
@@ -229,7 +241,12 @@ fun AppSectionSurface(
         HoloSectionSurface(role = role, modifier = modifier, content = content)
         return
     }
-    if (AppUiTheme.policy.controls == AppControlFamily.Miuix) {
+    if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
+        val warning = role == AppSectionRole.Warning
+        AppPanel(modifier, color = if (warning) AppUiTheme.palette.error else AppUiTheme.palette.secondarySurface,
+            contentColor = if (warning) AppUiTheme.palette.onError else AppUiTheme.palette.secondaryContent,
+            content = content)
+    } else if (AppUiTheme.policy.controls == AppControlFamily.Miuix) {
         val colors = when (role) {
             AppSectionRole.Group,
             AppSectionRole.Info,

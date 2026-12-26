@@ -10,7 +10,7 @@
 
 <h1 align="center">Fuyao UI</h1>
 
-<p align="center">面向 Android 8 及以上的 Kotlin / Jetpack Compose 公共组件库，涵盖从 Eclair 到 Material 3 Expressive 与 miuix 的 11 套平级主题。</p>
+<p align="center">面向 Android 8 及以上的 Kotlin / Jetpack Compose 公共组件库，涵盖从 Eclair 到 Material 3 Expressive、miuix 与 Mochi 的 12 套平级主题。</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&amp;logoColor=white" alt="Android 8.0+">
@@ -19,15 +19,15 @@
   <a href="NOTICE"><img src="https://img.shields.io/badge/licenses-see%20NOTICE-lightgrey" alt="许可见 NOTICE"></a>
 </p>
 
-Fuyao UI 为扶摇系列 Android 应用提供统一组件层、整应用骨架、设置与关于页、顶部渐进式模糊、可选液态玻璃导航和音频频谱控件。配套的 **Catalog** 演示应用支持检索、试玩和双栏对比全部 11 套主题与 103 类组件行为。
+Fuyao UI 为扶摇系列 Android 应用提供统一组件层、整应用骨架、设置与关于页、顶部渐进式模糊、可选液态玻璃导航和音频频谱控件。配套的 **Catalog** 演示应用支持检索、试玩和双栏对比全部 12 套主题与 105 类组件行为。
 
 ## 主要特性
 
-- **11 套平级主题**：包含 Android 2.0 Eclair、2.2 Froyo、2.3 Gingerbread、3.0 Honeycomb、4.0 Ice Cream Sandwich、4.4 KitKat、5.0 Material Design、9 Material Design 2、12 Material You、16 Material 3 Expressive 和 miuix，同页直选、主题标识稳定，并保留对应年代的原版资源与字体。
+- **12 套平级主题**：包含 Android 2.0 Eclair、2.2 Froyo、2.3 Gingerbread、3.0 Honeycomb、4.0 Ice Cream Sandwich、4.4 KitKat、5.0 Material Design、9 Material Design 2、12 Material You、16 Material 3 Expressive、miuix 和 Mochi，同页直选、主题标识稳定，并保留对应年代的原版资源与字体。
 - **统一应用骨架与公共页面**：内置分页与非分页导航、完整设置页（外观、应用内语言切换、主题色与色板、7 种返回转场、启动屏时长）、关于页、可检索的许可与致谢页、参数表和表单控件。
 - **顶部渐进式模糊与液态玻璃**：Android 13+ 使用基于 LibChecker 的顶部渐进模糊（Android 12 提供分层回退）；`liquidglass` 模块提供顶部玻璃按钮、液态玻璃底栏及 19 项参数的实时玻璃调节页（API 33+，仅采样显式登记的安全 SDR 层）。
 - **ALWave 胶囊频谱**：独立 `alwave` 模块提供 Kotlin 胶囊频谱视图与调参界面，库本身不声明录音权限。
-- **交互式 Catalog**：支持按用途或标识搜索 103 类组件（[组件索引](docs/Components_ZH.md)），在示例页独立切换预览风格而不改动应用偏好，支持编辑样例和双栏对比。
+- **交互式 Catalog**：支持按用途或标识搜索 105 类组件（[组件索引](docs/Components_ZH.md)），在示例页独立切换预览风格而不改动应用偏好，支持编辑样例和双栏对比。
 
 ## 环境要求与快速开始
 
@@ -37,7 +37,7 @@ Fuyao UI 为扶摇系列 Android 应用提供统一组件层、整应用骨架�
 构建、测试并检查全部模块与 Catalog 安装包：
 
 ```sh
-./gradlew :core:test :ui:test :liquidglass:test :alwave:test :core:assembleRelease :ui:assembleRelease :liquidglass:assembleRelease :alwave:assembleRelease :catalog:assembleDebug
+./gradlew :core:test :mochi:test :ui:test :liquidglass:test :alwave:test :core:assembleRelease :ui:assembleRelease :liquidglass:assembleRelease :alwave:assembleRelease :catalog:assembleDebug
 ./gradlew :core:lintRelease :ui:lintRelease :liquidglass:lintRelease :alwave:lintRelease :catalog:lintRelease
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
@@ -71,7 +71,8 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 | `ui/` | 应用入口（`FuyaoActivity`、`FuyaoApp`）、公共组件、顶部渐进模糊与基础导航 |
 | `navigation/liquidglass/` | 基于 Kyant Backdrop 与 Shapes 的可选顶部玻璃按钮与液态玻璃底栏（API 33+，显式 SDR 采样） |
 | `alwave/` | Kotlin 胶囊音频频谱视图、分析器快照与调参界面 |
-| `themes/` | 11 套平级主题实现（`eclair` 至 `expressive` 与 `miuix`） |
+| `mochi/` | [Mochi Compose 0.7.0](https://github.com/feice11/mochi-compose/tree/v0.7.0) 的 Android 兼容构建，复用现有 MaterialKolor，排除独立授权的玻璃引擎 |
+| `themes/` | 12 套平级主题实现（`eclair` 至 `expressive`、`miuix` 与 `mochi`） |
 | `rendering/` | 公共 Drawable、九宫格、年代窗口、字体与测量工具 |
 | `catalog/` | 可交互组件浏览、预览沙盒与双栏主题对照应用 |
 | `registry/` | 组件注册表单一来源（`components.json`），用于生成映射 CSV 与双语组件索引 |
@@ -91,7 +92,7 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 - [整应用接入与页面规范](docs/AppDesign_ZH.md)：页面位置、零依赖示例、Material 3 设置规范与液态玻璃调参
 - [接入与验收](docs/Integration_ZH.md)：本地 Maven 制品、四端联调、[应用内语言配置](docs/Integration_ZH.md#app-language)、[依赖更新](docs/Integration_ZH.md#updates)与真机验收清单
 - [ALWave 胶囊频谱](docs/ALWave_ZH.md)：频谱控件接入、线程约定与上游同步
-- [组件索引](docs/Components_ZH.md)与[组件映射表](docs/组件映射.csv)：103 类组件及行为的源码入口与 11 套主题映射
+- [组件索引](docs/Components_ZH.md)与[组件映射表](docs/组件映射.csv)：105 类组件及行为的源码入口与 12 套主题映射
 - [更新日志](CHANGELOG_ZH.md)：版本历史与净变更说明
 
 ## 来源与许可

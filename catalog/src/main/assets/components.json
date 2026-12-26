@@ -25,7 +25,8 @@
       "MATERIAL_ROUNDED": "共享：系统启动屏与首帧交接",
       "MATERIAL_YOU": "共享：系统启动屏与首帧交接",
       "MATERIAL3_EXPRESSIVE": "共享：系统启动屏与首帧交接",
-      "MIUIX": "共享：系统启动屏与首帧交接"
+      "MIUIX": "共享：系统启动屏与首帧交接",
+      "MOCHI": "共享：系统启动屏与首帧交接"
     },
     "check": "冷启动和新建窗口的温启动显示本应用图标。零时长不额外等待，热恢复和配置重建不重播，外部入口仅处理一次。"
   },
@@ -37,6 +38,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "com.materialkolor:material-color-utilities:6.1.0",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
     ],
     "group": "主题",
@@ -59,9 +61,10 @@
       "MATERIAL_ROUNDED": "RoundedMaterialTheme",
       "MATERIAL_YOU": "MaterialTheme",
       "MATERIAL3_EXPRESSIVE": "MaterialExpressiveTheme",
-      "MIUIX": "MiuixTheme"
+      "MIUIX": "MiuixTheme",
+      "MOCHI": "MochiHostTheme 与原生配色、字阶和形状"
     },
-    "check": "五个应用都能切换 11 套风格。保留路由、已选项和草稿，核对栏位、分组和日夜文字对比度。"
+    "check": "五个应用都能切换 12 套风格。保留路由、已选项和草稿，核对栏位、分组和日夜文字对比度。"
   },
   {
     "id": "FuyaoAppearanceHost",
@@ -90,7 +93,8 @@
       "MATERIAL_ROUNDED": "共享：宿主偏好",
       "MATERIAL_YOU": "共享：宿主偏好",
       "MATERIAL3_EXPRESSIVE": "共享：宿主偏好",
-      "MIUIX": "共享：宿主偏好"
+      "MIUIX": "共享：宿主偏好",
+      "MOCHI": "共享：宿主偏好"
     },
     "check": "恢复已保存的风格、色板和动效。未知偏好在无关编辑时保持原值，组件对照不写宿主偏好。"
   },
@@ -101,7 +105,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "主题",
     "title": "外观切换",
@@ -123,7 +128,8 @@
       "MATERIAL_ROUNDED": "适配：淡入",
       "MATERIAL_YOU": "适配：颜色揭示",
       "MATERIAL3_EXPRESSIVE": "适配：颜色揭示",
-      "MIUIX": "适配：主题过渡"
+      "MIUIX": "适配：主题过渡",
+      "MOCHI": "适配：主题过渡"
     },
     "check": "减少动效时即时切换，不重启业务"
   },
@@ -154,7 +160,8 @@
       "MATERIAL_ROUNDED": "深主色或暗色表面，底部延续导航表面",
       "MATERIAL_YOU": "系统语义色",
       "MATERIAL3_EXPRESSIVE": "系统语义色",
-      "MIUIX": "surface"
+      "MIUIX": "surface",
+      "MOCHI": "宿主统一管理明暗与透明系统栏"
     },
     "check": "状态栏和窗口标题栏取并集。年代主题的系统栏不透出正文，上下图标分别匹配背景。"
   },
@@ -186,7 +193,8 @@
       "MATERIAL_ROUNDED": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
       "MATERIAL_YOU": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
       "MATERIAL3_EXPRESSIVE": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
-      "MIUIX": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱"
+      "MIUIX": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "MOCHI": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱"
     },
     "check": "使用真实 PCM 验证 6 至 36 个频段、起音、增益、门限、暂停、弹簧、改色和复位。离页停止分析与采集，逐帧数据不触发页面重组。"
   },
@@ -218,7 +226,8 @@
       "MATERIAL_ROUNDED": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
       "MATERIAL_YOU": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
       "MATERIAL3_EXPRESSIVE": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
-      "MIUIX": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱"
+      "MIUIX": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "MOCHI": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱"
     },
     "check": "使用真实 PCM 验证 6 至 36 个频段、起音、增益、门限、暂停、弹簧、改色和复位。离页停止分析与采集，逐帧数据不触发页面重组。"
   },
@@ -229,7 +238,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "基础",
     "title": "语义文本",
@@ -251,7 +261,8 @@
       "MATERIAL_ROUNDED": "Text",
       "MATERIAL_YOU": "Text",
       "MATERIAL3_EXPRESSIVE": "Text",
-      "MIUIX": "Text"
+      "MIUIX": "Text",
+      "MOCHI": "Mochi Text，富文本保留 BasicText 与原始标注"
     },
     "check": "切换年代系统字体，核对中英文预览、标题、列表、输入、弹层与重启恢复。中文缺字使用系统回退"
   },
@@ -263,6 +274,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -287,7 +299,8 @@
       "MATERIAL_ROUNDED": "Icon",
       "MATERIAL_YOU": "Icon",
       "MATERIAL3_EXPRESSIVE": "Icon",
-      "MIUIX": "Icon + Symbol"
+      "MIUIX": "Icon + Symbol",
+      "MOCHI": "共享矢量与 Mochi 前景色"
     },
     "check": "缺图形时采用同义文字，图标动作有可访问名称"
   },
@@ -298,7 +311,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "基础",
     "title": "内容表面",
@@ -320,7 +334,8 @@
       "MATERIAL_ROUNDED": "Surface",
       "MATERIAL_YOU": "Surface",
       "MATERIAL3_EXPRESSIVE": "Surface",
-      "MIUIX": "主题背景或 Card"
+      "MIUIX": "主题背景或 Card",
+      "MOCHI": "MochiSurface"
     },
     "check": "同一表面仅绘制一次背景"
   },
@@ -331,7 +346,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "基础",
     "title": "分组表面",
@@ -353,7 +369,8 @@
       "MATERIAL_ROUNDED": "Card",
       "MATERIAL_YOU": "Card",
       "MATERIAL3_EXPRESSIVE": "Card",
-      "MIUIX": "Card"
+      "MIUIX": "Card",
+      "MOCHI": "MochiSurface 连续曲率圆角"
     },
     "check": "外轮廓统一裁切反馈，避免嵌套背景"
   },
@@ -364,7 +381,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "基础",
     "title": "分隔线",
@@ -386,7 +404,8 @@
       "MATERIAL_ROUNDED": "Divider",
       "MATERIAL_YOU": "HorizontalDivider",
       "MATERIAL3_EXPRESSIVE": "HorizontalDivider",
-      "MIUIX": "HorizontalDivider"
+      "MIUIX": "HorizontalDivider",
+      "MOCHI": "MochiHorizontalDivider"
     },
     "check": "首尾和列表缩进正确"
   },
@@ -397,7 +416,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "基础",
     "title": "状态文字",
@@ -419,7 +439,8 @@
       "MATERIAL_ROUNDED": "Text",
       "MATERIAL_YOU": "Text",
       "MATERIAL3_EXPRESSIVE": "Text",
-      "MIUIX": "Text"
+      "MIUIX": "Text",
+      "MOCHI": "Text"
     },
     "check": "状态不能只使用颜色"
   },
@@ -430,7 +451,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "基础",
     "title": "徽标",
@@ -452,7 +474,8 @@
       "MATERIAL_ROUNDED": "Badge",
       "MATERIAL_YOU": "Badge",
       "MATERIAL3_EXPRESSIVE": "Badge",
-      "MIUIX": "适配：标记或计数"
+      "MIUIX": "适配：标记或计数",
+      "MOCHI": "MochiBadge"
     },
     "check": "数值溢出与读屏不丢信息"
   },
@@ -463,7 +486,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "操作",
     "title": "主按钮",
@@ -485,7 +509,8 @@
       "MATERIAL_ROUNDED": "Button",
       "MATERIAL_YOU": "Button",
       "MATERIAL3_EXPRESSIVE": "ExpressiveButton",
-      "MIUIX": "Button"
+      "MIUIX": "Button",
+      "MOCHI": "MochiButton Filled"
     },
     "check": "按下、聚焦、禁用、忙碌只提交一次"
   },
@@ -496,7 +521,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "操作",
     "title": "次级实底按钮",
@@ -518,7 +544,8 @@
       "MATERIAL_ROUNDED": "适配：Button",
       "MATERIAL_YOU": "FilledTonalButton",
       "MATERIAL3_EXPRESSIVE": "FilledTonalButton",
-      "MIUIX": "适配：Button"
+      "MIUIX": "适配：Button",
+      "MOCHI": "MochiButton Tonal"
     },
     "check": "次级操作有底色，与主操作层级分明。窄屏和大字号下，多行文字居中。"
   },
@@ -529,7 +556,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "操作",
     "title": "描边按钮",
@@ -551,7 +579,8 @@
       "MATERIAL_ROUNDED": "OutlinedButton",
       "MATERIAL_YOU": "OutlinedButton",
       "MATERIAL3_EXPRESSIVE": "OutlinedButton",
-      "MIUIX": "替代：次级 Button"
+      "MIUIX": "替代：次级 Button",
+      "MOCHI": "MochiButton Outlined"
     },
     "check": "低对比度下保留可识别边界或完整文字"
   },
@@ -562,7 +591,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "操作",
     "title": "文字操作",
@@ -584,7 +614,8 @@
       "MATERIAL_ROUNDED": "TextButton",
       "MATERIAL_YOU": "TextButton",
       "MATERIAL3_EXPRESSIVE": "TextButton",
-      "MIUIX": "TextButton"
+      "MIUIX": "TextButton",
+      "MOCHI": "MochiButton Text"
     },
     "check": "取消与破坏性操作不混淆"
   },
@@ -596,6 +627,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -620,7 +652,8 @@
       "MATERIAL_ROUNDED": "IconButton",
       "MATERIAL_YOU": "IconButton",
       "MATERIAL3_EXPRESSIVE": "ExpressiveIconButton",
-      "MIUIX": "IconButton"
+      "MIUIX": "IconButton",
+      "MOCHI": "MochiIconButton Text"
     },
     "check": "48 dp 命中区与图形尺寸分别验证"
   },
@@ -632,6 +665,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -656,7 +690,8 @@
       "MATERIAL_ROUNDED": "RoundedIconButton",
       "MATERIAL_YOU": "FilledTonalIconButton",
       "MATERIAL3_EXPRESSIVE": "FilledTonalIconButton",
-      "MIUIX": "适配：IconButton"
+      "MIUIX": "适配：IconButton",
+      "MOCHI": "MochiIconButton Tonal"
     },
     "check": "禁用时不响应，焦点可见"
   },
@@ -668,6 +703,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -692,7 +728,8 @@
       "MATERIAL_ROUNDED": "RoundedIconButton",
       "MATERIAL_YOU": "OutlinedIconButton",
       "MATERIAL3_EXPRESSIVE": "OutlinedIconButton",
-      "MIUIX": "适配：IconButton"
+      "MIUIX": "适配：IconButton",
+      "MOCHI": "MochiIconButton Outlined"
     },
     "check": "悬浮提示不替代读屏名称"
   },
@@ -704,6 +741,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -728,7 +766,8 @@
       "MATERIAL_ROUNDED": "IconToggleButton",
       "MATERIAL_YOU": "FilledIconToggleButton",
       "MATERIAL3_EXPRESSIVE": "FilledIconToggleButton",
-      "MIUIX": "适配：IconButton"
+      "MIUIX": "适配：IconButton",
+      "MOCHI": "MochiIconButton 与共享切换语义"
     },
     "check": "使用同一控件切换，选中语义可读"
   },
@@ -740,6 +779,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -764,7 +804,8 @@
       "MATERIAL_ROUNDED": "IconButton",
       "MATERIAL_YOU": "IconButton",
       "MATERIAL3_EXPRESSIVE": "ExpressiveIconButton",
-      "MIUIX": "GlassIconButton 或 IconButton"
+      "MIUIX": "GlassIconButton 或 IconButton",
+      "MOCHI": "共享玻璃镜片与 MochiIconButton"
     },
     "check": "图标与读屏标签同步。顶部玻璃默认开启，独立开关可持久化。切换底栏、模糊和动画不改变开关。私密页面只用安全底色，回退保留触控区。"
   },
@@ -776,6 +817,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -800,7 +842,8 @@
       "MATERIAL_ROUNDED": "FloatingActionButton",
       "MATERIAL_YOU": "FloatingActionButton",
       "MATERIAL3_EXPRESSIVE": "FloatingActionButton",
-      "MIUIX": "适配：悬浮操作"
+      "MIUIX": "适配：悬浮操作",
+      "MOCHI": "MochiButton 悬浮操作"
     },
     "check": "避开底栏和键盘，没有明确主操作时不显示"
   },
@@ -811,7 +854,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "输入",
     "title": "文本输入",
@@ -833,7 +877,8 @@
       "MATERIAL_ROUNDED": "TextField",
       "MATERIAL_YOU": "TextField",
       "MATERIAL3_EXPRESSIVE": "TextField",
-      "MIUIX": "TextField"
+      "MIUIX": "TextField",
+      "MOCHI": "MochiTextField，状态式输入沿用宿主 BasicTextField"
     },
     "check": "切换主题、布局和输入法后保留组合文本、选区、校验及只读状态。敏感编辑区禁止采样。"
   },
@@ -844,7 +889,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "输入",
     "title": "密码输入",
@@ -866,7 +912,8 @@
       "MATERIAL_ROUNDED": "适配：安全输入与主题标签",
       "MATERIAL_YOU": "适配：安全输入与主题标签",
       "MATERIAL3_EXPRESSIVE": "适配：安全输入与主题标签",
-      "MIUIX": "适配：安全输入与主题标签"
+      "MIUIX": "适配：安全输入与主题标签",
+      "MOCHI": "适配：安全输入与主题标签"
     },
     "check": "全程掩码、禁用复制和剪切。切换主题时保留内存草稿，禁止进入可保存状态或界面采样。"
   },
@@ -877,7 +924,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "输入",
     "title": "表单输入与校验",
@@ -899,7 +947,8 @@
       "MATERIAL_ROUNDED": "TextField",
       "MATERIAL_YOU": "TextField",
       "MATERIAL3_EXPRESSIVE": "TextField",
-      "MIUIX": "TextField"
+      "MIUIX": "TextField",
+      "MOCHI": "MochiTextField 与表单验证"
     },
     "check": "切换主题保留宿主草稿、错误、焦点和输入类型。检查多行、提示、单位与下一字段操作。"
   },
@@ -911,6 +960,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -935,7 +985,8 @@
       "MATERIAL_ROUNDED": "RoundedSearchField",
       "MATERIAL_YOU": "SearchBar",
       "MATERIAL3_EXPRESSIVE": "SearchBar",
-      "MIUIX": "SearchBar"
+      "MIUIX": "SearchBar",
+      "MOCHI": "MochiSearchBar"
     },
     "check": "输入随时可编辑，清除和退出分开。MD3、Miuix 仅对前台有焦点的新空结果反馈一次，关闭动画后图标静止。"
   },
@@ -947,6 +998,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -971,7 +1023,8 @@
       "MATERIAL_ROUNDED": "IconButton",
       "MATERIAL_YOU": "IconButton",
       "MATERIAL3_EXPRESSIVE": "IconButton",
-      "MIUIX": "适配：搜索清除"
+      "MIUIX": "适配：搜索清除",
+      "MOCHI": "适配：搜索清除"
     },
     "check": "清空查询不退出搜索"
   },
@@ -983,6 +1036,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -1007,7 +1061,8 @@
       "MATERIAL_ROUNDED": "Switch",
       "MATERIAL_YOU": "Switch 与连续拖动预览",
       "MATERIAL3_EXPRESSIVE": "Switch 与连续拖动预览",
-      "MIUIX": "Switch"
+      "MIUIX": "Switch",
+      "MOCHI": "MochiSwitch"
     },
     "check": "MD3 使用原生 Switch 与勾叉图标，拖动连续跟手，取消不提交，RTL 只镜像一次。"
   },
@@ -1018,7 +1073,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "输入",
     "title": "复选框",
@@ -1040,7 +1096,8 @@
       "MATERIAL_ROUNDED": "Checkbox",
       "MATERIAL_YOU": "Checkbox",
       "MATERIAL3_EXPRESSIVE": "Checkbox",
-      "MIUIX": "Checkbox"
+      "MIUIX": "Checkbox",
+      "MOCHI": "MochiCheckbox"
     },
     "check": "整行与控件合并语义，禁用不触发"
   },
@@ -1051,7 +1108,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "输入",
     "title": "单选",
@@ -1073,7 +1131,8 @@
       "MATERIAL_ROUNDED": "RadioButton",
       "MATERIAL_YOU": "RadioButton",
       "MATERIAL3_EXPRESSIVE": "RadioButton",
-      "MIUIX": "RadioButton"
+      "MIUIX": "RadioButton",
+      "MOCHI": "MochiRadioButton"
     },
     "check": "同组互斥，方向键与读屏一致"
   },
@@ -1084,7 +1143,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "输入",
     "title": "连续数值",
@@ -1106,7 +1166,8 @@
       "MATERIAL_ROUNDED": "Slider",
       "MATERIAL_YOU": "Slider",
       "MATERIAL3_EXPRESSIVE": "Slider",
-      "MIUIX": "Slider"
+      "MIUIX": "Slider",
+      "MOCHI": "MochiSlider"
     },
     "check": "拖动跟手，松手按契约提交，数值槽不跳动"
   },
@@ -1117,7 +1178,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "输入",
     "title": "筛选",
@@ -1139,7 +1201,8 @@
       "MATERIAL_ROUNDED": "FilterChip",
       "MATERIAL_YOU": "FilterChip",
       "MATERIAL3_EXPRESSIVE": "FilterChip",
-      "MIUIX": "适配：MiuixChip"
+      "MIUIX": "适配：MiuixChip",
+      "MOCHI": "MochiChip"
     },
     "check": "筛选含义、顺序、清除保持一致"
   },
@@ -1150,7 +1213,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "输入",
     "title": "辅助操作",
@@ -1172,7 +1236,8 @@
       "MATERIAL_ROUNDED": "Chip",
       "MATERIAL_YOU": "AssistChip",
       "MATERIAL3_EXPRESSIVE": "AssistChip",
-      "MIUIX": "适配：MiuixChip"
+      "MIUIX": "适配：MiuixChip",
+      "MOCHI": "MochiChip 与前置图标"
     },
     "check": "辅助动作有标签并可键盘激活"
   },
@@ -1183,7 +1248,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "输入",
     "title": "下拉触发器",
@@ -1205,7 +1271,8 @@
       "MATERIAL_ROUNDED": "适配：锚定按钮",
       "MATERIAL_YOU": "适配：锚定按钮",
       "MATERIAL3_EXPRESSIVE": "适配：锚定按钮",
-      "MIUIX": "适配：下拉按钮"
+      "MIUIX": "适配：下拉按钮",
+      "MOCHI": "MochiButton"
     },
     "check": "展开状态可读，取消后恢复焦点"
   },
@@ -1216,7 +1283,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "页面",
     "title": "页面宿主",
@@ -1238,7 +1306,8 @@
       "MATERIAL_ROUNDED": "Scaffold",
       "MATERIAL_YOU": "Scaffold",
       "MATERIAL3_EXPRESSIVE": "Scaffold",
-      "MIUIX": "Scaffold"
+      "MIUIX": "Scaffold",
+      "MOCHI": "共享窗口测量与 Mochi 标题栏"
     },
     "check": "安全区只消费一次。年代主题的独立详情页滚动后，上下系统栏内不出现列表内容，末项可达。"
   },
@@ -1249,7 +1318,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "页面",
     "title": "滚动页面",
@@ -1271,7 +1341,8 @@
       "MATERIAL_ROUNDED": "共享：Column 滚动",
       "MATERIAL_YOU": "共享：Column 滚动",
       "MATERIAL3_EXPRESSIVE": "共享：Column 滚动",
-      "MIUIX": "scrollEndHaptic 与 overScrollVertical"
+      "MIUIX": "scrollEndHaptic 与 overScrollVertical",
+      "MOCHI": "共享滚动视口和触边反馈"
     },
     "check": "页面按真实安全区滚动，首尾惯性触边调用 scrollEndHaptic。短页、恢复位置和持续顶住边缘不重复反馈。"
   },
@@ -1282,7 +1353,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "页面",
     "title": "长列表",
@@ -1304,7 +1376,8 @@
       "MATERIAL_ROUNDED": "共享：LazyColumn",
       "MATERIAL_YOU": "共享：LazyColumn",
       "MATERIAL3_EXPRESSIVE": "共享：LazyColumn",
-      "MIUIX": "scrollEndHaptic 与 overScrollVertical"
+      "MIUIX": "scrollEndHaptic 与 overScrollVertical",
+      "MOCHI": "共享惰性列表和触边反馈"
     },
     "check": "稳定行键、末项可达、主题切换保留锚点。快速滚到首尾有一次触觉，Miuix 不叠加第二层回弹。"
   },
@@ -1315,7 +1388,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "页面",
     "title": "页头",
@@ -1337,7 +1411,8 @@
       "MATERIAL_ROUNDED": "适配：原生页头",
       "MATERIAL_YOU": "适配：标题或任务卡",
       "MATERIAL3_EXPRESSIVE": "适配：标题或任务卡",
-      "MIUIX": "原生标题栏"
+      "MIUIX": "原生标题栏",
+      "MOCHI": "Mochi 大标题和导航标题"
     },
     "check": "每页只有一个标题和一套必要操作"
   },
@@ -1348,7 +1423,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "页面",
     "title": "宽窄布局",
@@ -1370,7 +1446,8 @@
       "MATERIAL_ROUNDED": "共享：单双栏",
       "MATERIAL_YOU": "适配：Adaptive",
       "MATERIAL3_EXPRESSIVE": "适配：Adaptive",
-      "MIUIX": "共享：单双栏"
+      "MIUIX": "共享：单双栏",
+      "MOCHI": "共享：单双栏"
     },
     "check": "分离铰链留空，正文宽度由任务决定"
   },
@@ -1381,7 +1458,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "页面",
     "title": "固定预览",
@@ -1403,7 +1481,8 @@
       "MATERIAL_ROUNDED": "共享：固定预览槽",
       "MATERIAL_YOU": "共享：固定预览槽",
       "MATERIAL3_EXPRESSIVE": "共享：固定预览槽",
-      "MIUIX": "共享：固定预览槽"
+      "MIUIX": "共享：固定预览槽",
+      "MOCHI": "共享：固定预览槽"
     },
     "check": "预览内容由宿主管理，滚动与固定层不互相遮挡"
   },
@@ -1415,6 +1494,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -1439,7 +1519,8 @@
       "MATERIAL_ROUNDED": "ListItem",
       "MATERIAL_YOU": "ListItem",
       "MATERIAL3_EXPRESSIVE": "SegmentedListItem",
-      "MIUIX": "ArrowPreference"
+      "MIUIX": "ArrowPreference",
+      "MOCHI": "MochiListRow"
     },
     "check": "MD3 和 Miuix 使用各自的前置图标，筛选、多选和返回后保持对齐。切换多选保留行高与操作槽，长值可换行，禁用不可操作。"
   },
@@ -1451,6 +1532,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -1475,7 +1557,8 @@
       "MATERIAL_ROUNDED": "Material 2 ListItem 和 RadioButton",
       "MATERIAL_YOU": "适配：单选行",
       "MATERIAL3_EXPRESSIVE": "适配：单选行",
-      "MIUIX": "RadioButtonPreference"
+      "MIUIX": "RadioButtonPreference",
+      "MOCHI": "MochiListRow 与 MochiRadioButton"
     },
     "check": "按年代检查单选指示、按压反馈和文字间距。整行仅一个单选入口，附加操作独立。"
   },
@@ -1486,7 +1569,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "页面",
     "title": "排序行",
@@ -1508,7 +1592,8 @@
       "MATERIAL_ROUNDED": "共享：拖动适配",
       "MATERIAL_YOU": "共享：拖动适配",
       "MATERIAL3_EXPRESSIVE": "共享：拖动适配",
-      "MIUIX": "共享：拖动适配"
+      "MIUIX": "共享：拖动适配",
+      "MOCHI": "共享：拖动适配"
     },
     "check": "仅拖动手柄起拖，保留无障碍等价动作"
   },
@@ -1520,6 +1605,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -1544,7 +1630,8 @@
       "MATERIAL_ROUNDED": "Icon",
       "MATERIAL_YOU": "Icon",
       "MATERIAL3_EXPRESSIVE": "Icon",
-      "MIUIX": "Icon"
+      "MIUIX": "Icon",
+      "MOCHI": "Mochi 行箭头或共享图标"
     },
     "check": "隐藏时释放焦点且不拦截触摸"
   },
@@ -1580,7 +1667,8 @@
       "MATERIAL_ROUNDED": "替代：原生滚动反馈",
       "MATERIAL_YOU": "替代：原生滚动反馈",
       "MATERIAL3_EXPRESSIVE": "替代：原生滚动反馈",
-      "MIUIX": "VerticalScrollBar"
+      "MIUIX": "VerticalScrollBar",
+      "MOCHI": "不适用，沿用原生无滚动条列表"
     },
     "check": "读取原列表状态，不建立第二个滚动状态"
   },
@@ -1591,7 +1679,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "页面",
     "title": "刷新",
@@ -1613,7 +1702,8 @@
       "MATERIAL_ROUNDED": "RoundedPullToRefresh",
       "MATERIAL_YOU": "PullToRefreshBox",
       "MATERIAL3_EXPRESSIVE": "PullToRefreshBox",
-      "MIUIX": "PullToRefresh"
+      "MIUIX": "PullToRefresh",
+      "MOCHI": "共享下拉手势与 MochiActivityIndicator"
     },
     "check": "刷新不清除草稿，保留非手势入口"
   },
@@ -1643,7 +1733,8 @@
       "MATERIAL_ROUNDED": "原生栏位，不加分割线",
       "MATERIAL_YOU": "滚入正文分层渐进模糊，避免与原生效果重复",
       "MATERIAL3_EXPRESSIVE": "滚入正文分层渐进模糊，避免与原生效果重复",
-      "MIUIX": "滚入正文分层渐进模糊，避免与原生效果重复"
+      "MIUIX": "滚入正文分层渐进模糊，避免与原生效果重复",
+      "MOCHI": "滚入正文分层渐进模糊，避免与原生效果重复"
     },
     "check": "滚入后从状态栏最上沿保持强模糊，向正文减弱至零。中段停住不消失，回顶归零。标题、操作与固定预览清晰，关闭采样后不叠字。"
   },
@@ -1674,7 +1765,8 @@
       "MATERIAL_ROUNDED": "AndroidX 导航与主题转场",
       "MATERIAL_YOU": "AndroidX 导航与主题转场",
       "MATERIAL3_EXPRESSIVE": "AndroidX 导航与主题转场",
-      "MIUIX": "AndroidX 导航与主题转场"
+      "MIUIX": "AndroidX 导航与主题转场",
+      "MOCHI": "AndroidX 导航与主题转场"
     },
     "check": "Compose 与 Fragment 页面共用返回样式。缩放围绕触点收圆，前页压暗 50%。取消后草稿与焦点不丢，确认后保留 200 ms 滑出。共享元素可单独接管匹配路由。"
   },
@@ -1686,6 +1778,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -1710,7 +1803,8 @@
       "MATERIAL_ROUNDED": "底栏或侧栏",
       "MATERIAL_YOU": "底栏或侧栏",
       "MATERIAL3_EXPRESSIVE": "底栏或侧栏",
-      "MIUIX": "底栏或侧栏"
+      "MIUIX": "底栏或侧栏",
+      "MOCHI": "普通标签栏、侧栏或共享玻璃导航"
     },
     "check": "点击、横滑和玻璃拖动共用分页位置。滑动切页 540 ms，淡化 220 ms，拖动无补间。点按切页立即反馈，横滑跨格时反馈，落定只确认读屏选中项。"
   },
@@ -1722,6 +1816,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -1746,7 +1841,8 @@
       "MATERIAL_ROUNDED": "TopAppBar",
       "MATERIAL_YOU": "TopAppBar",
       "MATERIAL3_EXPRESSIVE": "适配：Expressive 标题栏",
-      "MIUIX": "GlassTopAppBar 或普通标题栏"
+      "MIUIX": "GlassTopAppBar 或普通标题栏",
+      "MOCHI": "共享单标题布局与 Mochi 原生文字和操作"
     },
     "check": "主页面标题与操作同排，子页保留返回。单标题连续缩放且字重一致。安全区只计一次，首组无空栏，固定预览工作区的标题保持收缩，滑动时预览高度不变。"
   },
@@ -1758,6 +1854,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -1782,7 +1879,8 @@
       "MATERIAL_ROUNDED": "RoundedSearchField",
       "MATERIAL_YOU": "SearchBar",
       "MATERIAL3_EXPRESSIVE": "SearchBar",
-      "MIUIX": "SearchBar"
+      "MIUIX": "SearchBar",
+      "MOCHI": "MochiSearchBar"
     },
     "check": "搜索转场只有一份可编辑输入框"
   },
@@ -1794,6 +1892,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -1818,7 +1917,8 @@
       "MATERIAL_ROUNDED": "适配：工具栏",
       "MATERIAL_YOU": "适配：上下文栏",
       "MATERIAL3_EXPRESSIVE": "适配：上下文栏",
-      "MIUIX": "适配：多选操作区"
+      "MIUIX": "适配：多选操作区",
+      "MOCHI": "适配：多选操作区"
     },
     "check": "Android 2.x 的批量操作置底，Holo 用上下文操作栏。退出只清选择"
   },
@@ -1830,6 +1930,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -1854,7 +1955,8 @@
       "MATERIAL_ROUNDED": "BottomNavigation",
       "MATERIAL_YOU": "NavigationBar",
       "MATERIAL3_EXPRESSIVE": "NavigationBar",
-      "MIUIX": "NavigationBar"
+      "MIUIX": "NavigationBar",
+      "MOCHI": "MochiTabBar 或宿主控制的 MochiSurface 标签"
     },
     "check": "目的地按标识选择，切换不压栈。透明背景的模糊不越过栏边，不叠加分隔线。"
   },
@@ -1866,6 +1968,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -1890,7 +1993,8 @@
       "MATERIAL_ROUNDED": "NavigationRail",
       "MATERIAL_YOU": "NavigationRail",
       "MATERIAL3_EXPRESSIVE": "NavigationRail",
-      "MIUIX": "NavigationRail"
+      "MIUIX": "NavigationRail",
+      "MOCHI": "MochiNavigationRail 或宿主控制的 MochiSurface 侧栏"
     },
     "check": "仅宽窗使用，侧栏不叠玻璃底栏"
   },
@@ -1901,7 +2005,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "导航",
     "title": "页内标签",
@@ -1923,7 +2028,8 @@
       "MATERIAL_ROUNDED": "TabRow",
       "MATERIAL_YOU": "PrimaryTabRow",
       "MATERIAL3_EXPRESSIVE": "PrimaryTabRow",
-      "MIUIX": "TabRow 或 GlassScrollableTabRow"
+      "MIUIX": "TabRow 或 GlassScrollableTabRow",
+      "MOCHI": "MochiTabRow"
     },
     "check": "点按与横滑共用页状态，Miuix 按最宽标签实测宽度，长标签可滚动，固定取色区不随结果移动。"
   },
@@ -1934,7 +2040,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "导航",
     "title": "分页",
@@ -1956,7 +2063,8 @@
       "MATERIAL_ROUNDED": "共享：分页坐标",
       "MATERIAL_YOU": "共享：分页坐标",
       "MATERIAL3_EXPRESSIVE": "共享：分页坐标",
-      "MIUIX": "共享：分页坐标"
+      "MIUIX": "共享：分页坐标",
+      "MOCHI": "共享：分页坐标"
     },
     "check": "预览跟随滑动，落定后更新选中项。主分页优先于嵌套筛选，取消手势不提交业务。"
   },
@@ -1990,7 +2098,8 @@
       "MATERIAL_ROUNDED": "原生选中态",
       "MATERIAL_YOU": "原生选中态",
       "MATERIAL3_EXPRESSIVE": "原生选中态",
-      "MIUIX": "原生选中态"
+      "MIUIX": "原生选中态",
+      "MOCHI": "原生选中态"
     },
     "check": "按实际尺寸定位。正文滑动与镜片拖动双向同步。预览选中项独立，松手只请求一次，支持 RTL。"
   },
@@ -2021,7 +2130,8 @@
       "MATERIAL_ROUNDED": "临时状态优先，页面由 NavHost 处理预测性返回",
       "MATERIAL_YOU": "临时状态优先，页面由 NavHost 处理预测性返回",
       "MATERIAL3_EXPRESSIVE": "临时状态优先，页面由 NavHost 处理预测性返回",
-      "MIUIX": "临时状态优先，页面由 NavHost 处理预测性返回"
+      "MIUIX": "临时状态优先，页面由 NavHost 处理预测性返回",
+      "MOCHI": "临时状态优先，页面由 NavHost 处理预测性返回"
     },
     "check": "七种返回转场共用实际返回栈，缩放提供三个退出方向。取消保留草稿和位置，完成只退一层。外观返回后能继续打开其他设置。"
   },
@@ -2055,7 +2165,8 @@
       "MATERIAL_ROUNDED": "关闭：普通底栏",
       "MATERIAL_YOU": "可选：Photos LiquidBottomTabs",
       "MATERIAL3_EXPRESSIVE": "可选：Photos LiquidBottomTabs",
-      "MIUIX": "可选：Photos LiquidBottomTabs"
+      "MIUIX": "可选：Photos LiquidBottomTabs",
+      "MOCHI": "可选：Photos LiquidBottomTabs"
     },
     "check": "直接调用 LiquidBottomTabs。均衡、对照和复位共用默认光效。四种预设、19 项参数，可预览、取消、保存和恢复旧值。"
   },
@@ -2085,7 +2196,8 @@
       "MATERIAL_ROUNDED": "关闭：不采样",
       "MATERIAL_YOU": "可选：登记 SDR 背景",
       "MATERIAL3_EXPRESSIVE": "可选：登记 SDR 背景",
-      "MIUIX": "可选：登记 SDR 背景"
+      "MIUIX": "可选：登记 SDR 背景",
+      "MOCHI": "可选：登记 SDR 背景"
     },
     "check": "排除 HDR、导出画布、独立弹窗及玻璃层本身"
   },
@@ -2115,7 +2227,8 @@
       "MATERIAL_ROUNDED": "实测普通栏",
       "MATERIAL_YOU": "实测普通栏或胶囊",
       "MATERIAL3_EXPRESSIVE": "实测普通栏或胶囊",
-      "MIUIX": "实测普通栏或胶囊"
+      "MIUIX": "实测普通栏或胶囊",
+      "MOCHI": "实测普通栏或胶囊"
     },
     "check": "自动宽度按最长标签等分，宽度不足回退。列表、悬浮按钮和反馈只避让一次。"
   },
@@ -2149,7 +2262,8 @@
       "MATERIAL_ROUNDED": "适配：普通栏",
       "MATERIAL_YOU": "可选：阻尼拖动",
       "MATERIAL3_EXPRESSIVE": "可选：阻尼拖动",
-      "MIUIX": "可选：阻尼拖动"
+      "MIUIX": "可选：阻尼拖动",
+      "MOCHI": "可选：阻尼拖动"
     },
     "check": "按下即放大，跨项触觉反馈。默认镜片由 56 dp 增至 78 dp，图文放大 20% 并参与折射。检查取消、反向与拒绝。"
   },
@@ -2161,6 +2275,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06"
@@ -2185,7 +2300,8 @@
       "MATERIAL_ROUNDED": "分组列表",
       "MATERIAL_YOU": "单标题跟随滚动或紧凑栏",
       "MATERIAL3_EXPRESSIVE": "单标题跟随滚动或紧凑栏",
-      "MIUIX": "原生标题与分组"
+      "MIUIX": "原生标题与分组",
+      "MOCHI": "Mochi 标题与分组"
     },
     "check": "主页面和子页面共用同一标题。核对移动、缩放、字重和折返。检查短窗、大字号、返回、末项与系统栏避让。Miuix 短页慢速下拉能展开标题，回弹过程中正文滚入标题区时保持渐进模糊。"
   },
@@ -2196,7 +2312,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "设置",
     "title": "设置分组",
@@ -2218,7 +2335,8 @@
       "MATERIAL_ROUNDED": "原生连续设置行",
       "MATERIAL_YOU": "分段 ListItem 与原生交互反馈",
       "MATERIAL3_EXPRESSIVE": "分段 ListItem 与原生交互反馈",
-      "MIUIX": "SmallTitle + Card"
+      "MIUIX": "SmallTitle + Card",
+      "MOCHI": "MochiListSection"
     },
     "check": "MD3 外角 16 dp、连接角 5 dp，分组标题与行内图标对齐。展开和收起允许快速反向，年代连续列表保持原生。"
   },
@@ -2229,7 +2347,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "设置",
     "title": "自定义设置行背景",
@@ -2251,7 +2370,8 @@
       "MATERIAL_ROUNDED": "沿用分组背景",
       "MATERIAL_YOU": "沿用分段行底色和连接圆角",
       "MATERIAL3_EXPRESSIVE": "沿用分段行底色和连接圆角",
-      "MIUIX": "沿用分组背景"
+      "MIUIX": "沿用分组背景",
+      "MOCHI": "Mochi 分组背景"
     },
     "check": "把组合按钮放在开关与输入框之间，检查底色、圆角和行距。禁用按钮仍有轮廓，组外内容不变。"
   },
@@ -2262,7 +2382,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "设置",
     "title": "分组标题",
@@ -2284,7 +2405,8 @@
       "MATERIAL_ROUNDED": "Text",
       "MATERIAL_YOU": "Text",
       "MATERIAL3_EXPRESSIVE": "Text",
-      "MIUIX": "SmallTitle"
+      "MIUIX": "SmallTitle",
+      "MOCHI": "MochiListSectionHeader"
     },
     "check": "标题语义，分组正文基线对齐"
   },
@@ -2296,6 +2418,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
@@ -2321,7 +2444,8 @@
       "MATERIAL_ROUNDED": "ListItem",
       "MATERIAL_YOU": "ListItem",
       "MATERIAL3_EXPRESSIVE": "ListItem",
-      "MIUIX": "BasicComponent"
+      "MIUIX": "BasicComponent",
+      "MOCHI": "MochiListRow"
     },
     "check": "MD3 左侧图标跟随语义，24 dp 图标不重复朗读。长说明换行，独立子操作可达，禁用仅降一次对比度。"
   },
@@ -2333,6 +2457,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
@@ -2358,7 +2483,8 @@
       "MATERIAL_ROUNDED": "ListItem",
       "MATERIAL_YOU": "ListItem",
       "MATERIAL3_EXPRESSIVE": "ListItem",
-      "MIUIX": "ArrowPreference"
+      "MIUIX": "ArrowPreference",
+      "MOCHI": "MochiListRow 原生箭头"
     },
     "check": "MD3 使用语义图标及随布局方向镜像的箭头。进入下一级并保留来源滚动。"
   },
@@ -2370,6 +2496,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
@@ -2395,7 +2522,8 @@
       "MATERIAL_ROUNDED": "Switch + 行",
       "MATERIAL_YOU": "分段 ListItem、共享交互和图标开关",
       "MATERIAL3_EXPRESSIVE": "分段 ListItem、共享交互和图标开关",
-      "MIUIX": "SwitchPreference"
+      "MIUIX": "SwitchPreference",
+      "MOCHI": "MochiListRow 与 MochiSwitch"
     },
     "check": "点击行、点击滑块和拖动释放分别只提交一次。MD3 的勾叉与选中状态一致，禁用和取消不发切换触觉。"
   },
@@ -2407,6 +2535,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
@@ -2432,7 +2561,8 @@
       "MATERIAL_ROUNDED": "适配：单选面板",
       "MATERIAL_YOU": "图标行与单选列表",
       "MATERIAL3_EXPRESSIVE": "图标行与单选列表",
-      "MIUIX": "WindowDropdownPreference 或原生单选面板"
+      "MIUIX": "WindowDropdownPreference 或原生单选面板",
+      "MOCHI": "MochiDropdown 或 MochiSheet"
     },
     "check": "选中项和说明可读。分区标题与选项对齐，长列表延伸至窗口底边，末项停在安全区内。关闭后恢复焦点。"
   },
@@ -2445,6 +2575,7 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "com.materialkolor:material-color-utilities:6.1.0",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
       "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
@@ -2471,7 +2602,8 @@
       "MATERIAL_ROUNDED": "适配：单选面板",
       "MATERIAL_YOU": "图标行与单选列表",
       "MATERIAL3_EXPRESSIVE": "图标行与单选列表",
-      "MIUIX": "WindowDropdownPreference 或原生单选面板"
+      "MIUIX": "WindowDropdownPreference 或原生单选面板",
+      "MOCHI": "Mochi 选择行与语言标签"
     },
     "check": "只列宿主声明的语言。跟随系统和当前语言优先显示。面板关闭后仅提交一次，重选、取消和预览不写入。切换与恢复均不影响系统和其他应用。"
   },
@@ -2482,7 +2614,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "设置",
     "title": "语言与地区标记",
@@ -2504,7 +2637,8 @@
       "MATERIAL_ROUNDED": "主题色块内的语言或地区标记",
       "MATERIAL_YOU": "主题色块内的语言或地区标记",
       "MATERIAL3_EXPRESSIVE": "主题色块内的语言或地区标记",
-      "MIUIX": "主题色块内的语言或地区标记"
+      "MIUIX": "主题色块内的语言或地区标记",
+      "MOCHI": "主题色块内的语言或地区标记"
     },
     "check": "语言码、脚本和地区正确。只对有效的两字母地区使用可选旗帜，数字地区回退语言标记。固定占位，日夜均清晰，读屏不重复。"
   },
@@ -2516,6 +2650,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
@@ -2541,7 +2676,8 @@
       "MATERIAL_ROUNDED": "Slider + 行",
       "MATERIAL_YOU": "Slider + 行",
       "MATERIAL3_EXPRESSIVE": "Slider + 行",
-      "MIUIX": "SliderPreference"
+      "MIUIX": "SliderPreference",
+      "MOCHI": "MochiSlider 与基线对齐数值，短整数区间使用 MochiStepper"
     },
     "check": "标题与数值按基线对齐，滑轨单独保留 48 dp 触控高度。校验深色对比度、数值编辑、拖动预览、释放写入与复位。"
   },
@@ -2553,6 +2689,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
@@ -2578,7 +2715,8 @@
       "MATERIAL_ROUNDED": "TextField + 行",
       "MATERIAL_YOU": "TextField + 行",
       "MATERIAL3_EXPRESSIVE": "TextField + 行",
-      "MIUIX": "TextField + 行"
+      "MIUIX": "TextField + 行",
+      "MOCHI": "MochiTextField"
     },
     "check": "输入中间值与已保存值分开"
   },
@@ -2589,7 +2727,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "设置",
     "title": "信息行",
@@ -2611,7 +2750,8 @@
       "MATERIAL_ROUNDED": "ListItem",
       "MATERIAL_YOU": "ListItem",
       "MATERIAL3_EXPRESSIVE": "ListItem",
-      "MIUIX": "BasicComponent"
+      "MIUIX": "BasicComponent",
+      "MOCHI": "共享等宽可复制文字与 Mochi 字阶"
     },
     "check": "技术值完整可复制，窄屏上下排"
   },
@@ -2622,7 +2762,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "设置",
     "title": "参数表",
@@ -2644,7 +2785,8 @@
       "MATERIAL_ROUNDED": "实测宽度、主题色、字型与控件间距",
       "MATERIAL_YOU": "实测宽度、主题色、字型与控件间距",
       "MATERIAL3_EXPRESSIVE": "实测宽度、主题色、字型与控件间距",
-      "MIUIX": "实测宽度、主题色、字型与控件间距"
+      "MIUIX": "实测宽度、主题色、字型与控件间距",
+      "MOCHI": "实测宽度、主题色、字型与控件间距"
     },
     "check": "双栏窄屏退回单栏。长值换行、长按复制、空值不复制。标题与表格共用滚动进度，只采样参数文本。"
   },
@@ -2655,7 +2797,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "设置",
     "title": "参数面板",
@@ -2677,7 +2820,8 @@
       "MATERIAL_ROUNDED": "实测宽度、主题色、字型与控件间距",
       "MATERIAL_YOU": "实测宽度、主题色、字型与控件间距",
       "MATERIAL3_EXPRESSIVE": "实测宽度、主题色、字型与控件间距",
-      "MIUIX": "实测宽度、主题色、字型与控件间距"
+      "MIUIX": "实测宽度、主题色、字型与控件间距",
+      "MOCHI": "实测宽度、主题色、字型与控件间距"
     },
     "check": "双栏窄屏退回单栏。长值换行、长按复制、空值不复制。标题与表格共用滚动进度，只采样参数文本。"
   },
@@ -2688,7 +2832,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "设置",
     "title": "颜色样本",
@@ -2710,7 +2855,8 @@
       "MATERIAL_ROUNDED": "实测宽度、主题色、字型与控件间距",
       "MATERIAL_YOU": "实测宽度、主题色、字型与控件间距",
       "MATERIAL3_EXPRESSIVE": "实测宽度、主题色、字型与控件间距",
-      "MIUIX": "实测宽度、主题色、字型与控件间距"
+      "MIUIX": "实测宽度、主题色、字型与控件间距",
+      "MOCHI": "实测宽度、主题色、字型与控件间距"
     },
     "check": "双栏窄屏退回单栏。长值换行、长按复制、空值不复制。标题与表格共用滚动进度，只采样参数文本。"
   },
@@ -2722,6 +2868,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
       "top.yukonga.miuix.kmp:miuix-material:0.9.5-rc06",
       "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
@@ -2747,7 +2894,8 @@
       "MATERIAL_ROUNDED": "居中应用标识和 Material 2 列表",
       "MATERIAL_YOU": "InstallerX 流动卡片和分段列表",
       "MATERIAL3_EXPRESSIVE": "InstallerX 流动卡片和 Expressive 分段列表",
-      "MIUIX": "InstallerX 动态背景、分段淡出和原生偏好组"
+      "MIUIX": "InstallerX 动态背景、分段淡出和原生偏好组",
+      "MOCHI": "Mochi 原生分组、应用标识和许可入口"
     },
     "check": "每个应用只有一个关于页，版本、开发者、项目源码、特有说明与致谢各归其位。核对构建号、版本码、最低和目标 SDK、应用提交哈希与构建时间，技术值可复制。核对分段、滚动、减少动效及年代控件。"
   },
@@ -2758,7 +2906,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "设置",
     "title": "许可清单",
@@ -2780,7 +2929,8 @@
       "MATERIAL_ROUNDED": "共享：可检索列表",
       "MATERIAL_YOU": "共享：可检索列表",
       "MATERIAL3_EXPRESSIVE": "共享：可检索列表",
-      "MIUIX": "共享：可检索列表"
+      "MIUIX": "共享：可检索列表",
+      "MOCHI": "共享：可检索列表"
     },
     "check": "单一开源许可入口，分组标题、库名、版本和协议视觉对齐。检查搜索、多许可选择、原文加载、返回位置和长列表性能。"
   },
@@ -2792,6 +2942,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
       "com.materialkolor:material-color-utilities:6.1.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
@@ -2818,7 +2969,8 @@
       "MATERIAL_ROUNDED": "共享：平级单选",
       "MATERIAL_YOU": "图标偏好、分段单选和色板预览",
       "MATERIAL3_EXPRESSIVE": "图标偏好、分段单选和色板预览",
-      "MIUIX": "共享：平级单选"
+      "MIUIX": "共享：平级单选",
+      "MOCHI": "Mochi 单选行和独立预览"
     },
     "check": "缩略图展示当前配色。检查 18 种预设色、10 种色板、规范说明、MD3 六位自定义色和三档对比度。切换壁纸后可恢复手选色。"
   },
@@ -2829,7 +2981,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "弹层",
     "title": "通用弹窗",
@@ -2851,7 +3004,8 @@
       "MATERIAL_ROUNDED": "Dialog",
       "MATERIAL_YOU": "BasicAlertDialog",
       "MATERIAL3_EXPRESSIVE": "BasicAlertDialog",
-      "MIUIX": "OverlayDialog 或 WindowDialog"
+      "MIUIX": "OverlayDialog 或 WindowDialog",
+      "MOCHI": "MochiDialog"
     },
     "check": "窗口独立于页面采样。检查错误报告的主题、长文本滚动、复制及关闭。检查输入框、键盘焦点、重复确认、取消与关闭完成的单次回调。"
   },
@@ -2862,7 +3016,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "弹层",
     "title": "确认与警告",
@@ -2884,7 +3039,8 @@
       "MATERIAL_ROUNDED": "AlertDialog",
       "MATERIAL_YOU": "AlertDialog",
       "MATERIAL3_EXPRESSIVE": "AlertDialog",
-      "MIUIX": "WindowDialog"
+      "MIUIX": "WindowDialog",
+      "MOCHI": "MochiDialog 原生操作"
     },
     "check": "不丢弃脏数据，确认回调最多一次"
   },
@@ -2895,7 +3051,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "弹层",
     "title": "底部面板",
@@ -2917,7 +3074,8 @@
       "MATERIAL_ROUNDED": "RoundedModalSheet",
       "MATERIAL_YOU": "ModalBottomSheet",
       "MATERIAL3_EXPRESSIVE": "ModalBottomSheet",
-      "MIUIX": "WindowBottomSheet"
+      "MIUIX": "WindowBottomSheet",
+      "MOCHI": "MochiSheet"
     },
     "check": "检查中断重开和焦点恢复。滚动内容自行避让系统栏，固定按钮保留原生避让，弹层不继承页面采样。"
   },
@@ -2928,7 +3086,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "弹层",
     "title": "可滚动底部面板",
@@ -2950,7 +3109,8 @@
       "MATERIAL_ROUNDED": "RoundedModalSheet",
       "MATERIAL_YOU": "ModalBottomSheet",
       "MATERIAL3_EXPRESSIVE": "ModalBottomSheet",
-      "MIUIX": "WindowBottomSheet"
+      "MIUIX": "WindowBottomSheet",
+      "MOCHI": "MochiSheet 与共享滚动视口"
     },
     "check": "标题与正文共用滚动进度，现代主题渐进模糊。列表铺到屏幕底边，末项避让手势区和输入法。保留选择、取消和退出回调。"
   },
@@ -2961,7 +3121,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "弹层",
     "title": "面板标题与滚动区域",
@@ -2983,7 +3144,8 @@
       "MATERIAL_ROUNDED": "RoundedModalSheet",
       "MATERIAL_YOU": "ModalBottomSheet",
       "MATERIAL3_EXPRESSIVE": "ModalBottomSheet",
-      "MIUIX": "WindowBottomSheet"
+      "MIUIX": "WindowBottomSheet",
+      "MOCHI": "单标题与共享安全区"
     },
     "check": "标题与正文共用滚动进度，现代主题渐进模糊。列表铺到屏幕底边，末项避让手势区和输入法。保留选择、取消和退出回调。"
   },
@@ -2994,7 +3156,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "弹层",
     "title": "锚定菜单",
@@ -3016,7 +3179,8 @@
       "MATERIAL_ROUNDED": "DropdownMenu",
       "MATERIAL_YOU": "DropdownMenu",
       "MATERIAL3_EXPRESSIVE": "DropdownMenu",
-      "MIUIX": "WindowListPopup 或 OverlayDropdownMenu"
+      "MIUIX": "WindowListPopup 或 OverlayDropdownMenu",
+      "MOCHI": "适配：原锚点 Popup 与 MochiListRow"
     },
     "check": "位置跟随锚点，退出时禁用旧点击"
   },
@@ -3027,7 +3191,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "弹层",
     "title": "功能提示",
@@ -3049,7 +3214,8 @@
       "MATERIAL_ROUNDED": "适配：文字提示",
       "MATERIAL_YOU": "TooltipBox",
       "MATERIAL3_EXPRESSIVE": "TooltipBox",
-      "MIUIX": "适配：可读标签"
+      "MIUIX": "适配：可读标签",
+      "MOCHI": "MochiTooltip"
     },
     "check": "图标始终保留无障碍名称"
   },
@@ -3060,7 +3226,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "反馈",
     "title": "状态反馈",
@@ -3082,7 +3249,8 @@
       "MATERIAL_ROUNDED": "SnackbarHost",
       "MATERIAL_YOU": "SnackbarHost",
       "MATERIAL3_EXPRESSIVE": "SnackbarHost",
-      "MIUIX": "SnackbarHost"
+      "MIUIX": "SnackbarHost",
+      "MOCHI": "MochiToastHost"
     },
     "check": "年代提示无法交互时在页面保留重试或撤销动作"
   },
@@ -3093,7 +3261,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "反馈",
     "title": "圆形进度",
@@ -3115,7 +3284,8 @@
       "MATERIAL_ROUNDED": "CircularProgressIndicator",
       "MATERIAL_YOU": "CircularProgressIndicator",
       "MATERIAL3_EXPRESSIVE": "适配：官方加载组件",
-      "MIUIX": "CircularProgressIndicator"
+      "MIUIX": "CircularProgressIndicator",
+      "MOCHI": "MochiActivityIndicator"
     },
     "check": "定量数值与实际任务同步，不定量不伪造百分比"
   },
@@ -3126,7 +3296,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "反馈",
     "title": "横向进度",
@@ -3148,7 +3319,8 @@
       "MATERIAL_ROUNDED": "LinearProgressIndicator",
       "MATERIAL_YOU": "LinearProgressIndicator",
       "MATERIAL3_EXPRESSIVE": "LinearProgressIndicator",
-      "MIUIX": "LinearProgressIndicator"
+      "MIUIX": "LinearProgressIndicator",
+      "MOCHI": "MochiProgressBar"
     },
     "check": "控件卸载停止帧任务，减弱动效保留语义"
   },
@@ -3159,7 +3331,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "反馈",
     "title": "操作中",
@@ -3181,7 +3354,8 @@
       "MATERIAL_ROUNDED": "共享：进度及文字",
       "MATERIAL_YOU": "共享：进度及文字",
       "MATERIAL3_EXPRESSIVE": "共享：进度及文字",
-      "MIUIX": "共享：进度及文字"
+      "MIUIX": "共享：进度及文字",
+      "MOCHI": "MochiActivityIndicator 与文字"
     },
     "check": "保持按钮槽和真实处理计数"
   },
@@ -3192,7 +3366,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "反馈",
     "title": "空态",
@@ -3214,7 +3389,8 @@
       "MATERIAL_ROUNDED": "共享：正文和动作",
       "MATERIAL_YOU": "共享：正文和动作",
       "MATERIAL3_EXPRESSIVE": "共享：正文和动作",
-      "MIUIX": "共享：正文和动作"
+      "MIUIX": "共享：正文和动作",
+      "MOCHI": "MochiEmptyState"
     },
     "check": "第一步明确，空态没有假数据"
   },
@@ -3225,7 +3401,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "反馈",
     "title": "失败与重试",
@@ -3247,7 +3424,8 @@
       "MATERIAL_ROUNDED": "共享：错误和恢复控件",
       "MATERIAL_YOU": "共享：错误和恢复控件",
       "MATERIAL3_EXPRESSIVE": "共享：错误和恢复控件",
-      "MIUIX": "共享：错误和恢复控件"
+      "MIUIX": "共享：错误和恢复控件",
+      "MOCHI": "Mochi 文字与重试按钮"
     },
     "check": "失败原因和恢复路径由应用提供"
   },
@@ -3258,7 +3436,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "反馈",
     "title": "触觉反馈",
@@ -3280,7 +3459,8 @@
       "MATERIAL_ROUNDED": "共享：系统反馈",
       "MATERIAL_YOU": "共享：系统反馈",
       "MATERIAL3_EXPRESSIVE": "共享：系统反馈",
-      "MIUIX": "适配：原生反馈"
+      "MIUIX": "适配：原生反馈",
+      "MOCHI": "适配：原生反馈"
     },
     "check": "有效点按切页和实际拖动跨格时轻触。重选、位置恢复和动画结束不补震。页面、列表和滚动单选面板调用 scrollEndHaptic，惯性触边只反馈一次。遵循系统触觉设置，输入法按键独立。"
   },
@@ -3291,7 +3471,8 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
-      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06"
+      "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0"
     ],
     "group": "反馈",
     "title": "动效与取消",
@@ -3313,7 +3494,8 @@
       "MATERIAL_ROUNDED": "原生动效",
       "MATERIAL_YOU": "MotionScheme",
       "MATERIAL3_EXPRESSIVE": "Expressive MotionScheme",
-      "MIUIX": "原生动效"
+      "MIUIX": "原生动效",
+      "MOCHI": "LocalMochiReduceMotion 与宿主动效设置"
     },
     "check": "开关、折叠、搜索和导航可中断。关闭动画保留操作和系统触觉，退出中的控件不再接收输入。"
   },
@@ -3326,6 +3508,7 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "com.materialkolor:material-color-utilities:6.1.0",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
       "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
@@ -3352,7 +3535,8 @@
       "MATERIAL_ROUNDED": "共享：整应用接入",
       "MATERIAL_YOU": "共享：整应用接入",
       "MATERIAL3_EXPRESSIVE": "共享：整应用接入",
-      "MIUIX": "共享：整应用接入"
+      "MIUIX": "共享：整应用接入",
+      "MOCHI": "共享：整应用接入"
     },
     "check": "单入口从顶栏打开设置，多入口从末个 Tab 进入。检查个性化、交互与启动、关于和许可。返回后其他设置仍可打开。"
   },
@@ -3364,6 +3548,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
       "com.materialkolor:material-color-utilities:6.1.0",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
@@ -3390,7 +3575,8 @@
       "MATERIAL_ROUNDED": "共享：声明式页面",
       "MATERIAL_YOU": "共享：声明式页面",
       "MATERIAL3_EXPRESSIVE": "共享：声明式页面",
-      "MIUIX": "共享：声明式页面"
+      "MIUIX": "共享：声明式页面",
+      "MOCHI": "共享：声明式页面"
     },
     "check": "预览风格只改变当前面板的组件。实现信息直接展开，设计目标随预览更新。检查旧宿主的原导航栈、搜索和选择。"
   },
@@ -3403,6 +3589,7 @@
       "androidx.compose.foundation:foundation @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "com.materialkolor:material-color-utilities:6.1.0",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
       "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
@@ -3429,7 +3616,8 @@
       "MATERIAL_ROUNDED": "整页、分组或单行接入，使用宿主偏好",
       "MATERIAL_YOU": "整页、分组或单行接入，使用宿主偏好",
       "MATERIAL3_EXPRESSIVE": "整页、分组或单行接入，使用宿主偏好",
-      "MIUIX": "整页、分组或单行接入，使用宿主偏好"
+      "MIUIX": "整页、分组或单行接入，使用宿主偏好",
+      "MOCHI": "整页、分组或单行接入，使用宿主偏好"
     },
     "check": "整页、分组、单行与既有导航图共用本应用语言、外观、风格、主题色、动效和关于。跨主题保留返回栈及滚动位置。连续往返无过期点击，演示存储隔离。"
   },
@@ -3439,6 +3627,7 @@
     "coords": [
       "androidx.core:core-splashscreen:1.2.0",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
       "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
@@ -3464,7 +3653,8 @@
       "MATERIAL_ROUNDED": "共享：启动屏时长",
       "MATERIAL_YOU": "共享：启动屏时长",
       "MATERIAL3_EXPRESSIVE": "共享：启动屏时长",
-      "MIUIX": "共享：启动屏时长"
+      "MIUIX": "共享：启动屏时长",
+      "MOCHI": "共享：启动屏时长"
     },
     "check": "组件演示与正式时长独立。检查标题、数值和选项起点。零值不额外等待，配置重建不重播。"
   },
@@ -3495,7 +3685,8 @@
       "MATERIAL_ROUNDED": "按年代分组，保留风格标识和偏好",
       "MATERIAL_YOU": "按年代分组，保留风格标识和偏好",
       "MATERIAL3_EXPRESSIVE": "按年代分组，保留风格标识和偏好",
-      "MIUIX": "按年代分组，保留风格标识和偏好"
+      "MIUIX": "按年代分组，保留风格标识和偏好",
+      "MOCHI": "按年代分组，保留风格标识和偏好"
     },
     "check": "默认开放全部风格，保留宿主导航、显示模式和偏好。应用与系统日夜模式相反时复查文字、图标和弹窗。"
   },
@@ -3507,6 +3698,7 @@
       "androidx.compose.material:material @ BOM 2026.12.00",
       "androidx.compose.material3:material3 @ BOM 2026.12.00",
       "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+      "io.github.feice11:mochi-compose-android:0.7.0",
       "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06",
       "androidx.compose.material:material-icons-core @ BOM 2026.12.00",
       "androidx.compose.material:material-icons-extended @ BOM 2026.12.00",
@@ -3532,7 +3724,8 @@
       "MATERIAL_ROUNDED": "按年代分组，保留风格标识和偏好",
       "MATERIAL_YOU": "按年代分组，保留风格标识和偏好",
       "MATERIAL3_EXPRESSIVE": "按年代分组，保留风格标识和偏好",
-      "MIUIX": "按年代分组，保留风格标识和偏好"
+      "MIUIX": "按年代分组，保留风格标识和偏好",
+      "MOCHI": "按年代分组，保留风格标识和偏好"
     },
     "check": "按已接入的风格分组，一次点按选中。稳定 ID 和偏好保留，不重建业务状态。"
   },
@@ -3566,7 +3759,8 @@
       "MATERIAL_ROUNDED": "沿用年代导航与按钮",
       "MATERIAL_YOU": "Kyant 圆形镜片与原版玻璃底栏",
       "MATERIAL3_EXPRESSIVE": "Kyant 圆形镜片与原版玻璃底栏",
-      "MIUIX": "Kyant 圆形镜片与原版玻璃底栏"
+      "MIUIX": "Kyant 圆形镜片与原版玻璃底栏",
+      "MOCHI": "Kyant 圆形镜片与原版玻璃底栏，预览用 MochiSegmentedControl"
     },
     "check": "返回与操作按钮共用 44 dp 镜片和 48 dp 点击区。各页独立取样。开启顶部模糊时，镜片内不能重新露出清晰的底层文字。弹层和禁采样区不参与。关闭效果或设备不支持时保留原生操作。"
   }

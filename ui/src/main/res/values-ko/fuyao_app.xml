@@ -139,6 +139,7 @@
     <string name="fuyao_styles_holo">Holo (Android 3–4)</string>
     <string name="fuyao_styles_material">Material Design (Android 5–9)</string>
     <string name="fuyao_styles_modern">Material 3 (Android 12 이상)</string>
+    <string name="fuyao_styles_mochi">Mochi 스타일</string>
     <string name="fuyao_styles_miuix">Xiaomi</string>
     <string-array name="fuyao_palette_notes">
         <item>부드러운 강조색과 은은한 바탕색을 사용합니다.</item>

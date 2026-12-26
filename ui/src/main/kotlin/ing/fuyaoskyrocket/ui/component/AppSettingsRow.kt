@@ -1,5 +1,9 @@
 package ing.fuyaoskyrocket.ui.component
 
+import ui.feice.mochi.list.MochiRowLimits
+import ui.feice.mochi.list.MochiListDefaults
+import ui.feice.mochi.list.MochiListRow
+import androidx.compose.ui.graphics.takeOrElse
 import ing.fuyaoskyrocket.ui.lollipop.*
 import ing.fuyaoskyrocket.ui.eclair.*
 import ing.fuyaoskyrocket.ui.AppControlFamily
@@ -39,6 +43,15 @@ fun FuyaoPreference(
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
+    if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
+        val colors = MochiListDefaults.colors()
+        MochiRowLimits(titleMaxLines, summaryMaxLines) {
+            MochiListRow(title, modifier, onClick = onClick, subtitle = summary, leading = leading, trailing = trailing,
+                colors = MochiListDefaults.colors(content = titleColor.takeOrElse { colors.content },
+                    secondary = summaryColor.takeOrElse { colors.secondary }))
+        }
+        return
+    }
     if (AppUiTheme.policy.controls == AppControlFamily.Material2) {
         androidx.compose.material.ListItem(
             modifier = (if (onClick != null) modifier.clickable(onClick = onClick) else modifier)
@@ -129,6 +142,8 @@ fun FuyaoPreference(
 internal fun preferenceLeading(icon: ImageVector?, enabled: Boolean = true): (@Composable () -> Unit)? =
     when {
         icon == null -> null
+        AppUiTheme.policy.controls == AppControlFamily.Mochi ->
+            ({ FuyaoIcon(icon, null, tint = AppUiTheme.palette.accent) })
         AppUiTheme.policy.controls == AppControlFamily.Miuix ->
             ({ MiuixPreferenceIcon(icon, enabled) })
         else -> materialLeading(icon)

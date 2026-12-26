@@ -106,6 +106,12 @@ private fun Identity.Logo(size: Dp) {
 private fun AboutContent(app: Identity) {
     when (AppUiTheme.policy.controls) {
         AppControlFamily.Material3 -> FluidStatusCard(app)
+        AppControlFamily.Mochi -> FuyaoSettingsGroup("") {
+            ui.feice.mochi.list.MochiListRow(app.name, subtitle = app.about.description,
+                leading = { app.Logo(40.dp) }, leadingSize = 40.dp,
+                leadingStyle = ui.feice.mochi.list.MochiListLeadingStyle.Tile)
+            FuyaoInfoRow(stringResource(R.string.fuyao_version), app.version)
+        }
         AppControlFamily.Miuix -> MiuixIdentity(app, Modifier.padding(vertical = 24.dp)) { 0f }
         AppControlFamily.Material2 -> {
             Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally,
@@ -309,7 +315,10 @@ private fun AppInformation(app: Identity, actions: List<AppAction>) {
         actions.forEachIndexed { index, action ->
             ActionHandler(action) { enabled, click ->
                 val subtitle = action.busy ?: summary.takeIf { index == actions.lastIndex }
-                if (family == AppControlFamily.Miuix) {
+                if (family == AppControlFamily.Mochi) {
+                    FuyaoListRow(action.label, subtitle, click, enabled,
+                        materialIcon = action.image ?: AppSymbolVector(action.icon))
+                } else if (family == AppControlFamily.Miuix) {
                     ArrowPreference(title = action.label, summary = subtitle, enabled = enabled, onClick = click,
                         startAction = preferenceLeading(action.image ?: AppSymbolVector(action.icon), enabled))
                 } else {

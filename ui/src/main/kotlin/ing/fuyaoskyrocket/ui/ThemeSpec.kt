@@ -104,6 +104,10 @@ internal fun themeShapes(variant: ThemeVariant): AppShapeTokens {
             AppShapeToken(20.dp), AppShapeToken(32.dp), AppShapeToken(16.dp), pill,
             AppShapeToken(16.dp), AppShapeToken(28.dp),
         )
+        ThemeFamily.MOCHI -> {
+            fun curve(dp: Int) = AppShapeToken(dp.dp, CornerGeometry.Squircle)
+            AppShapeTokens(curve(12), curve(26), curve(26), pill, curve(16), curve(28))
+        }
         ThemeFamily.MIUIX -> AppShapeToken(28.dp, CornerGeometry.Squircle).let { section ->
             AppShapeTokens(AppShapeToken(16.dp, CornerGeometry.Squircle), section, section,
                 AppShapeToken(12.dp, CornerGeometry.Squircle), AppShapeToken(16.dp, CornerGeometry.Squircle), section)
@@ -116,13 +120,13 @@ internal fun themeElevation(variant: ThemeVariant): AppElevationTokens = when (v
     ThemeFamily.MATERIAL -> AppElevationTokens(2.dp, 2.dp, 4.dp, 8.dp, 24.dp)
     ThemeFamily.MATERIAL_ROUNDED -> AppElevationTokens(1.dp, 1.dp, 2.dp, 8.dp, 24.dp)
     ThemeFamily.MATERIAL_YOU, ThemeFamily.EXPRESSIVE -> AppElevationTokens(0.dp, 0.dp, 0.dp, 3.dp, 6.dp)
-    ThemeFamily.MIUIX -> AppElevationTokens(0.dp, 0.dp, 0.dp, 0.dp, 0.dp)
+    ThemeFamily.MIUIX, ThemeFamily.MOCHI -> AppElevationTokens(0.dp, 0.dp, 0.dp, 0.dp, 0.dp)
 }
 
 internal fun themeMotion(variant: ThemeVariant, picker: AppPickerPresentation): AppMotionTokens = when (variant.family) {
     ThemeFamily.CLASSIC_ANDROID, ThemeFamily.HONEYCOMB, ThemeFamily.HOLO -> AppMotionTokens(TouchFeedback.StateSelector, 0, picker)
     ThemeFamily.MATERIAL, ThemeFamily.MATERIAL_ROUNDED, ThemeFamily.MATERIAL_YOU, ThemeFamily.MIUIX -> AppMotionTokens(TouchFeedback.Ripple, 180, picker)
-    ThemeFamily.EXPRESSIVE -> AppMotionTokens(TouchFeedback.ShapeMorph, 180, picker)
+    ThemeFamily.EXPRESSIVE, ThemeFamily.MOCHI -> AppMotionTokens(TouchFeedback.ShapeMorph, 180, picker)
 }
 
 internal fun makeThemeSpec(
@@ -137,7 +141,7 @@ internal fun makeThemeSpec(
         AppControlFamily.Eclair -> IconSource.Classic
         AppControlFamily.Holo -> IconSource.Holographic
         AppControlFamily.Lollipop -> IconSource.MaterialClassic
-        AppControlFamily.Material2, AppControlFamily.Material3 -> IconSource.Material
+        AppControlFamily.Material2, AppControlFamily.Material3, AppControlFamily.Mochi -> IconSource.Material
         AppControlFamily.Miuix -> IconSource.Miuix
     }
     return AppThemeSpec(
@@ -148,7 +152,7 @@ internal fun makeThemeSpec(
             if (continuous) 0.dp else AppLayout.localeRowOuterMargin,
             if (continuous) 0.dp else 8.dp, when (policy.controls) {
                 AppControlFamily.Miuix -> 12.dp
-                AppControlFamily.Material3 -> 16.dp
+                AppControlFamily.Material3, AppControlFamily.Mochi -> 16.dp
                 else -> 0.dp
             },
             if (continuous) 1.dp else AppSpacing.paneGap),

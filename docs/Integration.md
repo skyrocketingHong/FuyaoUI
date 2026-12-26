@@ -8,7 +8,7 @@ Follow the [shared Android integration contract](../skills/fuyao-app-ui/SKILL.md
 
 ## Local Maven Publishing & Consumer Trials
 
-The four UI modules publish under group `ing.fuyaoskyrocket.ui` (`core`, `ui`, `liquidglass`, `alwave`) with matching versions into local `build/repository`. Always consume via Gradle coordinates so transitive dependencies, the Compose BOM, and Android resources resolve together—dropping in a standalone AAR will miss required modules.
+The five UI modules publish under group `ing.fuyaoskyrocket.ui` (`core`, `ui`, `mochi`, `liquidglass`, `alwave`) with matching versions into local `build/repository`. Always consume via Gradle coordinates so transitive dependencies, the Compose BOM, and Android resources resolve together—dropping in a standalone AAR will miss required modules.
 
 - **SDK requirements**: `compileSdk 37.2` for UI modules (`37.0` for `core` alone); `minSdk 26` across all libraries.
 
@@ -33,11 +33,19 @@ The [trial runner](../tools/consumers.py) reads pinned commits that already cont
 
 The runner verifies compile and runtime miuix versions, the three common artifacts, Keyboard’s `alwave` dependency, Release builds, launcher themes, minimum SDK, packaged language configuration and APKs. Generated directories under `build/consumers/` omit the app’s private signing configuration and build counter. Installing these APKs can cause a downgrade or signature mismatch. Delete only the generated trial directory after validation.
 
+### Mochi integration and rollback
+
+Publishing `:ui` also stages its matching `:mochi` runtime dependency. Hosts continue to use `ui` or `liquidglass` without an extra upstream AAR. To test unpublished sources, append `-PfuyaoStagingRepository=<file URI of an isolated directory>` to the command above and use the same URI for the host’s `-PfuyaoRepository`. Check resolved compile and runtime versions. Align older dependency pins in the trial checkout. Remove the isolated directory after verification.
+
+Handle `FuyaoStyle.MOCHI`, `ThemeFamily.MOCHI`, and `AppControlFamily.Mochi` in exhaustive branches before upgrading. Hosts with their own enums should build `ThemeCatalog` from the intersection of supported names. On failure or rollback, use the default temporarily and preserve `style` and `last_variant.MOCHI`.
+
+The [compatibility module](../mochi/build.gradle.kts) compiles the verified 0.7.0 sources and takes only resources and consumer rules from the upstream AAR. It adapts MaterialKolor 6 imports, Compose nativePaint and row line limits. It excludes the separately licensed glass implementation listed in the [upstream notices](../LICENSES/Mochi-THIRD-PARTY-NOTICES.md) and retains solid surfaces. Review the notices, source layout and colour tests before updating.
+
 ### Four-App Integration Boundaries
 
 | Host | Integrated via FuyaoUI | Kept in host |
 | --- | --- | --- |
-| **Locale** | Apps, System Languages, Configs, and Settings share one pager plus native tabs, dock, or rail across all 11 styles (search, lists, language rows, pickers, About, transitions). | Single controller, stable theme IDs, appearance transactions, language drafts, privileged operations, tiles, and attribution. |
+| **Locale** | Apps, System Languages, Configs, and Settings share one pager plus native tabs, dock, or rail across all 12 styles (search, lists, language rows, pickers, About, transitions). | Single controller, stable theme IDs, appearance transactions, language drafts, privileged operations, tiles, and attribution. |
 | **Photos** | Map, Cards, Metadata, Colors, and Settings share the pager; settings, lens pages, import cards, export quality, and About use library controls. | Map unavailable placeholder, HDR/video/editing/export ownership, explicit SDR-only sampling, and shared elements for full-screen photos and lens names. |
 | **Color** | `FuyaoGlassActivity` generates Settings and About; fixed 48 dp title, 9 color-space tabs, scrollable results, and photo info sheet use library components. | Color sampling, loupe, image viewport, wide gamut, and fold geometry; only results scroll; no primary dock. |
 | **Keyboard** | Launcher and IME settings share splash timing; first install, setup, preferences, sliders, dialogs, preview tabs, and About use library UI. | Fragment business routes, Rime deployment, clipboard privacy, keycap skins, voice input, and IME service; IME system bar stays independent. |
@@ -45,7 +53,7 @@ The runner verifies compile and runtime miuix versions, the three common artifac
 Key host notes:
 
 - `FuyaoGlassNavigation` supplies top glass buttons and an optional dock (pass the exact same destination list to navigation and settings; all hosts expose a separate toolbar toggle, even without a dock).
-- Locale uses `SettingsPages` with its own preference commits/error handling; Photos installs settings routes into its graph; Keyboard embeds `FuyaoSettings` both before and after initialization; Color and Catalog use the full app entry point. All four apps and Catalog offer all 11 themes.
+- Locale uses `SettingsPages` with its own preference commits/error handling; Photos installs settings routes into its graph; Keyboard embeds `FuyaoSettings` both before and after initialization; Color and Catalog use the full app entry point. Catalog offers 12 styles. Each host must resolve a build that includes Mochi before it can offer the new style.
 - Keep miuix compile/runtime versions aligned (Locale pairs matching UI/symbol/blur artifacts with KSP-only Kotlin metadata; Photos uses the shared MaterialKolor palette).
 - Photos and Locale build a debuggable Beta package via `:app:assembleDebug`. Check the package ID, ABI, signer, and version code before manual installation. Never uninstall or force a downgrade over user data.
 

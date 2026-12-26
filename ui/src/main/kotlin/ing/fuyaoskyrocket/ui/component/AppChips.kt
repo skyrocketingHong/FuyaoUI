@@ -79,6 +79,11 @@ fun FuyaoFilterChip(
         }
         return
     }
+    if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
+        ui.feice.mochi.basic.MochiChip(label, selected, onClick, modifier,
+            leadingIcon = leadingIcon?.let { icon -> { FuyaoIcon(icon, null, Modifier.size(18.dp)) } })
+        return
+    }
     if (AppUiTheme.policy.controls == AppControlFamily.Miuix) {
         MiuixChip(
             onClick = onClick,
@@ -142,6 +147,11 @@ fun FuyaoAssistChip(
             small = true,
             modifier = modifier,
         )
+        return
+    }
+    if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
+        ui.feice.mochi.basic.MochiChip(label, false, onClick, modifier,
+            leadingIcon = leadingIcon?.let { icon -> { FuyaoIcon(icon, null, Modifier.size(18.dp)) } })
         return
     }
     if (AppUiTheme.policy.controls == AppControlFamily.Miuix) {

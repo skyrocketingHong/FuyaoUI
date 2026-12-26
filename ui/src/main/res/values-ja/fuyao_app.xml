@@ -139,6 +139,7 @@
     <string name="fuyao_styles_holo">Holo（Android 3–4）</string>
     <string name="fuyao_styles_material">Material Design（Android 5–9）</string>
     <string name="fuyao_styles_modern">Material 3（Android 12 以降）</string>
+    <string name="fuyao_styles_mochi">Mochi スタイル</string>
     <string name="fuyao_styles_miuix">Xiaomi</string>
     <string-array name="fuyao_palette_notes">
         <item>柔らかなアクセントと淡い背景。</item>

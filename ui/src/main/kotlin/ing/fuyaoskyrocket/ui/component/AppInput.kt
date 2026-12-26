@@ -1,5 +1,10 @@
 package ing.fuyaoskyrocket.ui.component
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalFocusManager
 import ing.fuyaoskyrocket.ui.lollipop.*
 import ing.fuyaoskyrocket.ui.eclair.*
 import ing.fuyaoskyrocket.ui.AppControlFamily
@@ -73,6 +78,14 @@ fun FuyaoSearchField(
     val input = remember { MutableInteractionSource() }
     when (AppUiTheme.policy.controls) {
         AppControlFamily.Material2 -> ing.fuyaoskyrocket.ui.material2.RoundedSearchField(query, onQueryChange, placeholder, modifier)
+        AppControlFamily.Mochi -> {
+            val focus = LocalFocusManager.current
+            var active by remember { mutableStateOf(false) }
+            SearchFeedback(query, resultsEmpty, active)
+            ui.feice.mochi.basic.MochiSearchBar(query, onQueryChange,
+                modifier.onFocusChanged { active = it.hasFocus }, placeholder = placeholder,
+                onSearch = { focus.clearFocus() })
+        }
         AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.SearchBar(
             insideMargin = androidx.compose.ui.unit.DpSize.Zero,
             inputField = {
@@ -200,6 +213,20 @@ fun FuyaoRefresh(
             content()
         }
 
+        AppControlFamily.Mochi -> {
+            // The caller owns the actual list and refresh lifetime. Use the shared
+            // nested-scroll gesture instead of installing a second overscroll layer.
+            val pull = androidx.compose.material3.pulltorefresh.rememberPullToRefreshState()
+            androidx.compose.material3.pulltorefresh.PullToRefreshBox(
+                isRefreshing, onRefresh, modifier, state = pull,
+                indicator = {
+                    if (isRefreshing || pull.distanceFraction > 0f) {
+                        ui.feice.mochi.basic.MochiActivityIndicator(
+                            Modifier.align(androidx.compose.ui.Alignment.TopCenter).padding(12.dp),
+                            reveal = if (isRefreshing) null else ({ pull.distanceFraction.coerceIn(0f, 1f) }))
+                    }
+                }) { content() }
+        }
         AppControlFamily.Material3 -> androidx.compose.material3.pulltorefresh.PullToRefreshBox(
             isRefreshing = isRefreshing,
             onRefresh = onRefresh,
@@ -212,6 +239,6 @@ fun FuyaoRefresh(
 
 @Composable
 internal fun supportsPullToRefresh(): Boolean = when (AppUiTheme.policy.controls) {
-    AppControlFamily.Material2, AppControlFamily.Material3, AppControlFamily.Miuix -> true
+    AppControlFamily.Material2, AppControlFamily.Material3, AppControlFamily.Miuix, AppControlFamily.Mochi -> true
     AppControlFamily.Eclair, AppControlFamily.Holo, AppControlFamily.Lollipop -> false
 }

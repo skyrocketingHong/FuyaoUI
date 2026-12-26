@@ -49,6 +49,9 @@ internal fun notices(about: About) = (about.licenses + listOf(
     License("Fuyao Locale", "AGPL-3.0-only", "fuyaoui/FuyaoLocale-AGPL-3.0.txt"),
     License("Fuyao Locale", "NOTICE", "fuyaoui/FuyaoLocale-NOTICE"),
     License("AndroidX, AOSP, LibChecker, Kyant", "Apache-2.0", "fuyaoui/Apache-2.0.txt"),
+    License("Mochi Compose", "Apache-2.0", "fuyaoui/Apache-2.0.txt"),
+    License("Mochi Compose", "NOTICE", "fuyaoui/Mochi-THIRD-PARTY-NOTICES.md"),
+    License("Cresto", "NOTICE", "fuyaoui/Cresto-NOTICE"),
     License("MaterialKolor", "MIT", "fuyaoui/MaterialKolor-LICENSE"),
     License("Material Color Utilities", "Apache-2.0", "fuyaoui/MaterialColorUtilities-LICENSE"),
     License("InstallerX Revived", "GPL-3.0-only", "fuyaoui/InstallerX-Revived-GPL-3.0.txt"),
@@ -67,7 +70,7 @@ internal fun Licenses(about: About, back: () -> Unit, read: (License) -> Unit) {
             addAll(about.credits)
             // The references travel with the renderer. Keep host descriptions for shared URLs.
             for (repo in listOf("LibChecker/LibChecker", "wxxsfxyzm/InstallerX-Revived",
-                "Kyant0/AndroidLiquidGlass", "compose-miuix-ui/miuix", "NextAlone/Nagram",
+                "feice11/mochi-compose", "Kyant0/AndroidLiquidGlass", "compose-miuix-ui/miuix", "NextAlone/Nagram",
                 "concord-net/FlClash", "chen08209/prism_ui")) {
                 val name = if (repo == "compose-miuix-ui/miuix") FuyaoStyle.MIUIX.label else repo.substringAfter('/')
                 add(Credit(name, repo, "https://github.com/$repo"))

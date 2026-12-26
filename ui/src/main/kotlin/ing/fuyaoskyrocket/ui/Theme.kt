@@ -60,6 +60,7 @@ fun FuyaoTheme(appearance: Appearance, materialColors: androidx.compose.material
             FuyaoStyle.MATERIAL_ROUNDED -> RoundedMaterialTheme(dark, body)
             FuyaoStyle.MATERIAL_YOU -> MaterialAppTheme(dark, colors = materialColors, content = body)
             FuyaoStyle.MATERIAL3_EXPRESSIVE -> MaterialAppTheme(dark, expressive = true, colors = materialColors, content = body)
+            FuyaoStyle.MOCHI -> ing.fuyaoskyrocket.ui.mochi.MochiAppTheme(dark, body)
             FuyaoStyle.MIUIX -> MiuixAppTheme(dark, body)
         }
     }

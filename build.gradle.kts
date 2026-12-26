@@ -23,13 +23,18 @@ subprojects {
         extensions.configure<PublishingExtension> {
             repositories.maven {
                 name = "staging"
-                url = rootProject.layout.buildDirectory.dir("repository").get().asFile.toURI()
+                url = providers.gradleProperty("fuyaoStagingRepository").orNull?.let { uri(it) }
+                    ?: rootProject.layout.buildDirectory.dir("repository").get().asFile.toURI()
             }
             publications.create<MavenPublication>("release") {
                 afterEvaluate { from(components["release"]) }
             }
         }
     }
+}
+
+project(":ui").tasks.matching { it.name == "publishReleasePublicationToStagingRepository" }.configureEach {
+    dependsOn(":mochi:publishReleasePublicationToStagingRepository")
 }
 
 // The local repository also contains the matching application packaging plugin.

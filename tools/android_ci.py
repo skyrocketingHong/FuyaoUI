@@ -62,7 +62,7 @@ def run_gradle(app, repo, mode, floor):
     if repo == 'FuyaoPhotos':
         subprocess.run(['python3', 'scripts/generate-motion-tokens.py', '--check'], cwd=app.parent.parent, check=True)
     checks = {
-        'FuyaoUI': [':core:testDebugUnitTest', ':ui:testDebugUnitTest', ':liquidglass:testDebugUnitTest',
+        'FuyaoUI': [':core:testDebugUnitTest', ':mochi:testDebugUnitTest', ':ui:testDebugUnitTest', ':liquidglass:testDebugUnitTest',
                     ':alwave:testDebugUnitTest', 'verifyComponents', 'verifyAssets', 'verifyALWave'],
         'FuyaoLocale': [':app:testDebugUnitTest'],
         'FuyaoPhotos': [':app:testDebugUnitTest', ':app:testAndroidDom', ':app:lintDebug', ':app:lintRelease'],

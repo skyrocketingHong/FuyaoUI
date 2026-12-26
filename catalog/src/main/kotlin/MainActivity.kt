@@ -9,7 +9,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 import ing.fuyaoskyrocket.ui.LocalAppearance
 import ing.fuyaoskyrocket.ui.LaunchDuration
 import ing.fuyaoskyrocket.ui.component.FuyaoSettingsGroup
-import ing.fuyaoskyrocket.ui.AppControlFamily
 import ing.fuyaoskyrocket.ui.AppUiTheme
 import ing.fuyaoskyrocket.ui.R as UiR
 import ing.fuyaoskyrocket.ui.app.*
@@ -95,8 +94,7 @@ class MainActivity : FuyaoGlassActivity() {
         val affected = data?.getOrNull()?.second.orEmpty()
         val zh = chinese
         val style = LocalAppearance.current.style
-        val showIcons = AppUiTheme.policy.controls == AppControlFamily.Material3 ||
-            AppUiTheme.policy.controls == AppControlFamily.Miuix
+        val showIcons = style.effects
         val library = when {
             data == null -> PageBody.Loading(label("Loading components", "正在加载组件"))
             data?.isFailure == true -> PageBody.Error(label("Could not read components", "无法读取组件"),
@@ -132,8 +130,8 @@ class MainActivity : FuyaoGlassActivity() {
                 AppPage("preview", label("Preview", "预览"), previewControls(), Icons.TwoTone.Preview,
                     UiR.drawable.eclair_ic_menu_view),
             ),
-            about = About(label("Explore Android components across eleven design styles.",
-                "在十一种 Android 设计风格中体验组件与交互。"), author = "扶摇skyrocketing",
+            about = About(label("Explore Android components across twelve design styles.",
+                "在十二种 Android 设计风格中体验组件与交互。"), author = "扶摇skyrocketing",
                 version = BuildConfig.MARKETING_VERSION,
                 features = listOf(
                     AppRow.Info("components", label("Components", "组件"), label(

@@ -37,6 +37,6 @@ fun FuyaoScrollBar(
             )
 
         AppControlFamily.Lollipop -> ing.fuyaoskyrocket.ui.lollipop.LollipopVerticalScrollBar(listState, modifier)
-        AppControlFamily.Material2, AppControlFamily.Material3 -> Unit
+        AppControlFamily.Mochi, AppControlFamily.Material2, AppControlFamily.Material3 -> Unit
     }
 }

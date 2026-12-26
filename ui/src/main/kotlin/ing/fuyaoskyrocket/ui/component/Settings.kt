@@ -1,5 +1,9 @@
 package ing.fuyaoskyrocket.ui.component
 
+import ing.fuyaoskyrocket.ui.mochi.mochiPalette
+import ing.fuyaoskyrocket.ui.mochi.mochiPalettes
+import ui.feice.mochi.list.MochiListRow
+import ui.feice.mochi.list.MochiListSection
 import android.os.Build
 import kotlin.math.roundToInt
 import androidx.compose.foundation.background
@@ -57,6 +61,14 @@ fun Modifier.FuyaoSettingsSurface(): Modifier = settingSurface()
 fun FuyaoSettingsGroup(title: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val spacing = AppUiTheme.spacing
     val family = AppUiTheme.policy.controls
+    if (family == AppControlFamily.Mochi) {
+        Column(modifier.fillMaxWidth().padding(horizontal = spacing.paneOuterInset).padding(bottom = 12.dp)) {
+            // Emit each row directly so the native list can position dividers.
+            MochiListSection(header = title.takeIf { it.isNotBlank() },
+                animateHeight = LocalAppMotionEnabled.current) { content() }
+        }
+        return
+    }
     if (family == AppControlFamily.Material3) {
         MaterialSettingsGroup(title, modifier, content)
         return
@@ -92,6 +104,15 @@ fun FuyaoSwitchPreference(
         return
     }
     val submit: (Boolean) -> Unit = { if (enabled && it != checked) onChange(it) }
+    if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
+        MochiListRow(title, modifier, onClick = { submit(!checked) }, subtitle = summary,
+            leading = preferenceLeading(materialIcon, enabled), enabled = enabled,
+            role = Role.Switch, toggleableState = androidx.compose.ui.state.ToggleableState(checked),
+            trailing = {
+                Box(Modifier.clearAndSetSemantics {}) { FuyaoSwitch(checked, submit, enabled = enabled) }
+            })
+        return
+    }
     if (AppUiTheme.policy.controls == AppControlFamily.Miuix) {
         SwitchPreference(title = title, summary = summary, checked = checked, enabled = enabled,
             modifier = modifier, startAction = preferenceLeading(materialIcon, enabled), onCheckedChange = submit)
@@ -118,6 +139,8 @@ fun FuyaoNavigationPreference(title: String, onOpen: () -> Unit, summary: String
     if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
         MaterialPreference(title, summary = summary, onClick = onOpen, leading = materialLeading(materialIcon),
             trailing = { MaterialForwardIcon() })
+    } else if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
+        MochiListRow(title, onClick = onOpen, subtitle = summary, leading = preferenceLeading(materialIcon), chevron = true)
     } else if (AppUiTheme.policy.controls == AppControlFamily.Miuix) {
         top.yukonga.miuix.kmp.preference.ArrowPreference(title = title, summary = summary,
             startAction = preferenceLeading(materialIcon), onClick = onOpen)
@@ -144,6 +167,8 @@ private fun TextFieldBody(value: String, onChange: (String) -> Unit, label: Stri
         AppControlFamily.Material3 -> androidx.compose.material3.OutlinedTextField(
             value, onChange, modifier, label = { Text(label) },
             leadingIcon = materialLeading(materialIcon), singleLine = true)
+        AppControlFamily.Mochi -> ui.feice.mochi.basic.MochiTextField(value, onChange,
+            modifier.semantics { contentDescription = label }, placeholder = label, leading = preferenceLeading(materialIcon))
         AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.TextField(
             value = value, onValueChange = onChange, modifier = modifier, label = label,
             leadingIcon = preferenceLeading(materialIcon), singleLine = true)
@@ -175,7 +200,16 @@ fun FuyaoTextField(
             state = state, modifier = modifier.semantics { contentDescription = label },
             enabled = enabled, readOnly = readOnly, textStyle = ink, lineLimits = lineLimits, keyboardOptions = keyboardOptions,
             onKeyboardAction = onKeyboardAction, decorator = { inner ->
-                Column(Modifier.fillMaxWidth().padding(8.dp)) {
+                if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
+                    ui.feice.mochi.basic.MochiSurface(Modifier.fillMaxWidth(),
+                        color = AppUiTheme.palette.secondarySurface) {
+                        Column(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(12.dp)) {
+                            if (label.isNotEmpty() && (!useLabelAsPlaceholder || state.text.isEmpty()))
+                                FuyaoText(label, style = AppUiTheme.textStyles.metadata, color = AppUiTheme.palette.muted)
+                            inner()
+                        }
+                    }
+                } else Column(Modifier.fillMaxWidth().padding(8.dp)) {
                     if (label.isNotEmpty()) FuyaoText(label, style = AppUiTheme.textStyles.metadata)
                     inner()
                     FuyaoDivider()
@@ -228,6 +262,8 @@ private fun RangeSlider(value: Float, onChange: (Float) -> Unit, label: String, 
         }
         AppControlFamily.Material2 -> androidx.compose.material.Slider(value, onChange, control, enabled,
             valueRange = range, steps = steps, onValueChangeFinished = finish)
+        AppControlFamily.Mochi -> ui.feice.mochi.basic.MochiSlider(value, onChange, control, enabled,
+            valueRange = range, steps = steps, onValueChangeFinished = finish)
         AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.Slider(value, onChange, control, enabled,
             valueRange = range, steps = steps, onValueChangeFinished = finish)
         else -> Row(control) {
@@ -270,6 +306,13 @@ internal fun SliderPreference(title: String, value: Float, onChange: (Float) -> 
 internal fun ParameterSlider(label: String, value: Int, range: IntRange, unit: String,
                              display: String = "$value $unit", materialIcon: ImageVector, change: (Int) -> Unit) {
     val width = range.last - range.first
+    if (AppUiTheme.policy.controls == AppControlFamily.Mochi && width <= 36 && display == "$value $unit") {
+        MochiListRow(label, leading = preferenceLeading(materialIcon), trailing = {
+            ui.feice.mochi.basic.MochiStepper(value, change, range = range,
+                modifier = Modifier.semantics { contentDescription = label }, format = { "$it $unit" })
+        })
+        return
+    }
     SliderSetting(label, display, materialIcon) {
         FuyaoSlider((value - range.first).toFloat() / width, {
             val next = (range.first + it * width).roundToInt().coerceIn(range)
@@ -293,7 +336,7 @@ internal fun SliderSetting(
         .padding(top = 16.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (family == AppControlFamily.Miuix) preferenceLeading(materialIcon)?.invoke()
+            if (family == AppControlFamily.Miuix || family == AppControlFamily.Mochi) preferenceLeading(materialIcon)?.invoke()
             if (material && materialIcon != null) androidx.compose.material3.Icon(
                 materialIcon, null, Modifier.size(24.dp),
                 tint = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant)
@@ -370,6 +413,7 @@ internal val FuyaoStyle.sectionTitle: Int get() = when (this) {
     FuyaoStyle.HOLO_HONEYCOMB, FuyaoStyle.HOLO_ICS, FuyaoStyle.HOLO_KITKAT -> R.string.fuyao_styles_holo
     FuyaoStyle.MATERIAL_LOLLIPOP, FuyaoStyle.MATERIAL_ROUNDED -> R.string.fuyao_styles_material
     FuyaoStyle.MATERIAL_YOU, FuyaoStyle.MATERIAL3_EXPRESSIVE -> R.string.fuyao_styles_modern
+    FuyaoStyle.MOCHI -> R.string.fuyao_styles_mochi
     FuyaoStyle.MIUIX -> R.string.fuyao_styles_miuix
 }
 
@@ -434,17 +478,18 @@ internal fun ColorOptions(value: Appearance, onChange: (Appearance) -> Unit, pre
             }, materialIcon = Icons.TwoTone.InvertColors, summary = stringResource(R.string.fuyao_dynamic_hint))
         }
     }
-    if (value.style.effects && (material || value.accent != Accent.Default)) {
+    val mochi = value.style == FuyaoStyle.MOCHI
+    if (value.style.effects && (material || mochi || value.accent != Accent.Default)) {
         FuyaoSettingsGroup(stringResource(R.string.fuyao_colors)) {
             PaletteChoices(value, onChange)
-            if (material) {
+            if (material || mochi) {
                 val labels = stringArrayResource(R.array.fuyao_contrasts)
                 FuyaoChoicePreference(stringResource(R.string.fuyao_contrast), value.contrast,
                     ColorContrast.entries.map { AppPreferenceOption(it, labels[it.ordinal]) },
                     { next, _ -> onChange(value.copy(contrast = next)) }, materialIcon = Icons.TwoTone.Contrast)
             }
         }
-        FuyaoText(stringResource(R.string.fuyao_spec_info),
+        if (!mochi) FuyaoText(stringResource(R.string.fuyao_spec_info),
             Modifier.fillMaxWidth().padding(horizontal = AppUiTheme.spacing.paneOuterInset + 16.dp).padding(bottom = 12.dp),
             color = AppUiTheme.palette.muted, style = AppUiTheme.textStyles.metadata)
     }
@@ -461,7 +506,9 @@ internal fun ColorOptions(value: Appearance, onChange: (Appearance) -> Unit, pre
     } else {
         val accents = Accent.entries.filter { it != Accent.Wallpaper || value.style.effects && Build.VERSION.SDK_INT >= 31 }
         FuyaoSettingsGroup(stringResource(R.string.fuyao_color_source)) {
-            AccentOptions(value.accent, accents) { onChange(value.copy(accent = it, customSeed = null)) }
+            AccentOptions(value.accent, accents) {
+                onChange(value.copy(accent = it, customSeed = if (mochi) value.customSeed else null))
+            }
         }
     }
 }
@@ -507,11 +554,14 @@ private fun PaletteChoices(value: Appearance, onChange: (Appearance) -> Unit) {
     val palettes = stringArrayResource(R.array.fuyao_palette_names)
     val notes = stringArrayResource(R.array.fuyao_palette_notes)
     val versions = stringArrayResource(R.array.fuyao_spec_notes)
-    ChoicePreference(stringResource(R.string.fuyao_palette), value.palette,
-        Palette.entries.map { AppPreferenceOption(it, palettes[it.ordinal], notes[it.ordinal]) },
+    val mochi = value.style == FuyaoStyle.MOCHI
+    val available = if (mochi) mochiPalettes.keys else Palette.entries
+    ChoicePreference(stringResource(R.string.fuyao_palette), if (mochi) value.mochiPalette else value.palette,
+        available.map { AppPreferenceOption(it, palettes[it.ordinal], notes[it.ordinal]) },
         { next, _ -> onChange(value.copy(palette = next)) }) { palette ->
         FuyaoTheme(value.copy(palette = palette, motion = false)) { MiniControls() }
     }
+    if (mochi) return
     val specs = value.palette.supportedSpecs
     val effective = value.palette.effectiveSpec(value.colorSpec)
     val title = stringResource(R.string.fuyao_spec)
@@ -580,6 +630,7 @@ internal fun AccentOptions(current: Accent, available: List<Accent>, choose: (Ac
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                     row.forEach { accent ->
                         val color = when (family) {
+                            AppControlFamily.Mochi -> accent.seed() ?: ui.feice.mochi.theme.DefaultKeyColor
                             AppControlFamily.Lollipop -> accent.materialTones()?.primary ?: colorResource(R.color.material_classic_primary)
                             AppControlFamily.Material2 -> {
                                 val dark = !androidx.compose.material.MaterialTheme.colors.isLight

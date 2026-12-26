@@ -29,7 +29,7 @@ publishing {
     repositories {
         maven {
             name = 'staging'
-            url = uri('../build/repository')
+            url = uri(providers.gradleProperty('fuyaoStagingRepository').getOrElse('../build/repository'))
         }
     }
 }

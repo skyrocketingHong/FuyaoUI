@@ -187,7 +187,8 @@ private fun LanguagePicker(
         val configuration = LocalConfiguration.current
         val uiLocale = configuration.locales[0]
         val system = remember(context, configuration) { context.systemTag() }
-        val options = remember(languages, matched, system, uiLocale, systemLabel) {
+        val resources = LocalResources.current
+        val options = remember(languages, matched, system, uiLocale, systemLabel, resources) {
             // LocaleConfig ordering differs across OEMs. Put the current language
             // immediately after the system choice so both remain visible on opening.
             val ordered = languages.distinct().sortedWith(compareBy({ it != matched }, { it.lowercase(Locale.ROOT) }))
@@ -196,7 +197,7 @@ private fun LanguagePicker(
                 val name = nativeLanguageName(locale)
                 val description = if (tag == null) name else locale.getDisplayName(uiLocale)
                 LanguageChoice(tag, if (tag == null) systemLabel else name,
-                    if (tag == null || description != name) context.getString(R.string.fuyao_qualified_value, tag ?: system, description) else tag)
+                    if (tag == null || description != name) resources.getString(R.string.fuyao_qualified_value, tag ?: system, description) else tag)
             }
         }
         val current = options.firstOrNull { it.tag == matched && (it.tag != null || selected == null) }

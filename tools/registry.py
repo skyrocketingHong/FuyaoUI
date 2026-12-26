@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODULES = ['core/src/main', 'ui/src/main/kotlin', 'themes', 'rendering', 'navigation/src', 'navigation/liquidglass/src/main', 'alwave/src/main']
 HOSTS = ('Color', 'Locale', 'Photos', 'Keyboard')
 THEMES = ('eclair', 'froyo', 'gingerbread', 'honeycomb', 'icecreamsandwich', 'kitkat', 'lollipop',
-          'material2', 'material3', 'expressive', 'miuix')
+          'material2', 'material3', 'expressive', 'miuix', 'mochi')
 
 
 def unique(values):
@@ -31,26 +31,28 @@ def versions():
 
 def aliases(key):
     if key in ('FuyaoApp', 'FuyaoSettings', 'FuyaoAppLanguagePreference'):
-        return ['activity', 'navigation', 'foundation', 'material3', 'materialKolor', 'miuix', 'preferences', 'icons', 'extended', 'miuixIcons']
+        return ['activity', 'navigation', 'foundation', 'material3', 'materialKolor', 'mochi', 'miuix', 'preferences', 'icons', 'extended', 'miuixIcons']
     if key.startswith('FuyaoALWave'):
         return ['foundation', 'material3']
     if key == 'FuyaoTheme':
-        return ['foundation', 'material', 'material3', 'materialKolor', 'miuix']
+        return ['foundation', 'material', 'material3', 'materialKolor', 'mochi', 'miuix']
     if key == 'FuyaoSplashScreen':
         return ['splash']
     if key == 'FuyaoLaunchChoice':
-        return ['splash', 'material3', 'miuix', 'preferences', 'extended', 'miuixIcons']
+        return ['splash', 'material3', 'mochi', 'miuix', 'preferences', 'extended', 'miuixIcons']
     if key in ('FuyaoBackHandler', 'FuyaoNavHost'):
         return ['activity', 'navigation']
     if key in ('FuyaoGlassNavigation', 'FuyaoLiquidGlassBar', 'FuyaoDockGesture', 'FuyaoNavigationIndicator'):
         return ['foundation', 'material3', 'backdrop', 'shapes', 'miuixMaterial']
     if key == 'FuyaoAboutPage':
-        return ['foundation', 'material', 'material3', 'extended', 'miuix', 'miuixMaterial', 'preferences', 'miuixIcons']
+        return ['foundation', 'material', 'material3', 'extended', 'mochi', 'miuix', 'miuixMaterial', 'preferences', 'miuixIcons']
     if key in ('FuyaoAppearanceHost', 'FuyaoSystemBars', 'FuyaoStyleHost'):
         return ['activity', 'foundation']
     if key in ('FuyaoScrollEdge', 'FuyaoNavigationBackdrop', 'FuyaoDockGeometry'):
         return ['foundation']
     result = ['foundation', 'material', 'material3', 'miuix']
+    if key != 'FuyaoScrollBar':
+        result.append('mochi')
     if 'Preference' in key or key in ('FuyaoAppearancePage', 'FuyaoScreen'):
         result.append('preferences')
     if key in ('FuyaoAppearancePage', 'FuyaoScreen'):

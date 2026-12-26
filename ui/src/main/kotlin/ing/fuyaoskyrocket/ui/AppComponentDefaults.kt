@@ -21,6 +21,7 @@ object AppComponentDefaults {
     val rowShape: Shape
         @Composable get() {
             val token = AppUiTheme.shapes.row
+            if (AppUiTheme.style == FuyaoStyle.MOCHI) return ui.feice.mochi.shape.MochiRoundedRectangle(token.radius)
             if (token.geometry != CornerGeometry.Squircle || !isSquircleEnabled()) return token.roundedShape()
             val radiusPx = with(LocalDensity.current) { token.radius.toPx() }
             return remember(radiusPx) {

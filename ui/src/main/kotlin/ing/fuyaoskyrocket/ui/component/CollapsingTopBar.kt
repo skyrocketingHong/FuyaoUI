@@ -1,5 +1,7 @@
 package ing.fuyaoskyrocket.ui.component
 
+import ui.feice.mochi.theme.MochiTheme
+import ing.fuyaoskyrocket.ui.mochi.MochiToolbar
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.material.MaterialBackButton
@@ -60,13 +62,14 @@ internal fun CollapsingTopBar(
     val state = behavior.state
     var actionsWidth by remember { mutableIntStateOf(0) }
     val miuix = AppUiTheme.policy.controls == AppControlFamily.Miuix
-    val titleStyle = if (miuix) AppUiTheme.textStyles.pageTitle.copy(fontSize = 32.sp, lineHeight = 40.sp)
+    val mochi = AppUiTheme.policy.controls == AppControlFamily.Mochi
+    val titleStyle = if (mochi) MochiTheme.textStyles.largeTitle else if (miuix) AppUiTheme.textStyles.pageTitle.copy(fontSize = 32.sp, lineHeight = 40.sp)
         else MaterialTheme.typography.headlineLarge
     val large = titleStyle.copy(
-        fontWeight = FontWeight.Medium, textMotion = TextMotion.Animated,
+        fontWeight = if (mochi) titleStyle.fontWeight else FontWeight.Medium, textMotion = TextMotion.Animated,
     )
-    val compact = if (miuix) 20.sp else MaterialTheme.typography.titleLarge.fontSize
-    val face by LocalFontFamilyResolver.current.resolve(large.fontFamily, FontWeight.Medium)
+    val compact = if (mochi) MochiTheme.textStyles.navTitle.fontSize else if (miuix) 20.sp else MaterialTheme.typography.titleLarge.fontSize
+    val face by LocalFontFamilyResolver.current.resolve(large.fontFamily, large.fontWeight ?: FontWeight.Medium)
     val pixels = with(LocalDensity.current) { large.fontSize.toPx() }
     val direction = LocalLayoutDirection.current
     // Align the first visible stroke, accounting for the typeface's side bearing.
@@ -96,7 +99,9 @@ internal fun CollapsingTopBar(
             },
         ),
         content = {
-            if (miuix) {
+            if (mochi) {
+                MochiToolbar(Modifier, back, backModifier, trailing)
+            } else if (miuix) {
                 SmallTopAppBar("", defaultWindowInsetsPadding = false, color = Color.Transparent,
                     navigationIconPadding = 14.dp, navigationIcon = { if (back != null) Box(backModifier) { MiuixBackButton(back) } },
                     actions = trailing)
@@ -115,8 +120,8 @@ internal fun CollapsingTopBar(
         val width = constraints.maxWidth
         val toolbar = children[0].measure(constraints.copy(minWidth = 0, minHeight = 0))
         val endScale = (compact.toPx() / large.fontSize.toPx()).coerceAtMost(1f)
-        val expandedStart = (titleInset ?: if (miuix) 28.dp else 32.dp).roundToPx() - bearing
-        val compactStart = (titleInset ?: if (back == null) 16.dp else 76.dp).roundToPx()
+        val expandedStart = (titleInset ?: if (mochi) 16.dp else if (miuix) 28.dp else 32.dp).roundToPx() - bearing
+        val compactStart = (titleInset ?: if (back == null) 16.dp else if (mochi) 64.dp else 76.dp).roundToPx()
         val compactSpace = width - compactStart - actionsWidth - 16.dp.roundToPx()
         // Reserve room for actions before laying out the title so line breaks
         // cannot change halfway through the gesture.

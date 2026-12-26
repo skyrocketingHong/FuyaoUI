@@ -2,7 +2,7 @@ package ing.fuyaoskyrocket.ui
 
 /** User-facing design languages; several variants may share one rendering backend. */
 enum class ThemeFamily {
-    CLASSIC_ANDROID, HONEYCOMB, HOLO, MATERIAL, MATERIAL_ROUNDED, MATERIAL_YOU, EXPRESSIVE, MIUIX,
+    CLASSIC_ANDROID, HONEYCOMB, HOLO, MATERIAL, MATERIAL_ROUNDED, MATERIAL_YOU, EXPRESSIVE, MIUIX, MOCHI,
 }
 
 
@@ -21,4 +21,5 @@ val ThemeVariant.family: ThemeFamily
         ThemeVariant.MATERIAL_YOU -> ThemeFamily.MATERIAL_YOU
         ThemeVariant.MATERIAL3_EXPRESSIVE -> ThemeFamily.EXPRESSIVE
         ThemeVariant.MIUIX -> ThemeFamily.MIUIX
+        ThemeVariant.MOCHI -> ThemeFamily.MOCHI
     }

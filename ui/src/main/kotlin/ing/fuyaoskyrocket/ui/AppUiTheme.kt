@@ -48,7 +48,7 @@ data class AppTextStyles(
 )
 
 /** A rendering family can have multiple versioned asset providers (for example Holo). */
-enum class AppControlFamily { Material3, Material2, Miuix, Holo, Eclair, Lollipop }
+enum class AppControlFamily { Material3, Material2, Miuix, Holo, Eclair, Lollipop, Mochi }
 
 /** How the top-level destinations are presented by the active style. */
 enum class AppNavigationPresentation {
@@ -172,6 +172,7 @@ object AppUiTheme {
         @Composable get() = when (policy.controls) {
             AppControlFamily.Material3 -> androidx.compose.material3.MaterialTheme.colorScheme.error
             AppControlFamily.Material2 -> androidx.compose.material.MaterialTheme.colors.error
+            AppControlFamily.Mochi -> ui.feice.mochi.theme.MochiTheme.colorScheme.error
             AppControlFamily.Miuix -> top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme.error
             else -> palette.error
         }

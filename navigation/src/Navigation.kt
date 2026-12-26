@@ -1,5 +1,6 @@
 package ing.fuyaoskyrocket.ui
 
+import kotlinx.collections.immutable.toImmutableList
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import ing.fuyaoskyrocket.ui.app.*
@@ -323,6 +324,8 @@ fun FuyaoTabs(
         }
     }
     when (AppUiTheme.policy.controls) {
+        AppControlFamily.Mochi -> ui.feice.mochi.basic.MochiTabRow(
+            titles.toImmutableList(), selected, select, modifier, scrollable = true)
         AppControlFamily.Material3 -> androidx.compose.material3.SecondaryScrollableTabRow(
             selectedTabIndex = selected, modifier = modifier.fillMaxWidth(),
             edgePadding = 0.dp, divider = {}, containerColor = Color.Transparent,

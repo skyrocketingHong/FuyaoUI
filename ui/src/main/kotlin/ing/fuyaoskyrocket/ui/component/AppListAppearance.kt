@@ -32,7 +32,7 @@ internal fun Modifier.appContinuousRow(state: LegacyControlState, interaction: a
             base.holoBackground(rememberHoloDrawable(HoloAsset.ItemBackground), state).holoListDivider()
         }
         AppControlFamily.Eclair -> legacyBackground(rememberClassicDrawable(R.drawable.eclair_list_selector_background), state).eclairListDivider()
-        AppControlFamily.Material2, AppControlFamily.Material3, AppControlFamily.Miuix -> error("Continuous row requested by a modern provider")
+        AppControlFamily.Material2, AppControlFamily.Material3, AppControlFamily.Miuix, AppControlFamily.Mochi -> error("Continuous row requested by a modern provider")
     }
 
 @Composable
@@ -40,7 +40,7 @@ internal fun Modifier.appListDivider(): Modifier = when (AppUiTheme.policy.contr
     AppControlFamily.Lollipop -> lollipopListDivider()
     AppControlFamily.Holo -> holoListDivider()
     AppControlFamily.Eclair -> eclairListDivider()
-    AppControlFamily.Material2, AppControlFamily.Material3, AppControlFamily.Miuix -> this
+    AppControlFamily.Material2, AppControlFamily.Material3, AppControlFamily.Miuix, AppControlFamily.Mochi -> this
 }
 
 @Composable
@@ -49,6 +49,8 @@ fun FuyaoSectionHeading(title: String, modifier: Modifier = Modifier) {
         AppControlFamily.Lollipop -> LollipopCategory(title, modifier)
         AppControlFamily.Holo -> HoloPreferenceCategory(title, modifier)
         AppControlFamily.Eclair -> EclairCategory(title, modifier)
+        AppControlFamily.Mochi -> ui.feice.mochi.list.MochiListSectionHeader(
+            title, modifier.semantics { heading() })
         AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.SmallTitle(
             title, modifier.semantics { heading() },
             insideMargin = androidx.compose.foundation.layout.PaddingValues(
@@ -84,7 +86,7 @@ fun FuyaoDropdownButton(text: String, onClick: () -> Unit, modifier: Modifier = 
         AppControlFamily.Lollipop -> LollipopDropdownButton(text, onClick, modifier)
         AppControlFamily.Holo -> HoloDropdownButton(text, onClick, modifier)
         AppControlFamily.Eclair -> EclairDropdownButton(text, onClick, modifier)
-        AppControlFamily.Material2, AppControlFamily.Material3, AppControlFamily.Miuix -> FuyaoButton(text, onClick, modifier)
+        AppControlFamily.Material2, AppControlFamily.Material3, AppControlFamily.Miuix, AppControlFamily.Mochi -> FuyaoButton(text, onClick, modifier)
     }
 }
 
@@ -92,7 +94,7 @@ fun FuyaoDropdownButton(text: String, onClick: () -> Unit, modifier: Modifier = 
 internal fun appListContentInset(): androidx.compose.ui.unit.Dp = when (AppUiTheme.policy.controls) {
     AppControlFamily.Holo -> LocalHoloListPadding.current
     AppControlFamily.Lollipop, AppControlFamily.Eclair -> AppUiTheme.metrics.listPreferredItemPaddingHorizontal
-    AppControlFamily.Material2, AppControlFamily.Material3, AppControlFamily.Miuix -> AppLayout.contentFrameMargin
+    AppControlFamily.Material2, AppControlFamily.Material3, AppControlFamily.Miuix, AppControlFamily.Mochi -> AppLayout.contentFrameMargin
 }
 
 @Composable

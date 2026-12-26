@@ -10,7 +10,7 @@
 
 <h1 align="center">Fuyao UI</h1>
 
-<p align="center">Shared Kotlin and Jetpack Compose UI library for Android 8+, spanning 11 flat themes from Eclair to Material 3 Expressive and miuix.</p>
+<p align="center">Shared Kotlin and Jetpack Compose UI library for Android 8+, spanning 12 flat themes from Eclair to Material 3 Expressive, miuix, and Mochi.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&amp;logoColor=white" alt="Android 8.0+">
@@ -19,15 +19,15 @@
   <a href="NOTICE"><img src="https://img.shields.io/badge/licenses-see%20NOTICE-lightgrey" alt="Licenses in NOTICE"></a>
 </p>
 
-Fuyao UI provides a unified component layer, app shell, settings stack, progressive top-edge blur, optional liquid-glass navigation, and audio spectrum UI for Fuyao Android apps. The companion **Catalog** app lets you search, inspect, and compare all 11 styles and 103 indexed UI behaviors side by side.
+Fuyao UI provides a unified component layer, app shell, settings stack, progressive top-edge blur, optional liquid-glass navigation, and audio spectrum UI for Fuyao Android apps. The companion **Catalog** app lets you search, inspect, and compare all 12 styles and 105 indexed UI behaviors side by side.
 
 ## Features
 
-- **11 flat design styles**: Android 2.0 Eclair, 2.2 Froyo, 2.3 Gingerbread, 3.0 Honeycomb, 4.0 Ice Cream Sandwich, 4.4 KitKat, 5.0 Material Design, 9 Material Design 2, 12 Material You, 16 Material 3 Expressive, and miuix—all selectable on one page with stable theme IDs and authentic era assets/fonts.
+- **12 flat design styles**: Android 2.0 Eclair, 2.2 Froyo, 2.3 Gingerbread, 3.0 Honeycomb, 4.0 Ice Cream Sandwich, 4.4 KitKat, 5.0 Material Design, 9 Material Design 2, 12 Material You, 16 Material 3 Expressive, miuix, and Mochi—all selectable on one page with stable theme IDs and authentic era assets/fonts.
 - **Unified app shell & shared pages**: Ready-to-use paged/non-paged navigation, settings (personalization, app language picker, accent colors, 7 back transitions, splash-screen duration), About, searchable Open Source Licenses, value tables, and form fields.
 - **Progressive top-edge blur & liquid glass**: LibChecker-based progressive blur under the status bar on Android 13+ (with layered fallback on Android 12), plus optional `liquidglass` toolbar buttons, dock, and live 19-parameter glass editor (API 33+, explicit SDR sampling only).
 - **ALWave audio spectrum**: Standalone `alwave` module providing the Kotlin capsule spectrum view and tuning controls without requiring microphone permission in the library itself.
-- **Interactive Catalog**: Search 103 indexed components ([Components.md](docs/Components.md)), test editable examples, switch styles per preview pane without touching app preferences, and compare themes side by side.
+- **Interactive Catalog**: Search 105 indexed components ([Components.md](docs/Components.md)), test editable examples, switch styles per preview pane without touching app preferences, and compare themes side by side.
 
 ## Prerequisites & Quick Start
 
@@ -37,7 +37,7 @@ Fuyao UI provides a unified component layer, app shell, settings stack, progress
 Build, test, and lint all modules plus the Catalog APK:
 
 ```sh
-./gradlew :core:test :ui:test :liquidglass:test :alwave:test :core:assembleRelease :ui:assembleRelease :liquidglass:assembleRelease :alwave:assembleRelease :catalog:assembleDebug
+./gradlew :core:test :mochi:test :ui:test :liquidglass:test :alwave:test :core:assembleRelease :ui:assembleRelease :liquidglass:assembleRelease :alwave:assembleRelease :catalog:assembleDebug
 ./gradlew :core:lintRelease :ui:lintRelease :liquidglass:lintRelease :alwave:lintRelease :catalog:lintRelease
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
@@ -71,7 +71,8 @@ See [docs/AppDesign.md](docs/AppDesign.md) for complete setup snippets and page 
 | `ui/` | App entry points (`FuyaoActivity`, `FuyaoApp`), shared components, progressive top blur, and plain navigation |
 | `navigation/liquidglass/` | Optional liquid-glass toolbar lenses and dock built on Kyant Backdrop & Shapes (API 33+, explicit SDR sampling) |
 | `alwave/` | Kotlin capsule audio spectrum view, analyzer snapshot, and tuning UI |
-| `themes/` | 11 flat theme implementations (`eclair` through `expressive` and `miuix`) |
+| `mochi/` | [Mochi Compose 0.7.0](https://github.com/feice11/mochi-compose/tree/v0.7.0) Android compatibility build using the shared MaterialKolor version, excluding the separately licensed glass engine |
+| `themes/` | 12 flat theme implementations (`eclair` through `expressive`, `miuix`, and `mochi`) |
 | `rendering/` | Shared drawables, nine-patch handling, vintage windows, typography, and measurement helpers |
 | `catalog/` | Interactive component browser, preview sandbox, and theme comparison app |
 | `registry/` | Single-source component registry (`components.json`) generating CSV & component indexes |
@@ -91,7 +92,7 @@ See [docs/AppDesign.md](docs/AppDesign.md) for complete setup snippets and page 
 - [Application Integration & Page Design](docs/AppDesign.md) — page placement, starter snippets, Material 3 settings, and glass tuning
 - [Integration, Local Publishing & Acceptance](docs/Integration.md) — local Maven repo, consumer builds, [app language setup](docs/Integration.md#app-language), [dependency updates](docs/Integration.md#updates), and QA checklists
 - [ALWave Capsule Spectrum](docs/ALWave.md) — audio spectrum integration, threading rules, and upstream sync
-- [Component Index](docs/Components.md) & [Component Mapping CSV](docs/组件映射.csv) — all 103 UI behaviors mapped to source files and theme targets
+- [Component Index](docs/Components.md) & [Component Mapping CSV](docs/组件映射.csv) — all 105 UI behaviors mapped to source files and theme targets
 - [Changelog](CHANGELOG.md) — release history and net changes
 
 ## Attribution & Licenses

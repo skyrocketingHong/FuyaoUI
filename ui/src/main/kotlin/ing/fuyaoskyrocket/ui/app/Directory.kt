@@ -67,7 +67,7 @@ internal fun Directory(
 ) {
     val entries = remember(body, state.query, state.filter) { body.filtered(state.query, state.filter) }
     val groups = remember(entries) { entries.groupBy { it.group } }
-    val cards = AppUiTheme.policy.controls == AppControlFamily.Miuix || AppUiTheme.style == FuyaoStyle.MATERIAL_YOU
+    val cards = AppUiTheme.style.effects && AppUiTheme.style != FuyaoStyle.MATERIAL3_EXPRESSIVE
     val scope = rememberCoroutineScope()
     val reset = { state.query = ""; state.filter = ""; scope.launch { scroll.scrollToItem(0) }; Unit }
     LaunchedEffect(entries) {
@@ -161,7 +161,8 @@ private fun DirectoryControls(body: PageBody.Directory, state: DirectoryState, e
                     })
                 }
             }
-            AppUiTheme.policy.controls == AppControlFamily.Miuix -> FuyaoSettingsGroup("") {
+            AppUiTheme.policy.controls == AppControlFamily.Miuix ||
+                AppUiTheme.policy.controls == AppControlFamily.Mochi -> FuyaoSettingsGroup("") {
                 FuyaoChoicePreference(stringResource(R.string.fuyao_filter), selected.value, filters,
                     { id, _ -> state.filter = id }, materialIcon = Icons.TwoTone.FilterList)
             }

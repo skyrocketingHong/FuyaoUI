@@ -25,6 +25,16 @@ internal fun Modifier.searchResultFeedback(
     interaction: InteractionSource,
 ): Modifier {
     val focused by interaction.collectIsFocusedAsState()
+    val rotation = SearchFeedback(query, empty, focused)
+    // Pivot about the handle tip of the 24-unit search glyph, leaving the field still.
+    return graphicsLayer {
+        transformOrigin = TransformOrigin(19.75f / 24f, 19.75f / 24f)
+        rotationZ = rotation.value
+    }
+}
+
+@Composable
+internal fun SearchFeedback(query: String, empty: Boolean, focused: Boolean): Animatable<Float, androidx.compose.animation.core.AnimationVector1D> {
     val owner = LocalLifecycleOwner.current
     val view = LocalView.current
     val motion = LocalAppMotionEnabled.current
@@ -50,9 +60,5 @@ internal fun Modifier.searchResultFeedback(
             3f at 360
         })
     }
-    // Pivot about the handle tip of the 24-unit search glyph, leaving the field still.
-    return graphicsLayer {
-        transformOrigin = TransformOrigin(19.75f / 24f, 19.75f / 24f)
-        rotationZ = rotation.value
-    }
+    return rotation
 }

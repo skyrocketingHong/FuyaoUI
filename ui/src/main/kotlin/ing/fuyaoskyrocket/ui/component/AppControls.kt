@@ -1,5 +1,8 @@
 package ing.fuyaoskyrocket.ui.component
 
+import ui.feice.mochi.basic.*
+import ui.feice.mochi.basic.Text as MochiText
+import ui.feice.mochi.theme.LocalContentColor as MochiContentColor
 import ing.fuyaoskyrocket.ui.lollipop.*
 import ing.fuyaoskyrocket.ui.eclair.*
 import ing.fuyaoskyrocket.ui.AppControlFamily
@@ -57,6 +60,7 @@ fun FuyaoIconButton(
     content: @Composable () -> Unit,
 ) {
     when (AppUiTheme.policy.controls) {
+        AppControlFamily.Mochi -> MochiIconButton(onClick, modifier, enabled, MochiButtonStyle.Text, content = content)
         AppControlFamily.Miuix -> {
             // miuix IconButton neither paints a background nor dims its content when
             // disabled; publish the resolved foreground through the miuix content
@@ -110,6 +114,7 @@ fun FuyaoTextButton(
     enabled: Boolean = true,
 ) {
     when (AppUiTheme.policy.controls) {
+        AppControlFamily.Mochi -> MochiButton(onClick, modifier, enabled, MochiButtonStyle.Text) { MochiText(text) }
         AppControlFamily.Miuix -> {
             // miuix TextButton defaults to a filled surface, not a bare text
             // button; map it to a transparent background with the primary text
@@ -175,6 +180,7 @@ fun FuyaoTonalButton(
     enabled: Boolean = true,
 ) {
     when (AppUiTheme.policy.controls) {
+        AppControlFamily.Mochi -> MochiButton(onClick, modifier, enabled, MochiButtonStyle.Tonal) { MochiText(text) }
         AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.Button(
             onClick = onClick,
             modifier = modifier,
@@ -269,6 +275,8 @@ private fun ThemeActionButton(
     labelModifier: Modifier,
 ) {
     when (AppUiTheme.policy.controls) {
+        AppControlFamily.Mochi -> MochiButton(onClick, modifier, enabled,
+            if (outlined) MochiButtonStyle.Outlined else MochiButtonStyle.Filled) { MochiText(text, labelModifier) }
         AppControlFamily.Miuix -> {
             val colors = MiuixTheme.colorScheme
             top.yukonga.miuix.kmp.basic.Button(
@@ -333,6 +341,7 @@ fun FuyaoTonalIconButton(
     content: @Composable () -> Unit,
 ) {
     when (AppUiTheme.policy.controls) {
+        AppControlFamily.Mochi -> MochiIconButton(onClick, modifier, enabled, MochiButtonStyle.Tonal, content = content)
         AppControlFamily.Miuix -> {
             val backgroundColor = if (enabled) {
                 MiuixTheme.colorScheme.secondaryContainer
@@ -393,6 +402,7 @@ fun FuyaoOutlinedIconButton(
     content: @Composable () -> Unit,
 ) {
     when (AppUiTheme.policy.controls) {
+        AppControlFamily.Mochi -> MochiIconButton(onClick, modifier, enabled, MochiButtonStyle.Outlined, content = content)
         AppControlFamily.Miuix -> {
             val cornerRadius = 24.dp
             val contentColor = if (enabled) {
@@ -455,6 +465,8 @@ fun FuyaoIcon(
     tint: Color = Color.Unspecified,
 ) {
     when (AppUiTheme.policy.controls) {
+        AppControlFamily.Mochi -> Image(imageVector, contentDescription, modifier,
+            colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(tint.takeOrElse { MochiContentColor.current }))
         AppControlFamily.Miuix -> if (tint == Color.Unspecified) {
             top.yukonga.miuix.kmp.basic.Icon(
                 imageVector = imageVector,
@@ -521,6 +533,8 @@ fun AppSymbolIcon(
     tint: Color = Color.Unspecified,
 ) {
     when (AppUiTheme.policy.controls) {
+        AppControlFamily.Mochi -> FuyaoIcon(symbol.materialSymbolVector(), contentDescription,
+            modifier.size(AppUiTheme.icons.actionSize), tint)
         AppControlFamily.Miuix -> if (tint == Color.Unspecified) {
             top.yukonga.miuix.kmp.basic.Icon(
                 imageVector = symbol.miuixSymbolVector(),
@@ -579,6 +593,7 @@ fun FuyaoSwitch(
         return
     }
     when (AppUiTheme.policy.controls) {
+        AppControlFamily.Mochi -> MochiSwitch(checked, onCheckedChange, modifier, enabled)
         AppControlFamily.Miuix -> {
             // miuix Switch accepts a nullable callback and installs no toggleable for
             // null, so read-only rows keep passing null through instead of an empty
@@ -618,6 +633,7 @@ fun FuyaoCheckbox(
     enabled: Boolean = true,
 ) {
     when (AppUiTheme.policy.controls) {
+        AppControlFamily.Mochi -> MochiCheckbox(checked, onCheckedChange, modifier, enabled)
         AppControlFamily.Miuix -> {
             // miuix Checkbox only reports clicks; toggle the current state instead of
             // always reporting true. A null callback stays null (no toggleable).
@@ -659,6 +675,7 @@ fun FuyaoRadioButton(
     enabled: Boolean = true,
 ) {
     when (AppUiTheme.policy.controls) {
+        AppControlFamily.Mochi -> MochiRadioButton(selected, onClick, modifier, enabled)
         AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.RadioButton(
             selected = selected,
             onClick = onClick,
@@ -695,6 +712,7 @@ fun FuyaoCircularProgress(
     strokeWidth: androidx.compose.ui.unit.Dp? = null,
 ) {
     when (AppUiTheme.policy.controls) {
+        AppControlFamily.Mochi -> MochiActivityIndicator(modifier)
         AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.CircularProgressIndicator(
             modifier = modifier,
             strokeWidth = strokeWidth
@@ -729,6 +747,7 @@ fun FuyaoLinearProgress(
     modifier: Modifier = Modifier,
 ) {
     when (AppUiTheme.policy.controls) {
+        AppControlFamily.Mochi -> MochiProgressBar(modifier)
         AppControlFamily.Miuix ->
             top.yukonga.miuix.kmp.basic.LinearProgressIndicator(modifier = modifier)
 

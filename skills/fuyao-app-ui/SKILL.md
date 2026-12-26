@@ -21,8 +21,8 @@ Fuyao Android 应用、Catalog 和所有 FuyaoUI 消费端共用本节。新页�
 5. **[页面与弹层内距](references/android.md#content-insets)**　核算主题控件自带内距、安全区、输入法和实测底栏高度，每项只消费一次。逐个打开详情、子页、弹窗和底部面板，检查视觉基线、末项可达及双栏边界。可滚动面板延伸至屏幕底边，末项在内容内避让手势区。
 6. **[系统字体开关](references/fuyaoui.md#system-font)**　提供年代主题时，让开关实际切换系统字族和原版字体，预览与使用该偏好的控件同步更新。检查标题、列表、输入框和弹窗，切换主题及重启后复核。原字体缺字由系统补齐。
 7. **[触边与交互动效](references/motion.md#android-feedback)**　沿用 InstallerX-Revived dev 的调用，复用 Miuix `scrollEndHaptic()`，挂在实际纵向滚动容器，每个视口一次。Tab 在有效点按或实际跨格时轻触，动画结束不补震。遵循系统触觉设置。核对首尾惯性触边、取消、反向和关闭动画。
-8. **[MD3 与 Miuix 设置](references/fuyaoui.md#material-settings)**　按语义补齐前置图标。MD3 使用分段行、勾叉开关与统一返回键，Miuix 使用原生 Symbol。对照 InstallerX-Revived dev 和 LibChecker 的实际调用，公共层统一实现。
-9. **[跨应用复用](references/fuyaoui.md#integration-boundaries)**　应用只声明数据、事件和库缺少的专用界面。发现同类自绘控件，先将共同行为并入库并迁移各调用点。默认开放全部 11 套主题。旧外观与公共设置按实际行为合并，保留已有偏好。每个应用只保留一个关于页和一个许可与致谢入口，原生库、其他依赖和公共声明同页可查。
+8. **[MD3、Miuix 与 Mochi 设置](references/fuyaoui.md#material-settings)**　按语义补齐前置图标。MD3 使用分段行、勾叉开关与统一返回键，Miuix 使用原生 Symbol。Mochi 使用 MochiHostTheme、原生分组和控件，窗口、分页与玻璃由公共宿主管理。对照 InstallerX-Revived dev 和 LibChecker 的实际调用，公共层统一实现。
+9. **[跨应用复用](references/fuyaoui.md#integration-boundaries)**　应用只声明数据、事件和库缺少的专用界面。发现同类自绘控件，先将共同行为并入库并迁移各调用点。默认开放全部 12 套主题。旧外观与公共设置按实际行为合并，保留已有偏好。每个应用只保留一个关于页和一个许可与致谢入口，原生库、其他依赖和公共声明同页可查。
 10. **[性能与频谱](references/motion.md#android-performance)**　检查首帧、分页、长列表、窗口和玻璃的重复工作。ALWave 使用 Kotlin 原组件，音频逐帧更新隔离在渲染层。用 Release 在相同场景前后实测，记录慢帧与未覆盖项。
 
 后续明确适用于多个应用的要求，按主题并入本节和对应参考，修订时替换旧约定。只属于单个应用的偏好保留在该项目。公共行为变更同步组件验收条件。

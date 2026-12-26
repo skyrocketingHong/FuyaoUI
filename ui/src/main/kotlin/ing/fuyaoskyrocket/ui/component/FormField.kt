@@ -45,6 +45,15 @@ fun FuyaoFormField(
     val palette = AppUiTheme.palette
     Column(field) {
         when (family) {
+            AppControlFamily.Mochi -> {
+                if (label.isNotBlank()) FuyaoText(title, style = AppUiTheme.textStyles.label)
+                ui.feice.mochi.basic.MochiTextField(value, onValueChange,
+                    Modifier.fillMaxWidth().semantics { contentDescription = hint }, enabled = enabled,
+                    placeholder = placeholder ?: hint, singleLine = single, maxLines = maxLines,
+                    error = if (isError) supportingText.orEmpty() else null,
+                    keyboardOptions = keyboardOptions, keyboardActions = keyboardActions,
+                    trailing = trailingIcon)
+            }
             AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.TextField(
                 value = value, onValueChange = onValueChange, modifier = Modifier.fillMaxWidth(), enabled = enabled,
                 label = title, useLabelAsPlaceholder = label.isBlank(), singleLine = single, maxLines = maxLines,
@@ -74,7 +83,7 @@ fun FuyaoFormField(
                 FuyaoDivider()
             }
         }
-        if (supportingText != null) FuyaoText(supportingText, Modifier.padding(top = 4.dp),
+        if (supportingText != null && !(family == AppControlFamily.Mochi && isError)) FuyaoText(supportingText, Modifier.padding(top = 4.dp),
             style = AppUiTheme.textStyles.metadata, color = if (isError) AppUiTheme.errorText else palette.muted)
     }
 }
