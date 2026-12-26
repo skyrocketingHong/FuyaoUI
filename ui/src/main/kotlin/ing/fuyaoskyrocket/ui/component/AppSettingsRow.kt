@@ -14,7 +14,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import ing.fuyaoskyrocket.ui.AppComponentDefaults
 import ing.fuyaoskyrocket.ui.AppUiTheme
 import ing.fuyaoskyrocket.ui.holo.HoloSettingsRow
@@ -137,6 +139,14 @@ fun FuyaoPreference(
             onClick, leading, trailing)
     }
 }
+
+// Match the native MochiListRow symbol slot, including Android's non-linear font scaling.
+@Composable
+internal fun mochiSymbolWidth() = with(LocalDensity.current) { MochiListDefaults.SymbolWidth.value.sp.toDp() }
+
+@Composable
+internal fun mochiTitleInset(icon: ImageVector?) = if (icon == null) MochiListDefaults.RowPadding else
+    MochiListDefaults.RowPadding + mochiSymbolWidth() + MochiListDefaults.SymbolGap
 
 @Composable
 internal fun preferenceLeading(icon: ImageVector?, enabled: Boolean = true): (@Composable () -> Unit)? =

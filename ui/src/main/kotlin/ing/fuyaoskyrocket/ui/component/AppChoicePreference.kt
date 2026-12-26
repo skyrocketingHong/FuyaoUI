@@ -3,6 +3,13 @@ package ing.fuyaoskyrocket.ui.component
 import kotlinx.collections.immutable.toImmutableList
 import ui.feice.mochi.basic.MochiDropdown
 import ui.feice.mochi.basic.MochiItem
+import ui.feice.mochi.list.MochiListDefaults
+import ui.feice.mochi.list.MochiListRow
+import ui.feice.mochi.list.mochiListDivider
+import ui.feice.mochi.theme.MochiTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.calculateEndPadding
@@ -95,14 +102,31 @@ internal fun <T : Any> ChoicePreference(
         val trigger = remember { FocusRequester() }
         var expanded by remember { mutableStateOf(false) }
         val index = options.indexOfFirst { it.value == selected }
-        MochiDropdown(expanded, { expanded = it }, options.map { MochiItem(it.title) }.toImmutableList(),
-            onItemClick = { i ->
-                expanded = false
-                if (i != index) onSelected(options[i].value, trigger)
-            }, selectedIndex = index, modifier = modifier.fillMaxWidth().focusRequester(trigger)) {
-            preferenceLeading(materialIcon)?.invoke()
-            FuyaoText(title, Modifier.weight(1f))
-            FuyaoText(options[index].title, color = AppUiTheme.palette.muted)
+        val inset = mochiTitleInset(materialIcon)
+        BoxWithConstraints(modifier.fillMaxWidth().mochiListDivider(inset)) {
+            val value = options[index].title
+            val body = MochiTheme.textStyles.body
+            val measurer = rememberTextMeasurer()
+            val density = LocalDensity.current
+            fun width(text: String) = with(density) {
+                measurer.measure(text, style = body, softWrap = false).size.width.toDp()
+            }
+            // Native trailing values are single-line and capped at 168 dp.
+            val valueWidth = width(value)
+            val stacked = valueWidth > 168.dp ||
+                inset + width(title) + MochiListDefaults.SymbolGap + valueWidth + MochiListDefaults.RowPadding > maxWidth
+            MochiDropdown(expanded, { expanded = it }, options.map { MochiItem(it.title) }.toImmutableList(),
+                onItemClick = { i ->
+                    expanded = false
+                    if (i != index) onSelected(options[i].value, trigger)
+                }, selectedIndex = index, modifier = Modifier.fillMaxWidth().focusRequester(trigger),
+                buttonPadding = PaddingValues(0.dp)) {
+                // One interactive anchor. Let the non-clickable native row own all content insets.
+                Box(Modifier.weight(1f)) {
+                    MochiListRow(title, leading = preferenceLeading(materialIcon),
+                        value = value.takeUnless { stacked }, subtitle = value.takeIf { stacked })
+                }
+            }
         }
         return
     }

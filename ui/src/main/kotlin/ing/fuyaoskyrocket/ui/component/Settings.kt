@@ -2,7 +2,10 @@ package ing.fuyaoskyrocket.ui.component
 
 import ing.fuyaoskyrocket.ui.mochi.mochiPalette
 import ing.fuyaoskyrocket.ui.mochi.mochiPalettes
+import ui.feice.mochi.list.MochiListDefaults
 import ui.feice.mochi.list.MochiListRow
+import ui.feice.mochi.list.mochiListDivider
+import ui.feice.mochi.theme.MochiTheme
 import ui.feice.mochi.list.MochiListSection
 import android.os.Build
 import kotlin.math.roundToInt
@@ -29,6 +32,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
@@ -331,19 +335,38 @@ internal fun SliderSetting(
 ) {
     val family = AppUiTheme.policy.controls
     val material = family == AppControlFamily.Material3
-    val inset = if (material) 16.dp else AppUiTheme.spacing.contentInset
-    Column(Modifier.fillMaxWidth().settingSurface().padding(horizontal = inset)
+    val mochi = family == AppControlFamily.Mochi
+    val inset = when {
+        mochi -> MochiListDefaults.RowPadding
+        material -> 16.dp
+        else -> AppUiTheme.spacing.contentInset
+    }
+    val titleInset = if (mochi) mochiTitleInset(materialIcon) else inset
+    val divider = if (mochi) Modifier.mochiListDivider(titleInset) else Modifier
+    Column(divider.fillMaxWidth().settingSurface().padding(horizontal = inset)
         .padding(top = 16.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (family == AppControlFamily.Miuix || family == AppControlFamily.Mochi) preferenceLeading(materialIcon)?.invoke()
+            horizontalArrangement = Arrangement.spacedBy(if (mochi) MochiListDefaults.SymbolGap else 12.dp)) {
+            if (mochi && materialIcon != null) {
+                Box(Modifier.width(mochiSymbolWidth()), contentAlignment = Alignment.Center) {
+                    preferenceLeading(materialIcon)?.invoke()
+                }
+            }
+            if (family == AppControlFamily.Miuix) preferenceLeading(materialIcon)?.invoke()
             if (material && materialIcon != null) androidx.compose.material3.Icon(
                 materialIcon, null, Modifier.size(24.dp),
                 tint = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant)
-            FuyaoText(title, Modifier.weight(1f).alignByBaseline(), style = AppUiTheme.textStyles.itemTitle)
+            FuyaoText(title, Modifier.weight(1f).alignByBaseline(),
+                style = if (mochi) MochiTheme.textStyles.body else AppUiTheme.textStyles.itemTitle)
             val target = if (edit == null) Modifier else Modifier.clickable(role = Role.Button, onClick = edit)
                 .padding(vertical = 12.dp, horizontal = 4.dp)
-            FuyaoText(display, Modifier.alignByBaseline().then(target), color = AppUiTheme.palette.accent,
+            // A localized value can be longer than its title. Let it wrap before
+            // the unweighted value takes all available space from the title.
+            val value = if (mochi) Modifier.layout { measurable, constraints ->
+                val child = measurable.measure(constraints.copy(maxWidth = constraints.maxWidth / 2))
+                layout(child.width, child.height) { child.placeRelative(0, 0) }
+            } else Modifier
+            FuyaoText(display, Modifier.alignByBaseline().then(value).then(target), color = AppUiTheme.palette.accent,
                 style = AppUiTheme.textStyles.body.copy(fontFamily = FontFamily.Monospace))
             actions?.invoke(this)
         }
