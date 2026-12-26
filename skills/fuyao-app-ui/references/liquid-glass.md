@@ -6,7 +6,7 @@ FuyaoUI 统一承载顶部玻璃按钮和底部主导航。它是一种导航样
 
 ## 已有接口
 
-优先使用 `FuyaoGlassActivity`，已有应用在导航图外调用 `FuyaoGlassNavigation`。低层可通过 `LocalGlassButtonFactory` 提供 `rememberGlassButtonEffect()`。返回与 `FuyaoToolbarAction` 使用当前页面自己的安全背景，圆形镜片 44 dp，触控区 48 dp。禁止复用另一页或弹层的采样。媒体、敏感编辑器或多视口无法确认时显式关闭采样。
+优先使用 `FuyaoGlassActivity`，已有应用在导航图外调用 `FuyaoGlassNavigation`。低层可通过 `LocalGlassButtonFactory` 提供 `rememberGlassButtonEffect()`。返回与 `FuyaoToolbarAction` 使用当前页面自己的安全背景，圆形镜片 44 dp，触控区 48 dp。开启顶部渐进式模糊时，先处理正文，再从处理结果采样，最后绘制镜片和图标。慢拖高对比度文字经过按钮时，镜片内不能重新露出清晰字形。禁止复用另一页或弹层的采样。媒体、敏感编辑器或多视口无法确认时显式关闭采样。
 
 业务已有 `PagerState` 时使用 `FuyaoNavigationHost(destinations, state = pager, …)`。横滑、点按和玻璃拖动只更新同一个分页器。仅为明确安全的页面打开 `safeToRecord`。草稿通过 `intercept` 校验离开请求。用 `FuyaoTabs` 和 `FuyaoPager` 处理同级子页。
 

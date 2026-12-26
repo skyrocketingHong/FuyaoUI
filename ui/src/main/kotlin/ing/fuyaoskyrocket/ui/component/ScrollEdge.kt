@@ -189,6 +189,8 @@ private fun Modifier.viewportEdge(height: Dp, safe: Boolean, distance: () -> Flo
     // A short Miuix page can move under the toolbar while its logical scroll
     // position stays at zero. Follow the actual damped displacement through rebound.
     val offset = remember { mutableFloatStateOf(0f) }
-    return FuyaoScrollEdge(height, { distance() - offset.floatValue }, safe)
-        .then(source).verticalFeedback { offset.floatValue = it }
+    // Record the finished scroll edge so the lens cannot reveal the sharp layer beneath it.
+    return then(source)
+        .FuyaoScrollEdge(height, { distance() - offset.floatValue }, safe)
+        .verticalFeedback { offset.floatValue = it }
 }
