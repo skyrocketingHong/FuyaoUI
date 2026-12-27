@@ -41,6 +41,22 @@ class SettingsScope internal constructor(
     fun Item(item: SettingsItem) {
         if (!available(item)) return
         val value = binding.value
+        val target = when (item) {
+            SettingsItem.Appearance -> AppearanceRoute
+            SettingsItem.Style -> StylesRoute
+            SettingsItem.Color -> ColorsRoute
+            SettingsItem.AppIcon -> AppIconRoute
+            SettingsItem.Motion -> MotionRoute
+            SettingsItem.Glass -> GlassRoute
+            SettingsItem.About -> AboutRoute
+            SettingsItem.Licenses -> LicenseRoute
+            else -> null
+        }
+        CompositionLocalProvider(LocalRowTarget provides target) { Row(item, value) }
+    }
+
+    @Composable
+    private fun Row(item: SettingsItem, value: Appearance) {
         when (item) {
             SettingsItem.Language -> FuyaoAppLanguagePreference()
             SettingsItem.Appearance -> FuyaoNavigationPreference(stringResource(R.string.fuyao_appearance),

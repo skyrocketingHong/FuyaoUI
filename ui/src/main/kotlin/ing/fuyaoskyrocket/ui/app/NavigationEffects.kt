@@ -4,7 +4,9 @@ import android.content.SharedPreferences
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.compose.animation.AnimatedContentScope
+import androidx.compose.animation.*
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.animation.ContentTransform
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -101,14 +103,33 @@ fun FuyaoNavHost(
     DisposableEffect(scale) { onDispose { scale?.dispose() } }
     // Preserve view-tree discovery for sheets and other separate windows.
     val dispatcher = if (scale == null) emptyArray() else arrayOf(LocalNavigationEventDispatcherOwner provides scale)
-    CompositionLocalProvider(LocalScaleHost provides scale, *dispatcher) {
+    val millis = if (LocalConfiguration.current.screenWidthDp >= 600) 340 else 500
+    val titles = motion && value.style.capabilities.motion && value.backAnimation != BackAnimation.Disabled
+    fun paired(to: NavBackStackEntry) = titles && to.titleKey().let {
+        it.startsWith("detail/") || it in listOf(AppearanceRoute, StylesRoute, ColorsRoute, AppIconRoute,
+            MotionRoute, GlassRoute, AboutRoute, LicenseRoute)
+    }
+    SharedTransitionLayout {
+      val host = remember(this, millis, titles) { if (titles) TitleHost(this, millis) else null }
+      CompositionLocalProvider(LocalTitleHost provides host, LocalTitleController provides controller,
+          LocalScaleHost provides scale, *dispatcher) {
         NavHost(controller, startDestination = startDestination, modifier = modifier.fillMaxSize(),
-            enterTransition = { transition(initialState, targetState)?.targetContentEnter ?: transitions.enter },
-            exitTransition = { transition(initialState, targetState)?.initialContentExit ?: transitions.exit },
+            enterTransition = { transition(initialState, targetState)?.targetContentEnter ?: if (paired(targetState))
+                fadeIn(tween(millis / 2, delayMillis = millis / 2)) else transitions.enter },
+            exitTransition = { transition(initialState, targetState)?.initialContentExit ?: if (paired(targetState))
+                fadeOut(tween(millis), targetAlpha = 1f) else transitions.exit },
             popEnterTransition = { transition(initialState, targetState)?.targetContentEnter ?: transitions.restore },
             popExitTransition = { transition(initialState, targetState)?.initialContentExit ?: transitions.dismiss },
             builder = builder)
+      }
     }
+}
+
+private val LocalTitleController = staticCompositionLocalOf<NavHostController?> { null }
+
+private fun NavBackStackEntry.titleKey(): String {
+    val route = destination.route.orEmpty().removePrefix("fuyaoui/")
+    return if (route == "detail/{id}") "detail/" + arguments?.getString("id") else route
 }
 
 fun NavGraphBuilder.fuyaoPage(
@@ -121,7 +142,12 @@ fun NavGraphBuilder.fuyaoPage(
         val host = LocalScaleHost.current
         val effect = if (host == null) Modifier else Modifier.scaleMotion(this, entry, host)
         val parent = if (host == null) emptyArray() else arrayOf(LocalNavigationEventDispatcherOwner provides host.parent)
-        CompositionLocalProvider(*parent) {
+        val controller = LocalTitleController.current
+        val source = remember(entry) {
+            controller?.takeIf { it.currentBackStackEntry === entry }?.previousBackStackEntry?.titleKey()
+        }
+        val page = remember(entry, this) { TitlePage(this, entry.titleKey(), source) }
+        CompositionLocalProvider(LocalTitlePage provides page, *parent) {
             Box(Modifier.fillMaxSize().then(effect)) { content(entry) }
         }
     }

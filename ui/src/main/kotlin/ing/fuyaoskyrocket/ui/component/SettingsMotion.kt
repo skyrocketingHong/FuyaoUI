@@ -55,23 +55,28 @@ internal fun DisclosureArrow(expanded: Boolean) {
 }
 
 @Composable
-internal fun DisclosureContent(expanded: Boolean, content: @Composable () -> Unit) {
+internal fun DisclosureContent(expanded: Boolean, linked: Boolean = false, content: @Composable () -> Unit) {
     val motion = LocalAppMotionEnabled.current && AppUiTheme.capabilities.motion
     val focus = LocalFocusManager.current
     var focused by remember { mutableStateOf(false) }
     LaunchedEffect(expanded) { if (!expanded && focused) focus.clearFocus() }
     val gap = skin.sectionGap()
+    val duration = if (linked) rowMotionMillis() else 0
+    val easing = if (linked) androidx.compose.animation.core.EaseInOut else AppMotion.ExpressiveEasing
     AnimatedVisibility(
         visible = expanded,
         modifier = Modifier.activeWhile(expanded),
         enter = if (!motion) EnterTransition.None else
-            expandVertically(tween(ExpandMillis, easing = AppMotion.ExpressiveEasing), expandFrom = Alignment.Top) +
-                fadeIn(tween(ExpandMillis, easing = AppMotion.ExpressiveEasing)),
+            expandVertically(tween(if (linked) duration else ExpandMillis, easing = easing), expandFrom = Alignment.Top) +
+                fadeIn(tween(if (linked) duration else ExpandMillis, easing = easing)),
         exit = if (!motion) ExitTransition.None else
-            shrinkVertically(tween(CollapseMillis, easing = AppMotion.ExpressiveEasing), shrinkTowards = Alignment.Top) +
-                fadeOut(tween(CollapseMillis, easing = AppMotion.ExpressiveEasing)),
+            shrinkVertically(tween(if (linked) duration else CollapseMillis, easing = easing), shrinkTowards = Alignment.Top) +
+                fadeOut(tween(if (linked) duration else CollapseMillis, easing = easing)),
     ) {
         Column(Modifier.onFocusChanged { focused = it.hasFocus }.focusGroup(),
             verticalArrangement = Arrangement.spacedBy(gap)) { content() }
     }
 }
+
+
+internal val LocalAnimatedRows = compositionLocalOf { false }

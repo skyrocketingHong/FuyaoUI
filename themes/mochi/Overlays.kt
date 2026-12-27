@@ -1,6 +1,19 @@
 package ing.fuyaoskyrocket.ui.mochi
 
+import android.view.WindowManager
+import androidx.compose.animation.core.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.platform.*
+import androidx.compose.ui.unit.*
+import androidx.compose.ui.window.PopupPositionProvider
+import ing.fuyaoskyrocket.ui.*
+import ing.fuyaoskyrocket.ui.legacy.*
+import ing.fuyaoskyrocket.ui.motion.DetailEasing
+import kotlin.math.abs
+import kotlin.math.roundToInt
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
@@ -74,12 +87,58 @@ internal fun MochiPanel(
 // The public API receives an external anchor. MochiDropdown owns its own
 // trigger, so use the native list inside a focusable platform popup here.
 @Composable
-internal fun MochiMenu(items: List<AppDropdownItem>, dismiss: () -> Unit) {
+internal fun MochiMenu(expanded: Boolean, items: List<AppDropdownItem>, dismiss: () -> Unit) {
+    val motion = LocalAppMotionEnabled.current
+    val duration = when {
+        !motion || LocalInputModeManager.current.inputMode == InputMode.Keyboard -> 150
+        LocalConfiguration.current.screenWidthDp >= 600 -> 235
+        else -> 350
+    }
+    val timing = remember(duration, items.size, motion) { AnchoredMenuTiming(duration, items.size, motion) }
+    val progress = remember { Animatable(0f) }
+    LaunchedEffect(expanded, timing) {
+        val end = if (expanded) 1f else 0f
+        progress.animateTo(end, tween((timing.totalMillis * abs(end - progress.value)).roundToInt(), easing = LinearEasing))
+    }
+    if (!expanded && progress.value == 0f) return
+    var origin by remember { mutableStateOf(TransformOrigin.Center) }
+    val anchor = remember {
+        object : PopupPositionProvider {
+            override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize,
+                layoutDirection: LayoutDirection, popupContentSize: IntSize): IntOffset {
+                val w = popupContentSize.width
+                val h = popupContentSize.height
+                val x = (if (layoutDirection == LayoutDirection.Ltr) anchorBounds.right - w else anchorBounds.left)
+                    .coerceIn(0, maxOf(0, windowSize.width - w))
+                val above = anchorBounds.bottom + h > windowSize.height && anchorBounds.top > windowSize.height - anchorBounds.bottom
+                val y = (if (above) anchorBounds.top - h else anchorBounds.bottom).coerceIn(0, maxOf(0, windowSize.height - h))
+                origin = TransformOrigin(((anchorBounds.center.x - x) / maxOf(1f, w.toFloat())).coerceIn(0f, 1f),
+                    if (above) 1f else 0f)
+                return IntOffset(x, y)
+            }
+        }
+    }
+    val properties = if (expanded) PopupProperties(focusable = true) else PopupProperties(
+        flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
+        dismissOnBackPress = false, dismissOnClickOutside = false, excludeFromSystemGesture = false)
     OverlayContent {
-        Popup(onDismissRequest = dismiss, properties = PopupProperties(focusable = true)) {
-            MochiListSection(Modifier.widthIn(min = 160.dp, max = 320.dp).verticalScroll(rememberScrollState())) {
-                items.forEach { item ->
-                    MochiListRow(item.text, enabled = item.enabled, checked = item.selected, onClick = item.onClick)
+        Popup(anchor, { if (expanded) dismiss() }, properties) {
+            val background = AppUiTheme.palette.background.copy(alpha = 1f)
+            MochiListSection(Modifier.activeWhile(expanded).widthIn(min = 160.dp, max = 320.dp)
+                .heightIn(max = LocalConfiguration.current.screenHeightDp.dp * .75f)
+                .graphicsLayer {
+                    transformOrigin = origin
+                    if (motion) {
+                        scaleX = DetailEasing.transform(timing.panel(progress.value))
+                        scaleY = scaleX
+                    } else alpha = progress.value
+                }.background(background, ui.feice.mochi.theme.MochiTheme.shapes.large)
+                .verticalScroll(rememberScrollState()), animateHeight = false) {
+                items.forEachIndexed { index, item ->
+                    MochiListRow(item.text, Modifier.graphicsLayer { alpha = timing.row(progress.value, index) }
+                        .anchoredMenuRowPointerGate(timing, index) { progress.value },
+                        enabled = expanded && item.enabled, checked = item.selected,
+                        onClick = { if (expanded && item.enabled) item.onClick() })
                 }
             }
         }

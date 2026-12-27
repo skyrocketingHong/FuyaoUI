@@ -387,7 +387,7 @@ internal object MochiRenderers : SkinRenderers {
         Column(modifier.fillMaxWidth().padding(horizontal = spacing.paneOuterInset).padding(bottom = 12.dp)) {
             // Emit each row directly so the native list can position dividers.
             MochiListSection(header = title.takeIf { it.isNotBlank() },
-                animateHeight = LocalAppMotionEnabled.current) { content() }
+                animateHeight = LocalAppMotionEnabled.current && !LocalAnimatedRows.current) { content() }
         }
     }
 
@@ -553,7 +553,7 @@ internal object MochiRenderers : SkinRenderers {
         onDismiss: () -> Unit,
         items: List<AppDropdownItem>,
     ) {
-        if (expanded && items.isNotEmpty()) MochiMenu(items, onDismiss)
+        if (items.isNotEmpty()) MochiMenu(expanded, items, onDismiss)
     }
 
     @Composable

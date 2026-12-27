@@ -9,6 +9,7 @@ import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import ing.fuyaoskyrocket.ui.app.linkTitle
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -64,10 +65,10 @@ fun FuyaoTopAppBar(
 ) {
     val behavior = if (fixed) null else LocalTitleScroll.current
     if (behavior != null && AppUiTheme.capabilities.collapsingTitle) {
-        CollapsingTopBar(title, back, actions, behavior, modifier, titleModifier, backModifier)
+        CollapsingTopBar(title, back, actions, behavior, modifier, titleModifier.linkTitle(heading = true), backModifier.linkTitle(back = true))
         return
     }
-    skin.RenderTopAppBar(title, modifier, back, actions, titleModifier, backModifier)
+    skin.RenderTopAppBar(title, modifier, back, actions, titleModifier.linkTitle(heading = true), backModifier.linkTitle(back = true))
 }
 
 @Composable

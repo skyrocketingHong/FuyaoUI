@@ -140,11 +140,13 @@ internal fun Sample(id: String) {
                 var rows by rememberSaveable { mutableStateOf(arrayListOf(0, 1, 2)) }
                 FuyaoListRow(title, times[rows.first()], toggle, materialIcon = Icons.Default.Notifications)
                 FuyaoPreference(label("Details", "详情"), trailing = { FuyaoRowAffordance(checked) }, onClick = toggle)
-                rows.forEachIndexed { i, item ->
-                    key(item) {
-                        FuyaoReorderRow(times[item], times[item], label("Move up", "上移"), label("Move down", "下移"),
-                            i > 0, i < rows.lastIndex) { delta ->
-                            rows = ArrayList(rows).apply { add(i + delta, removeAt(i)) }
+                FuyaoReorderGroup {
+                    rows.forEachIndexed { i, item ->
+                        key(item) {
+                            FuyaoReorderRow(times[item], times[item], label("Move up", "上移"), label("Move down", "下移"),
+                                i > 0, i < rows.lastIndex) { delta ->
+                                rows = ArrayList(rows).apply { add(i + delta, removeAt(i)) }
+                            }
                         }
                     }
                 }

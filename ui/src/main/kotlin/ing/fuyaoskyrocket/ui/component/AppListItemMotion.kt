@@ -43,14 +43,18 @@ internal fun LazyItemScope.animateListRow(
     fadeOut: Boolean = true,
 ): Modifier {
     if (!LocalAppMotionEnabled.current) return modifier
-    val duration = when {
-        LocalInputModeManager.current.inputMode == InputMode.Keyboard -> 110
-        LocalConfiguration.current.screenWidthDp >= 600 -> 150
-        else -> 220
-    }
+    val duration = rowMotionMillis()
     return modifier.animateItem(
         fadeInSpec = if (fadeIn) tween(duration / 2, delayMillis = duration / 2) else null,
         placementSpec = if (move) tween(duration, easing = EaseInOut) else null,
         fadeOutSpec = if (fadeOut) tween(duration * 3 / 10) else null,
     )
 }
+
+
+@Composable
+internal fun rowMotionMillis() = when {
+        LocalInputModeManager.current.inputMode == InputMode.Keyboard -> 110
+        LocalConfiguration.current.screenWidthDp >= 600 -> 150
+        else -> 220
+    }

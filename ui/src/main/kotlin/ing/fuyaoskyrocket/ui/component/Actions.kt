@@ -1,6 +1,13 @@
 package ing.fuyaoskyrocket.ui.component
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.*
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.zIndex
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.*
@@ -75,30 +82,111 @@ fun FuyaoListRow(
     skin.RenderListRow(title, value, onClick, enabled, groupIndex, groupSize, materialIcon)
 }
 
+private class ReorderItem {
+    var top = 0f
+    var height = 0f
+    val offset = Animatable(0f)
+    var drag by mutableStateOf<Float?>(null)
+}
+
+private class ReorderGroup {
+    val rows = mutableListOf<ReorderItem>()
+    var displaced by mutableStateOf<ReorderItem?>(null)
+    var shift by mutableFloatStateOf(0f)
+    fun neighbor(row: ReorderItem, direction: Int) = rows.filter { (it.top - row.top) * direction > 0 }
+        .minByOrNull { kotlin.math.abs(it.top - row.top) }
+}
+
+private val LocalReorder = compositionLocalOf<ReorderGroup?> { null }
+
+/** Place keyed rows together in one column, sharing measured positions only within this group. */
+@Composable
+fun FuyaoReorderGroup(content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalReorder provides remember { ReorderGroup() }, content = content)
+}
+
 /** Only the handle owns drag. The caller decides if and where to move the stable row. */
 @Composable
 fun FuyaoReorderRow(title: String, handle: String, up: String, down: String,
                     canMoveUp: Boolean, canMoveDown: Boolean, move: (Int) -> Unit) {
     val latest by rememberUpdatedState(move)
+    val row = remember { ReorderItem() }
+    val group = LocalReorder.current ?: remember { ReorderGroup() }
+    val scope = rememberCoroutineScope()
+    val motion = LocalAppMotionEnabled.current
+    val duration = rowMotionMillis()
+    DisposableEffect(group, row) {
+        group.rows.add(row)
+        onDispose {
+            group.rows.remove(row)
+            if (group.displaced === row || row.drag != null) group.displaced = null
+        }
+    }
     val actions = buildList {
         if (canMoveUp) add(CustomAccessibilityAction(up) { latest(-1); true })
         if (canMoveDown) add(CustomAccessibilityAction(down) { latest(1); true })
     }
-    FuyaoPreference(title, trailing = {
+    LaunchedEffect(group.displaced === row, motion) {
+        val target = if (group.displaced === row) group.shift else 0f
+        if (motion) row.offset.animateTo(target, tween(duration, easing = EaseInOut))
+        else row.offset.snapTo(0f)
+    }
+    val frame = Modifier.onPlaced {
+        row.top = it.positionInParent().y
+        row.height = it.size.height.toFloat()
+    }.zIndex(if (row.drag != null || row.offset.isRunning) 1f else 0f).graphicsLayer {
+        translationY = if (motion) row.drag ?: row.offset.value else 0f
+    }
+    FuyaoPreference(title, modifier = frame, trailing = {
         Box(Modifier.size(48.dp).focusable().semantics {
             contentDescription = handle
             customActions = actions
-        }.pointerInput(canMoveUp, canMoveDown) {
-            var distance = 0f
-            detectDragGesturesAfterLongPress(
-                onDragStart = { distance = 0f },
-                onDragEnd = {
-                    if (distance < -size.height / 2 && canMoveUp) latest(-1)
-                    if (distance > size.height / 2 && canMoveDown) latest(1)
-                },
-                onDragCancel = { distance = 0f },
-                onDrag = { change, delta -> change.consume(); distance += delta.y },
-            )
+        }.pointerInput(canMoveUp, canMoveDown, motion) {
+            val tracker = VelocityTracker()
+            var step = 0
+            fun settle(commit: Boolean) {
+                val distance = row.drag ?: return
+                val delta = if (commit) step else 0
+                val other = group.displaced
+                val travel = if (delta == 0) 0f else if (other == null) delta * row.height
+                    else if (delta > 0) other.top + other.height - row.top - row.height else other.top - row.top
+                val speed = if (commit) tracker.calculateVelocity().y else 0f
+                group.displaced = null
+                row.drag = null
+                if (delta != 0) {
+                    if (other != null) scope.launch { other.offset.snapTo(other.offset.value - group.shift) }
+                    latest(delta)
+                }
+                if (motion) scope.launch {
+                    row.offset.snapTo(distance - travel)
+                    row.offset.animateTo(0f, spring(dampingRatio = 1f, stiffness = 300f), initialVelocity = speed)
+                }
+            }
+            try {
+                detectDragGesturesAfterLongPress(
+                    onDragStart = {
+                        tracker.resetTracking()
+                        step = 0
+                        row.drag = row.offset.value
+                        scope.launch { row.offset.stop() }
+                    },
+                    onDragEnd = { settle(true) },
+                    onDragCancel = { settle(false) },
+                    onDrag = { change, delta ->
+                        change.consume()
+                        val distance = (row.drag ?: 0f) + delta.y
+                        tracker.addPosition(change.uptimeMillis, androidx.compose.ui.geometry.Offset(0f, distance))
+                        val direction = if (distance < 0) -1 else 1
+                        val allowed = if (direction < 0) canMoveUp else canMoveDown
+                        val other = group.neighbor(row, direction)
+                        val stride = other?.let { kotlin.math.abs(it.top - row.top) } ?: row.height
+                        row.drag = if (allowed) distance.coerceIn(-stride, stride) else 0f
+                        step = if (allowed && kotlin.math.abs(distance) > stride / 2) direction else 0
+                        group.shift = if (direction > 0) -stride else stride + row.height - (other?.height ?: row.height)
+                        group.displaced = other.takeIf { step != 0 }
+                    },
+                )
+            } finally { settle(false) }
         }, contentAlignment = Alignment.Center) { AppSymbolIcon(AppSymbol.Sort, null) }
     })
 }

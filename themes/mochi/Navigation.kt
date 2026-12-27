@@ -7,6 +7,13 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.*
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -51,16 +58,36 @@ internal fun MochiDestinations(state: NavigationItems, rail: Boolean, modifier: 
     // 0.7.0 only exposes a group-wide enabled flag and conflates visual and
     // accessibility selection. Keep the host contract when either differs.
     if (items.any { !it.enabled } || state.reselect != null || state.page != null) {
+        val bounds = remember(items, rail) { mutableStateMapOf<Int, Rect>() }
+        val shape = MochiTheme.shapes.large
+        val fill = AppUiTheme.palette.selected
+        val motion = LocalAppMotionEnabled.current
+        val indicator = Modifier.drawBehind {
+            val page = state.page?.invoke()?.takeIf { motion && it.isFinite() }
+                ?.coerceIn(0f, items.lastIndex.toFloat()) ?: index.toFloat()
+            val i = page.toInt()
+            val a = bounds[i] ?: return@drawBehind
+            val b = bounds[i + 1] ?: a
+            val t = page - i
+            val stretch = t * (1f - t) * .55f
+            val rect = lerp(a, b, t).let {
+                if (rail) it.inflateAxis(0f, stretch * it.height)
+                else it.inflateAxis(stretch * it.width, 0f)
+            }
+            translate(rect.left, rect.top) { drawOutline(shape.createOutline(rect.size, layoutDirection, this), fill) }
+        }
         val cells: @Composable (Modifier) -> Unit = { cell ->
             items.forEachIndexed { i, item ->
                 key(item.id) {
                     val active = state.highlighted == item.id
                     val ink = if (active) AppUiTheme.palette.onSelected else AppUiTheme.palette.foreground
-                    MochiSurface(cell.then(state.itemModifier(item)).selectable(
+                    MochiSurface(cell.onGloballyPositioned {
+                        bounds[i] = Rect(it.positionInParent(), it.size.toSize())
+                    }.then(state.itemModifier(item)).selectable(
                         selected = i == index, enabled = state.active && item.enabled, role = Role.Tab,
                         onClick = { select(i) }),
                         shape = MochiTheme.shapes.large, enabled = state.active && item.enabled,
-                        color = if (active) AppUiTheme.palette.selected else Color.Transparent, contentColor = ink) {
+                        color = Color.Transparent, contentColor = ink) {
                         Column(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(4.dp),
                             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                             FuyaoIcon(item.icon, null, Modifier.size(24.dp), ink)
@@ -71,8 +98,8 @@ internal fun MochiDestinations(state: NavigationItems, rail: Boolean, modifier: 
                 }
             }
         }
-        if (rail) Column(inset.width(96.dp).selectableGroup()) { cells(Modifier.fillMaxWidth()) }
-        else Row(inset.fillMaxWidth().padding(6.dp).selectableGroup()) { cells(Modifier.weight(1f)) }
+        if (rail) Column(inset.width(96.dp).then(indicator).selectableGroup()) { cells(Modifier.fillMaxWidth()) }
+        else Row(inset.fillMaxWidth().padding(6.dp).then(indicator).selectableGroup()) { cells(Modifier.weight(1f)) }
     } else if (rail) {
         MochiNavigationRail(tabs, index, select, inset, enabled = state.active,
             behavior = MochiNavigationRailDefaults.behavior().copy(hapticProfile = MochiHapticProfile.Off))
@@ -81,3 +108,6 @@ internal fun MochiDestinations(state: NavigationItems, rail: Boolean, modifier: 
             behavior = MochiTabBarDefaults.behavior(hapticProfile = MochiHapticProfile.Off))
     }
 }
+
+
+private fun Rect.inflateAxis(x: Float, y: Float) = Rect(left - x, top - y, right + x, bottom + y)

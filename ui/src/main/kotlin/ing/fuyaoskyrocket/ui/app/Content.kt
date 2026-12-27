@@ -1,5 +1,9 @@
 package ing.fuyaoskyrocket.ui.app
 
+import androidx.compose.animation.core.*
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.input.InputMode
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.items
@@ -108,7 +112,7 @@ private fun RenderRow(row: AppRow, open: (String) -> Unit) {
 
 @Composable
 internal fun FormBody(
-    form: PageBody.Form, padding: PaddingValues, compare: Boolean,
+    form: PageBody.Form, padding: PaddingValues, wide: Boolean, compare: Boolean,
     open: (String) -> Unit, appearance: Appearance, catalog: ThemeCatalog,
 ) {
     var left by rememberSaveable { mutableStateOf(appearance.style) }
@@ -153,12 +157,25 @@ internal fun FormBody(
                 }
             }
         }
-    Row(Modifier.fillMaxSize().padding(start = padding.calculateStartPadding(direction),
+    val target = if (wide && compare && form.compareStyles) 1f else 0f
+    val fraction = remember(wide) { Animatable(target) }
+    val motion = LocalAppMotionEnabled.current
+    val duration = if (LocalInputModeManager.current.inputMode == InputMode.Keyboard) 110 else 220
+    LaunchedEffect(target, fraction, motion) {
+        if (motion) fraction.animateTo(target, tween(duration, easing = EaseInOut)) else fraction.snapTo(target)
+    }
+    BoxWithConstraints(Modifier.fillMaxSize().padding(start = padding.calculateStartPadding(direction),
         end = padding.calculateEndPadding(direction))) {
-        Box(Modifier.weight(1f)) { panel(left, primary) { left = it } }
-        if (compare && form.compareStyles) {
-            Spacer(Modifier.width(AppUiTheme.spacing.paneGap))
-            Box(Modifier.weight(1f)) { panel(right, secondary) { right = it } }
+        val gap = AppUiTheme.spacing.paneGap
+        val half = (maxWidth - gap) / 2
+        val reveal = fraction.value
+        Box(Modifier.width(maxWidth - (half + gap) * reveal)) { panel(left, primary) { left = it } }
+        if (reveal > 0f) {
+            Box(Modifier.align(Alignment.TopEnd).width(half).activeWhile(target == 1f)
+                .graphicsLayer {
+                    translationX = size.width * (1f - reveal) * if (direction == androidx.compose.ui.unit.LayoutDirection.Rtl) -1 else 1
+                    alpha = (reveal * 2f - 1f).coerceIn(0f, 1f)
+                }) { panel(right, secondary) { right = it } }
         }
     }
 }

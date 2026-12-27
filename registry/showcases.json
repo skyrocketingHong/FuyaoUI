@@ -175,7 +175,8 @@
     "components": [
       "FuyaoListRow",
       "FuyaoReorderRow",
-      "FuyaoRowAffordance"
+      "FuyaoRowAffordance",
+      "FuyaoReorderGroup"
     ]
   },
   {

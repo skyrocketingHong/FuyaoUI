@@ -162,12 +162,14 @@ private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
             ) { index, capability ->
                 val tabs = capability.form == NavigationForm.Tabs
                 val id = ids[index]
+                CompositionLocalProvider(LocalTitlePage provides LocalTitlePage.current.takeIf { selected == id && !tabs }) {
                 if (id == SettingsRoute) {
                     AppSettings(spec, binding, tabs, null, screen::open, screen::request)
                 } else {
                     Screen(roots.getValue(id), directoryStates.getValue(id), lists.getValue(id),
                         tabs, active && selected == id, null, null, screen::open, appearance, catalog,
                         inPrimaryPager = true)
+                }
                 }
             }
         }
@@ -289,7 +291,7 @@ private fun Screen(
         }, bottomBar = if (selecting && classic) ({ selection(body) }) else null) { padding ->
             when (body) {
                 is PageBody.Directory -> Directory(body, state, list, padding, open)
-                is PageBody.Form -> FormBody(body, padding, wide && compare, open, appearance, catalog)
+                is PageBody.Form -> FormBody(body, padding, wide, compare, open, appearance, catalog)
                 is PageBody.Tabs -> Centered { TabPanels(body, padding, open, swipeEnabled = !inPrimaryPager) }
                 is PageBody.Workspace -> body.content(padding)
                 else -> Centered {

@@ -40,6 +40,7 @@ import ing.fuyaoskyrocket.ui.LocalAppMotionEnabled
 import ing.fuyaoskyrocket.ui.toolbarLens
 import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.component.FuyaoSectionHeading
+import ing.fuyaoskyrocket.ui.app.linkTitle
 
 private val GroupShape = RoundedCornerShape(16.dp)
 private val ConnectionShape = RoundedCornerShape(5.dp)
@@ -153,7 +154,7 @@ internal fun MaterialPreference(
     val minimum = if (summary == null && supporting == null) 56.dp else 72.dp
     val row = modifier.fillMaxWidth().heightIn(min = (minimum * LocalDensity.current.fontScale).coerceAtLeast(48.dp))
     val label: @Composable () -> Unit = {
-        Text(title, style = MaterialTheme.typography.titleMedium, color = titleColor,
+        Text(title, Modifier.linkTitle(), style = MaterialTheme.typography.titleMedium, color = titleColor,
             maxLines = titleMaxLines, overflow = TextOverflow.Ellipsis)
     }
     val description: (@Composable () -> Unit)? = supporting ?: summary?.let { text -> {
@@ -252,7 +253,7 @@ internal fun MaterialDirectoryRow(
             colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceBright),
             leadingContent = materialLeading(icon), trailingContent = trailing,
             supportingContent = summary?.let { { Text(it) } },
-        ) { Text(title) }
+        ) { Text(title, Modifier.linkTitle()) }
     } else {
         MaterialPreference(title, row, summary, enabled = enabled, onClick = onClick,
             leading = materialLeading(icon), trailing = trailing, clickHaptic = haptic)

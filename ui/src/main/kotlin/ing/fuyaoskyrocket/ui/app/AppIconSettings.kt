@@ -1,6 +1,18 @@
 package ing.fuyaoskyrocket.ui.app
 
 import android.animation.ValueAnimator
+import android.view.WindowManager
+import androidx.compose.animation.core.*
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionOnScreen
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.unit.*
+import androidx.compose.ui.window.*
+import ing.fuyaoskyrocket.ui.motion.DetailEasing
+import kotlin.math.abs
+import kotlin.math.roundToInt
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Bitmap
@@ -62,6 +74,25 @@ internal fun AppIconSettings(
     val activity = LocalActivity.current
     var pendingId by rememberSaveable { mutableStateOf<String?>(null) }
     var failed by remember { mutableStateOf(false) }
+    val sources = remember { mutableMapOf<String, Offset>() }
+    var window by remember { mutableStateOf(Offset.Zero) }
+    var start by remember { mutableStateOf<Offset?>(null) }
+    var end by remember { mutableStateOf<Offset?>(null) }
+    var flying by remember { mutableStateOf<AppIconOption?>(null) }
+    val flight = remember { Animatable(0f) }
+    val motion = LocalAppMotionEnabled.current
+    val duration = if (LocalConfiguration.current.screenWidthDp >= 600) 300 else 450
+    LaunchedEffect(pendingId, end != null, motion) {
+        val target = if (pendingId == null) 0f else 1f
+        if (target == 1f && end == null) return@LaunchedEffect
+        if (motion && start != null) flight.animateTo(target,
+            tween((duration * abs(target - flight.value)).roundToInt(), easing = DetailEasing))
+        else flight.snapTo(target)
+        if (target == 0f) {
+            flying = null
+            end = null
+        }
+    }
     val selected = options.firstOrNull { it.id == activeId } ?: options.firstOrNull()
     SettingsPage(stringResource(R.string.fuyao_app_icon), back) {
         if (selected != null) {
@@ -74,10 +105,16 @@ internal fun AppIconSettings(
                 val isSelected = option.id == activeId
                 val choose = {
                     failed = false
+                    start = sources[option.id]
+                    flying = option
                     pendingId = option.id
                 }
                 val leading: @Composable () -> Unit = {
-                    AdaptiveIconBadge(option.previewRes, size = 44.dp, shape = RoundedCornerShape(12.dp))
+                    AdaptiveIconBadge(option.previewRes, size = 44.dp, shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.onGloballyPositioned {
+                            sources[option.id] = it.positionInWindow()
+                            window = it.positionOnScreen() - it.positionInWindow()
+                        }.graphicsLayer { alpha = if (motion && flying?.id == option.id && end != null) 0f else 1f })
                 }
                 skin.RadioRow(option.label, option.summary, isSelected, choose, Modifier, leading)
             }
@@ -98,7 +135,7 @@ internal fun AppIconSettings(
         if (pending != null) {
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                IconComparison(pending)
+                IconComparison(pending, flight, motion && start != null) { end = it - window }
                 if (failed) FuyaoText(stringResource(R.string.fuyao_icon_failed))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FuyaoTextButton(stringResource(R.string.fuyao_cancel), { pendingId = null }, Modifier.weight(1f))
@@ -117,15 +154,34 @@ internal fun AppIconSettings(
             }
         }
     }
+    val from = start
+    val to = end
+    val option = flying
+    if (motion && from != null && to != null && option != null && flight.value < 1f) {
+        // A non-touchable popup bridges native dialog windows without recording the screen.
+        val t = flight.value
+        val position = from + (to - from) * t
+        Popup(object : PopupPositionProvider {
+            override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize,
+                layoutDirection: LayoutDirection, popupContentSize: IntSize) = position.round()
+        }, properties = PopupProperties(flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+            WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE, dismissOnBackPress = false,
+            dismissOnClickOutside = false, excludeFromSystemGesture = false)) {
+            AdaptiveIconBadge(option.previewRes, (44 + 20 * t).dp, RoundedCornerShape((12 + 4 * t).dp))
+        }
+    }
 }
 
 @Composable
-private fun IconComparison(option: AppIconOption) {
+private fun IconComparison(option: AppIconOption, flight: Animatable<Float, AnimationVector1D>,
+    moving: Boolean, locate: (Offset) -> Unit) {
     val context = LocalContext.current
     val config = LocalConfiguration.current
     val theme = remember(context, option.aliasName) { AppIconSwitcher.splashTheme(context, option) }
     val motion = LocalAppMotionEnabled.current && ValueAnimator.areAnimatorsEnabled()
     var replay by remember(option.id) { mutableIntStateOf(0) }
+    val night = LocalAppearance.current.mode.isDark()
+    val reveal = Modifier.graphicsLayer { alpha = if (moving) (flight.value * 2 - 1).coerceIn(0f, 1f) else 1f }
     val modes = listOf(Configuration.UI_MODE_NIGHT_NO, Configuration.UI_MODE_NIGHT_YES)
     val previews = modes.map { mode ->
         remember(context, config, mode, theme) {
@@ -141,13 +197,16 @@ private fun IconComparison(option: AppIconOption) {
                 FuyaoText(stringResource(if (i == 0) R.string.fuyao_light else R.string.fuyao_dark),
                     style = AppUiTheme.textStyles.metadata)
                 CompositionLocalProvider(LocalContext provides themed) {
-                    AdaptiveIconBadge(option.previewRes, 64.dp, RoundedCornerShape(16.dp))
+                    AdaptiveIconBadge(option.previewRes, 64.dp, RoundedCornerShape(16.dp),
+                        if ((i == 1) == night) Modifier.onGloballyPositioned { locate(it.positionOnScreen()) }
+                            .graphicsLayer { alpha = if (moving && flight.value < 1f) 0f else 1f }
+                        else reveal)
                 }
             }
         }
     }
-    FuyaoText(stringResource(R.string.fuyao_icon_splash), style = AppUiTheme.textStyles.metadata)
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    FuyaoText(stringResource(R.string.fuyao_icon_splash), reveal, style = AppUiTheme.textStyles.metadata)
+    Row(reveal.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         previews.forEach { themed ->
             key(themed, option.id, motion, replay) {
                 AndroidView(
@@ -234,14 +293,14 @@ private fun PreviewTile(label: String, icon: @Composable () -> Unit) {
 }
 
 @Composable
-private fun AdaptiveIconBadge(iconRes: Int, size: Dp, shape: Shape) {
+private fun AdaptiveIconBadge(iconRes: Int, size: Dp, shape: Shape, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val uiMode = LocalConfiguration.current.uiMode
     val bitmap = remember(context, iconRes, uiMode) {
         renderAdaptiveViewport(context, iconRes, 192)
     }
     Box(
-        modifier = Modifier
+        modifier = modifier
             .size(size)
             .clip(shape)
             .border(0.5.dp, AppUiTheme.palette.divider, shape)

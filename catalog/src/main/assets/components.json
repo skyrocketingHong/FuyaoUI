@@ -176,7 +176,8 @@
       "components": [
         "FuyaoListRow",
         "FuyaoReorderRow",
-        "FuyaoRowAffordance"
+        "FuyaoRowAffordance",
+        "FuyaoReorderGroup"
       ]
     },
     {
@@ -4201,6 +4202,41 @@
         "MOCHI": "Mochi 背景与毛玻璃，Kyant 折射，Photos 底栏"
       },
       "check": "返回与操作按钮共用 44 dp 镜片和 48 dp 点击区。各页独立取样。开启顶部模糊时，镜片内不能重新露出清晰的底层文字。弹层和禁采样区不参与。关闭效果或设备不支持时保留原生操作。 检查柔光与均衡对照、长标签按压边界和背景撤销。Mochi 不得自动读取窗口亮度。"
+    },
+    {
+      "id": "FuyaoReorderGroup",
+      "path": "ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt",
+      "coords": [
+        "androidx.compose.foundation:foundation @ BOM 2026.12.00",
+        "androidx.compose.material:material @ BOM 2026.12.00",
+        "androidx.compose.material3:material3 @ BOM 2026.12.00",
+        "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06",
+        "io.github.feice11:mochi-compose-android:0.7.0"
+      ],
+      "group": "页面",
+      "title": "排序行联动",
+      "source": "FuyaoReorderGroup",
+      "hosts": {
+        "Color": "",
+        "Locale": "",
+        "Photos": "",
+        "Keyboard": ""
+      },
+      "themes": {
+        "ECLAIR": "共享：排序行联动",
+        "FROYO": "共享：排序行联动",
+        "GINGERBREAD": "共享：排序行联动",
+        "HOLO_HONEYCOMB": "共享：排序行联动",
+        "HOLO_ICS": "共享：排序行联动",
+        "HOLO_KITKAT": "共享：排序行联动",
+        "MATERIAL_LOLLIPOP": "共享：排序行联动",
+        "MATERIAL_ROUNDED": "共享：排序行联动",
+        "MATERIAL_YOU": "共享：排序行联动",
+        "MATERIAL3_EXPRESSIVE": "共享：排序行联动",
+        "MIUIX": "共享：排序行联动",
+        "MOCHI": "共享：排序行联动"
+      },
+      "check": "实测行距，单次移动一格，取消归位，保留无障碍操作"
     }
   ]
 }
