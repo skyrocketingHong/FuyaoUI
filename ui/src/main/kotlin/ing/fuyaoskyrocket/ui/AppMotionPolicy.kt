@@ -21,7 +21,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
+import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -41,7 +43,7 @@ internal fun rememberBlurProgress(enabled: Boolean): State<Float> =
         label = "BlurVisibility")
 
 @Composable
-internal fun Modifier.animateLayoutSize(alignment: Alignment = Alignment.TopStart): Modifier =
+fun Modifier.animateLayoutSize(alignment: Alignment = Alignment.TopStart): Modifier =
     if (LocalAppMotionEnabled.current) {
         animateContentSize(
             animationSpec = tween(AppMotion.BarVisibilityMillis, easing = AppMotion.StateEasing),
@@ -52,7 +54,7 @@ internal fun Modifier.animateLayoutSize(alignment: Alignment = Alignment.TopStar
     }
 
 @Composable
-internal fun rememberSystemMotionEnabled(): Boolean {
+fun rememberSystemMotionEnabled(): Boolean {
     val resolver = LocalContext.current.contentResolver
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var enabled by remember { mutableStateOf(ValueAnimator.areAnimatorsEnabled()) }
@@ -76,9 +78,14 @@ internal fun rememberSystemMotionEnabled(): Boolean {
 }
 
 /** Keep an outgoing surface drawable without leaving live actions under the finger. */
-internal fun Modifier.activeWhile(visible: Boolean): Modifier =
+fun Modifier.activeWhile(visible: Boolean): Modifier =
     if (visible) this else clearAndSetSemantics {}
-        .focusProperties { canFocus = false }
+        .focusProperties {
+            canFocus = false
+            onEnter = { cancelFocusChange() }
+        }
+        .focusGroup()
+        .onPreviewKeyEvent { true }
         .pointerInput(Unit) {
             awaitPointerEventScope {
                 while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() }

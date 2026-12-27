@@ -10,7 +10,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.selection.toggleable
-import kotlinx.coroutines.launch
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.ColorLens
@@ -199,19 +198,14 @@ internal fun StyleChoice(style: FuyaoStyle, catalog: ThemeCatalog, choose: (Fuya
 @Composable
 internal fun TabPanels(body: PageBody.Tabs, padding: PaddingValues, open: (String) -> Unit, swipeEnabled: Boolean) {
     val pages = rememberPagerState { body.panels.size }
-    val scope = rememberCoroutineScope()
     val motion = LocalAppMotionEnabled.current
     val direction = androidx.compose.ui.platform.LocalLayoutDirection.current
     val inset = AppUiTheme.spacing.contentInset
     Column(Modifier.fillMaxSize().padding(start = padding.calculateStartPadding(direction),
         end = padding.calculateEndPadding(direction), top = padding.calculateTopPadding())) {
         val animation = LocalTabAnimation.current
-        FuyaoTabs(body.panels.map { it.title }, pages.currentPage, { index ->
-            scope.launch {
-                if (motion) pages.animateScrollToPage(index, animationSpec = animation.spec)
-                else pages.scrollToPage(index)
-            }
-        }, Modifier.padding(horizontal = inset, vertical = 8.dp))
+        FuyaoTabs(body.panels.map { it.title }, pages.currentPage, rememberTabSelection(pages),
+            Modifier.padding(horizontal = inset, vertical = 8.dp))
         // Nested horizontal pagers would consume a swipe intended for the next primary destination.
         FollowTabDrag(pages)
         HorizontalPager(state = pages, userScrollEnabled = swipeEnabled) { page ->

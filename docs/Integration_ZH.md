@@ -31,7 +31,13 @@ python3 tools/consumers.py Keyboard
 
 [联调脚本](../tools/consumers.py)直接检出或解包各应用已集成 FuyaoUI 的固定提交。更新接入代码后，将 `PINS` 中对应条目指向通过验证的应用提交。Keyboard 使用独立检出，以便元数据插件读取准确的 Git `HEAD`。ALWave 的源码和音频来源由 [tools/alwave.py](../tools/alwave.py) 独立固定。
 
-脚本核对 miuix 编译和运行时版本、三个公共制品、Keyboard 的 `alwave` 依赖、Release 构建、启动入口、最低 API、打包语言配置和 APK。生成的 `build/consumers/` 目录不含主仓库的私有签名和历史计数，直接安装可能导致降级或签名冲突。验证后可删除该次生成的目录。
+脚本核对 miuix 编译和运行时版本、公共制品的实际解析版本、宿主动效、预测性返回清单、Keyboard 的 `alwave` 依赖、Release 构建、启动入口、最低 API、打包语言配置和 APK。生成的 `build/consumers/` 目录不含主仓库的私有签名和历史计数，直接安装可能导致降级或签名冲突。验证后可删除该次生成的目录。
+
+### 设置页转场
+
+在同一个 `FuyaoNavHost` 中用 `fuyaoPage` 注册字符串或类型化路由，并将 `SettingsPages` 安装到该导航图。`FuyaoNavigationPreference`、`FuyaoListRow` 和 `AppRow.Link` 会关联点击后同步压入的条目。多操作行可用 `NavigationTitleSource` 包住当前行，调用其提供的打开回调，在标题文字上使用 `Modifier.linkTitle()`。双栏的次要标题用 `UnlinkedTitle` 隔离。外链、弹窗、同页选择和未获准的跳转不登记新条目。
+
+返回样式只控制返回。自定义 `transition` 只用于前进时的共享元素。预览上一页时保留草稿和列表位置，不触发授权、保存或重新导入。用 `rememberTabSelection`、`DisclosureContent`、`MotionPanel` 和 `animateListRow` 处理通用界面动效。`lintFuyaoMotion` 随构建检查应用源码和动画资源。条件式返回保护及系统启动图标仍由应用负责。
 
 ### Mochi 接入与回退
 
@@ -48,12 +54,12 @@ python3 tools/consumers.py Keyboard
 | **Locale** | 应用、系统语言、配置与设置四页共用分页器和原生标签、底栏或侧栏；全部 12 套主题统一搜索、列表、语言行、单选窗、关于与转场。 | 唯一导航控制器、旧主题标识、外观事务、语言顺序草稿、特权操作、磁贴与来源声明。 |
 | **Photos** | 地图、卡片、元数据、色彩与设置共用分页器；设置、镜头页、导入卡、导出质量与关于使用库组件。 | 地图暂未开放占位、HDR/视频/编辑/导出归属、显式安全 SDR 采样，以及全屏照片与镜头名共享元素。 |
 | **Color** | `FuyaoGlassActivity` 托管设置与关于；固定 48 dp 标题、9 种色彩空间标签、可滚结果列表和照片信息面板复用库组件。 | 取色算法、放大镜、图像视口、广色域与折叠布局；仅结果列表滚动，无主底栏。 |
-| **Keyboard** | 桌面与输入法设置共用启动屏时长；首次安装、引导、设置目录、偏好、滑杆、弹窗、预览标签和关于接入库界面。 | Fragment 业务路由、Rime 方案部署、剪贴板隐私、按键皮肤、语音与输入法服务；输入法系统栏保持独立。 |
+| **Keyboard** | 桌面与输入法设置共用启动屏时长；首次安装、引导、设置目录、偏好、滑杆、弹窗、预览标签和关于接入库界面。 | 类型化 Compose 业务路由、Rime 方案部署、剪贴板隐私、按键皮肤、语音与输入法服务；输入法系统栏保持独立。 |
 
 接入要点：
 
 - `FuyaoGlassNavigation` 统一提供顶部玻璃按钮与可选底栏（多页应用把同一份目的地列表传给导航和设置；各应用均单独提供顶部开关，单工作区不展示底栏设置）。
-- Locale 通过 `SettingsPages` 保留偏好提交与错误反馈；Photos 将设置路由并入现有导航图；Keyboard 在初始化前后都可嵌入 `FuyaoSettings`；Color 和 Catalog 直接使用整应用入口。Catalog 提供 12 套主题。各应用需先接入含 Mochi 的库制品，选择器仅展示已装配风格。
+- Locale 通过 `SettingsPages` 保留偏好提交与错误反馈；Photos 将设置路由并入现有导航图；Keyboard 首次安装可嵌入 `FuyaoSettings`，初始化完成后用 `SettingsPages` 与业务页共用同一导航图；Color 和 Catalog 直接使用整应用入口。Catalog 提供 12 套主题。各应用需先接入含 Mochi 的库制品，选择器仅展示已装配风格。
 - 保持 miuix 编译与运行时版本一致（Locale 同步 UI/符号/模糊模块且 Kotlin 元数据仅放 KSP；Photos 通过公共主题使用 MaterialKolor）。
 - Photos 和 Locale 使用 `:app:assembleDebug` 构建可调试的独立 Beta 包。手动安装前核对包名、ABI、签名和版本码，禁止卸载清数据或强制降级。
 

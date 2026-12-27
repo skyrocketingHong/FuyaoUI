@@ -18,7 +18,7 @@ import ing.fuyaoskyrocket.ui.LocalAppMotionEnabled
 import ing.fuyaoskyrocket.ui.AppMotion
 
 @Composable
-internal fun AppSelectionSlot(visible: Boolean, content: @Composable () -> Unit) {
+fun AppSelectionSlot(visible: Boolean, content: @Composable () -> Unit) {
     if (LocalAppMotionEnabled.current) {
         AnimatedVisibility(
             visible = visible,
@@ -36,7 +36,7 @@ internal fun AppSelectionSlot(visible: Boolean, content: @Composable () -> Unit)
 }
 
 @Composable
-internal fun LazyItemScope.animateListRow(
+fun LazyItemScope.animateListRow(
     modifier: Modifier = Modifier,
     fadeIn: Boolean = true,
     move: Boolean = true,

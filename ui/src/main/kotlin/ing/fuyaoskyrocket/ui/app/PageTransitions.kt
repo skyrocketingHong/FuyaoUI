@@ -36,6 +36,9 @@ internal class PageTransitions(
     val exit: ExitTransition = ExitTransition.None,
     val restore: EnterTransition = EnterTransition.None,
     val dismiss: ExitTransition = ExitTransition.None,
+    // A shared title must not extend a seekable pop. Scale clips the entire
+    // outgoing surface, so its title stays on that surface instead of an overlay.
+    val titlePopMillis: Int = 0,
 )
 
 // Compose and FragmentManager seek the same pair of paths, in opposite directions
@@ -117,6 +120,7 @@ internal fun pageTransitions(
         enter, exit,
         if (scale) fadeIn(settle, initialAlpha = 1f) else path?.previous?.restore() ?: EnterTransition.None,
         if (scale) fadeOut(settle, targetAlpha = 1f) else path?.current?.dismiss() ?: ExitTransition.None,
+        path?.current?.millis ?: 0,
     )
     if (!style.capabilities.motion) return pair(
         slideInHorizontally(tween(280)) { sign * it },

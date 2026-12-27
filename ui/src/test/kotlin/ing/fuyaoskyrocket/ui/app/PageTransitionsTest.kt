@@ -53,6 +53,17 @@ class PageTransitionsTest {
         assertEquals(.96f, lift.previous.scale)
     }
 
+    @Test fun titleNeverExtendsTheSelectedBackGesture() {
+        for (animation in BackAnimation.entries) {
+            val expected = popPath(FuyaoStyle.MATERIAL_YOU, animation, 1, 96)?.current?.millis ?: 0
+            for (style in listOf(FuyaoStyle.MATERIAL_YOU, FuyaoStyle.MATERIAL3_EXPRESSIVE,
+                FuyaoStyle.MIUIX, FuyaoStyle.MOCHI)) {
+                assertEquals(expected, pageTransitions(style, animation, true, false, 96).titlePopMillis)
+                assertEquals(0, pageTransitions(style, animation, false, false, 96).titlePopMillis)
+            }
+        }
+    }
+
     @Test fun easingCanBeSoughtForwardAndBackwardWithoutRinging() {
         for (curve in listOf(MiuixNavEasing, FastOutExtraSlowIn)) {
             val values = (0..1000).map { curve.transform(it / 1000f) }

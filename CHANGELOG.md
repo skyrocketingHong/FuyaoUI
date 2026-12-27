@@ -4,6 +4,14 @@ English | [简体中文](./CHANGELOG_ZH.md)
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## 27.2.1 (Unreleased)
+
+### Fixed
+
+- App settings and built-in settings now share title transitions, including nested and parameterized pages. Only a completed navigation links the selected row to its destination.
+- Back gestures use the selected effect even on pages with shared media. Cancelling keeps the current page and its draft. Disabling back effects leaves forward navigation and paging available.
+- Shared controls now handle panel changes, expansion, selection and progress. Builds check applications for independent animation and navigation calls.
+
 ## 27.2 (2026-12-27)
 
 ### Added

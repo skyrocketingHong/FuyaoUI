@@ -11,6 +11,9 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -28,6 +31,24 @@ enum class TabAnimation(val spec: TweenSpec<Float>) {
     Slide(AppMotion.TabScroll),
     // Prism motion.dart: fadeTabDuration and Flutter Curves.easeInOut.
     Fade(tween(220, easing = CubicBezierEasing(.42f, 0f, .58f, 1f))),
+}
+
+/** Bind a click or an explicit next-step action to the same pager used for gestures. */
+@Composable
+fun rememberTabSelection(pager: PagerState): (Int) -> Unit {
+    val scope = rememberCoroutineScope()
+    val motion = LocalAppMotionEnabled.current
+    val style = LocalTabAnimation.current
+    return remember(scope, pager, motion, style) {
+        { index: Int ->
+            if (index in 0 until pager.pageCount) {
+                scope.launch {
+                    if (motion) pager.animateScrollToPage(index, animationSpec = style.spec)
+                    else pager.scrollToPage(index)
+                }
+            }
+        }
+    }
 }
 
 /** FlClash's _FadeTabPage translation and opacity applied to live Compose content.

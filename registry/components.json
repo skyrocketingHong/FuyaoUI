@@ -1115,7 +1115,7 @@
       "MIUIX": "ArrowPreference",
       "MOCHI": "MochiListRow"
     },
-    "check": "MD3 和 Miuix 使用各自的前置图标，筛选、多选和返回后保持对齐。切换多选保留行高与操作槽，长值可换行，禁用不可操作。"
+    "check": "单击详情行与实际目标标题配对，回到原列表位置。多选、禁用、外链及无目标操作不触发标题平移。"
   },
   "FuyaoChoiceRow": {
     "group": "页面",
@@ -1255,7 +1255,7 @@
       "Color": "ColorValuePanel",
       "Locale": "AppResultsList、SettingsPageList",
       "Photos": "FuyaoPageColumn、FuyaoPageList",
-      "Keyboard": "settingsScroll、KeyboardSettingsFragment"
+      "Keyboard": "settingsScroll、KeyboardSettingsPage"
     },
     "themes": {
       "ECLAIR": "原生栏位，不加分割线",
@@ -1281,7 +1281,7 @@
       "Color": "FuyaoApp",
       "Locale": "LocaleGraph",
       "Photos": "EditorScreen",
-      "Keyboard": "KeyboardPreferences、ComposeFragment（PageBackAnimator）"
+      "Keyboard": "MainActivity、keyboardPages、SettingsPages"
     },
     "themes": {
       "ECLAIR": "AndroidX 导航与主题转场",
@@ -1297,7 +1297,7 @@
       "MIUIX": "AndroidX 导航与主题转场",
       "MOCHI": "AndroidX 导航与主题转场"
     },
-    "check": "Compose 与 Fragment 页面共用返回样式。缩放围绕触点收圆，前页压暗 50%。取消后草稿与焦点不丢，确认后保留 200 ms 滑出。共享元素可单独接管匹配路由。"
+    "check": "字符串路由和类型化路由共用真实返回栈。普通页面与共享元素页面遵循同一返回偏好。缩放围绕触点收圆，松手后保留 200 ms 滑出。半滑取消保留草稿、列表和焦点，完整返回只退一层。"
   },
   "FuyaoNavigationHost": {
     "group": "导航",
@@ -1817,7 +1817,7 @@
       "MIUIX": "ArrowPreference",
       "MOCHI": "MochiListRow 原生箭头"
     },
-    "check": "MD3 使用语义图标及随布局方向镜像的箭头。进入下一级并保留来源滚动。"
+    "check": "单击入栈时，当前行标题与目标页标题配对。参数路由、同名入口、多级返回、旋转和重复进入不串行。弹窗、外链、同页选择和拒绝跳转不遗留配对。"
   },
   "FuyaoSwitchPreference": {
     "group": "设置",
@@ -2526,10 +2526,10 @@
     "title": "动效与取消",
     "source": "rememberSystemMotionEnabled",
     "hosts": {
-      "Color": "",
-      "Locale": "LocalAppMotionEnabled、AppAnimatedChromeHeight",
-      "Photos": "LocalPhotoMotionEnabled",
-      "Keyboard": ""
+      "Color": "rememberTabSelection",
+      "Locale": "GroupMotion、ThemeRevealHost、HomeSearchTransitionHost",
+      "Photos": "MotionPanel、mediaAnchor、rememberAnchoredSheetMotion",
+      "Keyboard": "InputMotion、DisclosureContent"
     },
     "themes": {
       "ECLAIR": "选择器或静态",
@@ -2545,7 +2545,7 @@
       "MIUIX": "原生动效",
       "MOCHI": "LocalMochiReduceMotion 与宿主动效设置"
     },
-    "check": "开关、折叠、搜索和导航可中断。关闭动画保留操作和系统触觉，退出中的控件不再接收输入。"
+    "check": "正文、折叠箭头、详情、搜索、分页和选择层仅由公共库驱动。关闭全局动画后不保留淡变。关闭预测返回保留前进动效。预览页不接管焦点或返回，取消手势不提交业务操作。"
   },
   "FuyaoApp": {
     "group": "页面",
@@ -2658,7 +2658,7 @@
     "hosts": {
       "Color": "",
       "Photos": "ThemeSettingsContent",
-      "Keyboard": "MainFragment",
+      "Keyboard": "MainPage",
       "Locale": ""
     },
     "themes": {
@@ -2684,7 +2684,7 @@
     "hosts": {
       "Color": "",
       "Photos": "ThemeSettingsContent",
-      "Keyboard": "MainFragment",
+      "Keyboard": "MainPage",
       "Locale": ""
     },
     "themes": {

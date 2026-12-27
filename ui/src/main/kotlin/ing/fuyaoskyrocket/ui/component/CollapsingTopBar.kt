@@ -37,10 +37,10 @@ internal val LocalTitleScroll = compositionLocalOf<TopAppBarScrollBehavior?> { n
 @Composable
 internal fun CollapsingTopBar(
     title: String, back: (() -> Unit)?, actions: (@Composable RowScope.() -> Unit)?,
-    behavior: TopAppBarScrollBehavior, modifier: Modifier, titleModifier: Modifier, backModifier: Modifier,
+    behavior: TopAppBarScrollBehavior?, modifier: Modifier, titleModifier: Modifier, backModifier: Modifier,
     titleInset: androidx.compose.ui.unit.Dp? = null,
 ) {
-    val state = behavior.state
+    val state = behavior?.state
     var actionsWidth by remember { mutableIntStateOf(0) }
     val metrics = skin.titleMetrics()
     val large = metrics.expanded.copy(textMotion = TextMotion.Animated)
@@ -63,17 +63,21 @@ internal fun CollapsingTopBar(
     val trailing: @Composable RowScope.() -> Unit = {
         Row(Modifier.onSizeChanged { actionsWidth = it.width }) { actions?.invoke(this) }
     }
-    DisposableEffect(state) {
-        onDispose { state.heightOffsetLimit = 0f }
-    }
-    Layout(
-        modifier = modifier.fillMaxWidth().draggable(
+    val frame = modifier.fillMaxWidth()
+    val draggable = if (behavior == null || state == null) frame else {
+        DisposableEffect(state) {
+            onDispose { state.heightOffsetLimit = 0f }
+        }
+        frame.draggable(
             state = rememberDraggableState { delta -> state.heightOffset += delta },
             orientation = Orientation.Vertical,
             onDragStopped = { speed ->
                 behavior.nestedScrollConnection.onPostFling(Velocity.Zero, Velocity(0f, speed))
             },
-        ),
+        )
+    }
+    Layout(
+        modifier = draggable,
         content = {
             skin.RenderCollapsingActions(back, backModifier, trailing)
             FuyaoText(title, titleModifier.semantics { heading() }, style = large, maxLines = 2,
@@ -101,8 +105,8 @@ internal fun CollapsingTopBar(
             else text.height + 12.dp.roundToPx()
         val expandedTop = if (back == null) (barHeight + travel - text.height) / 2
             else barHeight + 8.dp.roundToPx()
-        state.heightOffsetLimit = -travel.toFloat()
-        val fraction = state.collapsedFraction.coerceIn(0f, 1f)
+        state?.heightOffsetLimit = -travel.toFloat()
+        val fraction = state?.collapsedFraction?.coerceIn(0f, 1f) ?: 1f
         val height = barHeight + (travel * (1f - fraction)).roundToInt()
         val start = lerp(expandedStart, compactStart, 1f - (1f - fraction) * (1f - fraction))
         val top = lerp(expandedTop, compactTop, fraction)

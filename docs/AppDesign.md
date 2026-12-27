@@ -56,7 +56,7 @@ Mochi uses its native progressive blur and local backdrops with Kyant lenses. Wi
 
 New apps extend `FuyaoActivity` (or `FuyaoGlassActivity` for glass). Existing activities can call `FuyaoApp` in Compose with an app-specific preference store and `AppSpec`, embed `FuyaoScreen` inside `FuyaoTheme` to keep an existing nav graph, or use `FuyaoStyleHost` + `FuyaoStylePreference` for style selection alone. Always keep one navigation and inset owner per page.
 
-First publish the local Maven repo (see [Integration.md](Integration.md)) and pass `-PfuyaoRepository=<uri>`. The single-module starter below needs only `ing.fuyaoskyrocket.ui:ui:27.2.0` (replace example strings with localized resources in production; fresh samples match Catalog's 3 GB Gradle heap for Release shrinking):
+First publish the local Maven repo (see [Integration.md](Integration.md)) and pass `-PfuyaoRepository=<uri>`. The single-module starter below needs only `ing.fuyaoskyrocket.ui:ui:27.2.1` (replace example strings with localized resources in production; fresh samples match Catalog's 3 GB Gradle heap for Release shrinking):
 
 `gradle.properties`
 
@@ -101,7 +101,7 @@ android {
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
     } }
 }
-dependencies { implementation("ing.fuyaoskyrocket.ui:ui:27.2.0") }
+dependencies { implementation("ing.fuyaoskyrocket.ui:ui:27.2.1") }
 ```
 
 `src/main/res/values/styles.xml`
@@ -232,7 +232,7 @@ fun Preferences(store: SharedPreferences, catalog: ThemeCatalog, destinations: L
 
 The default specification stays `2021` to preserve existing colors; single-spec palettes display the reason and preserve your preferred spec for compatible palettes (review any exhaustive `when` over `Palette` in host code).
 
-- **Back transitions**: On MD3, Expressive, and Miuix, users can pick **Miuix**, **Android**, **Scale**, **Classic**, **Parallax**, **Crossfade**, **Lift**, or disable back motion. Android 14+ drives the real back stack; **Scale** rounds around touch height, dims the previous page by 50%, restores on cancel, and exits over `200 ms` on release. Custom shared elements can return a transition from `FuyaoNavHost` or `null` to keep the library default.
+- **Back transitions**: On MD3, Expressive, Miuix, and Mochi, users can pick **Miuix**, **Android**, **Scale**, **Classic**, **Parallax**, **Crossfade**, **Lift**, or disable back motion. Android 14+ drives the real back stack; **Scale** rounds around touch height, dims the previous page by 50%, restores on cancel, and exits over `200 ms` on release. Pair photos, lens names and app icons with `Modifier.mediaAnchor` and select `mediaEnter()` for matching forward routes only. All pops follow the shared policy. Scale keeps the title within the clipped page.
 - **Bar modes**: One chooser selects Standard, Transparent (independent clipped blur and opacity), or Liquid Glass. Insufficient space, missing safe layers, or unsupported hardware automatically fall back to the standard bar; turning off top blur leaves dock blur intact.
 - **Liquid glass editor**: [GlassEditor.kt](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/GlassEditor.kt) ships five presets—**Balanced** (default: InstallerX-Revived dev optics + Locale geometry), **Clear**, **Frosted**, **Wide crystal**, and **Soft light**. Balanced defaults: `65 dp` capsule height, `4 dp` inset, `16 dp` side margins (`0` fits tabs evenly at `>= 76 dp` each), `0 dp` extra vertical margin, `40%` surface opacity, `4 dp` blur, `24 dp` base refraction height/amount, `10 dp`/`14 dp` pressed indicator refraction with `0.5` dispersion, and lens growth from `57 dp` to `79 dp` magnifying icons/text by `20%`. Users can tune all **19 parameters** ([GlassStyle.kt](../core/src/main/kotlin/ing/fuyaoskyrocket/ui/GlassStyle.kt)), crossfade the fixed preview between colors and grid without shifting the list, compare against defaults, copy parameters, reset, or apply (leaving unsaved edits prompts confirmation).
 

@@ -359,7 +359,10 @@ fun FuyaoNavigationHost(
             Box(Modifier.fillMaxSize().pageFrame(state, index, fade, capture)) {
                 // A complete registered page must not record its children a second time.
                 val registry = if (capture) null else LocalGlassBackdrop.current
-                CompositionLocalProvider(LocalGlassBackdrop provides registry) { content(index, capabilities) }
+                CompositionLocalProvider(
+                    LocalGlassBackdrop provides registry,
+                    LocalTitlePage provides LocalTitlePage.current.takeIf { index == state.settledPage },
+                ) { content(index, capabilities) }
             }
         }
     }

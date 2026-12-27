@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import ing.fuyaoskyrocket.ui.R
+import ing.fuyaoskyrocket.ui.app.NavigationTitleSource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
@@ -73,7 +74,9 @@ fun FuyaoNavigationPreference(title: String, onOpen: () -> Unit, summary: String
 
 @Composable
 fun FuyaoNavigationPreference(title: String, onOpen: () -> Unit, summary: String? = null, materialIcon: ImageVector?) {
-    skin.RenderNavigationPreference(title, onOpen, summary, materialIcon)
+    NavigationTitleSource(onOpen) { open ->
+        skin.RenderNavigationPreference(title, open, summary, materialIcon)
+    }
 }
 
 @Composable

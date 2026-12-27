@@ -56,7 +56,7 @@ internal class LollipopRippleState(start: Offset) {
     }
 }
 
-internal data class LollipopRipple(val color: Color, val bounded: Boolean = true) : IndicationNodeFactory {
+data class LollipopRipple(val color: Color, val bounded: Boolean = true) : IndicationNodeFactory {
     override fun create(interactionSource: InteractionSource): DelegatableNode = RippleNode(interactionSource, color, bounded)
 }
 

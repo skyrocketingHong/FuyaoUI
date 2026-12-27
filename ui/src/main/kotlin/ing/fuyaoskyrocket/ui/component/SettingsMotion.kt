@@ -23,7 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
 @Composable
-internal fun SettingsReveal(visible: Boolean, content: @Composable () -> Unit) {
+fun SettingsReveal(visible: Boolean, content: @Composable () -> Unit) {
     val motion = LocalAppMotionEnabled.current
     AnimatedVisibility(
         visible = visible,
@@ -41,7 +41,7 @@ private const val ExpandMillis = 280
 private const val CollapseMillis = 220
 
 @Composable
-internal fun DisclosureArrow(expanded: Boolean) {
+fun DisclosureArrow(expanded: Boolean) {
     val motion = LocalAppMotionEnabled.current && AppUiTheme.capabilities.motion
     val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1f else -1f
     val rotation by animateFloatAsState(
@@ -55,7 +55,7 @@ internal fun DisclosureArrow(expanded: Boolean) {
 }
 
 @Composable
-internal fun DisclosureContent(expanded: Boolean, linked: Boolean = false, content: @Composable () -> Unit) {
+fun DisclosureContent(expanded: Boolean, linked: Boolean = false, content: @Composable () -> Unit) {
     val motion = LocalAppMotionEnabled.current && AppUiTheme.capabilities.motion
     val focus = LocalFocusManager.current
     var focused by remember { mutableStateOf(false) }

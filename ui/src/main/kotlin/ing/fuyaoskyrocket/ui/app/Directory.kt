@@ -104,9 +104,7 @@ private fun DirectoryRow(item: AppEntry, index: Int, count: Int, state: Director
         }
     }
     if (!state.selecting) {
-        CompositionLocalProvider(LocalRowTarget provides "detail/${item.id}") {
-            FuyaoListRow(item.title, item.summary, { open(item.id) }, item.enabled, index, count, item.materialIcon)
-        }
+        FuyaoListRow(item.title, item.summary, { open(item.id) }, item.enabled, index, count, item.materialIcon)
     } else {
         skin.SelectableRow(item, index, count, checked, change)
     }

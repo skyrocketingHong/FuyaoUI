@@ -56,7 +56,7 @@ Mochi 通过原生滚动模糊、局部背景和 Kyant 镜片绘制顶栏。启�
 
 新应用继承 `FuyaoActivity`（需要玻璃效果用 `FuyaoGlassActivity`）；已有 Activity 可在 Compose 中直接调用 `FuyaoApp` 传入偏好存储和 `AppSpec`；保留已有路由图时可在 `FuyaoTheme` 内使用 `FuyaoScreen`；仅需风格切换时使用 `FuyaoStyleHost` 与 `FuyaoStylePreference`。同一页面始终只有一个导航与安全区负责人。
 
-先按[接入与验收](Integration_ZH.md)发布本地 Maven 仓库并通过 `-PfuyaoRepository=<uri>` 传入路径。下方单模块示例只需 `ing.fuyaoskyrocket.ui:ui:27.2.0`（正式产品请替换示例文案为本地化资源；新工程沿用 Catalog 的 3 GB Gradle 堆内存以通过 Release 混淆缩减）：
+先按[接入与验收](Integration_ZH.md)发布本地 Maven 仓库并通过 `-PfuyaoRepository=<uri>` 传入路径。下方单模块示例只需 `ing.fuyaoskyrocket.ui:ui:27.2.1`（正式产品请替换示例文案为本地化资源；新工程沿用 Catalog 的 3 GB Gradle 堆内存以通过 Release 混淆缩减）：
 
 `gradle.properties`
 
@@ -101,7 +101,7 @@ android {
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
     } }
 }
-dependencies { implementation("ing.fuyaoskyrocket.ui:ui:27.2.0") }
+dependencies { implementation("ing.fuyaoskyrocket.ui:ui:27.2.1") }
 ```
 
 `src/main/res/values/styles.xml`
@@ -232,7 +232,7 @@ fun Preferences(store: SharedPreferences, catalog: ThemeCatalog, destinations: L
 
 初始规范保持 `2021` 以延续既有配色；仅支持单一规范的色板会说明原因，并在切回兼容色板时恢复已保存偏好（宿主代码若穷举 `Palette` 请同步检查分支）。
 
-- **返回转场**：MD3、Expressive 与 Miuix 提供 **Miuix**、**Android**、**缩放**、**经典**、**视差滑动**、**交叉淡化**、**纵向升降**以及关闭选项。Android 14+ 驱动真实返回栈；**缩放**围绕触点高度收圆、前页压暗 50%、取消还原、松手按 `200 ms` 滑出。自定义共享元素可在 `FuyaoNavHost` 的 `transition` 回调返回变换，返回 `null` 则沿用库默认转场。
+- **返回转场**：MD3、Expressive、Miuix 与 Mochi 提供 **Miuix**、**Android**、**缩放**、**经典**、**视差滑动**、**交叉淡化**、**纵向升降**以及关闭选项。Android 14+ 驱动真实返回栈；**缩放**围绕触点高度收圆、前页压暗 50%、取消还原、松手按 `200 ms` 滑出。照片、镜头名称和应用图标使用 `Modifier.mediaAnchor`，仅在前进时由 `transition` 选择 `mediaEnter()`。所有返回都由库驱动。缩放时标题与页面整体移动，避免浮到圆角裁剪之外。
 - **底栏模式**：单一入口切换普通、透明（独立模糊与不透明度，模糊严格裁在栏内）和液态玻璃；空间不足、缺少安全层或硬件不支持时自动回退普通栏，关闭顶部模糊不影响单独配置的底栏模糊。
 - **玻璃编辑器**：[GlassEditor.kt](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/GlassEditor.kt) 内置**均衡**（默认：InstallerX-Revived dev 光效 + Locale 尺寸）、**清透**、**磨砂**、**宽幅晶透**和**柔光**五个预设。均衡默认值：`65 dp` 胶囊高、`4 dp` 内缩、`16 dp` 两侧边距（设为 `0` 时按最宽标签均分，每项至少 `76 dp`）、`0 dp` 附加纵距、`40%` 表面不透明度、`4 dp` 模糊、`24 dp` 底层折射宽度与强度、`10 dp`/`14 dp` 按压指示器折射与 `0.5` 色散，长按时镜片由 `57 dp` 增高至 `79 dp` 并放大图文 `20%`。支持调节全部 **19 项参数**（[GlassStyle.kt](../core/src/main/kotlin/ing/fuyaoskyrocket/ui/GlassStyle.kt)），固定预览卡可在色彩与网格间切换而不晃动列表，支持与默认对照、复制参数、重置与应用（离开未保存草稿前弹出确认）。
 

@@ -1221,13 +1221,15 @@ internal object Material3Renderers : SkinRenderers {
             actions.forEachIndexed { index, action ->
                 ActionHandler(action) { enabled, click ->
                     val subtitle = action.busy ?: summary.takeIf { index == actions.lastIndex }
-                    SegmentedListItem(
-                        onClick = click, enabled = enabled, colors = colors,
-                        shapes = ListItemDefaults.segmentedShapes(index + facts.size, size),
-                        leadingContent = { Icon(action.image ?: AppSymbolVector(action.icon), null) },
-                        supportingContent = subtitle?.let { { Text(it, style = MaterialTheme.typography.bodyMedium) } },
-                        trailingContent = { FuyaoRowAffordance(true) },
-                    ) { Text(action.label, style = MaterialTheme.typography.titleMedium) }
+                    NavigationTitleSource(click) { open ->
+                        SegmentedListItem(
+                            onClick = open, enabled = enabled, colors = colors,
+                            shapes = ListItemDefaults.segmentedShapes(index + facts.size, size),
+                            leadingContent = { Icon(action.image ?: AppSymbolVector(action.icon), null) },
+                            supportingContent = subtitle?.let { { Text(it, style = MaterialTheme.typography.bodyMedium) } },
+                            trailingContent = { FuyaoRowAffordance(true) },
+                        ) { Text(action.label, Modifier.linkTitle(), style = MaterialTheme.typography.titleMedium) }
+                    }
                 }
             }
         }

@@ -309,19 +309,26 @@ private fun ScrollSample(pinned: Boolean) {
 @Composable
 private fun BackSample() {
     val controller = rememberNavController()
-    val next = label("Open details", "打开详情")
-    val detail = label("Details", "详情")
+    val titles = listOf(label("Details", "详情"), label("Options", "选项"))
     FuyaoNavHost(controller, "list", Modifier.height(320.dp).consumeWindowInsets(WindowInsets.safeDrawing)) {
         fuyaoPage("list") {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                FuyaoButton(next, { controller.navigate("detail") { launchSingleTop = true } })
+            FuyaoSettingsPage(label("Settings", "设置")) {
+                FuyaoSettingsGroup("") {
+                    titles.forEachIndexed { index, title ->
+                        FuyaoNavigationPreference(title, { controller.navigate("sample/$index") })
+                    }
+                }
             }
         }
-        fuyaoPage("detail") {
+        fuyaoPage("sample/{index}") { entry ->
+            val index = entry.arguments?.getString("index")?.toIntOrNull() ?: 0
             var selecting by rememberSaveable { mutableStateOf(false) }
             FuyaoBackHandler(selecting) { selecting = false }
-            FuyaoSettingsPage(detail, { if (selecting) selecting = false else controller.popBackStack() }) {
-                FuyaoSwitchPreference(label("Selection mode", "多选模式"), selecting, { selecting = it })
+            FuyaoSettingsPage(titles[index], { if (selecting) selecting = false else controller.popBackStack() }) {
+                FuyaoSettingsGroup("") {
+                    if (index == 0) FuyaoNavigationPreference(titles[1], { controller.navigate("sample/1") })
+                    FuyaoSwitchPreference(label("Selection mode", "多选模式"), selecting, { selecting = it })
+                }
             }
         }
     }
@@ -346,7 +353,7 @@ private fun NavigationSample(glass: Boolean) {
     var selected by rememberSaveable { mutableIntStateOf(0) }
     val pager = rememberPagerState(initialPage = selected) { entries.size }
     val scope = rememberCoroutineScope()
-    val motion = LocalAppMotionEnabled.current
+    val selectTab = rememberTabSelection(pager)
     FuyaoSwitchPreference(label("Use pager", "左右翻页"), paged, {
         if (it) pager.requestScrollToPage(selected)
         paged = it
@@ -393,10 +400,7 @@ private fun NavigationSample(glass: Boolean) {
                             FuyaoTopAppBar(entries[index].label, back = {
                                 if (index == 0) scope.launch { list.scrollToItem(0) }
                                 else if (!paged) selected = index - 1
-                                else scope.launch {
-                                    if (motion) pager.animateScrollToPage(index - 1, animationSpec = AppMotion.TabScroll)
-                                    else pager.scrollToPage(index - 1)
-                                }
+                                else selectTab(index - 1)
                             }, actions = {
                                 FuyaoToolbarAction(AppSymbol.Sort, label("Reverse order", "反转顺序"), { reversed = !reversed })
                             })
@@ -440,7 +444,7 @@ private fun NavigationSample(glass: Boolean) {
                 } else Box(Modifier.fillMaxSize()) {
                     Column {
                         FuyaoTabs(entries.map { it.label }, index, { next ->
-                            if (paged) scope.launch { pager.scrollToPage(next) } else selected = next
+                            if (paged) selectTab(next) else selected = next
                         })
                         FuyaoPageHeading(entries[index].label)
                     }

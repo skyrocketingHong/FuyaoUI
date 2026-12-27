@@ -31,7 +31,13 @@ python3 tools/consumers.py Keyboard
 
 The [trial runner](../tools/consumers.py) reads pinned commits that already contain the integration. After validating changes in an app, update its entry in `PINS`. Keyboard uses a detached local checkout so the build metadata records its Git `HEAD`. The [ALWave source and audio revisions](../tools/alwave.py) are pinned separately.
 
-The runner verifies compile and runtime miuix versions, the three common artifacts, Keyboard’s `alwave` dependency, Release builds, launcher themes, minimum SDK, packaged language configuration and APKs. Generated directories under `build/consumers/` omit the app’s private signing configuration and build counter. Installing these APKs can cause a downgrade or signature mismatch. Delete only the generated trial directory after validation.
+The runner verifies compile and runtime miuix versions, resolved library versions, the host motion policy, predictive back declarations, Keyboard’s `alwave` dependency, Release builds, launcher themes, minimum SDK, packaged language configuration and APKs. Generated directories under `build/consumers/` omit the app’s private signing configuration and build counter. Installing these APKs can cause a downgrade or signature mismatch. Delete only the generated trial directory after validation.
+
+### Settings transitions
+
+Register string or typed routes with `fuyaoPage` and install `SettingsPages` in the same `FuyaoNavHost`. A synchronous push from `FuyaoNavigationPreference`, `FuyaoListRow` or `AppRow.Link` links the selected row to the new entry. For a row with multiple actions, wrap the row in `NavigationTitleSource`, invoke the supplied open callback and attach `Modifier.linkTitle()` to its label. Use `UnlinkedTitle` for a secondary pane heading. External links, dialogs, same-page selections and rejected requests leave no entry.
+
+The back preference applies only to pops. The `transition` callback selects a shared-element entrance on pushes. Previewing a page preserves drafts and scroll position without reauthorizing, saving or importing. Use `rememberTabSelection`, `DisclosureContent`, `MotionPanel` and `animateListRow` for common controls. Builds run `lintFuyaoMotion` on app sources and animation resources. Hosts retain conditional back guards and system splash icons.
 
 ### Mochi integration and rollback
 
@@ -48,12 +54,12 @@ The [compatibility module](../mochi/build.gradle.kts) compiles the verified 0.7.
 | **Locale** | Apps, System Languages, Configs, and Settings share one pager plus native tabs, dock, or rail across all 12 styles (search, lists, language rows, pickers, About, transitions). | Single controller, stable theme IDs, appearance transactions, language drafts, privileged operations, tiles, and attribution. |
 | **Photos** | Map, Cards, Metadata, Colors, and Settings share the pager; settings, lens pages, import cards, export quality, and About use library controls. | Map unavailable placeholder, HDR/video/editing/export ownership, explicit SDR-only sampling, and shared elements for full-screen photos and lens names. |
 | **Color** | `FuyaoGlassActivity` generates Settings and About; fixed 48 dp title, 9 color-space tabs, scrollable results, and photo info sheet use library components. | Color sampling, loupe, image viewport, wide gamut, and fold geometry; only results scroll; no primary dock. |
-| **Keyboard** | Launcher and IME settings share splash timing; first install, setup, preferences, sliders, dialogs, preview tabs, and About use library UI. | Fragment business routes, Rime deployment, clipboard privacy, keycap skins, voice input, and IME service; IME system bar stays independent. |
+| **Keyboard** | Launcher and IME settings share splash timing; first install, setup, preferences, sliders, dialogs, preview tabs, and About use library UI. | Typed Compose business routes, Rime deployment, clipboard privacy, keycap skins, voice input, and IME service; IME system bar stays independent. |
 
 Key host notes:
 
 - `FuyaoGlassNavigation` supplies top glass buttons and an optional dock (pass the exact same destination list to navigation and settings; all hosts expose a separate toolbar toggle, even without a dock).
-- Locale uses `SettingsPages` with its own preference commits/error handling; Photos installs settings routes into its graph; Keyboard embeds `FuyaoSettings` both before and after initialization; Color and Catalog use the full app entry point. Catalog offers 12 styles. Each host must resolve a build that includes Mochi before it can offer the new style.
+- Locale uses `SettingsPages` with its own preference commits/error handling; Photos installs settings routes into its graph; Keyboard embeds `FuyaoSettings` during setup and mounts `SettingsPages` in its typed graph after initialization; Color and Catalog use the full app entry point. Catalog offers 12 styles. Each host must resolve a build that includes Mochi before it can offer the new style.
 - Keep miuix compile/runtime versions aligned (Locale pairs matching UI/symbol/blur artifacts with KSP-only Kotlin metadata; Photos uses the shared MaterialKolor palette).
 - Photos and Locale build a debuggable Beta package via `:app:assembleDebug`. Check the package ID, ABI, signer, and version code before manual installation. Never uninstall or force a downgrade over user data.
 

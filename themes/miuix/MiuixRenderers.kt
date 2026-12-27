@@ -768,6 +768,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
+    @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
     override fun RenderTopAppBar(
         title: String,
         modifier: Modifier,
@@ -776,12 +777,9 @@ internal object MiuixRenderers : SkinRenderers {
         titleModifier: Modifier,
         backModifier: Modifier,
     ) {
-        val navigation: @Composable () -> Unit = {
-            if (back != null) Box(backModifier) { MiuixBackButton(back) }
-        }
-        top.yukonga.miuix.kmp.basic.SmallTopAppBar(
-            title = title, modifier = modifier, navigationIcon = navigation, actions = actions ?: {},
-            defaultWindowInsetsPadding = false, color = Color.Transparent)
+        // SmallTopAppBar only accepts a String. Use its native actions and the
+        // same measured title as the expanded layout, pinned in the compact pose.
+        CollapsingTopBar(title, back, actions, null, modifier, titleModifier, backModifier)
     }
 
     @Composable
