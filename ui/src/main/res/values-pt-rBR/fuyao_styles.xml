@@ -1,0 +1,14 @@
+<resources>
+    <string name="fuyao_style_eclair_description">Abas com ícones abaixo do título e foco do teclado em laranja.</string>
+    <string name="fuyao_style_froyo_description">Abas clássicas com animações próprias nos menus e nas barras de progresso.</string>
+    <string name="fuyao_style_gingerbread_description">Barras escuras e marcações em verde vivo destacam a seleção nas listas compactas.</string>
+    <string name="fuyao_style_holo_honeycomb_description">Barra ampla para tablets com abas no topo e caixas de seleção múltipla.</string>
+    <string name="fuyao_style_holo_ics_description">Destaques azuis, divisórias finas e interruptores com indicação de estado por escrito.</string>
+    <string name="fuyao_style_holo_kitkat_description">A barra escura contrasta com o conteúdo claro. Uma marca branca indica a aba ativa.</string>
+    <string name="fuyao_style_material_lollipop_description">Cores vivas, cartões com sombra e ondas que se espalham ao toque.</string>
+    <string name="fuyao_style_material_rounded_description">Botões arredondados, listas contínuas e barra de ferramentas bem delimitada.</string>
+    <string name="fuyao_style_material_you_description">Cores do papel de parede, grupos arredondados e interruptores com símbolos de estado.</string>
+    <string name="fuyao_style_material3_expressive_description">Listas segmentadas e botões marcantes que mudam de forma ao toque.</string>
+    <string name="fuyao_style_miuix_description">Títulos grandes que encolhem na rolagem, grupos arredondados, ícones finos e rolagem elástica.</string>
+    <string name="fuyao_style_mochi_description">Curvas suaves, interruptores elásticos e botões de vidro opcionais na barra.</string>
+</resources>

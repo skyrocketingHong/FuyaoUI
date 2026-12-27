@@ -1,0 +1,14 @@
+<resources>
+    <string name="fuyao_style_eclair_description">圖文標籤排在標題下方，以橙色標出目前焦點。</string>
+    <string name="fuyao_style_froyo_description">延續經典圖文標籤，下拉按鈕和進度列各有按壓與載入效果。</string>
+    <string name="fuyao_style_gingerbread_description">深色列配上亮綠色選取標記，清單緊湊，操作醒目。</string>
+    <string name="fuyao_style_holo_honeycomb_description">為平板設計的寬大操作列，頂部分頁與核取方塊方便多選。</string>
+    <string name="fuyao_style_holo_ics_description">藍色強調搭配細線分隔，文字開關直接顯示開或關。</string>
+    <string name="fuyao_style_holo_kitkat_description">深色操作列與淺色內容形成對比，白色標記突顯目前分頁。</string>
+    <string name="fuyao_style_material_lollipop_description">鮮明的主題色、卡片陰影，以及點按時擴散的漣漪。</string>
+    <string name="fuyao_style_material_rounded_description">圓角按鈕搭配連續清單，工具列與內容層次分明。</string>
+    <string name="fuyao_style_material_you_description">可從桌布取色，設定按圓角卡片分組，開關帶有勾叉標記。</string>
+    <string name="fuyao_style_material3_expressive_description">分段清單搭配鮮明的形狀，按下按鈕時輪廓會變化。</string>
+    <string name="fuyao_style_miuix_description">大標題隨捲動收合，圓角群組搭配細線圖示與彈性回捲。</string>
+    <string name="fuyao_style_mochi_description">圓角曲線平滑銜接，開關隨手指伸縮，浮動按鈕可呈現玻璃質感。</string>
+</resources>

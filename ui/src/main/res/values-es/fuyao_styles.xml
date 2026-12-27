@@ -1,0 +1,14 @@
+<resources>
+    <string name="fuyao_style_eclair_description">Pestañas con iconos bajo el título y foco del teclado en naranja.</string>
+    <string name="fuyao_style_froyo_description">Pestañas clásicas con animaciones propias para los menús y el progreso.</string>
+    <string name="fuyao_style_gingerbread_description">Barras oscuras y selección en verde brillante en listas compactas.</string>
+    <string name="fuyao_style_holo_honeycomb_description">Barra amplia para tabletas con pestañas arriba y casillas de selección múltiple.</string>
+    <string name="fuyao_style_holo_ics_description">Detalles azules, separadores finos e interruptores con etiquetas de estado.</string>
+    <string name="fuyao_style_holo_kitkat_description">Una barra oscura contrasta con el contenido claro. El blanco señala la pestaña activa.</string>
+    <string name="fuyao_style_material_lollipop_description">Colores vivos, tarjetas con sombra y ondas al tocar.</string>
+    <string name="fuyao_style_material_rounded_description">Botones redondeados, listas continuas y una barra de herramientas bien delimitada.</string>
+    <string name="fuyao_style_material_you_description">Colores del fondo de pantalla, grupos redondeados e interruptores con marcas de estado.</string>
+    <string name="fuyao_style_material3_expressive_description">Listas segmentadas y botones llamativos que cambian de forma al pulsarlos.</string>
+    <string name="fuyao_style_miuix_description">Títulos grandes que se contraen, grupos redondeados, iconos finos y desplazamiento elástico.</string>
+    <string name="fuyao_style_mochi_description">Curvas suaves, interruptores que se estiran y botones de vidrio opcionales en la barra.</string>
+</resources>

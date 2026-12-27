@@ -1,0 +1,14 @@
+<resources>
+    <string name="fuyao_style_eclair_description">제목 아래에 아이콘 탭이 있고 키보드 초점이 주황색으로 표시됩니다.</string>
+    <string name="fuyao_style_froyo_description">클래식 탭과 함께 드롭다운 및 진행 표시줄에 고유한 애니메이션을 적용합니다.</string>
+    <string name="fuyao_style_gingerbread_description">어두운 표시줄과 밝은 녹색 선택 표시가 간결한 목록을 강조합니다.</string>
+    <string name="fuyao_style_holo_honeycomb_description">넓은 태블릿용 작업 표시줄과 상단 탭, 다중 선택용 체크박스를 제공합니다.</string>
+    <string name="fuyao_style_holo_ics_description">파란색 강조와 가는 구분선을 쓰고 스위치 상태를 글자로 표시합니다.</string>
+    <string name="fuyao_style_holo_kitkat_description">밝은 콘텐츠 위에 어두운 작업 표시줄을 배치하고 선택한 탭을 흰색으로 표시합니다.</string>
+    <string name="fuyao_style_material_lollipop_description">선명한 색상과 그림자가 있는 카드, 터치 지점에서 퍼지는 물결 효과가 특징입니다.</string>
+    <string name="fuyao_style_material_rounded_description">둥근 버튼과 연속 목록에 경계가 뚜렷한 도구 모음을 더했습니다.</string>
+    <string name="fuyao_style_material_you_description">배경화면 색상과 둥근 설정 그룹, 체크와 엑스 표시가 있는 스위치를 사용합니다.</string>
+    <string name="fuyao_style_material3_expressive_description">구분된 목록과 누르면 모양이 변하는 선명한 버튼이 특징입니다.</string>
+    <string name="fuyao_style_miuix_description">스크롤하면 큰 제목이 작아집니다. 둥근 그룹과 가는 선 아이콘, 탄력 있는 스크롤을 사용합니다.</string>
+    <string name="fuyao_style_mochi_description">부드러운 곡선과 손가락을 따라 늘어나는 스위치가 특징입니다. 도구 모음에 유리 효과를 적용할 수 있습니다.</string>
+</resources>

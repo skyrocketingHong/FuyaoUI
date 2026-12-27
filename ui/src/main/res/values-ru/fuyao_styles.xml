@@ -1,0 +1,14 @@
+<resources>
+    <string name="fuyao_style_eclair_description">Вкладки со значками под заголовком. Фокус клавиатуры выделен оранжевым.</string>
+    <string name="fuyao_style_froyo_description">Классические вкладки с особой анимацией меню и индикаторов хода.</string>
+    <string name="fuyao_style_gingerbread_description">Тёмные панели и ярко-зелёные отметки выбора в компактных списках.</string>
+    <string name="fuyao_style_holo_honeycomb_description">Широкая панель для планшетов, вкладки сверху и флажки для выбора нескольких пунктов.</string>
+    <string name="fuyao_style_holo_ics_description">Синие акценты, тонкие разделители и переключатели с подписями состояний.</string>
+    <string name="fuyao_style_holo_kitkat_description">Тёмная панель над светлым содержимым. Активная вкладка отмечена белым.</string>
+    <string name="fuyao_style_material_lollipop_description">Яркие цвета, карточки с тенями и волны от точки касания.</string>
+    <string name="fuyao_style_material_rounded_description">Скруглённые кнопки, непрерывные списки и чётко отделённая панель инструментов.</string>
+    <string name="fuyao_style_material_you_description">Цвета обоев, скруглённые группы настроек и переключатели с галочкой и крестиком.</string>
+    <string name="fuyao_style_material3_expressive_description">Сегментированные списки и выразительные кнопки, меняющие форму при нажатии.</string>
+    <string name="fuyao_style_miuix_description">При прокрутке крупный заголовок уменьшается. Скруглённые группы, тонкие значки и упругий возврат.</string>
+    <string name="fuyao_style_mochi_description">Плавные контуры, упругие переключатели и кнопки с эффектом стекла на панели по желанию.</string>
+</resources>

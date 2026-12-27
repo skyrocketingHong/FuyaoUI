@@ -263,7 +263,10 @@ fun FuyaoAppearancePage(
 @Composable
 fun ThemeCatalog.styleChoices(): List<AppPreferenceOption<FuyaoStyle>> {
     val group = styles.size > 3 && styles.any { it.sectionTitle != styles.first().sectionTitle }
-    return styles.map { AppPreferenceOption(it, it.label, section = if (group) stringResource(it.sectionTitle) else null) }
+    return styles.map { style ->
+        AppPreferenceOption(style, style.label, summary = stringResource(style.descriptionRes),
+            section = if (group) stringResource(style.sectionTitle) else null)
+    }
 }
 
 @Composable
@@ -272,7 +275,8 @@ internal fun StyleOptions(value: Appearance, catalog: ThemeCatalog, onStyle: (Fu
         catalog.styles.groupBy { it.sectionTitle }.forEach { (title, styles) ->
             FuyaoSettingsGroup(stringResource(title)) {
                 styles.forEach { style ->
-                    skin.radioRow(style.label, null, value.style == style, { onStyle(style) }, Modifier, null)
+                    skin.radioRow(style.label, stringResource(style.descriptionRes), value.style == style,
+                        { onStyle(style) }, Modifier, null)
                 }
             }
         }

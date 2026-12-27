@@ -64,3 +64,20 @@ internal val FuyaoStyle.availablePalettes: Collection<Palette>
 
 internal val Appearance.effectivePalette: Palette
     get() = palette.takeIf { it in style.availablePalettes } ?: Palette.Tonal
+
+/** Resource identity follows the stable style ID, never an index in a filtered catalog. */
+internal val FuyaoStyle.descriptionRes: Int
+    get() = when (this) {
+        FuyaoStyle.ECLAIR -> R.string.fuyao_style_eclair_description
+        FuyaoStyle.FROYO -> R.string.fuyao_style_froyo_description
+        FuyaoStyle.GINGERBREAD -> R.string.fuyao_style_gingerbread_description
+        FuyaoStyle.HOLO_HONEYCOMB -> R.string.fuyao_style_holo_honeycomb_description
+        FuyaoStyle.HOLO_ICS -> R.string.fuyao_style_holo_ics_description
+        FuyaoStyle.HOLO_KITKAT -> R.string.fuyao_style_holo_kitkat_description
+        FuyaoStyle.MATERIAL_LOLLIPOP -> R.string.fuyao_style_material_lollipop_description
+        FuyaoStyle.MATERIAL_ROUNDED -> R.string.fuyao_style_material_rounded_description
+        FuyaoStyle.MATERIAL_YOU -> R.string.fuyao_style_material_you_description
+        FuyaoStyle.MATERIAL3_EXPRESSIVE -> R.string.fuyao_style_material3_expressive_description
+        FuyaoStyle.MIUIX -> R.string.fuyao_style_miuix_description
+        FuyaoStyle.MOCHI -> R.string.fuyao_style_mochi_description
+    }

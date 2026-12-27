@@ -1,0 +1,14 @@
+<resources>
+    <string name="fuyao_style_eclair_description">タイトルの下にアイコン付きタブが並び、フォーカスをオレンジで示します。</string>
+    <string name="fuyao_style_froyo_description">クラシックなタブに、プルダウンや進捗バー独自のアニメーションを組み合わせています。</string>
+    <string name="fuyao_style_gingerbread_description">ダークなバーと鮮やかな緑の選択表示がコンパクトなリストを引き立てます。</string>
+    <string name="fuyao_style_holo_honeycomb_description">タブレット向けの広い操作バーに、上部タブと複数選択用のチェックボックスを備えています。</string>
+    <string name="fuyao_style_holo_ics_description">青いアクセントと細い区切り線を使い、スイッチの状態を文字で示します。</string>
+    <string name="fuyao_style_holo_kitkat_description">明るい画面に濃い色の操作バーを配し、選択中のタブを白で示します。</string>
+    <string name="fuyao_style_material_lollipop_description">鮮やかな色、影のあるカード、タップした位置から広がる波紋が特徴です。</string>
+    <string name="fuyao_style_material_rounded_description">丸みのあるボタンと連続したリストに、境界のはっきりしたツールバーを合わせています。</string>
+    <string name="fuyao_style_material_you_description">壁紙に合わせた配色、角丸の設定グループ、チェックとバツ付きのスイッチが特徴です。</string>
+    <string name="fuyao_style_material3_expressive_description">区切られたリストと、押すと形が変わる大胆なボタンを使います。</string>
+    <string name="fuyao_style_miuix_description">スクロールで縮む大きな見出し、角丸のグループ、細い線のアイコンと弾む動きが特徴です。</string>
+    <string name="fuyao_style_mochi_description">滑らかな曲線と指に合わせて伸びるスイッチが特徴です。ツールバーにはガラス効果を選べます。</string>
+</resources>

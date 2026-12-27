@@ -1,0 +1,14 @@
+<resources>
+    <string name="fuyao_style_eclair_description">图文标签排在标题下方，橙色高亮标出当前焦点。</string>
+    <string name="fuyao_style_froyo_description">延续经典图文标签，下拉按钮和进度条有独立的按压与加载效果。</string>
+    <string name="fuyao_style_gingerbread_description">深色栏搭配亮绿色选中标记，列表紧凑，操作醒目。</string>
+    <string name="fuyao_style_holo_honeycomb_description">为平板设计的宽大操作栏，顶部标签和复选框便于多选。</string>
+    <string name="fuyao_style_holo_ics_description">蓝色高亮搭配细线分隔，文字开关直接显示开或关。</string>
+    <string name="fuyao_style_holo_kitkat_description">深色操作栏与浅色内容形成对比，白色标记突出当前标签。</string>
+    <string name="fuyao_style_material_lollipop_description">鲜明的主题色、卡片阴影和点击时扩散的水波纹。</string>
+    <string name="fuyao_style_material_rounded_description">圆角按钮搭配连续列表，工具栏和内容层次分明。</string>
+    <string name="fuyao_style_material_you_description">可从壁纸取色，设置项按圆角卡片分组，开关带勾叉标记。</string>
+    <string name="fuyao_style_material3_expressive_description">分段列表搭配更鲜明的形状，按下按钮时轮廓会变化。</string>
+    <string name="fuyao_style_miuix_description">大标题随滚动收起，圆角分组配上细线图标和弹性回滚。</string>
+    <string name="fuyao_style_mochi_description">圆角曲线平滑衔接，开关随手指伸缩，悬浮按钮可呈现玻璃质感。</string>
+</resources>

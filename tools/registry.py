@@ -6,6 +6,7 @@ import io
 import json
 import re
 import tomllib
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = ['core/src/main', 'ui/src/main/kotlin', 'themes', 'rendering', 'navigation/src', 'navigation/liquidglass/src/main', 'alwave/src/main']
@@ -131,6 +132,13 @@ def generate(check):
     styles = re.findall(r'^    ([A-Z0-9_]+)\("', (ROOT / 'core/src/main/kotlin/ing/fuyaoskyrocket/ui/Appearance.kt').read_text(), re.M)
     if len(set(styles)) != len(THEMES) or {p.name for p in (ROOT/'themes').iterdir() if p.is_dir()} != set(THEMES):
         raise ValueError('Theme tree and stable IDs must match')
+    resources = ROOT / 'ui/src/main/res'
+    expected = {f'fuyao_style_{style.lower()}_description' for style in styles}
+    for bundle in resources.glob('values*/fuyao_app.xml'):
+        labels = bundle.with_name('fuyao_styles.xml')
+        rows = ElementTree.parse(labels).findall('string')
+        if len(rows) != len(expected) or {r.get('name') for r in rows if (r.text or '').strip()} != expected:
+            raise ValueError(f'Missing or duplicate theme descriptions: {labels.parent.name}')
     libs = versions()
     out = io.StringIO()
     writer = csv.writer(out, lineterminator='\n')

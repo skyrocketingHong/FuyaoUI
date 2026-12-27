@@ -1,0 +1,14 @@
+<resources>
+    <string name="fuyao_style_eclair_description">Icon tabs sit below the title. Orange highlights show keyboard focus.</string>
+    <string name="fuyao_style_froyo_description">Classic icon tabs with distinct dropdown and progress animations.</string>
+    <string name="fuyao_style_gingerbread_description">Dark bars and bright green selection marks frame compact lists.</string>
+    <string name="fuyao_style_holo_honeycomb_description">A spacious tablet action bar with top tabs and checkboxes for multiple selections.</string>
+    <string name="fuyao_style_holo_ics_description">Blue highlights, fine dividers and switches with on and off labels.</string>
+    <string name="fuyao_style_holo_kitkat_description">A dark action bar contrasts with light content. A white marker shows the active tab.</string>
+    <string name="fuyao_style_material_lollipop_description">Bold colors, raised cards and ripples that spread from your touch.</string>
+    <string name="fuyao_style_material_rounded_description">Rounded buttons, continuous lists and a clearly separated toolbar.</string>
+    <string name="fuyao_style_material_you_description">Wallpaper colors, rounded settings groups and switches with check and cross icons.</string>
+    <string name="fuyao_style_material3_expressive_description">Segmented lists and bold buttons that change shape when pressed.</string>
+    <string name="fuyao_style_miuix_description">Large titles collapse as you scroll. Rounded groups pair with fine icons and elastic scrolling.</string>
+    <string name="fuyao_style_mochi_description">Smooth curves, switches that stretch under your finger and optional glass toolbar buttons.</string>
+</resources>
