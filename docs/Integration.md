@@ -176,7 +176,7 @@ Build verification, device QA, and release publication are tracked separately (t
 
 ## Single deletion and reordering
 
-Call `rememberDeleteEffects(rows.map { it.id })` outside the list. Attach `Modifier.deleteViewport(effects)` to the scroll viewport and `Modifier.deleteRow(effects, row.id)` before row backgrounds and clipping. After confirmation call `effects.capture(row.id)` with optional `category` and `brand` colors, then perform the mutation immediately. Use `effects.cancel(row.id)` on failure or undo. Removing the stable ID starts the effect and restoring it cancels it. Supply authoritative membership even while loading or filtering. Keep swipe and batch operations separate.
+Call `rememberDeleteEffects(rows.map { it.id })` outside the list. Attach `Modifier.deleteViewport(effects)` to the scroll viewport and `Modifier.deleteRow(effects, row.id)` before row backgrounds and clipping. After confirmation call `effects.capture(row.id)` with optional `category` and `brand` colors, then perform the mutation immediately. Fixed colors default to the host’s `@color/fuyao_delete_brand`. Use `effects.cancel(row.id)` on failure or undo. Removing the stable ID starts the effect and restoring it cancels it. Supply authoritative membership even while loading or filtering. Keep swipe and batch operations separate.
 
 In native grids disable Compose recording with `privateContent = true`, verify the binding before calling `captureView(id, child, privateContent)`, and forward pixel scroll deltas. Always use true for private data. Each viewport supports three concurrent full effects. Burn, Plume and heat require hardware acceleration on Android 13 or newer. Disabling system animation removes the row immediately.
 

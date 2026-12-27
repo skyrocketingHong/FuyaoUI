@@ -416,7 +416,7 @@ internal object MochiRenderers : SkinRenderers {
         summary: String?,
         materialIcon: ImageVector?,
     ) {
-        MochiListRow(title, onClick = onOpen, subtitle = summary, leading = preferenceLeading(materialIcon), chevron = true)
+        MochiListRow(title, Modifier.linkTitle(nativeRow = true), onClick = onOpen, subtitle = summary, leading = preferenceLeading(materialIcon), chevron = true)
     }
 
     @Composable
@@ -492,7 +492,7 @@ internal object MochiRenderers : SkinRenderers {
         groupSize: Int,
         materialIcon: ImageVector?,
     ) {
-        ui.feice.mochi.list.MochiListRow(title, subtitle = value, enabled = enabled, chevron = true,
+        ui.feice.mochi.list.MochiListRow(title, Modifier.linkTitle(nativeRow = true), subtitle = value, enabled = enabled, chevron = true,
                 leading = preferenceLeading(materialIcon, enabled), onClick = onClick)
     }
 

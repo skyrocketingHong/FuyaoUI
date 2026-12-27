@@ -176,7 +176,7 @@ python3 tools/test_upstream.py
 
 ## 单项删除和排序
 
-在列表外调用 `rememberDeleteEffects(rows.map { it.id })`，将 `Modifier.deleteViewport(effects)` 挂到滚动视口，将 `Modifier.deleteRow(effects, row.id)` 放在行背景和裁切之前。确认单项删除后先调用 `effects.capture(row.id)`，随即执行原业务操作。可传入 `category` 和 `brand` 颜色。撤销或失败时可调用 `effects.cancel(row.id)`。稳定 ID 消失才播放，恢复后自动取消。筛选结果和临时加载态不能代替真实数据。批量和滑动操作保留原流程。
+在列表外调用 `rememberDeleteEffects(rows.map { it.id })`，将 `Modifier.deleteViewport(effects)` 挂到滚动视口，将 `Modifier.deleteRow(effects, row.id)` 放在行背景和裁切之前。确认单项删除后先调用 `effects.capture(row.id)`，随即执行原业务操作。可传入 `category` 和 `brand` 颜色。固定配色默认读取宿主的 `@color/fuyao_delete_brand`。撤销或失败时可调用 `effects.cancel(row.id)`。稳定 ID 消失才播放，恢复后自动取消。筛选结果和临时加载态不能代替真实数据。批量和滑动操作保留原流程。
 
 原生网格在绑定行中用 `privateContent = true` 禁止 Compose 录制，核实当前绑定后用 `captureView(id, child, privateContent)` 指定该行是否允许截图，滚动回调传入实际像素增量。私密内容始终传 `true`。每个视口最多同时播放三个完整效果。燃烧、焰羽与热浪要求 Android 13 及硬件加速。系统关闭动画时直接移除。
 

@@ -699,7 +699,7 @@ internal object MiuixRenderers : SkinRenderers {
         summary: String?,
         materialIcon: ImageVector?,
     ) {
-        top.yukonga.miuix.kmp.preference.ArrowPreference(title = title, summary = summary,
+        top.yukonga.miuix.kmp.preference.ArrowPreference(title = title, modifier = Modifier.linkTitle(nativeRow = true), summary = summary,
             startAction = preferenceLeading(materialIcon), onClick = onOpen)
     }
 
@@ -763,7 +763,7 @@ internal object MiuixRenderers : SkinRenderers {
         groupSize: Int,
         materialIcon: ImageVector?,
     ) {
-        top.yukonga.miuix.kmp.preference.ArrowPreference(title = title, summary = value, enabled = enabled,
+        top.yukonga.miuix.kmp.preference.ArrowPreference(title = title, modifier = Modifier.linkTitle(nativeRow = true), summary = value, enabled = enabled,
                 startAction = preferenceLeading(materialIcon, enabled), onClick = onClick)
     }
 

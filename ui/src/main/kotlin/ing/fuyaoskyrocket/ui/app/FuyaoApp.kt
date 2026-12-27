@@ -163,13 +163,13 @@ private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
                 val tabs = capability.form == NavigationForm.Tabs
                 val id = ids[index]
                 CompositionLocalProvider(LocalTitlePage provides LocalTitlePage.current.takeIf { selected == id && !tabs }) {
-                if (id == SettingsRoute) {
-                    AppSettings(spec, binding, tabs, null, screen::open, screen::request)
-                } else {
-                    Screen(roots.getValue(id), directoryStates.getValue(id), lists.getValue(id),
-                        tabs, active && selected == id, null, null, screen::open, appearance, catalog,
-                        inPrimaryPager = true)
-                }
+                    if (id == SettingsRoute) {
+                        AppSettings(spec, binding, tabs, null, screen::open, screen::request)
+                    } else {
+                        Screen(roots.getValue(id), directoryStates.getValue(id), lists.getValue(id),
+                            tabs, active && selected == id, null, null, screen::open, appearance, catalog,
+                            inPrimaryPager = true)
+                    }
                 }
             }
         }

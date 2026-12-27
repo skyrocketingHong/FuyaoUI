@@ -111,26 +111,26 @@ internal fun MotionSettings(binding: SettingsBinding, destinations: List<Destina
     val heading = if (multiple) R.string.fuyao_navigation_motion else R.string.fuyao_motion_only
     SettingsPage(stringResource(heading), back, safe = binding.motionOptions.all { it.safeToRecord }) {
         CompositionLocalProvider(LocalAnimatedRows provides true) {
-          FuyaoSettingsGroup(stringResource(R.string.fuyao_transitions)) {
-            MotionChoice(value, change)
-            DisclosureContent(value.motion && value.style.capabilities.motion) {
-                val names = stringArrayResource(R.array.fuyao_back_animations)
-                val hints = stringArrayResource(R.array.fuyao_transition_hints)
-                val title = stringResource(if (Build.VERSION.SDK_INT >= 34) R.string.fuyao_predictive_animation
-                    else R.string.fuyao_back_animation)
-                ChoicePreference(title, value.backAnimation, BackAnimation.entries.map {
-                    AppPreferenceOption(it, names[it.ordinal], hints[it.ordinal])
-                }, { option, _ -> change(value.copy(backAnimation = option)) }) { animation ->
-                    BackPreview(value.style, animation)
-                }
-                DisclosureContent(value.backAnimation == BackAnimation.Scale, linked = true) {
-                    val labels = stringArrayResource(R.array.fuyao_exit_directions)
-                    FuyaoChoicePreference(stringResource(R.string.fuyao_exit_direction), LocalExitDirection.current,
-                        ExitDirection.entries.map { AppPreferenceOption(it, labels[it.ordinal]) },
-                        { next, _ -> binding.store.edit { putString(BackExitKey, next.name) } }, materialIcon = Icons.TwoTone.SwapHoriz)
+            FuyaoSettingsGroup(stringResource(R.string.fuyao_transitions)) {
+                MotionChoice(value, change)
+                DisclosureContent(value.motion && value.style.capabilities.motion) {
+                    val names = stringArrayResource(R.array.fuyao_back_animations)
+                    val hints = stringArrayResource(R.array.fuyao_transition_hints)
+                    val title = stringResource(if (Build.VERSION.SDK_INT >= 34) R.string.fuyao_predictive_animation
+                        else R.string.fuyao_back_animation)
+                    ChoicePreference(title, value.backAnimation, BackAnimation.entries.map {
+                        AppPreferenceOption(it, names[it.ordinal], hints[it.ordinal])
+                    }, { option, _ -> change(value.copy(backAnimation = option)) }) { animation ->
+                        BackPreview(value.style, animation)
+                    }
+                    DisclosureContent(value.backAnimation == BackAnimation.Scale, linked = true) {
+                        val labels = stringArrayResource(R.array.fuyao_exit_directions)
+                        FuyaoChoicePreference(stringResource(R.string.fuyao_exit_direction), LocalExitDirection.current,
+                            ExitDirection.entries.map { AppPreferenceOption(it, labels[it.ordinal]) },
+                            { next, _ -> binding.store.edit { putString(BackExitKey, next.name) } }, materialIcon = Icons.TwoTone.SwapHoriz)
+                    }
                 }
             }
-        }
         }
         if (value.motion) DeleteSettings(binding.store)
         Sections(binding.motionOptions, open)
@@ -141,19 +141,19 @@ internal fun MotionSettings(binding: SettingsBinding, destinations: List<Destina
             (Build.VERSION.SDK_INT >= 33 || finishes.isNotEmpty() && Build.VERSION.SDK_INT >= 31) &&
             androidx.compose.ui.platform.LocalView.current.isHardwareAccelerated) {
             CompositionLocalProvider(LocalAnimatedRows provides true) {
-              FuyaoSettingsGroup("") {
-                FuyaoSwitchPreference(stringResource(R.string.fuyao_glass_toolbar), value.toolbarGlass,
-                    { change(value.copy(toolbarGlass = it)) }, materialIcon = Icons.TwoTone.WaterDrop)
-                DisclosureContent(supportsFinish && value.toolbarGlass, linked = true) {
-                    val labels = stringArrayResource(R.array.fuyao_glass_finishes)
-                    FuyaoChoicePreference(stringResource(R.string.fuyao_glass_finish), LocalGlassFinish.current,
-                        finishes.map { AppPreferenceOption(it, labels[it.ordinal]) },
-                        { choice, _ -> binding.store.edit { putString(GlassFinishKey, choice.name) } },
-                        materialIcon = Icons.TwoTone.ColorLens)
+                FuyaoSettingsGroup("") {
+                    FuyaoSwitchPreference(stringResource(R.string.fuyao_glass_toolbar), value.toolbarGlass,
+                        { change(value.copy(toolbarGlass = it)) }, materialIcon = Icons.TwoTone.WaterDrop)
+                    if (supportsFinish) DisclosureContent(value.toolbarGlass, linked = true) {
+                        val labels = stringArrayResource(R.array.fuyao_glass_finishes)
+                        FuyaoChoicePreference(stringResource(R.string.fuyao_glass_finish), LocalGlassFinish.current,
+                            finishes.map { AppPreferenceOption(it, labels[it.ordinal]) },
+                            { choice, _ -> binding.store.edit { putString(GlassFinishKey, choice.name) } },
+                            materialIcon = Icons.TwoTone.ColorLens)
+                    }
                 }
             }
         }
-            }
         if (multiple) {
             NavigationControls(value, destinations, binding.glassBar, change)
             SettingsReveal(value.motion) {

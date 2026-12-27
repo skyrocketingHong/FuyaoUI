@@ -96,7 +96,7 @@ class DeleteEffects internal constructor(private val scope: CoroutineScope, priv
         val image = ExitImage(row.size.width, row.size.height, row.control ?: Offset(
             row.size.width * (if (rtl) .1f else .9f), row.size.height * .5f),
             options.copy(exit = mode), dark, accent, category.takeOrElse { Color(accent) }.toArgb(),
-            brand.takeOrElse { Color(accent) }.toArgb())
+            brand.takeOrElse { Color(view.context.getColor(R.color.fuyao_delete_brand)) }.toArgb())
         val item = Departure(id, index, start, image, rows.mapValues { it.value.origin.y - origin.y - scroll }, row.focused, child != null)
         exits.add(item)
         // Start the platform readback before the row can be recycled. Never await it in the action.
@@ -123,7 +123,7 @@ class DeleteEffects internal constructor(private val scope: CoroutineScope, priv
         item.job = scope.launch { delay(5000); exits.remove(item) }
     }
 
-    /** Suppress the host placement animation only for a confirmed removal. */
+    /** Avoid running a host placement animation while a removal is pending or playing. */
     val removing: Boolean get() = exits.isNotEmpty()
 
     fun cancel(id: Any) {
