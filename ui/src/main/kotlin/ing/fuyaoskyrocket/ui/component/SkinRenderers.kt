@@ -461,15 +461,6 @@ internal interface ListRenderer {
     }
 
     @Composable
-    fun Modifier.continuousSurface(
-        state: LegacyControlState,
-        interaction: androidx.compose.foundation.interaction.InteractionSource,
-        activated: Boolean,
-    ): Modifier {
-        return error("Continuous row requested by a modern provider")
-    }
-
-    @Composable
     fun Modifier.listDivider(): Modifier {
         return this
     }
@@ -492,16 +483,6 @@ internal interface ListRenderer {
         titleMaxLines: Int,
         subtitleMaxLines: Int,
     )
-
-    @Composable
-    fun rowPrimary(state: LegacyControlState): Color {
-        return AppUiTheme.palette.foreground
-    }
-
-    @Composable
-    fun rowSecondary(state: LegacyControlState): Color {
-        return AppUiTheme.palette.muted
-    }
 
     val segmented: Boolean get() = false
 

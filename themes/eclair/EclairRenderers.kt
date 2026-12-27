@@ -362,15 +362,6 @@ internal object EclairRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun Modifier.continuousSurface(
-        state: LegacyControlState,
-        interaction: androidx.compose.foundation.interaction.InteractionSource,
-        activated: Boolean,
-    ): Modifier {
-        return legacyBackground(rememberClassicDrawable(R.drawable.eclair_list_selector_background), state).eclairListDivider()
-    }
-
-    @Composable
     override fun Modifier.listDivider(): Modifier {
         return eclairListDivider()
     }
@@ -422,17 +413,4 @@ internal object EclairRenderers : SkinRenderers {
         EclairToastHost(host, modifier)
     }
 
-    @Composable
-    override fun rowPrimary(state: LegacyControlState): Color {
-        return eclairColor(
-                if (LocalEclairColors.current.dark) R.color.eclair_primary_text_dark else R.color.eclair_primary_text_light, state,
-            )
-    }
-
-    @Composable
-    override fun rowSecondary(state: LegacyControlState): Color {
-        return eclairColor(
-                if (LocalEclairColors.current.dark) R.color.eclair_secondary_text_dark else R.color.eclair_secondary_text_light, state,
-            )
-    }
 }

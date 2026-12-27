@@ -361,18 +361,6 @@ internal object LollipopRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun Modifier.continuousSurface(
-        state: LegacyControlState,
-        interaction: androidx.compose.foundation.interaction.InteractionSource,
-        activated: Boolean,
-    ): Modifier {
-        return run {
-            val base = if (activated && state.activated) this.then(Modifier.background(AppUiTheme.palette.selected)) else this
-            base.indication(interaction, LollipopRipple(LocalLollipopColors.current.ripple)).lollipopListDivider()
-        }
-    }
-
-    @Composable
     override fun Modifier.listDivider(): Modifier {
         return lollipopListDivider()
     }

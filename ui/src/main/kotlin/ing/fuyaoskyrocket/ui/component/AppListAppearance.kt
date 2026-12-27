@@ -12,12 +12,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import ing.fuyaoskyrocket.ui.*
-import ing.fuyaoskyrocket.ui.legacy.*
-
-/** Layout remains shared; each provider explicitly owns row selectors and dividers. */
-@Composable
-internal fun Modifier.appContinuousRow(state: LegacyControlState, interaction: androidx.compose.foundation.interaction.InteractionSource, activated: Boolean = false): Modifier =
-    with(skin) { continuousSurface(state, interaction, activated) }
 
 @Composable
 internal fun Modifier.appListDivider(): Modifier =
@@ -42,14 +36,6 @@ fun FuyaoDropdownButton(text: String, onClick: () -> Unit, modifier: Modifier = 
 @Composable
 internal fun appListContentInset(): androidx.compose.ui.unit.Dp =
     skin.appListContentInset()
-
-@Composable
-internal fun appRowPrimary(state: LegacyControlState): androidx.compose.ui.graphics.Color =
-    skin.rowPrimary(state)
-
-@Composable
-internal fun appRowSecondary(state: LegacyControlState): androidx.compose.ui.graphics.Color =
-    skin.rowSecondary(state)
 
 /** Only the outside corners belong to the section. No extra card at item 17. */
 @Composable

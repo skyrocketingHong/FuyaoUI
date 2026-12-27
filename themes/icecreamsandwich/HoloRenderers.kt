@@ -580,18 +580,6 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun Modifier.continuousSurface(
-        state: LegacyControlState,
-        interaction: androidx.compose.foundation.interaction.InteractionSource,
-        activated: Boolean,
-    ): Modifier {
-        return run {
-            val base = if (activated) holoBackground(rememberHoloDrawable(HoloAsset.ActivatedBackground), state) else this
-            base.holoBackground(rememberHoloDrawable(HoloAsset.ItemBackground), state).holoListDivider()
-        }
-    }
-
-    @Composable
     override fun Modifier.listDivider(): Modifier {
         return holoListDivider()
     }
