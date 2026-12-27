@@ -19,7 +19,7 @@ internal fun PageGlass(enabled: Boolean, content: @Composable () -> Unit) {
 @Composable
 private fun rememberToolbarEffect(): GlassButtonEffect? {
     val appearance = LocalAppearance.current
-    if (!appearance.style.effects || !appearance.toolbarGlass) return null
+    if (!appearance.style.capabilities.backdrop || !appearance.toolbarGlass) return null
     return LocalGlassButtonFactory.current?.invoke()
 }
 

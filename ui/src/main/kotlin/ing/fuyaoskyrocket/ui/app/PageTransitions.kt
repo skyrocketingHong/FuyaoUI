@@ -4,6 +4,7 @@
 // AndroidX NavHost owns gesture progress, velocity, cancellation and commit.
 package ing.fuyaoskyrocket.ui.app
 
+import ing.fuyaoskyrocket.ui.capabilities
 import androidx.compose.animation.*
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Easing
@@ -75,7 +76,7 @@ internal class PopPath(val previous: PopLayer, val current: PopLayer)
 
 internal fun popPath(style: FuyaoStyle, animation: BackAnimation, sign: Int, drift: Int): PopPath? {
     if (animation == BackAnimation.Disabled) return null
-    if (!style.effects) return PopPath(
+    if (!style.capabilities.motion) return PopPath(
         PopLayer(280, FastOutSlowInEasing, x = { -sign * it / 4 }),
         PopLayer(280, FastOutSlowInEasing, x = { sign * it }),
     )
@@ -109,7 +110,7 @@ internal fun pageTransitions(
     if (!motion) return PageTransitions()
     val sign = if (rtl) -1 else 1
     val path = popPath(style, animation, sign, drift)
-    val scale = style.effects && animation == BackAnimation.Scale
+    val scale = style.capabilities.motion && animation == BackAnimation.Scale
     val settle = tween<Float>(ScaleCommitMillis, easing = AppMotion.ExpressiveEasing)
     // Scale owns its own geometry. Keep both native entries opaque during the handoff.
     fun pair(enter: EnterTransition, exit: ExitTransition) = PageTransitions(
@@ -117,7 +118,7 @@ internal fun pageTransitions(
         if (scale) fadeIn(settle, initialAlpha = 1f) else path?.previous?.restore() ?: EnterTransition.None,
         if (scale) fadeOut(settle, targetAlpha = 1f) else path?.current?.dismiss() ?: ExitTransition.None,
     )
-    if (!style.effects) return pair(
+    if (!style.capabilities.motion) return pair(
         slideInHorizontally(tween(280)) { sign * it },
         slideOutHorizontally(tween(280)) { -sign * it / 4 },
     )

@@ -48,7 +48,6 @@ import androidx.core.graphics.createBitmap
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
 import ing.fuyaoskyrocket.ui.component.*
-import ing.fuyaoskyrocket.ui.material.MaterialRadioRow
 
 @Composable
 internal fun AppIconSettings(
@@ -80,19 +79,7 @@ internal fun AppIconSettings(
                 val leading: @Composable () -> Unit = {
                     AdaptiveIconBadge(option.previewRes, size = 44.dp, shape = RoundedCornerShape(12.dp))
                 }
-                if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
-                    MaterialRadioRow(option.label, isSelected, choose, summary = option.summary, leading = leading)
-                } else {
-                    FuyaoChoiceRow(
-                        title = option.label,
-                        subtitle = option.summary,
-                        selected = isSelected,
-                        onSelect = choose,
-                        leading = leading,
-                        titleMaxLines = Int.MAX_VALUE,
-                        subtitleMaxLines = Int.MAX_VALUE,
-                    )
-                }
+                skin.radioRow(option.label, option.summary, isSelected, choose, Modifier, leading)
             }
         }
         FuyaoText(

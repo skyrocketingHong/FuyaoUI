@@ -1,6 +1,5 @@
 package ing.fuyaoskyrocket.ui.app
 
-import ing.fuyaoskyrocket.ui.mochi.mochiPalette
 import android.content.SharedPreferences
 import android.os.Build
 import androidx.core.content.edit
@@ -28,7 +27,7 @@ internal fun SettingsPage(
     SettingsScaffold(title, back, tabs, safe) { padding ->
         Centered {
             FuyaoPage(padding = padding, safe = safe) {
-                if (!AppUiTheme.style.effects) Spacer(Modifier.height(8.dp))
+                if (!AppUiTheme.capabilities.motion) Spacer(Modifier.height(8.dp))
                 content()
                 Spacer(Modifier.height(AppUiTheme.spacing.bodyVerticalPadding))
             }
@@ -50,17 +49,17 @@ internal fun AppSettings(
 @Composable
 internal fun accentSummary(value: Appearance): String {
     val names = stringArrayResource(R.array.fuyao_accent_names)
-    val wallpaper = value.style.effects && Build.VERSION.SDK_INT >= 31
+    val wallpaper = value.style.capabilities.dynamicColor && Build.VERSION.SDK_INT >= 31
     val accent = when {
         value.accent == Accent.Wallpaper && !wallpaper -> Accent.Default
-        value.accent == Accent.Default && wallpaper && value.style != FuyaoStyle.MIUIX && value.style != FuyaoStyle.MOCHI -> Accent.Wallpaper
+        value.accent == Accent.Default && wallpaper && value.style.capabilities.customSeed -> Accent.Wallpaper
         else -> value.accent
     }
-    val seed = value.customSeed?.takeIf { AppUiTheme.policy.controls == AppControlFamily.Material3 &&
+    val seed = value.customSeed?.takeIf { value.style.capabilities.customSeed &&
         value.accent != Accent.Wallpaper }
     val name = if (seed == null) names[accent.ordinal] else "#%06X".format(seed and 0xffffff)
-    if (!value.style.effects || value.style == FuyaoStyle.MIUIX && accent == Accent.Default) return name
-    val palette = stringArrayResource(R.array.fuyao_palette_names)[if (value.style == FuyaoStyle.MOCHI) value.mochiPalette.ordinal else value.palette.ordinal]
+    if (!value.style.capabilities.dynamicColor || value.style.capabilities.paletteNeedsAccent && accent == Accent.Default) return name
+    val palette = stringArrayResource(R.array.fuyao_palette_names)[value.effectivePalette.ordinal]
     return stringResource(R.string.fuyao_qualified_value, name, palette)
 }
 
@@ -112,7 +111,7 @@ internal fun MotionSettings(binding: SettingsBinding, destinations: List<Destina
     SettingsPage(stringResource(heading), back, safe = binding.motionOptions.all { it.safeToRecord }) {
         FuyaoSettingsGroup(stringResource(R.string.fuyao_transitions)) {
             MotionChoice(value, change)
-            DisclosureContent(value.motion && value.style.effects) {
+            DisclosureContent(value.motion && value.style.capabilities.motion) {
                 val names = stringArrayResource(R.array.fuyao_back_animations)
                 val hints = stringArrayResource(R.array.fuyao_transition_hints)
                 val title = stringResource(if (Build.VERSION.SDK_INT >= 34) R.string.fuyao_predictive_animation
@@ -131,7 +130,7 @@ internal fun MotionSettings(binding: SettingsBinding, destinations: List<Destina
             }
         }
         Sections(binding.motionOptions, open)
-        if (!value.style.effects) return@SettingsPage
+        if (!value.style.capabilities.motion) return@SettingsPage
         if (LocalGlassButtonFactory.current != null &&
             Build.VERSION.SDK_INT >= 33 && androidx.compose.ui.platform.LocalView.current.isHardwareAccelerated) {
             FuyaoSettingsGroup("") {

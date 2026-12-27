@@ -9,7 +9,6 @@ import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.SubcomposeLayout
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -21,16 +20,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
-import ing.fuyaoskyrocket.ui.eclair.EclairTitleBar
-import ing.fuyaoskyrocket.ui.eclair.EclairButton
-import ing.fuyaoskyrocket.ui.eclair.eclairTextStyle
-import ing.fuyaoskyrocket.ui.eclair.rememberClassicDrawable
-import ing.fuyaoskyrocket.ui.legacy.legacyBackground
-import ing.fuyaoskyrocket.ui.holo.*
-import ing.fuyaoskyrocket.ui.kitkat.KitKatChrome
-import ing.fuyaoskyrocket.ui.legacy.rememberLegacyDrawable
-import ing.fuyaoskyrocket.ui.lollipop.*
-import ing.fuyaoskyrocket.ui.material.MaterialBackButton
 import ing.fuyaoskyrocket.ui.material.LocalMaterialGroup
 import top.yukonga.miuix.kmp.utils.overScrollVertical
 import top.yukonga.miuix.kmp.utils.scrollEndHaptic
@@ -73,39 +62,11 @@ fun FuyaoTopAppBar(
     fixed: Boolean = false,
 ) {
     val behavior = if (fixed) null else LocalTitleScroll.current
-    if (behavior != null && AppUiTheme.style.effects) {
+    if (behavior != null && AppUiTheme.capabilities.collapsingTitle) {
         CollapsingTopBar(title, back, actions, behavior, modifier, titleModifier, backModifier)
         return
     }
-    val navigation: @Composable () -> Unit = {
-        if (back != null) Box(backModifier) {
-            when (AppUiTheme.policy.controls) {
-                AppControlFamily.Material3 -> MaterialBackButton(back)
-                AppControlFamily.Miuix -> MiuixBackButton(back)
-                else -> FuyaoToolbarAction(AppSymbol.Back, stringResource(R.string.fuyao_back), back)
-            }
-        }
-    }
-    when (AppUiTheme.policy.controls) {
-        AppControlFamily.Mochi -> ing.fuyaoskyrocket.ui.mochi.MochiToolbar(
-            modifier, back, backModifier, actions, title, titleModifier)
-        AppControlFamily.Eclair -> EclairTitleBar(title, modifier, navigation, actions)
-        AppControlFamily.Holo -> KitKatChrome {
-            HoloActionBar(modifier, navigation, actions) { HoloActionBarTitle(title) }
-        }
-        AppControlFamily.Lollipop -> LollipopToolbar(modifier, { LollipopToolbarTitle(title) }, navigation, actions ?: {})
-        AppControlFamily.Material2 -> androidx.compose.material.TopAppBar(
-            title = { androidx.compose.material.Text(title, maxLines = 2) }, modifier = modifier,
-            navigationIcon = if (back != null) navigation else null, actions = actions ?: {}, elevation = 0.dp)
-        AppControlFamily.Material3 -> androidx.compose.material3.TopAppBar(
-            title = { androidx.compose.material3.Text(title, modifier = titleModifier, maxLines = 2) }, modifier = modifier,
-            navigationIcon = navigation, actions = actions ?: {}, windowInsets = WindowInsets(0),
-            expandedHeight = if (back == null) 48.dp else 56.dp,
-            colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent))
-        AppControlFamily.Miuix -> top.yukonga.miuix.kmp.basic.SmallTopAppBar(
-            title = title, modifier = modifier, navigationIcon = navigation, actions = actions ?: {},
-            defaultWindowInsetsPadding = false, color = Color.Transparent)
-    }
+    skin.renderTopAppBar(title, modifier, back, actions, titleModifier, backModifier)
 }
 
 @Composable
@@ -118,32 +79,7 @@ fun FuyaoSearchTopBar(query: String, onChange: (String) -> Unit, hint: String, o
 
 @Composable
 fun FuyaoSelectionBar(title: String, onClose: () -> Unit, actions: @Composable RowScope.() -> Unit) {
-    val exit = stringResource(R.string.fuyao_close_selection)
-    when (AppUiTheme.policy.controls) {
-        AppControlFamily.Eclair -> Column(Modifier.fillMaxWidth()
-            .legacyBackground(rememberClassicDrawable(R.drawable.eclair_menu_background)).padding(4.dp)) {
-            FuyaoText(title, Modifier.padding(horizontal = 6.dp), style = eclairTextStyle(14), color = Color.Black)
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                EclairButton(exit, onClose)
-                actions()
-            }
-        }
-        AppControlFamily.Holo -> KitKatChrome {
-            Row(Modifier.fillMaxWidth()
-                .heightIn(min = maxOf(48.dp, LocalHoloMetrics.current.actionBarHeight))
-                .holoBackground(rememberHoloDrawable(HoloAsset.CabBackground)),
-                verticalAlignment = Alignment.CenterVertically) {
-                HoloActionButton(onClose) { HoloAssetIcon(HoloAsset.CabClose, exit) }
-                HoloText(title, Modifier.weight(1f).padding(start = 4.dp),
-                    style = AppUiTheme.textStyles.pageTitle, color = LocalHoloTextColors.current.primary)
-                actions()
-            }
-        }
-        AppControlFamily.Lollipop -> LollipopToolbar(
-            title = { LollipopToolbarTitle(title) },
-            navigation = { FuyaoToolbarAction(AppSymbol.Close, exit, onClose) }, actions = actions)
-        else -> FuyaoTopAppBar(title, back = onClose, actions = actions)
-    }
+    skin.renderSelectionBar(title, onClose, actions)
 }
 
 /** Pass the padding into the scrollable, keeping the viewport full height. */
@@ -186,7 +122,7 @@ internal fun ScaffoldLayout(
 ) {
     val density = LocalDensity.current
     val room = with(density) { LocalWindowInfo.current.containerSize.height.toDp() }
-    val flexible = AppUiTheme.style.effects && LocalAppMotionEnabled.current &&
+    val flexible = AppUiTheme.capabilities.collapsingTitle && LocalAppMotionEnabled.current &&
         room >= 480.dp * density.fontScale.coerceAtLeast(1f)
     // Empty and contextual bars have zero travel. Only the title in this
     // scaffold can activate its own scroll range.
@@ -194,15 +130,13 @@ internal fun ScaffoldLayout(
         val state = rememberTopAppBarState(initialHeightOffsetLimit = 0f)
         // Miuix rebound consumes unhandled post-scroll deltas. Expand during
         // pre-scroll so even a slow drag on a short page reaches the title.
-        if (AppUiTheme.policy.controls == AppControlFamily.Miuix)
+        if (skin.rebound)
             TopAppBarDefaults.enterAlwaysScrollBehavior(state)
         else TopAppBarDefaults.exitUntilCollapsedScrollBehavior(state)
     } else null
     val frame = if (scroll == null) modifier else modifier.nestedScroll(scroll.nestedScrollConnection)
     val dock = LocalDockHeight.current
-    val background = LocalHoloWindowBackground.current
-    val surface = if (background != null) Modifier.holoBackground(rememberLegacyDrawable(background))
-        else Modifier.background(AppUiTheme.palette.background)
+    val surface = skin.pageSurface()
     var consumed by remember { mutableStateOf(WindowInsets(0)) }
     val remaining = insets.exclude(consumed)
     // Native sheets own their surface and may wrap a short list. Only the scrolling
@@ -246,13 +180,13 @@ internal fun ScaffoldLayout(
 @Composable
 internal fun Modifier.verticalFeedback(onOffsetChanged: ((Float) -> Unit)? = null): Modifier {
     val feedback = scrollEndHaptic()
-    return if (AppUiTheme.policy.controls == AppControlFamily.Miuix && LocalAppMotionEnabled.current)
+    return if (skin.rebound && LocalAppMotionEnabled.current)
         feedback.overScrollVertical(onOffsetChanged = onOffsetChanged) else feedback
 }
 
 @Composable
 internal fun pageOverscrollEffect(): OverscrollEffect? =
-    if (AppUiTheme.policy.controls == AppControlFamily.Miuix || !LocalAppMotionEnabled.current) null
+    if (skin.rebound || !LocalAppMotionEnabled.current) null
     else rememberOverscrollEffect()
 
 @Composable

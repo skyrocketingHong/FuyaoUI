@@ -33,7 +33,7 @@ class SettingsScope internal constructor(
         SettingsItem.Style -> binding.catalog.styles.size > 1
         SettingsItem.Color -> binding.value.style.hasAccent
         SettingsItem.AppIcon -> binding.appIcons.size > 1
-        SettingsItem.Glass -> multiple && binding.glassBar != null && binding.value.style.effects
+        SettingsItem.Glass -> multiple && binding.glassBar != null && binding.value.style.capabilities.backdrop
         else -> true
     }
 
@@ -58,11 +58,11 @@ class SettingsScope internal constructor(
                 FuyaoNavigationPreference(stringResource(R.string.fuyao_app_icon),
                     { navigate(AppIconRoute) }, activeLabel, Icons.TwoTone.Widgets)
             }
-            SettingsItem.Motion -> if (value.style.effects || binding.motionOptions.isNotEmpty()) {
+            SettingsItem.Motion -> if (value.style.capabilities.motion || binding.motionOptions.isNotEmpty()) {
                 val title = if (multiple) R.string.fuyao_navigation_motion else R.string.fuyao_motion_only
                 val motion = when {
                     !value.motion -> stringResource(R.string.fuyao_motion_disabled)
-                    !value.style.effects -> stringResource(R.string.fuyao_motion_enabled)
+                    !value.style.capabilities.motion -> stringResource(R.string.fuyao_motion_enabled)
                     else -> stringArrayResource(R.array.fuyao_back_animations)[value.backAnimation.ordinal]
                 }
                 FuyaoNavigationPreference(stringResource(title), { navigate(MotionRoute) }, motion, Icons.TwoTone.Animation)
@@ -288,7 +288,7 @@ internal fun NavGraphBuilder.settingsDestinations(
         MotionSettings(binding, destinations, { request(entry, it) }) { request(entry, Back) }
     }
     fuyaoPage(prefix + GlassRoute) { entry ->
-        if (destinations.size > 1 && binding.glassBar != null && value.style.effects) {
+        if (destinations.size > 1 && binding.glassBar != null && value.style.capabilities.backdrop) {
             GlassEditor(value, binding.glassBar, destinations, binding.saveGlass) { request(entry, Back) }
         } else MissingPage { request(entry, Back) }
     }

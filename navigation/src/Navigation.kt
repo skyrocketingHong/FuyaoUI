@@ -1,6 +1,5 @@
 package ing.fuyaoskyrocket.ui
 
-import kotlinx.collections.immutable.toImmutableList
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import ing.fuyaoskyrocket.ui.app.*
@@ -14,12 +13,8 @@ import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.*
@@ -151,11 +146,11 @@ fun FuyaoNavigationHost(
         var placed by remember(registry, eligible, wide) { mutableStateOf(false) }
         val form = capabilities.form
         val measuring = !placed && !ready && form == NavigationForm.Bar && appearance.glass &&
-            appearance.style.effects && supported && shader && fits
+            appearance.style.capabilities.backdrop && supported && shader && fits
         val target = form.takeIf { it == NavigationForm.Bar || it == NavigationForm.Glass }
         // A restored content tree may move directly from a Material dock to
         // a classic TabWidget. Never call a departing renderer in the new family.
-        val supportsDock = appearance.style.effects || appearance.style == FuyaoStyle.MATERIAL_ROUNDED
+        val supportsDock = appearance.style.capabilities.dock
         var shown by remember(supportsDock, measuring) { mutableStateOf(target) }
         val progress = remember(supportsDock, measuring) { Animatable(if (target == null) 0f else 1f) }
         LaunchedEffect(target, motion, progress) {
@@ -227,7 +222,7 @@ fun FuyaoNavigationHost(
             }.singleOrNull()?.measure(loose)
             val contentBounds = bounds.offset(-railWidth, -tabsHeight)
             val body = subcompose("body") {
-                val safeRegistry = if (appearance.style.effects && supported && ((!wide && eligible) || dock != null)) registry else null
+                val safeRegistry = if (appearance.style.capabilities.backdrop && supported && ((!wide && eligible) || dock != null)) registry else null
                 CompositionLocalProvider(LocalSystemBarsCovered provides true,
                     LocalDockHeight provides (bottom?.height ?: 0).toDp(),
                     LocalGlassBackdrop provides safeRegistry) {
@@ -247,67 +242,7 @@ fun FuyaoNavigationHost(
 
 @Composable
 fun FuyaoTabs(state: NavigationItems) {
-    val family = AppUiTheme.policy.controls
-    val stacked = when (family) {
-        AppControlFamily.Holo -> Modifier.holoBackground(rememberHoloDrawable(HoloAsset.ActionBarStacked))
-        AppControlFamily.Lollipop -> Modifier.background(LocalLollipopColors.current.primary)
-        else -> Modifier.background(AppUiTheme.palette.background)
-    }
-    val classic = family == AppControlFamily.Eclair
-    val holo = family == AppControlFamily.Holo
-    val inset = when {
-        classic -> 6.dp
-        holo -> LocalHoloMetrics.current.actionBarTabPaddingHorizontal
-        else -> 16.dp
-    }
-    BoxWithConstraints(Modifier.fillMaxWidth().then(stacked)) {
-        val minimum = maxOf(if (classic) 80.dp else 88.dp, maxWidth / state.items.size.coerceAtLeast(1))
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup()) {
-            state.items.forEach { item ->
-                key(item.id) {
-                    val selected = state.highlighted == item.id
-                    val input = remember { MutableInteractionSource() }
-                    val enabled = state.active && item.enabled
-                    val control = legacyControlState(input, enabled, selected = selected)
-                    val face = when (family) {
-                        AppControlFamily.Holo -> Modifier.holoBackground(rememberHoloDrawable(HoloAsset.TabIndicator), control)
-                        AppControlFamily.Lollipop -> Modifier.legacyBackground(
-                            rememberLollipopDrawable(R.drawable.lollipop_tab_indicator_material, control), control)
-                        else -> Modifier.legacyBackground(rememberClassicDrawable(R.drawable.eclair_tab_indicator),
-                            control.copy(focused = selected || control.focused))
-                    }
-                    val indication = if (family == AppControlFamily.Lollipop) LocalIndication.current else null
-                    Column(
-                        Modifier.widthIn(min = minimum).heightIn(min = maxOf(48.dp, AppUiTheme.metrics.tabHeight))
-                            .then(face).selectable(state.selected == item.id, input, indication, enabled, Role.Tab) { state.request(item.id) }
-                            .then(state.itemModifier(item)).revealSelectedTab(selected)
-                            .padding(horizontal = inset, vertical = if (classic) 3.dp else 6.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
-                    ) {
-                        when {
-                            classic -> {
-                                val icon = item.classicIcon
-                                if (icon == null) FuyaoIcon(item.icon, null)
-                                else Box(Modifier.size(AppUiTheme.icons.tabSize).legacyDrawable(rememberClassicDrawable(icon),
-                                    boundsMode = LegacyDrawableBounds.Fit, alignment = Alignment.Center))
-                                FuyaoText(item.label, style = eclairTextStyle(14), softWrap = false,
-                                    color = eclairColor(R.color.eclair_tab_indicator_text, control))
-                            }
-                            holo -> {
-                                val metrics = LocalHoloMetrics.current
-                                HoloText(item.label, style = TextStyle(
-                                    fontFamily = LocalHoloFontFamily.current, fontSize = metrics.actionBarTabTextSize),
-                                    fontWeight = if (metrics.actionBarTabBold) FontWeight.Bold else FontWeight.Normal,
-                                    color = LocalHoloTextColors.current.primary, softWrap = false)
-                            }
-                            else -> FuyaoText(item.label.uppercase(LocalConfiguration.current.locales[0]),
-                                style = lollipopTextStyle(12, FontWeight.Bold), color = Color.White, softWrap = false)
-                        }
-                    }
-                }
-            }
-        }
-    }
+    EraTabs(state)
 }
 
 /** A secondary, scrollable set of peer pages. The caller supplies a single pager state. */
@@ -323,42 +258,7 @@ fun FuyaoTabs(
             onSelect(index)
         }
     }
-    when (AppUiTheme.policy.controls) {
-        AppControlFamily.Mochi -> ui.feice.mochi.basic.MochiTabRow(
-            titles.toImmutableList(), selected, select, modifier, scrollable = true)
-        AppControlFamily.Material3 -> androidx.compose.material3.SecondaryScrollableTabRow(
-            selectedTabIndex = selected, modifier = modifier.fillMaxWidth(),
-            edgePadding = 0.dp, divider = {}, containerColor = Color.Transparent,
-        ) {
-            titles.forEachIndexed { index, title ->
-                androidx.compose.material3.Tab(
-                    selected = selected == index, onClick = { select(index) },
-                    text = { FuyaoText(title, maxLines = 1, style = AppUiTheme.textStyles.label,
-                        color = if (index == selected) AppUiTheme.palette.accent else AppUiTheme.palette.muted) },
-                )
-            }
-        }
-        AppControlFamily.Miuix -> {
-            val measure = rememberTextMeasurer()
-            val type = AppUiTheme.textStyles.itemTitle
-            val density = LocalDensity.current
-            val minimum = remember(measure, type, density, titles) {
-                val widest = titles.maxOf { measure.measure(it, type, softWrap = false).size.width }
-                with(density) { (widest.toDp() + 28.dp).coerceAtLeast(72.dp) }
-            }
-            top.yukonga.miuix.kmp.basic.TabRow(
-                tabs = titles, selectedTabIndex = selected, onTabSelected = select,
-                modifier = modifier.fillMaxWidth().padding(vertical = 4.dp), minWidth = minimum,
-                maxWidth = maxOf(minimum, 192.dp), height = 40.dp * density.fontScale.coerceAtLeast(1f),
-            )
-        }
-        else -> Row(modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            titles.forEachIndexed { index, title ->
-                FuyaoFilterChip(selected == index, { select(index) }, title)
-            }
-        }
-    }
+    skin.renderTabs(titles, selected, select, modifier)
 }
 
 /**
@@ -413,7 +313,7 @@ fun FuyaoNavigationHost(
 ) {
     require(destinations.isNotEmpty() && destinations.size == state.pageCount)
     val motion = LocalAppMotionEnabled.current
-    val animation = if (AppUiTheme.style.effects) LocalTabAnimation.current else TabAnimation.Slide
+    val animation = if (AppUiTheme.style.capabilities.motion) LocalTabAnimation.current else TabAnimation.Slide
     val view = LocalView.current
     FollowTabDrag(state)
     val draggable = userScrollEnabled && intercept == null && destinations.all { it.enabled }

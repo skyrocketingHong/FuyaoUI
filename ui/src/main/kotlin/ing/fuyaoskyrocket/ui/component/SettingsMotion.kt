@@ -45,7 +45,7 @@ private const val CollapseMillis = 220
 
 @Composable
 internal fun DisclosureArrow(expanded: Boolean) {
-    val motion = LocalAppMotionEnabled.current && AppUiTheme.style.effects
+    val motion = LocalAppMotionEnabled.current && AppUiTheme.capabilities.motion
     val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1f else -1f
     val rotation by animateFloatAsState(
         if (expanded) 90f * direction else 0f,
@@ -53,18 +53,18 @@ internal fun DisclosureArrow(expanded: Boolean) {
         label = "Disclosure",
     )
     Box(Modifier.graphicsLayer { rotationZ = rotation }) {
-        if (AppUiTheme.policy.controls == AppControlFamily.Material3) MaterialForwardIcon()
+        if (skin.segmented) MaterialForwardIcon()
         else AppSymbolIcon(AppSymbol.Forward, null)
     }
 }
 
 @Composable
 internal fun DisclosureContent(expanded: Boolean, content: @Composable () -> Unit) {
-    val motion = LocalAppMotionEnabled.current && AppUiTheme.style.effects
+    val motion = LocalAppMotionEnabled.current && AppUiTheme.capabilities.motion
     val focus = LocalFocusManager.current
     var focused by remember { mutableStateOf(false) }
     LaunchedEffect(expanded) { if (!expanded && focused) focus.clearFocus() }
-    val gap = if (AppUiTheme.policy.controls == AppControlFamily.Material3) ListItemDefaults.SegmentedGap else 0.dp
+    val gap = if (skin.segmented) ListItemDefaults.SegmentedGap else 0.dp
     AnimatedVisibility(
         visible = expanded,
         modifier = Modifier.activeWhile(expanded),

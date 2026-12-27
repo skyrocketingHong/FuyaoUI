@@ -6,8 +6,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material3.Text
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
@@ -19,12 +17,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
-import ing.fuyaoskyrocket.ui.material.MaterialRadioRow
-import ing.fuyaoskyrocket.ui.material.MaterialPreference
 import ing.fuyaoskyrocket.ui.component.*
 
 @Composable
@@ -90,9 +85,7 @@ private fun RenderRow(row: AppRow, open: (String) -> Unit) {
             onValueChange = row.change), leading = preferenceLeading(row.materialIcon), trailing = {
             Box(Modifier.clearAndSetSemantics {}) { FuyaoCheckbox(row.checked, null) }
         })
-        is AppRow.Radio -> if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
-            MaterialRadioRow(row.title, row.selected, row.choose, leading = preferenceLeading(row.materialIcon))
-        } else FuyaoChoiceRow(row.title, null, row.selected, row.choose, leading = preferenceLeading(row.materialIcon))
+        is AppRow.Radio -> skin.radioRow(row.title, null, row.selected, row.choose, Modifier, preferenceLeading(row.materialIcon))
         is AppRow.Toggle -> FuyaoSwitchPreference(row.title, row.checked, row.change,
             summary = row.summary, enabled = row.enabled, materialIcon = row.materialIcon)
         is AppRow.Choice -> FuyaoChoicePreference(row.title, row.selected, row.options,
@@ -106,16 +99,8 @@ private fun RenderRow(row: AppRow, open: (String) -> Unit) {
         }
         is AppRow.Slider -> SliderPreference(row.title, row.fraction.coerceIn(0f, 1f), row.change, row.materialIcon)
         is AppRow.Link -> FuyaoNavigationPreference(row.title, { open(row.target) }, row.summary, row.materialIcon)
-        is AppRow.Info -> when {
-            row.technical && AppUiTheme.policy.controls == AppControlFamily.Material3 ->
-                MaterialPreference(row.title, leading = preferenceLeading(row.materialIcon), supporting = {
-                    SelectionContainer {
-                        Text(row.value, style = AppUiTheme.textStyles.body, fontFamily = FontFamily.Monospace)
-                    }
-                })
-            row.technical -> InfoRow(row.title, row.value, row.materialIcon)
-            else -> FuyaoPreference(row.title, summary = row.value, summaryMaxLines = Int.MAX_VALUE, leading = preferenceLeading(row.materialIcon))
-        }
+        is AppRow.Info -> if (row.technical) skin.technicalRow(row.title, row.value, row.materialIcon)
+            else FuyaoPreference(row.title, summary = row.value, summaryMaxLines = Int.MAX_VALUE, leading = preferenceLeading(row.materialIcon))
         is AppRow.Button -> ActionEntry(row.action)
         is AppRow.Custom -> row.content()
     }
@@ -149,7 +134,7 @@ internal fun FormBody(
                         }
                         FuyaoTheme(appearance.copy(style = style)) {
                             val colors = AppUiTheme.palette
-                            val tint = if (style == appearance.style && style.effects && form.details != null)
+                            val tint = if (style == appearance.style && style.capabilities.cards && form.details != null)
                                 androidx.compose.ui.graphics.lerp(colors.background, colors.accent, .075f)
                             else colors.background
                             Column(Modifier.fillMaxWidth().background(tint)
@@ -214,7 +199,7 @@ internal fun TabPanels(body: PageBody.Tabs, padding: PaddingValues, open: (Strin
         FollowTabDrag(pages)
         HorizontalPager(state = pages, userScrollEnabled = swipeEnabled) { page ->
             val panel = body.panels[page]
-            val fade = motion && AppUiTheme.style.effects && animation == TabAnimation.Fade
+            val fade = motion && AppUiTheme.capabilities.motion && animation == TabAnimation.Fade
             FuyaoLazyPage(Modifier.pageFrame(pages, page, fade, record = false),
                 padding = PaddingValues(bottom = padding.calculateBottomPadding()), safe = panel.safeToRecord) {
                 items(panel.rows, key = { it.id }) { row -> RenderRow(row, open) }

@@ -1,7 +1,5 @@
 package ing.fuyaoskyrocket.ui.app
 
-import kotlinx.collections.immutable.toImmutableList
-import ui.feice.mochi.basic.MochiSegmentedControl
 import android.content.ClipData
 import android.content.ClipboardManager
 import androidx.compose.animation.core.animateFloatAsState
@@ -13,10 +11,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.*
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -239,7 +233,7 @@ private fun GlassPreview(comparing: Boolean, insets: PaddingValues) {
         label = "Glass preview background")
     val density = LocalDensity.current
     val inset = AppUiTheme.spacing.paneOuterInset
-    val material = AppUiTheme.policy.controls == AppControlFamily.Material3
+    val material = skin.segmented
     val surface = if (material) MaterialTheme.colorScheme.surfaceBright else AppUiTheme.palette.secondarySurface
     // The dock floats above this plane. Only physical window insets and the slider
     // limits set its bounds, so changing a draft never resizes the scrolling viewport.
@@ -276,28 +270,7 @@ private fun PreviewHeader(material: Boolean, comparing: Boolean, grid: Boolean, 
             verticalAlignment = Alignment.CenterVertically) {
             FuyaoSectionHeading(stringResource(if (comparing) R.string.fuyao_preview_default else R.string.fuyao_live_preview),
                 Modifier.weight(1f).padding(top = if (material) 6.dp else 0.dp))
-            if (material) {
-                SingleChoiceSegmentedButtonRow {
-                    labels.forEachIndexed { index, name ->
-                        SegmentedButton(selected = index == selected, onClick = { change(index == 1) },
-                            shape = SegmentedButtonDefaults.itemShape(index, labels.size),
-                            contentPadding = PaddingValues(horizontal = 12.dp), icon = {}) {
-                            if (narrow) FuyaoIcon(if (index == 0) Icons.TwoTone.ColorLens else Icons.TwoTone.GridView,
-                                name, Modifier.size(20.dp))
-                            else Text(name, style = MaterialTheme.typography.labelLarge)
-                        }
-                    }
-                }
-            } else if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
-                MochiSegmentedControl(selected, { change(it == 1) }, labels.toImmutableList(),
-                    Modifier.width(if (narrow) 144.dp else 180.dp))
-            } else {
-                top.yukonga.miuix.kmp.basic.TabRow(
-                    tabs = labels, selectedTabIndex = selected, onTabSelected = { change(it == 1) },
-                    modifier = Modifier.width(if (narrow) 136.dp else 156.dp), minWidth = 56.dp,
-                    height = 36.dp, itemSpacing = 4.dp,
-                )
-            }
+            skin.previewPicker(labels, selected, narrow, change)
         }
     }
 }

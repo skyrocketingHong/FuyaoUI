@@ -77,7 +77,28 @@ def symbols():
     return symbols
 
 
+def verify_skin_boundaries():
+    # Keep source selection at the theme boundary. The style picker and preview
+    # may pass style values, but may not choose an implementation by identity.
+    ui = ROOT / 'ui/src/main/kotlin/ing/fuyaoskyrocket/ui'
+    forbidden = re.compile(r'\b(?:AppControlFamily|ThemeBackend|ThemeFamily|FuyaoStyle|ThemeVariant)\.[A-Z]|'
+                           r'\bpolicy\.controls\b|\bstyle\.effects\b|'
+                           r'^(?:import )?(?:ui\.feice\.mochi|top\.yukonga\.miuix\.kmp\.(?:basic|preference|window))\.', re.M)
+    for folder in (ui / 'component', ui / 'app', ROOT / 'navigation/src'):
+        for path in folder.rglob('*.kt'):
+            code = re.sub(r'/\*.*?\*/|//[^\n]*', '', path.read_text(), flags=re.S)
+            match = forbidden.search(code)
+            if match:
+                raise ValueError(f'Concrete skin in {path.name}: {match[0]}')
+    providers = (ui / 'SkinProvider.kt').read_text()
+    for name in re.findall(r'-> (\w+Renderers)', providers):
+        paths = list((ROOT / 'themes').glob(f'*/{name}.kt'))
+        if len(paths) != 1 or f'object {name} : SkinRenderers' not in paths[0].read_text():
+            raise ValueError(f'Missing or duplicate renderer: {name}')
+
+
 def generate(check):
+    verify_skin_boundaries()
     registry = components()
     found = symbols()
     missing = {s for s in found if s.startswith('Fuyao')} - registry.keys()

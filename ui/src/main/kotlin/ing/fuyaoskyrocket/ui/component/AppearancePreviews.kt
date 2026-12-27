@@ -21,8 +21,6 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
-import ing.fuyaoskyrocket.ui.material.MaterialRadioRow
-import ing.fuyaoskyrocket.ui.material.settingSurface
 
 @Composable
 internal fun DisplayMode.label() = stringResource(when (this) {
@@ -48,10 +46,7 @@ internal fun PreviewChoice(
     thumbnail: @Composable () -> Unit,
 ) {
     val leading: @Composable () -> Unit = { LiveThumbnail(thumbnail) }
-    if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
-        MaterialRadioRow(title, selected, choose, summary = summary, leading = leading)
-    } else FuyaoChoiceRow(title, summary, selected, choose, leading = leading,
-        titleMaxLines = Int.MAX_VALUE, subtitleMaxLines = Int.MAX_VALUE)
+    skin.radioRow(title, summary, selected, choose, Modifier, leading)
 }
 
 @Composable
@@ -153,7 +148,7 @@ internal fun ColorRoles() {
         Triple(palette.quietContainer, palette.quietContent, Icons.TwoTone.Notifications),
         Triple(palette.secondarySurface, palette.secondaryContent, Icons.TwoTone.Star),
     )
-    Row(Modifier.fillMaxWidth().settingSurface().padding(16.dp).clearAndSetSemantics {},
+    Row(Modifier.fillMaxWidth().FuyaoSettingsSurface().padding(16.dp).clearAndSetSemantics {},
         horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         roles.forEach { (surface, ink, icon) ->
             Box(Modifier.weight(1f).height(56.dp).background(surface, RoundedCornerShape(12.dp)),

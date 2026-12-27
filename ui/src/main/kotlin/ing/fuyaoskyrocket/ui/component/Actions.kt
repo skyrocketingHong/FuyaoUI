@@ -6,13 +6,10 @@ import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -26,7 +23,6 @@ import ing.fuyaoskyrocket.ui.app.InlineAbout
 import ing.fuyaoskyrocket.ui.app.LocalTabAnimation
 import ing.fuyaoskyrocket.ui.app.TabAnimation
 import ing.fuyaoskyrocket.ui.app.pageFrame
-import ing.fuyaoskyrocket.ui.material.MaterialDirectoryRow
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 @Composable
@@ -41,26 +37,14 @@ fun FuyaoIconToggle(checked: Boolean, onChange: (Boolean) -> Unit, label: String
 fun FuyaoFloatingAction(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val clearance = maxOf(LocalDockHeight.current, WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding())
     Box(modifier.padding(bottom = clearance).padding(16.dp)) {
-        when (AppUiTheme.policy.controls) {
-            AppControlFamily.Material3 -> ExtendedFloatingActionButton(onClick) { Text(label) }
-            AppControlFamily.Material2 -> androidx.compose.material.ExtendedFloatingActionButton(
-                text = { androidx.compose.material.Text(label) }, onClick = onClick)
-            else -> FuyaoButton(label, onClick)
-        }
+        skin.renderFloatingAction(label, onClick)
     }
 }
 
 @Composable
 fun FuyaoBadge(count: Int) {
-    if (count > 0 && AppUiTheme.policy.controls == AppControlFamily.Mochi) {
-        ui.feice.mochi.basic.MochiBadge(count.toString())
-        return
-    }
-    if (count > 0) {
-        val palette = AppUiTheme.palette
-        FuyaoText(count.toString(), Modifier.clip(CircleShape).background(palette.accent)
-            .padding(horizontal = 8.dp, vertical = 2.dp), color = palette.onAccent, style = AppUiTheme.textStyles.label)
-    }
+    if (count <= 0) return
+    skin.renderBadge(count)
 }
 
 @Composable
@@ -88,18 +72,7 @@ fun FuyaoListRow(
     title: String, value: String?, onClick: () -> Unit, enabled: Boolean = true,
     groupIndex: Int = 0, groupSize: Int = 1, materialIcon: ImageVector?,
 ) {
-    when {
-        AppUiTheme.policy.controls == AppControlFamily.Material3 ->
-            MaterialDirectoryRow(title, value, enabled, groupIndex, groupSize, materialIcon, null, onClick)
-        AppUiTheme.policy.controls == AppControlFamily.Mochi ->
-            ui.feice.mochi.list.MochiListRow(title, subtitle = value, enabled = enabled, chevron = true,
-                leading = preferenceLeading(materialIcon, enabled), onClick = onClick)
-        AppUiTheme.policy.controls == AppControlFamily.Miuix ->
-            top.yukonga.miuix.kmp.preference.ArrowPreference(title = title, summary = value, enabled = enabled,
-                startAction = preferenceLeading(materialIcon, enabled), onClick = onClick)
-        else -> FuyaoPreference(title, if (enabled) Modifier else Modifier.semantics { disabled() },
-            value, onClick = if (enabled) onClick else null)
-    }
+    skin.renderListRow(title, value, onClick, enabled, groupIndex, groupSize, materialIcon)
 }
 
 /** Only the handle owns drag. The caller decides if and where to move the stable row. */
@@ -143,7 +116,7 @@ fun FuyaoPager(state: PagerState, onSettled: (Int) -> Unit, content: @Composable
             }
         }
     }
-    val fade = AppUiTheme.style.effects && LocalAppMotionEnabled.current && LocalTabAnimation.current == TabAnimation.Fade
+    val fade = AppUiTheme.capabilities.motion && LocalAppMotionEnabled.current && LocalTabAnimation.current == TabAnimation.Fade
     HorizontalPager(state) { index ->
         Box(Modifier.pageFrame(state, index, fade, record = false), propagateMinConstraints = true) { content(index) }
     }
@@ -167,19 +140,7 @@ fun FuyaoConfirmDialog(visible: Boolean, title: String, message: String, accept:
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
 fun FuyaoTooltip(label: String, content: @Composable () -> Unit) {
-    if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
-        ui.feice.mochi.basic.MochiTooltip(label, content = content)
-        return
-    }
-    if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
-        TooltipBox(TooltipDefaults.rememberPlainTooltipPositionProvider(),
-            tooltip = { PlainTooltip { Text(label) } }, state = rememberTooltipState(), content = content)
-    } else {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            content()
-            FuyaoText(label, style = AppUiTheme.textStyles.label)
-        }
-    }
+    skin.renderTooltip(label, content)
 }
 
 @Composable
@@ -193,15 +154,7 @@ fun FuyaoLoading(message: String) {
 
 @Composable
 fun FuyaoEmptyState(message: String, action: String, onClick: () -> Unit) {
-    if (AppUiTheme.policy.controls == AppControlFamily.Mochi) {
-        ui.feice.mochi.basic.MochiEmptyState(message, Modifier.padding(16.dp),
-            action = { FuyaoButton(action, onClick) })
-        return
-    }
-    Column(Modifier.padding(16.dp)) {
-        FuyaoText(message)
-        FuyaoButton(action, onClick)
-    }
+    skin.renderEmptyState(message, action, onClick)
 }
 
 @Composable

@@ -86,7 +86,7 @@ fun FuyaoNavHost(
     val current by controller.currentBackStackEntryAsState()
     val previous = controller.previousBackStackEntry
     val customBack = current?.let { from -> previous?.let { transition(from, it) } } != null
-    val scale = if (!customBack && owner != null && value.style.effects && value.backAnimation == BackAnimation.Scale && motion)
+    val scale = if (!customBack && owner != null && value.style.capabilities.motion && value.backAnimation == BackAnimation.Scale && motion)
         remember(controller, direction, owner) { ScaleHost(controller, direction, owner) } else null
     PredictiveBackHandler(enabled = scale != null && current != null && controller.previousBackStackEntry != null) {
         if (scale != null) scale.forward(it) else it.collect {}

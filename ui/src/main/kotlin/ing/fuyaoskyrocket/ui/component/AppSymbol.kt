@@ -2,9 +2,6 @@ package ing.fuyaoskyrocket.ui.component
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
-import ing.fuyaoskyrocket.ui.AppUiTheme
-import ing.fuyaoskyrocket.ui.material.materialSymbolVector
-import ing.fuyaoskyrocket.ui.miuix.miuixSymbolVector
 
 /**
  * Named app-chrome glyphs, deliberately not [ImageVector]s: business code asks
@@ -52,8 +49,4 @@ enum class AppSymbol {
  */
 @Composable
 fun AppSymbolVector(symbol: AppSymbol): ImageVector =
-    if (AppUiTheme.icons.source == ing.fuyaoskyrocket.ui.IconSource.Miuix) {
-        symbol.miuixSymbolVector()
-    } else {
-        symbol.materialSymbolVector()
-    }
+    skin.vector(symbol)

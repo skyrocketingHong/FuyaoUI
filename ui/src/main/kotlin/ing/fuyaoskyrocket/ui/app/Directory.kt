@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.FilterList
 import androidx.compose.runtime.*
@@ -13,12 +12,9 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.R
-import ing.fuyaoskyrocket.ui.material.MaterialDirectoryRow
 import ing.fuyaoskyrocket.ui.component.*
 import kotlinx.coroutines.launch
 
@@ -54,7 +50,7 @@ internal fun SelectionBar(state: DirectoryState, body: PageBody.Directory) {
     val select = stringResource(if (all) R.string.fuyao_clear_selection else R.string.fuyao_select_all)
     FuyaoSelectionBar(stringResource(R.string.fuyao_selected, selected.size), state::close) {
         val toggle = { state.selected = if (all) emptySet() else available }
-        if (AppUiTheme.policy.controls == AppControlFamily.Eclair) FuyaoButton(select, toggle)
+        if (AppUiTheme.capabilities.bottomSelection) FuyaoButton(select, toggle)
         else FuyaoToolbarAction(if (all) AppSymbol.Close else AppSymbol.SelectAll, select, toggle)
         if (selected.isNotEmpty()) body.batchAction?.let { ActionEntry(it(selected), toolbar = true) }
     }
@@ -67,7 +63,6 @@ internal fun Directory(
 ) {
     val entries = remember(body, state.query, state.filter) { body.filtered(state.query, state.filter) }
     val groups = remember(entries) { entries.groupBy { it.group } }
-    val cards = AppUiTheme.style.effects && AppUiTheme.style != FuyaoStyle.MATERIAL3_EXPRESSIVE
     val scope = rememberCoroutineScope()
     val reset = { state.query = ""; state.filter = ""; scope.launch { scroll.scrollToItem(0) }; Unit }
     LaunchedEffect(entries) {
@@ -84,24 +79,14 @@ internal fun Directory(
                 }
             }
             groups.forEach { (title, items) ->
-                if (cards) {
-                    // Bound the amount of work per lazy item even for an ungrouped directory.
-                    items.chunked(16).forEachIndexed { block, rows ->
-                        item("group:$title:$block") {
-                            FuyaoSettingsGroup(if (block == 0) title else "", animateListRow()) {
-                                rows.forEachIndexed { i, item ->
-                                    key(item.id) { DirectoryRow(item, i, rows.size, state, open) }
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    if (title.isNotBlank()) item("heading:$title") {
-                        val inset = AppUiTheme.spacing.paneOuterInset
-                        FuyaoSectionHeading(title, animateListRow(Modifier.padding(horizontal = inset)))
-                    }
-                    itemsIndexed(items, key = { _, item -> "row:" + item.id }) { i, item ->
-                        Box(animateListRow()) { DirectoryRow(item, i, items.size, state, open) }
+                if (title.isNotBlank()) item("heading:$title", contentType = "heading") {
+                    FuyaoSectionHeading(title, animateListRow(Modifier.padding(horizontal = AppUiTheme.spacing.paneOuterInset)))
+                }
+                // One lazy item per business ID in every skin. Changing the surface can
+                // never reinterpret a block index as a row index or reset the anchor.
+                itemsIndexed(items, key = { _, item -> "row:" + item.id }, contentType = { _, _ -> "entry" }) { i, item ->
+                    skin.directoryFrame(i, items.size, animateListRow()) {
+                        DirectoryRow(item, i, items.size, state, open)
                     }
                 }
             }
@@ -118,18 +103,10 @@ private fun DirectoryRow(item: AppEntry, index: Int, count: Int, state: Director
             state.selected = if (add) state.selected + item.id else state.selected - item.id
         }
     }
-    if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
-        MaterialDirectoryRow(item.title, item.summary, item.enabled, index, count, item.materialIcon,
-            checked.takeIf { state.selecting }) {
-            if (state.selecting) change(!checked) else open(item.id)
-        }
-    } else if (!state.selecting) {
+    if (!state.selecting) {
         FuyaoListRow(item.title, item.summary, { open(item.id) }, item.enabled, index, count, item.materialIcon)
     } else {
-        FuyaoPreference(item.title, Modifier.toggleable(checked, enabled = item.enabled, role = Role.Checkbox,
-            onValueChange = change), summary = item.summary, leading = preferenceLeading(item.materialIcon, item.enabled), trailing = {
-            Box(Modifier.clearAndSetSemantics {}) { FuyaoCheckbox(checked, null, enabled = item.enabled) }
-        })
+        skin.selectableRow(item, index, count, checked, change)
     }
 }
 
@@ -161,8 +138,7 @@ private fun DirectoryControls(body: PageBody.Directory, state: DirectoryState, e
                     })
                 }
             }
-            AppUiTheme.policy.controls == AppControlFamily.Miuix ||
-                AppUiTheme.policy.controls == AppControlFamily.Mochi -> FuyaoSettingsGroup("") {
+            AppUiTheme.capabilities.preferenceFilter -> FuyaoSettingsGroup("") {
                 FuyaoChoicePreference(stringResource(R.string.fuyao_filter), selected.value, filters,
                     { id, _ -> state.filter = id }, materialIcon = Icons.TwoTone.FilterList)
             }

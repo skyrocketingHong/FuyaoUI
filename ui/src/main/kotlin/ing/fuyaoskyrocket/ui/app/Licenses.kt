@@ -72,7 +72,7 @@ internal fun Licenses(about: About, back: () -> Unit, read: (License) -> Unit) {
             for (repo in listOf("LibChecker/LibChecker", "wxxsfxyzm/InstallerX-Revived",
                 "feice11/mochi-compose", "Kyant0/AndroidLiquidGlass", "compose-miuix-ui/miuix", "NextAlone/Nagram",
                 "concord-net/FlClash", "chen08209/prism_ui")) {
-                val name = if (repo == "compose-miuix-ui/miuix") FuyaoStyle.MIUIX.label else repo.substringAfter('/')
+                val name = if (repo == "compose-miuix-ui/miuix") "Miuix" else repo.substringAfter('/')
                 add(Credit(name, repo, "https://github.com/$repo"))
             }
         }.distinctBy { it.url ?: it.name }

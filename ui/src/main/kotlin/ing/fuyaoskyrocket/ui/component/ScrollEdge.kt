@@ -1,5 +1,6 @@
 package ing.fuyaoskyrocket.ui.component
 
+import ing.fuyaoskyrocket.ui.capabilities
 import android.os.Build
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.lazy.LazyListState
@@ -38,7 +39,7 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
     val appearance = LocalAppearance.current
     if (!height.isSpecified || height < 0.dp) return this
     if (!safe || Build.VERSION.SDK_INT < 31 || !LocalView.current.isHardwareAccelerated ||
-        !appearance.style.effects) return protectChrome(height)
+        !appearance.style.capabilities.backdrop) return protectChrome(height)
 
     // LibChecker animates the preference change, not the scroll distance. A
     // viewport below a fixed preview has zero overlap but still owns its 32 dp fade.

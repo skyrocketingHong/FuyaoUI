@@ -136,6 +136,7 @@ class AppUiThemeValues internal constructor(
     metrics: AppUiMetrics,
     policy: AppPresentationPolicy,
 ) {
+    internal val renderers = ing.fuyaoskyrocket.ui.component.renderersFor(policy.controls)
     val spec = makeThemeSpec(palette, textStyles, style, metrics, policy)
     val palette get() = spec.colors
     val textStyles get() = spec.typography

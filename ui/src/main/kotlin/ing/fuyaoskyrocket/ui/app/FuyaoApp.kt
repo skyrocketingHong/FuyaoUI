@@ -102,7 +102,7 @@ private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
     val selecting = root?.body is PageBody.Directory && directoryStates[selected]?.selecting == true
     val scope = key(entry, pager) { rememberCoroutineScope() }
     val motion = LocalAppMotionEnabled.current
-    val effect = if (appearance.style.effects) LocalTabAnimation.current else TabAnimation.Slide
+    val effect = if (appearance.style.capabilities.motion) LocalTabAnimation.current else TabAnimation.Slide
     val activity = LocalActivity.current
     val view = LocalView.current
     val activeDetail = entry?.arguments?.getString("id")
@@ -225,7 +225,7 @@ private fun PageTitle(page: AppPage, state: DirectoryState, settings: (() -> Uni
                 { state.selecting = true }, enabled = body.entries.any { it.enabled })
             if (settings != null) FuyaoToolbarAction(AppSymbol.Settings, stringResource(R.string.fuyao_settings), settings)
         })
-    if (body is PageBody.Workspace && body.compactTitle && AppUiTheme.style.effects) {
+    if (body is PageBody.Workspace && body.compactTitle && AppUiTheme.capabilities.collapsingTitle) {
         // Fixed tools have no collapsing title or outer vertical scroll. Results
         // can scroll without changing the image bounds under the user's finger.
         Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 4.dp),
@@ -262,9 +262,12 @@ private fun Screen(
     FuyaoBackHandler(active && body is PageBody.Directory && (selecting || state.query.isNotEmpty())) {
         if (selecting) state.close() else state.query = ""
     }
-    val classic = AppUiTheme.policy.controls == AppControlFamily.Eclair
-    val selection: @Composable () -> Unit = {
-        if (body is PageBody.Directory) SelectionBar(state, body)
+    val classic = AppUiTheme.capabilities.bottomSelection
+    // The action (including an outstanding confirmation) moves between slots.
+    val selection = remember(state) {
+        movableContentOf<PageBody> { current ->
+            if (current is PageBody.Directory) SelectionBar(state, current)
+        }
     }
     val capture = if (body.safeToRecord) Modifier.FuyaoNavigationBackdrop() else Modifier
     BoxWithConstraints(Modifier.fillMaxSize().then(capture)) {
@@ -279,11 +282,11 @@ private fun Screen(
                 compareAction != null || body is PageBody.Directory && (body.selectable || body.batchAction != null))
         FuyaoScaffold(safeToRecord = glass, topBar = {
             when {
-                selecting && !classic -> selection()
+                selecting && !classic -> selection(body)
                 selecting -> FuyaoTopAppBar(page.title)
                 !tabs -> PageTitle(page, state, settings, back, compareAction)
             }
-        }, bottomBar = if (selecting && classic) selection else null) { padding ->
+        }, bottomBar = if (selecting && classic) ({ selection(body) }) else null) { padding ->
             when (body) {
                 is PageBody.Directory -> Directory(body, state, list, padding, open)
                 is PageBody.Form -> FormBody(body, padding, wide && compare, open, appearance, catalog)

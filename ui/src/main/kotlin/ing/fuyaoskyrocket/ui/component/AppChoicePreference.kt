@@ -1,15 +1,5 @@
 package ing.fuyaoskyrocket.ui.component
 
-import kotlinx.collections.immutable.toImmutableList
-import ui.feice.mochi.basic.MochiDropdown
-import ui.feice.mochi.basic.MochiItem
-import ui.feice.mochi.list.MochiListDefaults
-import ui.feice.mochi.list.MochiListRow
-import ui.feice.mochi.list.mochiListDivider
-import ui.feice.mochi.theme.MochiTheme
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.calculateEndPadding
@@ -31,8 +21,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import ing.fuyaoskyrocket.ui.AppControlFamily
-import ing.fuyaoskyrocket.ui.material.MaterialRadioRow
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.InputMode
@@ -41,7 +29,6 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.AppSpacing
 import ing.fuyaoskyrocket.ui.AppUiTheme
 import kotlinx.coroutines.CoroutineScope
@@ -97,50 +84,12 @@ internal fun <T : Any> ChoicePreference(
 ) {
     require(options.isNotEmpty() && options.map { it.value }.distinct().size == options.size)
     require(options.any { it.value == selected })
-    if (AppUiTheme.policy.controls == AppControlFamily.Mochi && preview == null &&
-        options.size <= 6 && options.all { it.summary == null && it.section == null }) {
-        val trigger = remember { FocusRequester() }
-        var expanded by remember { mutableStateOf(false) }
-        val index = options.indexOfFirst { it.value == selected }
-        val inset = mochiTitleInset(materialIcon)
-        BoxWithConstraints(modifier.fillMaxWidth().mochiListDivider(inset)) {
-            val value = options[index].title
-            val body = MochiTheme.textStyles.body
-            val measurer = rememberTextMeasurer()
-            val density = LocalDensity.current
-            fun width(text: String) = with(density) {
-                measurer.measure(text, style = body, softWrap = false).size.width.toDp()
-            }
-            // Native trailing values are single-line and capped at 168 dp.
-            val valueWidth = width(value)
-            val stacked = valueWidth > 168.dp ||
-                inset + width(title) + MochiListDefaults.SymbolGap + valueWidth + MochiListDefaults.RowPadding > maxWidth
-            MochiDropdown(expanded, { expanded = it }, options.map { MochiItem(it.title) }.toImmutableList(),
-                onItemClick = { i ->
-                    expanded = false
-                    if (i != index) onSelected(options[i].value, trigger)
-                }, selectedIndex = index, modifier = Modifier.fillMaxWidth().focusRequester(trigger),
-                buttonPadding = PaddingValues(0.dp)) {
-                // One interactive anchor. Let the non-clickable native row own all content insets.
-                Box(Modifier.weight(1f)) {
-                    MochiListRow(title, leading = preferenceLeading(materialIcon),
-                        value = value.takeUnless { stacked }, subtitle = value.takeIf { stacked })
-                }
-            }
+    if (preview == null && options.size <= skin.inlineChoiceLimit &&
+        options.all { it.summary == null && it.section == null }) {
+        skin.renderInlineChoice(title, options.map { it.title }, options.indexOfFirst { it.value == selected },
+            modifier, materialIcon) { index, trigger ->
+            options.getOrNull(index)?.takeIf { it.value != selected }?.let { onSelected(it.value, trigger) }
         }
-        return
-    }
-    if (preview == null && AppUiTheme.policy.controls == AppControlFamily.Miuix && options.all { it.summary == null && it.section == null }) {
-        val trigger = remember { FocusRequester() }
-        // Our scaffold owns insets and navigation, but it is not a miuix popup host.
-        // WindowDropdownPreference also works inside sheets and embedded pages.
-        top.yukonga.miuix.kmp.preference.WindowDropdownPreference(
-            title = title, items = options.map { it.title }, selectedIndex = options.indexOfFirst { it.value == selected },
-            modifier = modifier.focusRequester(trigger), startAction = preferenceLeading(materialIcon),
-            onSelectedIndexChange = { index ->
-                options.getOrNull(index)?.takeIf { it.value != selected }?.let { onSelected(it.value, trigger) }
-            },
-        )
         return
     }
     val keyboardFocus = remember { ChoiceSheetKeyboardFocus() }
@@ -161,7 +110,7 @@ internal fun <T : Any> ChoicePreference(
             visible = true
         },
         leading = if (preview == null) preferenceLeading(materialIcon) else ({ LiveThumbnail { preview(selected) } }),
-        trailing = if (continuousRows || AppUiTheme.policy.controls == AppControlFamily.Material3) null else {
+        trailing = if (continuousRows || skin.segmented) null else {
             {
                 FuyaoIcon(
                     imageVector = AppSymbolVector(AppSymbol.Forward),
@@ -246,13 +195,8 @@ internal fun <T : Any> ChoicePreference(
                     val leading: (@Composable () -> Unit)? = if (preview == null) null else ({
                         LiveThumbnail { preview(option.value) }
                     })
-                    if (AppUiTheme.policy.controls == AppControlFamily.Material3) {
-                        MaterialRadioRow(option.title, option.value == selected, choose,
-                            focus.padding(horizontal = ChoiceSheetOuterInset), summary = option.summary, leading = leading)
-                    } else {
-                        FuyaoChoiceRow(option.title, option.summary, option.value == selected, choose,
-                            modifier = focus, leading = leading, titleMaxLines = Int.MAX_VALUE, subtitleMaxLines = Int.MAX_VALUE)
-                    }
+                    val row = if (skin.segmented) focus.padding(horizontal = ChoiceSheetOuterInset) else focus
+                    skin.radioRow(option.title, option.summary, option.value == selected, choose, row, leading)
                 }
             }
         }
