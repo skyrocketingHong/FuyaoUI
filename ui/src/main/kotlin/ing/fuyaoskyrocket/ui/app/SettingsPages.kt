@@ -1,5 +1,6 @@
 package ing.fuyaoskyrocket.ui.app
 
+import ing.fuyaoskyrocket.ui.component.delete.*
 import android.content.SharedPreferences
 import android.os.Build
 import androidx.core.content.edit
@@ -131,6 +132,7 @@ internal fun MotionSettings(binding: SettingsBinding, destinations: List<Destina
             }
         }
         }
+        if (value.motion) DeleteSettings(binding.store)
         Sections(binding.motionOptions, open)
         if (!value.style.capabilities.motion) return@SettingsPage
         val finishes = skin.finishes
@@ -200,6 +202,32 @@ private fun NavigationControls(
             ParameterSlider(stringResource(R.string.fuyao_glass_opacity), value.barOpacity, 10..100, "%",
                 materialIcon = Icons.TwoTone.Opacity) {
                 if (selected == 1) change(value.copy(barOpacity = it))
+            }
+        }
+    }
+}
+
+@Composable
+private fun DeleteSettings(store: SharedPreferences) {
+    val motion = LocalDeleteMotion.current
+    val hardware = Build.VERSION.SDK_INT >= 33 && androidx.compose.ui.platform.LocalView.current.isHardwareAccelerated
+    FuyaoSettingsGroup(stringResource(R.string.fuyao_delete_motion)) {
+        val effects = stringArrayResource(R.array.fuyao_delete_styles)
+        FuyaoChoicePreference(stringResource(R.string.fuyao_delete_style), motion.exit,
+            Exit.entries.filter { it != Exit.Fade }.map { AppPreferenceOption(it, effects[it.ordinal]) },
+            { value, _ -> store.edit { putString(DeleteMotion.Style, value.name) } }, Icons.TwoTone.Delete)
+        if (motion.exit != Exit.Off && (!motion.exit.fire || hardware)) {
+            if (motion.exit != Exit.Blocks) {
+                val colors = stringArrayResource(R.array.fuyao_delete_colors)
+                FuyaoChoicePreference(stringResource(R.string.fuyao_delete_color), motion.ink,
+                    Ink.entries.map { AppPreferenceOption(it, colors[it.ordinal]) },
+                    { value, _ -> store.edit { putString(DeleteMotion.Color, value.name) } }, Icons.TwoTone.ColorLens)
+            }
+            FuyaoSwitchPreference(stringResource(R.string.fuyao_delete_link), motion.neighbors,
+                { store.edit { putBoolean(DeleteMotion.Link, it) } }, Icons.TwoTone.SwapVert)
+            if (motion.exit.fire && hardware) {
+                FuyaoSwitchPreference(stringResource(R.string.fuyao_delete_heat), motion.heat,
+                    { store.edit { putBoolean(DeleteMotion.Heat, it) } }, Icons.TwoTone.Waves)
             }
         }
     }

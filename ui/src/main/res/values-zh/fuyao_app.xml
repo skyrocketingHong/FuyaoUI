@@ -222,4 +222,22 @@
         <item>Mochi 厚玻璃</item>
         <item>Mochi 毛玻璃</item>
     </string-array>
+    <string name="fuyao_delete_motion">删除动效</string>
+    <string name="fuyao_delete_style">删除效果</string>
+    <string name="fuyao_delete_color">动效配色</string>
+    <string name="fuyao_delete_link">相邻条目联动</string>
+    <string name="fuyao_delete_heat">热浪扭曲</string>
+    <string name="fuyao_delete_announcement">已删除条目</string>
+    <string-array name="fuyao_delete_styles">
+        <item>燃烧</item>
+        <item>焰羽</item>
+        <item>方块爆散</item>
+        <item>贴纸撕离</item>
+        <item>关闭</item>
+    </string-array>
+    <string-array name="fuyao_delete_colors">
+        <item>混合配色</item>
+        <item>跟随主题</item>
+        <item>固定配色</item>
+    </string-array>
 </resources>

@@ -15,11 +15,11 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&amp;logoColor=white" alt="Android 8.0+">
   <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4" alt="Jetpack Compose">
-  <img src="https://img.shields.io/badge/version-27.1.1-blue" alt="Version 27.1.1">
+  <img src="https://img.shields.io/badge/version-27.2.0-blue" alt="Version 27.2.0">
   <a href="NOTICE"><img src="https://img.shields.io/badge/licenses-see%20NOTICE-lightgrey" alt="Licenses in NOTICE"></a>
 </p>
 
-Fuyao UI provides a unified component layer, app shell, settings stack, progressive top-edge blur, optional liquid-glass navigation, and audio spectrum UI for Fuyao Android apps. The companion **Catalog** app lets you search, inspect, and compare all 12 styles and 105 indexed UI behaviors side by side.
+Fuyao UI provides a unified component layer, app shell, settings stack, progressive top-edge blur, optional liquid-glass navigation, and audio spectrum UI for Fuyao Android apps. The companion **Catalog** app lets you search, inspect, and compare all 12 styles and 107 indexed UI behaviors side by side.
 
 ## Features
 
@@ -27,7 +27,7 @@ Fuyao UI provides a unified component layer, app shell, settings stack, progress
 - **Unified app shell & shared pages**: Ready-to-use paged/non-paged navigation, settings (personalization, app language picker, accent colors, 7 back transitions, splash-screen duration), About, searchable Open Source Licenses, value tables, and form fields.
 - **Progressive top-edge blur & liquid glass**: LibChecker-based progressive blur under the status bar on Android 13+ (with layered fallback on Android 12), plus optional `liquidglass` toolbar buttons, dock, and live 19-parameter glass editor (API 33+, explicit SDR sampling only).
 - **ALWave audio spectrum**: Standalone `alwave` module providing the Kotlin capsule spectrum view and tuning controls without requiring microphone permission in the library itself.
-- **Interactive Catalog**: Browse 22 control groups and 11 scenes. Find all 105 [original IDs](docs/Components.md) in their respective directories. Each comparison pane owns its own style and sample state while Settings keeps the app style.
+- **Interactive Catalog**: Browse 22 control groups and 11 scenes. Find all 107 [original IDs](docs/Components.md) in their respective directories. Each comparison pane owns its own style and sample state while Settings keeps the app style.
 
 ## Prerequisites & Quick Start
 
@@ -53,11 +53,11 @@ Select an ABI using `output-metadata.json`. See [packaging](docs/Integration.md#
 
 ## Quick Integration
 
-Artifacts are published locally to `build/repository` under group `ing.fuyaoskyrocket.ui` (version `27.1.1`; no public Maven repository is configured):
+Artifacts are published locally to `build/repository` under group `ing.fuyaoskyrocket.ui` (version `27.2.0`; no public Maven repository is configured):
 
-- **Standard apps**: Depend on `ing.fuyaoskyrocket.ui:ui:27.1.1` and extend `FuyaoActivity`.
-- **Glass toolbar or dock**: Depend on `ing.fuyaoskyrocket.ui:liquidglass:27.1.1` and extend `FuyaoGlassActivity` (replaces the base coordinate—no duplicate declaration needed).
-- **Audio spectrum**: Add `ing.fuyaoskyrocket.ui:alwave:27.1.1` (depends on `ui`; see [docs/ALWave.md](docs/ALWave.md)).
+- **Standard apps**: Depend on `ing.fuyaoskyrocket.ui:ui:27.2.0` and extend `FuyaoActivity`.
+- **Glass toolbar or dock**: Depend on `ing.fuyaoskyrocket.ui:liquidglass:27.2.0` and extend `FuyaoGlassActivity` (replaces the base coordinate—no duplicate declaration needed).
+- **Audio spectrum**: Add `ing.fuyaoskyrocket.ui:alwave:27.2.0` (depends on `ui`; see [docs/ALWave.md](docs/ALWave.md)).
 
 Return an `AppSpec` describing your pages, settings, and callbacks. The library handles navigation, insets, headings, preferences, About, licenses, and predictive back, while your app owns business data, permissions, and actions. Existing navigation graphs can embed `SettingsPages`, `FuyaoSettings`, `FuyaoScreen`, `FuyaoScaffold`, or `FuyaoGlassNavigation` incrementally.
 
@@ -92,7 +92,7 @@ See [docs/AppDesign.md](docs/AppDesign.md) for complete setup snippets and page 
 - [Application Integration & Page Design](docs/AppDesign.md) — page placement, starter snippets, Material 3 settings, and glass tuning
 - [Integration, Local Publishing & Acceptance](docs/Integration.md) — local Maven repo, consumer builds, [app language setup](docs/Integration.md#app-language), [dependency updates](docs/Integration.md#updates), and QA checklists
 - [ALWave Capsule Spectrum](docs/ALWave.md) — audio spectrum integration, threading rules, and upstream sync
-- [Component Index](docs/Components.md) & [Component Mapping CSV](docs/组件映射.csv) — all 105 UI behaviors mapped to source files and theme targets
+- [Component Index](docs/Components.md) & [Component Mapping CSV](docs/组件映射.csv) — all 107 UI behaviors mapped to source files and theme targets
 - [Changelog](CHANGELOG.md) — release history and net changes
 
 ## Attribution & Licenses

@@ -224,4 +224,22 @@
         <item>Mochi grueso</item>
         <item>Mochi esmerilado</item>
     </string-array>
+    <string name="fuyao_delete_motion">Animación de eliminación</string>
+    <string name="fuyao_delete_style">Efecto</string>
+    <string name="fuyao_delete_color">Colores</string>
+    <string name="fuyao_delete_link">Animar elementos cercanos</string>
+    <string name="fuyao_delete_heat">Distorsión por calor</string>
+    <string name="fuyao_delete_announcement">Elemento eliminado</string>
+    <string-array name="fuyao_delete_styles">
+        <item>Quemar</item>
+        <item>Llama</item>
+        <item>Bloques</item>
+        <item>Despegar</item>
+        <item>Desactivado</item>
+    </string-array>
+    <string-array name="fuyao_delete_colors">
+        <item>Mixtos</item>
+        <item>Según el tema</item>
+        <item>Fijos</item>
+    </string-array>
 </resources>

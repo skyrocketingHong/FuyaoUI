@@ -15,11 +15,11 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&amp;logoColor=white" alt="Android 8.0+">
   <img src="https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4" alt="Jetpack Compose">
-  <img src="https://img.shields.io/badge/version-27.1.1-blue" alt="版本 27.1.1">
+  <img src="https://img.shields.io/badge/version-27.2.0-blue" alt="版本 27.2.0">
   <a href="NOTICE"><img src="https://img.shields.io/badge/licenses-see%20NOTICE-lightgrey" alt="许可见 NOTICE"></a>
 </p>
 
-Fuyao UI 为扶摇系列 Android 应用提供统一组件层、整应用骨架、设置与关于页、顶部渐进式模糊、可选液态玻璃导航和音频频谱控件。配套的 **Catalog** 演示应用支持检索、试玩和双栏对比全部 12 套主题与 105 类组件行为。
+Fuyao UI 为扶摇系列 Android 应用提供统一组件层、整应用骨架、设置与关于页、顶部渐进式模糊、可选液态玻璃导航和音频频谱控件。配套的 **Catalog** 演示应用支持检索、试玩和双栏对比全部 12 套主题与 107 类组件行为。
 
 ## 主要特性
 
@@ -27,7 +27,7 @@ Fuyao UI 为扶摇系列 Android 应用提供统一组件层、整应用骨架�
 - **统一应用骨架与公共页面**：内置分页与非分页导航、完整设置页（外观、应用内语言切换、主题色与色板、7 种返回转场、启动屏时长）、关于页、可检索的许可与致谢页、参数表和表单控件。
 - **顶部渐进式模糊与液态玻璃**：Android 13+ 使用基于 LibChecker 的顶部渐进模糊（Android 12 提供分层回退）；`liquidglass` 模块提供顶部玻璃按钮、液态玻璃底栏及 19 项参数的实时玻璃调节页（API 33+，仅采样显式登记的安全 SDR 层）。
 - **ALWave 胶囊频谱**：独立 `alwave` 模块提供 Kotlin 胶囊频谱视图与调参界面，库本身不声明录音权限。
-- **交互式 Catalog**：“组件”收录 22 组控件，“场景”收录 11 个完整示例。105 个[原始标识](docs/Components_ZH.md)均可在所属目录检索。双栏对比时，每侧的风格和样例状态独立，设置页保持应用风格。
+- **交互式 Catalog**：“组件”收录 22 组控件，“场景”收录 11 个完整示例。107 个[原始标识](docs/Components_ZH.md)均可在所属目录检索。双栏对比时，每侧的风格和样例状态独立，设置页保持应用风格。
 
 ## 环境要求与快速开始
 
@@ -53,11 +53,11 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 
 ## 快速接入
 
-制品目前发布到本地 `build/repository`（坐标组 `ing.fuyaoskyrocket.ui`，版本 `27.1.1`，未配置公开 Maven 仓库）：
+制品目前发布到本地 `build/repository`（坐标组 `ing.fuyaoskyrocket.ui`，版本 `27.2.0`，未配置公开 Maven 仓库）：
 
-- **常规应用**：引用 `ing.fuyaoskyrocket.ui:ui:27.1.1`，继承 `FuyaoActivity`。
-- **液态玻璃顶栏或底栏**：改用 `ing.fuyaoskyrocket.ui:liquidglass:27.1.1`，继承 `FuyaoGlassActivity`（已包含基础依赖，无需重复声明 `ui`）。
-- **音频频谱**：按需添加 `ing.fuyaoskyrocket.ui:alwave:27.1.1`（依赖 `ui`，详见 [docs/ALWave_ZH.md](docs/ALWave_ZH.md)）。
+- **常规应用**：引用 `ing.fuyaoskyrocket.ui:ui:27.2.0`，继承 `FuyaoActivity`。
+- **液态玻璃顶栏或底栏**：改用 `ing.fuyaoskyrocket.ui:liquidglass:27.2.0`，继承 `FuyaoGlassActivity`（已包含基础依赖，无需重复声明 `ui`）。
+- **音频频谱**：按需添加 `ing.fuyaoskyrocket.ui:alwave:27.2.0`（依赖 `ui`，详见 [docs/ALWave_ZH.md](docs/ALWave_ZH.md)）。
 
 应用只需返回描述页面、设置和回调的 `AppSpec`，由库统一处理导航、安全区、标题、偏好、关于、许可和预测性返回，业务数据、权限与操作仍归应用管理。已有导航栈的应用也可以按需嵌入 `SettingsPages`、`FuyaoSettings`、`FuyaoScreen`、`FuyaoScaffold` 或 `FuyaoGlassNavigation`。
 
@@ -92,7 +92,7 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 - [整应用接入与页面规范](docs/AppDesign_ZH.md)：页面位置、零依赖示例、Material 3 设置规范与液态玻璃调参
 - [接入与验收](docs/Integration_ZH.md)：本地 Maven 制品、四端联调、[应用内语言配置](docs/Integration_ZH.md#app-language)、[依赖更新](docs/Integration_ZH.md#updates)与真机验收清单
 - [ALWave 胶囊频谱](docs/ALWave_ZH.md)：频谱控件接入、线程约定与上游同步
-- [组件索引](docs/Components_ZH.md)与[组件映射表](docs/组件映射.csv)：105 类组件及行为的源码入口与 12 套主题映射
+- [组件索引](docs/Components_ZH.md)与[组件映射表](docs/组件映射.csv)：107 类组件及行为的源码入口与 12 套主题映射
 - [更新日志](CHANGELOG_ZH.md)：版本历史与净变更说明
 
 ## 来源与许可

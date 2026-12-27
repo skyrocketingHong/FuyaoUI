@@ -4,6 +4,17 @@ English | [简体中文](./CHANGELOG_ZH.md)
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## 27.2.0 (Unreleased)
+
+### Added
+
+- Choose Burn, Plume, Blocks or Peel for deletions, select a palette and control nearby row motion and heat separately.
+- Confirm deletion and undo by stable ID. Grouped reorder rows follow the pointer and make room before release.
+
+### Changed
+
+- Connected list titles, icon previews, wide comparison panes and dependent settings. Standard Mochi navigation follows the pager and menus open from their anchor.
+
 ## 27.1.1 (2026-12-27)
 
 ### Added

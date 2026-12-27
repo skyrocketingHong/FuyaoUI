@@ -224,4 +224,22 @@
         <item>Mochi Dickglas</item>
         <item>Mochi Mattglas</item>
     </string-array>
+    <string name="fuyao_delete_motion">Löschanimation</string>
+    <string name="fuyao_delete_style">Effekt</string>
+    <string name="fuyao_delete_color">Farben</string>
+    <string name="fuyao_delete_link">Benachbarte Einträge animieren</string>
+    <string name="fuyao_delete_heat">Hitzeflimmern</string>
+    <string name="fuyao_delete_announcement">Eintrag gelöscht</string>
+    <string-array name="fuyao_delete_styles">
+        <item>Verbrennen</item>
+        <item>Flamme</item>
+        <item>Blöcke</item>
+        <item>Ablösen</item>
+        <item>Aus</item>
+    </string-array>
+    <string-array name="fuyao_delete_colors">
+        <item>Gemischt</item>
+        <item>Wie Design</item>
+        <item>Fest</item>
+    </string-array>
 </resources>

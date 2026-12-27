@@ -140,6 +140,24 @@ internal fun Sample(id: String) {
                 var rows by rememberSaveable { mutableStateOf(arrayListOf(0, 1, 2)) }
                 FuyaoListRow(title, times[rows.first()], toggle, materialIcon = Icons.Default.Notifications)
                 FuyaoPreference(label("Details", "详情"), trailing = { FuyaoRowAffordance(checked) }, onClick = toggle)
+                var deleted by rememberSaveable { mutableStateOf<Int?>(null) }
+                val visible = rows.filterNot { it == deleted }
+                val exits = rememberDeleteEffects(visible)
+                Column(Modifier.deleteViewport(exits)) {
+                    if (deleted != null) FuyaoTextButton(label("Undo", "撤销"), { deleted = null })
+                    visible.forEach { item ->
+                        key(item) {
+                            FuyaoPreference(times[item], Modifier.deleteRow(exits, item), trailing = {
+                                FuyaoIconButton({
+                                    exits.capture(item)
+                                    deleted = item
+                                }, enabled = deleted == null) {
+                                    AppSymbolIcon(AppSymbol.Delete, label("Delete", "删除"))
+                                }
+                            })
+                        }
+                    }
+                }
                 FuyaoReorderGroup {
                     rows.forEachIndexed { i, item ->
                         key(item) {

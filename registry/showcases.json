@@ -176,7 +176,8 @@
       "FuyaoListRow",
       "FuyaoReorderRow",
       "FuyaoRowAffordance",
-      "FuyaoReorderGroup"
+      "FuyaoReorderGroup",
+      "rememberDeleteEffects"
     ]
   },
   {

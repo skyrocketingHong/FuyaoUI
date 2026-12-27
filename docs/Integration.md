@@ -173,3 +173,11 @@ Build verification, device QA, and release publication are tracked separately (t
 - **Navigation, Preview & Glass**: Swipe across Components, Scenes, and Settings (quick reversal, cancel, independent scroll positions); verify local style/reminder edits in Scenes never mutate app style or splash duration; check glass defaults, edits, comparison, reset, cancel, and restart restore; verify heading/dock alignment in Colors and Grid previews.
 - **Haptics & feedback**: Fling the long Components list to both edges (and leave/return) checking system haptic settings and short-page silence; verify MD3 icons, switch glyphs, dynamic color, restricted palettes, all 7 back transitions + disabled mode, collapsing title, empty search feedback, and glass tab ticks (ticks on accepted taps and cell crossings only; silent on reselect, restore, and animation settle; accessibility selection updates on settle).
 - **Rollback safety**: Keep original host commits intact. If QA fails, discard the trial directory and stay on the previous dependencies—never wipe unknown preference values or user drafts.
+
+## Single deletion and reordering
+
+Call `rememberDeleteEffects(rows.map { it.id })` outside the list. Attach `Modifier.deleteViewport(effects)` to the scroll viewport and `Modifier.deleteRow(effects, row.id)` before row backgrounds and clipping. After confirmation call `effects.capture(row.id)` with optional `category` and `brand` colors, then perform the mutation immediately. Use `effects.cancel(row.id)` on failure or undo. Removing the stable ID starts the effect and restoring it cancels it. Supply authoritative membership even while loading or filtering. Keep swipe and batch operations separate.
+
+In native grids disable Compose recording with `privateContent = true`, verify the binding before calling `captureView(id, child, privateContent)`, and forward pixel scroll deltas. Always use true for private data. Each viewport supports three concurrent full effects. Burn, Plume and heat require hardware acceleration on Android 13 or newer. Disabling system animation removes the row immediately.
+
+Group keyed reorder rows in `FuyaoReorderGroup`. Check reversal, cancellation, one-step moves, accessibility actions and undo on the Catalog rows page.

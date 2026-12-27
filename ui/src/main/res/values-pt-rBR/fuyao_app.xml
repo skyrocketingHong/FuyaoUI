@@ -222,4 +222,22 @@
         <item>Mochi espesso</item>
         <item>Mochi fosco</item>
     </string-array>
+    <string name="fuyao_delete_motion">Animação de exclusão</string>
+    <string name="fuyao_delete_style">Efeito</string>
+    <string name="fuyao_delete_color">Cores</string>
+    <string name="fuyao_delete_link">Animar itens próximos</string>
+    <string name="fuyao_delete_heat">Distorção por calor</string>
+    <string name="fuyao_delete_announcement">Item excluído</string>
+    <string-array name="fuyao_delete_styles">
+        <item>Queimar</item>
+        <item>Chama</item>
+        <item>Blocos</item>
+        <item>Descolar</item>
+        <item>Desativado</item>
+    </string-array>
+    <string-array name="fuyao_delete_colors">
+        <item>Mistas</item>
+        <item>Seguir tema</item>
+        <item>Fixas</item>
+    </string-array>
 </resources>

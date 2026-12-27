@@ -1,5 +1,6 @@
 package ing.fuyaoskyrocket.ui
 
+import ing.fuyaoskyrocket.ui.component.delete.*
 import android.content.SharedPreferences
 import android.view.Window
 import androidx.compose.animation.core.Animatable
@@ -66,6 +67,7 @@ private fun StoredAppearance(
         LocalGlassStyle provides effects.glass,
         LocalGlassFinish provides effects.finish,
         LocalTabAnimation provides effects.tabs,
+        LocalDeleteMotion provides effects.deletion,
         LocalExitDirection provides effects.direction,
     ) {
         content(current) { next ->

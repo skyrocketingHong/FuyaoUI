@@ -26,7 +26,7 @@ Mochi uses its native progressive blur and local backdrops with Kyant lenses. Wi
 | **Settings → Appearance** | Display mode (tappable thumbnails; Auto previews light and dark together), pure black, vintage fonts, and progressive top blur. |
 | **Settings → Design style** | All installed styles on one flat page grouped by Classic Android, Holo, Material Design, Material 3, Xiaomi and Mochi; IDs, sources, and preferences stay flat. |
 | **Settings → Accent color** | Live swatches, wallpaper/manual source, palettes, and color-specification notes where supported. |
-| **Settings → Navigation and motion** | Dock style and back transitions for multi-destination modern apps (**Page motion** for single-destination apps; single animation toggle for vintage styles). |
+| **Settings → Navigation and motion** | Dock style and back transitions for multi-destination modern apps (**Page motion** for single-destination apps; global animation toggle and deletion effects for vintage styles). |
 | **Settings → Customize liquid glass** | Shown when `liquidglass` is included on an eligible theme with multiple destinations. Uses its own preview selection so taps and drags stay inside the editor. |
 | **Settings → Splash screen duration** | Defaults to `800 ms` (`0`, `300`, `500`, `800`, `1000`, `1500`, `2000`, `3000 ms`). Applies to a new window on cold or warm launch; `0` disables the hold. |
 | **Settings → About → Licenses and credits** | The shared page presents app identity, features, usage and build information. The shared template lists the installed build number, minimum and target SDKs, full Git hash and local build time. Use `buildInfo` only for additional host facts. Project sources, `credits`, native libraries and notices share a searchable directory. |
@@ -56,7 +56,7 @@ Mochi uses its native progressive blur and local backdrops with Kyant lenses. Wi
 
 New apps extend `FuyaoActivity` (or `FuyaoGlassActivity` for glass). Existing activities can call `FuyaoApp` in Compose with an app-specific preference store and `AppSpec`, embed `FuyaoScreen` inside `FuyaoTheme` to keep an existing nav graph, or use `FuyaoStyleHost` + `FuyaoStylePreference` for style selection alone. Always keep one navigation and inset owner per page.
 
-First publish the local Maven repo (see [Integration.md](Integration.md)) and pass `-PfuyaoRepository=<uri>`. The single-module starter below needs only `ing.fuyaoskyrocket.ui:ui:27.1.1` (replace example strings with localized resources in production; fresh samples match Catalog's 3 GB Gradle heap for Release shrinking):
+First publish the local Maven repo (see [Integration.md](Integration.md)) and pass `-PfuyaoRepository=<uri>`. The single-module starter below needs only `ing.fuyaoskyrocket.ui:ui:27.2.0` (replace example strings with localized resources in production; fresh samples match Catalog's 3 GB Gradle heap for Release shrinking):
 
 `gradle.properties`
 
@@ -101,7 +101,7 @@ android {
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
     } }
 }
-dependencies { implementation("ing.fuyaoskyrocket.ui:ui:27.1.1") }
+dependencies { implementation("ing.fuyaoskyrocket.ui:ui:27.2.0") }
 ```
 
 `src/main/res/values/styles.xml`

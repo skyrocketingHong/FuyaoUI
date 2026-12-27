@@ -108,3 +108,4 @@
 | [FuyaoStylePreference](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/AppearanceHost.kt) | `FuyaoStylePreference` | foundation, material, material3, miuix, mochi, preferences, icons, extended, miuixIcons |
 | [FuyaoGlassNavigation](../navigation/liquidglass/src/main/kotlin/GlassButton.kt) | `FuyaoGlassNavigation` | foundation, material3, backdrop, shapes, miuixMaterial |
 | [FuyaoReorderGroup](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/Actions.kt) | `FuyaoReorderGroup` | foundation, material, material3, miuix, mochi |
+| [rememberDeleteEffects](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/DeleteEffect.kt) | `rememberDeleteEffects` | foundation, material, material3, miuix, mochi |

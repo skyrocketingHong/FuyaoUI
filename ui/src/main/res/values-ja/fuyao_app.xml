@@ -222,4 +222,22 @@
         <item>Mochi 厚手</item>
         <item>Mochi すりガラス</item>
     </string-array>
+    <string name="fuyao_delete_motion">削除アニメーション</string>
+    <string name="fuyao_delete_style">削除効果</string>
+    <string name="fuyao_delete_color">配色</string>
+    <string name="fuyao_delete_link">隣の項目を連動させる</string>
+    <string name="fuyao_delete_heat">陽炎</string>
+    <string name="fuyao_delete_announcement">項目を削除しました</string>
+    <string-array name="fuyao_delete_styles">
+        <item>燃焼</item>
+        <item>炎</item>
+        <item>ブロック</item>
+        <item>シールをはがす</item>
+        <item>オフ</item>
+    </string-array>
+    <string-array name="fuyao_delete_colors">
+        <item>ミックス</item>
+        <item>テーマに合わせる</item>
+        <item>固定</item>
+    </string-array>
 </resources>

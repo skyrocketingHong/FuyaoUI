@@ -222,4 +222,22 @@
         <item>Mochi thick</item>
         <item>Mochi frosted</item>
     </string-array>
+    <string name="fuyao_delete_motion">Deletion motion</string>
+    <string name="fuyao_delete_style">Effect</string>
+    <string name="fuyao_delete_color">Colors</string>
+    <string name="fuyao_delete_link">Animate nearby items</string>
+    <string name="fuyao_delete_heat">Heat distortion</string>
+    <string name="fuyao_delete_announcement">Item deleted</string>
+    <string-array name="fuyao_delete_styles">
+        <item>Burn</item>
+        <item>Plume</item>
+        <item>Blocks</item>
+        <item>Peel</item>
+        <item>Off</item>
+    </string-array>
+    <string-array name="fuyao_delete_colors">
+        <item>Mixed</item>
+        <item>Follow theme</item>
+        <item>Fixed</item>
+    </string-array>
 </resources>

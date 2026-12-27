@@ -224,4 +224,22 @@
         <item>Mochi 두꺼운 유리</item>
         <item>Mochi 반투명 유리</item>
     </string-array>
+    <string name="fuyao_delete_motion">삭제 애니메이션</string>
+    <string name="fuyao_delete_style">삭제 효과</string>
+    <string name="fuyao_delete_color">색상</string>
+    <string name="fuyao_delete_link">인접 항목 애니메이션</string>
+    <string name="fuyao_delete_heat">열기 왜곡</string>
+    <string name="fuyao_delete_announcement">항목 삭제됨</string>
+    <string-array name="fuyao_delete_styles">
+        <item>연소</item>
+        <item>불꽃</item>
+        <item>블록</item>
+        <item>스티커 떼기</item>
+        <item>끄기</item>
+    </string-array>
+    <string-array name="fuyao_delete_colors">
+        <item>혼합</item>
+        <item>테마 따르기</item>
+        <item>고정</item>
+    </string-array>
 </resources>

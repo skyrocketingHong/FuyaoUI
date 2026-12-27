@@ -26,7 +26,7 @@ Mochi 通过原生滚动模糊、局部背景和 Kyant 镜片绘制顶栏。启�
 | **设置 → 外观** | 显示模式（点击缩略图切换，自动模式同时预览明暗）、纯黑、年代字体与顶部渐进模糊。 |
 | **设置 → 设计风格** | 所有已装主题平铺在同一页，按经典 Android、Holo、Material Design、Material 3 和小米风格分组，标识、源码与偏好保持平级。 |
 | **设置 → 主题色** | 按主题能力提供实时色块、壁纸或手动色源、色板和颜色规范说明。 |
-| **设置 → 导航与动效** | 多入口现代应用配置底栏样式与返回转场（单入口称“页面动效”，年代主题为单个动画开关）。 |
+| **设置 → 导航与动效** | 多入口现代应用配置底栏样式与返回转场（单入口称“页面动效”，年代主题提供动画总开关与删除动效）。 |
 | **设置 → 调节液态玻璃** | 接入 `liquidglass`、当前主题支持且含多个业务页时可用；预览区拥有独立选中项，操作不跳出编辑页。 |
 | **设置 → 启动屏时长** | 默认 `800 ms`（可选 `0`、`300`、`500`、`800`、`1000`、`1500`、`2000`、`3000 ms`），控制下次冷启动或温启动新窗口的最短停留时间，`0` 表示不额外等待。 |
 | **设置 → 关于 → 许可与致谢** | 公共页展示应用信息、功能说明、使用说明和构建信息。构建信息依次显示APK 保存的完整构建号、最低和目标 SDK、完整 Git 哈希及构建时间。宿主只通过 `buildInfo` 追加专用字段。项目来源、`credits`、原生库及许可文件集中在可搜索目录。 |
@@ -56,7 +56,7 @@ Mochi 通过原生滚动模糊、局部背景和 Kyant 镜片绘制顶栏。启�
 
 新应用继承 `FuyaoActivity`（需要玻璃效果用 `FuyaoGlassActivity`）；已有 Activity 可在 Compose 中直接调用 `FuyaoApp` 传入偏好存储和 `AppSpec`；保留已有路由图时可在 `FuyaoTheme` 内使用 `FuyaoScreen`；仅需风格切换时使用 `FuyaoStyleHost` 与 `FuyaoStylePreference`。同一页面始终只有一个导航与安全区负责人。
 
-先按[接入与验收](Integration_ZH.md)发布本地 Maven 仓库并通过 `-PfuyaoRepository=<uri>` 传入路径。下方单模块示例只需 `ing.fuyaoskyrocket.ui:ui:27.1.1`（正式产品请替换示例文案为本地化资源；新工程沿用 Catalog 的 3 GB Gradle 堆内存以通过 Release 混淆缩减）：
+先按[接入与验收](Integration_ZH.md)发布本地 Maven 仓库并通过 `-PfuyaoRepository=<uri>` 传入路径。下方单模块示例只需 `ing.fuyaoskyrocket.ui:ui:27.2.0`（正式产品请替换示例文案为本地化资源；新工程沿用 Catalog 的 3 GB Gradle 堆内存以通过 Release 混淆缩减）：
 
 `gradle.properties`
 
@@ -101,7 +101,7 @@ android {
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
     } }
 }
-dependencies { implementation("ing.fuyaoskyrocket.ui:ui:27.1.1") }
+dependencies { implementation("ing.fuyaoskyrocket.ui:ui:27.2.0") }
 ```
 
 `src/main/res/values/styles.xml`

@@ -224,4 +224,22 @@
         <item>Mochi плотное</item>
         <item>Mochi матовое</item>
     </string-array>
+    <string name="fuyao_delete_motion">Анимация удаления</string>
+    <string name="fuyao_delete_style">Эффект</string>
+    <string name="fuyao_delete_color">Цвета</string>
+    <string name="fuyao_delete_link">Анимация соседних элементов</string>
+    <string name="fuyao_delete_heat">Марево</string>
+    <string name="fuyao_delete_announcement">Элемент удалён</string>
+    <string-array name="fuyao_delete_styles">
+        <item>Сгорание</item>
+        <item>Пламя</item>
+        <item>Блоки</item>
+        <item>Отклеивание</item>
+        <item>Выкл.</item>
+    </string-array>
+    <string-array name="fuyao_delete_colors">
+        <item>Смешанные</item>
+        <item>Как в теме</item>
+        <item>Фиксированные</item>
+    </string-array>
 </resources>

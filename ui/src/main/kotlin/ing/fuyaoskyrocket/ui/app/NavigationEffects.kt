@@ -1,5 +1,6 @@
 package ing.fuyaoskyrocket.ui.app
 
+import ing.fuyaoskyrocket.ui.component.delete.*
 import android.content.SharedPreferences
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
@@ -33,6 +34,8 @@ internal fun readExitDirection(store: SharedPreferences): ExitDirection {
 
 /** One preference listener per appearance host, including hosts with their own graph. */
 internal class StoredEffects(private val store: SharedPreferences) {
+    var deletion by mutableStateOf(DeleteMotion())
+        private set
     var tabs by mutableStateOf(TabAnimation.Slide)
         private set
     var direction by mutableStateOf(ExitDirection.Follow)
@@ -46,6 +49,10 @@ internal class StoredEffects(private val store: SharedPreferences) {
     init { refresh(null) }
 
     fun refresh(key: String?): Boolean {
+        if (key == null || key.startsWith("delete.")) {
+            deletion = DeleteMotion.read(store)
+            if (key != null) return true
+        }
         if (key == null || key == TabAnimationKey) {
             val saved = store.getString(TabAnimationKey, null)
             tabs = TabAnimation.entries.firstOrNull { it.name == saved } ?: TabAnimation.Slide

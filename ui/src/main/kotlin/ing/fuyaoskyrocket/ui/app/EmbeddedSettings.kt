@@ -74,7 +74,7 @@ class SettingsScope internal constructor(
                 FuyaoNavigationPreference(stringResource(R.string.fuyao_app_icon),
                     { navigate(AppIconRoute) }, activeLabel, Icons.TwoTone.Widgets)
             }
-            SettingsItem.Motion -> if (value.style.capabilities.motion || binding.motionOptions.isNotEmpty()) {
+            SettingsItem.Motion -> {
                 val title = if (multiple) R.string.fuyao_navigation_motion else R.string.fuyao_motion_only
                 val motion = when {
                     !value.motion -> stringResource(R.string.fuyao_motion_disabled)
@@ -82,7 +82,7 @@ class SettingsScope internal constructor(
                     else -> stringArrayResource(R.array.fuyao_back_animations)[value.backAnimation.ordinal]
                 }
                 FuyaoNavigationPreference(stringResource(title), { navigate(MotionRoute) }, motion, Icons.TwoTone.Animation)
-            } else MotionChoice(value, binding.change)
+            }
             SettingsItem.Glass -> FuyaoNavigationPreference(stringResource(R.string.fuyao_glass_editor),
                 { navigate(GlassRoute) }, stringResource(R.string.fuyao_glass_hint), Icons.TwoTone.WaterDrop)
             SettingsItem.Splash -> FuyaoLaunchChoice(binding.store)

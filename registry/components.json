@@ -2754,5 +2754,31 @@
       "MOCHI": "共享：排序行联动"
     },
     "check": "实测行距，单次移动一格，取消归位，保留无障碍操作"
+  },
+  "rememberDeleteEffects": {
+    "group": "页面",
+    "title": "删除动效",
+    "source": "rememberDeleteEffects",
+    "hosts": {
+      "Color": "",
+      "Locale": "配置、系统语言与草稿条目",
+      "Photos": "已保存镜头",
+      "Keyboard": "剪贴板、常用语、方案、更新源和学习词条"
+    },
+    "themes": {
+      "ECLAIR": "共享：删除动效",
+      "FROYO": "共享：删除动效",
+      "GINGERBREAD": "共享：删除动效",
+      "HOLO_HONEYCOMB": "共享：删除动效",
+      "HOLO_ICS": "共享：删除动效",
+      "HOLO_KITKAT": "共享：删除动效",
+      "MATERIAL_LOLLIPOP": "共享：删除动效",
+      "MATERIAL_ROUNDED": "共享：删除动效",
+      "MATERIAL_YOU": "共享：删除动效",
+      "MATERIAL3_EXPRESSIVE": "共享：删除动效",
+      "MIUIX": "共享：删除动效",
+      "MOCHI": "共享：删除动效"
+    },
+    "check": "单项确认后移除，撤销立即中断，私密行禁录制，连续删除最多三个完整效果"
   }
 }
