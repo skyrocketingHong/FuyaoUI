@@ -31,6 +31,7 @@ internal val LocalAppContentPadding = compositionLocalOf { PaddingValues() }
 internal fun OverlayContent(content: @Composable () -> Unit) {
     CompositionLocalProvider(
         LocalGlassBackdrop provides null,
+        LocalViewportOverlay provides null,
         LocalGlassButtonFactory provides null,
         LocalGlassButton provides null,
         LocalMaterialGroup provides false,
@@ -203,7 +204,7 @@ fun FuyaoLazyPage(
 ) {
     val top = padding.calculateTopPadding()
     val effect = modifier.fillMaxSize().FuyaoScrollEdge(top, state, safe)
-    CompositionLocalProvider(LocalGlassButton provides null) {
+    CompositionLocalProvider(viewportOverlay(safe), LocalGlassButton provides null) {
         LazyColumn(
             modifier = effect,
             state = state, contentPadding = padding,
@@ -222,7 +223,7 @@ fun FuyaoPage(
 ) {
     val viewport = modifier.fillMaxSize().FuyaoScrollEdge(padding.calculateTopPadding(), state, safe)
         .verticalScroll(state, overscrollEffect = pageOverscrollEffect()).padding(padding)
-    CompositionLocalProvider(LocalGlassButton provides null) { Column(viewport, content = content) }
+    CompositionLocalProvider(viewportOverlay(safe), LocalGlassButton provides null) { Column(viewport, content = content) }
 }
 
 @Composable

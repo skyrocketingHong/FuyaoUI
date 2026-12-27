@@ -42,3 +42,20 @@ public fun Modifier.mochiHostLens(backdrop: MochiBackdrop, material: MochiGlass,
         onDrawSurface = { drawRect(tint) },
     )
 }
+
+/** Same-window overlays inherit only the already registered page layer. Animated
+ * or merged outlines stay on the upstream opaque path until their shape settles. */
+internal fun Modifier.hostOverlayMaterial(
+    source: com.kyant.backdrop.Backdrop,
+    material: MochiGlass,
+    shape: androidx.compose.ui.graphics.Shape,
+    fallback: Color,
+    dynamicOutline: Boolean,
+): Modifier {
+    val tint = material.tint
+    if (material.adaptive || dynamicOutline || tint == null || Build.VERSION.SDK_INT < 31) {
+        return background(fallback, shape)
+    }
+    val blur = if (material.style == MochiGlassStyle.Thick) 18.dp else 12.dp
+    return clip(shape).mochiBackdropBlur(source, blur, saturation = 1.05f, padEdges = true).background(tint)
+}

@@ -32,11 +32,13 @@ internal fun MochiWindow(
             accept?.invoke()
         })
     }.toImmutableList()
-    OverlayContent {
-        MochiDialog(visible, { if (!accepted && showing) dismiss() }, title.orEmpty(), actions,
-            message = message, dismissOnOutsideTap = true) {
-            DisposableEffect(Unit) { onDispose { if (!showing) finished() } }
-            content()
+    MochiOverlayMaterial {
+        OverlayContent {
+            MochiDialog(visible, { if (!accepted && showing) dismiss() }, title.orEmpty(), actions,
+                message = message, dismissOnOutsideTap = true) {
+                DisposableEffect(Unit) { onDispose { if (!showing) finished() } }
+                content()
+            }
         }
     }
 }
@@ -52,16 +54,18 @@ internal fun MochiPanel(
     LaunchedEffect(visible) {
         if (visible) state.show() else if (state.isVisible) state.hide()
     }
-    OverlayContent {
-        MochiSheet(state, MochiSheetPresentation.Adaptive, modifier, onDismiss = {
-            // onDismiss runs after the exit, for gestures and programmatic closes.
-            if (showing) dismiss()
-            finished()
-        }, hideNavigationBar = false) {
-            if (!title.isNullOrBlank()) FuyaoSectionHeading(title)
-            if (scrollable) content()
-            else Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).imePadding().navigationBarsPadding()) {
-                content()
+    MochiOverlayMaterial {
+        OverlayContent {
+            MochiSheet(state, MochiSheetPresentation.Adaptive, modifier, onDismiss = {
+                // onDismiss runs after the exit, for gestures and programmatic closes.
+                if (showing) dismiss()
+                finished()
+            }, hideNavigationBar = false) {
+                if (!title.isNullOrBlank()) FuyaoSectionHeading(title)
+                if (scrollable) content()
+                else Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).imePadding().navigationBarsPadding()) {
+                    content()
+                }
             }
         }
     }

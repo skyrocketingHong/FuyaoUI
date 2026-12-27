@@ -659,16 +659,18 @@ internal object MochiRenderers : SkinRenderers {
             val valueWidth = width(value)
             val stacked = valueWidth > 168.dp ||
                 inset + width(title) + MochiListDefaults.SymbolGap + valueWidth + MochiListDefaults.RowPadding > maxWidth
-            MochiDropdown(expanded, { expanded = it }, labels.map { MochiItem(it) }.toImmutableList(),
-                onItemClick = { i ->
-                    expanded = false
-                    if (i != index) choose(i, trigger)
-                }, selectedIndex = index, modifier = Modifier.fillMaxWidth().focusRequester(trigger),
-                buttonPadding = PaddingValues(0.dp)) {
-                // One interactive anchor. Let the non-clickable native row own all content insets.
-                Box(Modifier.weight(1f)) {
-                    MochiListRow(title, leading = preferenceLeading(materialIcon),
-                        value = value.takeUnless { stacked }, subtitle = value.takeIf { stacked })
+            ing.fuyaoskyrocket.ui.mochi.MochiOverlayMaterial {
+                MochiDropdown(expanded, { expanded = it }, labels.map { MochiItem(it) }.toImmutableList(),
+                    onItemClick = { i ->
+                        expanded = false
+                        if (i != index) choose(i, trigger)
+                    }, selectedIndex = index, modifier = Modifier.fillMaxWidth().focusRequester(trigger),
+                    buttonPadding = PaddingValues(0.dp)) {
+                    // One interactive anchor. Let the non-clickable native row own all content insets.
+                    Box(Modifier.weight(1f)) {
+                        MochiListRow(title, leading = preferenceLeading(materialIcon),
+                            value = value.takeUnless { stacked }, subtitle = value.takeIf { stacked })
+                    }
                 }
             }
         }

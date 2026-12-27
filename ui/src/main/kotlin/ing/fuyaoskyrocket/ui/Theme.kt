@@ -52,6 +52,8 @@ fun FuyaoTheme(appearance: Appearance, materialColors: androidx.compose.material
     }
     CompositionLocalProvider(
         LocalAppearance provides appearance,
+        LocalViewportOverlay provides null,
+        LocalGlassButton provides null,
         LocalAppMotionEnabled provides (appearance.motion && rememberSystemMotionEnabled()),
     ) {
         when (appearance.style) {

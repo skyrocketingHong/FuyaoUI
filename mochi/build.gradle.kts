@@ -84,21 +84,27 @@ val prepareMochi = tasks.register<Sync>("prepareMochi") {
     }
     into(generated)
     doLast {
-        // Keep Mochi's own solid surface path. Fail on changed source layout.
+        // Keep native solid fallback and adapt only fixed, host-approved overlay surfaces.
         fun adapt(path: String, edit: (String) -> String) {
             val file = destinationDir.resolve("kotlin/$path")
             val original = file.readText()
             val adjusted = edit(original)
             check(adjusted != original) { "Review upstream changes in $path" }
-            file.writeText("// Modified by FuyaoUI for solid surfaces.\n$adjusted")
+            file.writeText("// Modified by FuyaoUI for host-scoped materials.\n$adjusted")
         }
         val glass = "commonMain/ui/feice/mochi/effect/glass"
         adapt("$glass/engine/GlassBody.kt") { text ->
             val start = text.indexOf("    if (MochiGraphics.level <")
             val end = text.indexOf("    if (!MochiGraphics.shaders")
             val outline = text.indexOf("private class FixedOutlineShape")
-            text.take(start).replace("LiquidMaxElements - 1", "11") +
-                text.substring(start, end).replace("if (MochiGraphics.level < MochiGraphicsLevel.High)", "run") +
+            val solid = text.substring(start, end)
+            check(solid.count { it == '{' } > 0 && solid.split(".background(fallbackColor, shape)").size == 3)
+            text.take(start).replace("LiquidMaxElements - 1", "11")
+                .replace("import ui.feice.mochi.effect.glass.hasLiveSource",
+                    "import ui.feice.mochi.effect.glass.hostOverlayMaterial") +
+                solid.replace("if (MochiGraphics.level < MochiGraphicsLevel.High)", "run")
+                    .replace(".background(fallbackColor, shape)",
+                        ".hostOverlayMaterial(backdrop, glass, shape, fallbackColor, cornerRadiusPx != null)") +
                 "}\ninternal fun MochiGlass.outlineReach(dark: Boolean, shortSide: Float = 44f): Dp = 0.dp\n" +
                 text.substring(outline)
         }

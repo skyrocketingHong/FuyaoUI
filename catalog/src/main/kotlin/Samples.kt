@@ -383,12 +383,31 @@ private fun NavigationSample(glass: Boolean) {
                         }) { padding ->
                         val material = when {
                             !visible -> label("Hidden", "已隐藏")
-                            capability.glassAvailable -> label("Liquid glass", "液态玻璃")
+                            capability.form == NavigationForm.Tabs -> label("Top tabs", "顶部标签")
+                            capability.form == NavigationForm.Rail -> label("Sidebar", "侧栏")
+                            capability.form == NavigationForm.Glass -> label("Liquid glass", "液态玻璃")
                             !safe -> label("Standard, no background", "普通导航，未登记背景")
                             bar == null -> label("Standard, device limit", "普通导航，设备不支持折射")
                             else -> label("Standard, style or width", "普通导航，风格或宽度受限")
                         }
                         FuyaoLazyPage(state = list, padding = padding, safe = safe) {
+                            item("overlays") {
+                                var choice by rememberSaveable { mutableIntStateOf(0) }
+                                var overlay by remember { mutableIntStateOf(0) }
+                                val close = { overlay = 0 }
+                                val title = label("Overlay", "浮层")
+                                FuyaoSettingsGroup("") {
+                                    FuyaoChoicePreference(title, listOf(label("Confirmation", "确认框"),
+                                        label("Sheet", "半屏面板")), choice, { choice = it })
+                                    FuyaoNavigationPreference(label("Open overlay", "打开浮层"), { overlay = choice + 1 })
+                                }
+                                FuyaoConfirmDialog(overlay == 1, title, material, label("Done", "完成"),
+                                    label("Cancel", "取消"), close, close)
+                                FuyaoBottomSheet(overlay == 2, close, title = title) {
+                                    FuyaoInfoRow(label("Navigation", "导航"), material)
+                                    FuyaoButton(label("Done", "完成"), close)
+                                }
+                            }
                             items(16) { i ->
                                 val order = if (reversed) 16 - i else i + 1
                                 Box(Modifier.fillMaxWidth().heightIn(min = 72.dp).testPattern(background, order),

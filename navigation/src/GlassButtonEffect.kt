@@ -15,7 +15,21 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 
 /** Each page owns a fresh pair. Only its approved scrolling body supplies the backdrop. */
-class GlassButtonEffect(val source: Modifier, val button: Modifier)
+class GlassButtonEffect internal constructor(
+    val source: Modifier,
+    val button: Modifier,
+    internal val overlay: ProvidedValue<*>?,
+) {
+    constructor(source: Modifier, button: Modifier) : this(source, button, null)
+}
+
+// A nested, unapproved viewport must explicitly shadow its parent.
+internal val LocalViewportOverlay = compositionLocalOf<ProvidedValue<*>?> { null }
+
+@Composable
+internal fun viewportOverlay(safe: Boolean) =
+    LocalViewportOverlay provides LocalGlassButton.current?.overlay?.takeIf { safe }
+
 typealias GlassButtonFactory = @Composable () -> GlassButtonEffect?
 
 val LocalGlassButtonFactory = staticCompositionLocalOf<GlassButtonFactory?> { null }
@@ -24,7 +38,7 @@ internal val LocalGlassButton = staticCompositionLocalOf<GlassButtonEffect?> { n
 @Composable
 internal fun PageGlass(enabled: Boolean, content: @Composable () -> Unit) {
     val effect = if (enabled) rememberToolbarEffect(allowSource = true) else null
-    CompositionLocalProvider(LocalGlassButton provides effect, content = content)
+    CompositionLocalProvider(LocalGlassButton provides effect, LocalViewportOverlay provides null, content = content)
 }
 
 @Composable
