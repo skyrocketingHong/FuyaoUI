@@ -158,8 +158,9 @@ See LICENSES/Apache-2.0.txt, LICENSES/Mochi-THIRD-PARTY-NOTICES.md (upstream
 inventory, including optional modules not shipped here) and LICENSES/Cresto-NOTICE.
 The Android sources and resources come from Maven Central. The :mochi build
 adapts MaterialKolor, Android Paint, shader guards, locale and animation state,
-and list line limits to the host API. It uses
-the upstream solid surface path. It omits the separately licensed
+and list line limits to the host API. FuyaoUI uses the native progressive
+blur and scoped Mochi backdrops, adapts fixed overlay surfaces for local blur
+and uses Kyant Backdrop lenses for refraction. It omits the separately licensed
 liquid.refract.im shaders, recipes, press curves, tracks and glass group.
 Android dependencies include Kyant Capsule 2.1.3, Kyant Backdrop 1.0.6,
 AndroidX Graphics Shapes and Kotlinx Collections Immutable (Apache-2.0).

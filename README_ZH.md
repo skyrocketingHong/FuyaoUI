@@ -27,7 +27,7 @@ Fuyao UI 为扶摇系列 Android 应用提供统一组件层、整应用骨架�
 - **统一应用骨架与公共页面**：内置分页与非分页导航、完整设置页（外观、应用内语言切换、主题色与色板、7 种返回转场、启动屏时长）、关于页、可检索的许可与致谢页、参数表和表单控件。
 - **顶部渐进式模糊与液态玻璃**：Android 13+ 使用基于 LibChecker 的顶部渐进模糊（Android 12 提供分层回退）；`liquidglass` 模块提供顶部玻璃按钮、液态玻璃底栏及 19 项参数的实时玻璃调节页（API 33+，仅采样显式登记的安全 SDR 层）。
 - **ALWave 胶囊频谱**：独立 `alwave` 模块提供 Kotlin 胶囊频谱视图与调参界面，库本身不声明录音权限。
-- **交互式 Catalog**：支持按用途或标识搜索 105 类组件（[组件索引](docs/Components_ZH.md)），在示例页独立切换预览风格而不改动应用偏好，支持编辑样例和双栏对比。
+- **交互式 Catalog**：“组件”收录 22 组控件，“场景”收录 11 个完整示例。105 个[原始标识](docs/Components_ZH.md)均可在所属目录检索。双栏对比时，每侧的风格和样例状态独立，设置页保持应用风格。
 
 ## 环境要求与快速开始
 
@@ -74,8 +74,8 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 | `mochi/` | [Mochi Compose 0.7.0](https://github.com/feice11/mochi-compose/tree/v0.7.0) 的 Android 兼容构建，复用现有 MaterialKolor，排除独立授权的玻璃引擎 |
 | `themes/` | 12 套平级主题实现（`eclair` 至 `expressive`、`miuix` 与 `mochi`） |
 | `rendering/` | 公共 Drawable、九宫格、年代窗口、字体与测量工具 |
-| `catalog/` | 可交互组件浏览、预览沙盒与双栏主题对照应用 |
-| `registry/` | 组件注册表单一来源（`components.json`），用于生成映射 CSV 与双语组件索引 |
+| `catalog/` | 组件、场景和设置，支持局部换肤与双栏对照 |
+| `registry/` | `components.json` 定义接口与验收条件，[showcases.json](registry/showcases.json) 指定唯一展示页 |
 | `apk/`、`diagnostics/` | 共享 APK 打包插件、仅调试版启用的角标和异常报告 |
 | `tools/` | 注册表校验、资源核对、ALWave 同步、四端联调与上游版本检查脚本 |
 | `skills/fuyao-app-ui/` | 跨应用 Android 与 Apple 界面设计及接入规范技能 |
@@ -83,7 +83,7 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 
 ## 日常维护
 
-- **组件注册表**：修改 [registry/components.json](registry/components.json) 后运行 `./gradlew generateComponents` 重新生成 CSV 和双语组件索引（构建中由 `:verifyComponents` 校验）。
+- **组件注册表**：修改 [registry/components.json](registry/components.json) 或展示分组后运行 `./gradlew generateComponents` 重新生成 CSV 和双语组件索引（构建中由 `:verifyComponents` 校验）。
 - **年代资源核对**：运行 `python3 tools/assets.py` 对照 [docs/assets/manifest.json](docs/assets/manifest.json) 校验全部 2,682 个资源（需从固定提交重导时加 `--from-repo ../FuyaoLocale --module ui`，可选 `--res` 指定目录）。
 - **上游依赖检查**：运行 `./gradlew checkUpstream` 按需查询已登记坐标；选版、隔离验证与回退见[依赖更新](docs/Integration_ZH.md#updates)。日常构建保持固定版本、锁文件与 SHA-256 校验。
 

@@ -6,6 +6,14 @@ Related: [Overview](../README.md), [Integration & Acceptance](Integration.md)
 
 Host apps declare their pages, data, and callbacks; FuyaoUI assembles the actual screens. Updating the shared library rolls out common UI improvements to every app using the entry point—adding the dependency alone never hijacks existing activities or screens.
 
+## Skin binding and state
+
+Apps describe pages and events. Each theme scope binds its control family to the [renderer contracts](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/component/SkinRenderers.kt) through [SkinProvider.kt](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/SkinProvider.kt). Styles can share renderers while retaining their resources, fonts and measurements. Components and ordinary pages consume roles and capabilities. Add each style’s capabilities and description in [SkinCatalog.kt](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/SkinCatalog.kt). Both pickers resolve localized descriptions by stable ID, independently of the groups.
+
+Directories use one lazy item per stable entry ID. The skin shapes the first and last rows. Check scroll anchors, search, selection, drafts and pending confirmations after switching. Each Catalog pane owns its sample state. Password drafts stay in memory and outside backdrop capture. Expanded implementation notes cover the APIs, sources, dependencies and checks for all members.
+
+Mochi uses its native progressive blur and local backdrops with Kyant lenses. With a safe source and lenses enabled, in-window menus, dialogs and sheets can reuse the page layer. Independent windows, merging shapes and unapproved viewports use solid surfaces. Avoid window luminance sampling and duplicate edge blur. Photos still supplies the dock. Soft light is opt-in and preserves Balanced and the existing 19 parameters.
+
 ## Page Placement & Built-in Screens
 
 | Location | Default content and behavior |
@@ -16,7 +24,7 @@ Host apps declare their pages, data, and callbacks; FuyaoUI assembles the actual
 | **Settings** | Host sections first, followed by **Personalization**, **Interaction and startup**, and **About**. Unavailable options preserve their saved values. |
 | **Settings → App language** | First row in Personalization; lists **Follow system** plus [host-declared languages](Integration.md#app-language). Affects only this app. |
 | **Settings → Appearance** | Display mode (tappable thumbnails; Auto previews light and dark together), pure black, vintage fonts, and progressive top blur. |
-| **Settings → Design style** | All installed styles on one flat page grouped by Classic Android, Holo, Material Design, Material 3, and Xiaomi; IDs, sources, and preferences stay flat. |
+| **Settings → Design style** | All installed styles on one flat page grouped by Classic Android, Holo, Material Design, Material 3, Xiaomi and Mochi; IDs, sources, and preferences stay flat. |
 | **Settings → Accent color** | Live swatches, wallpaper/manual source, palettes, and color-specification notes where supported. |
 | **Settings → Navigation and motion** | Dock style and back transitions for multi-destination modern apps (**Page motion** for single-destination apps; single animation toggle for vintage styles). |
 | **Settings → Customize liquid glass** | Shown when `liquidglass` is included on an eligible theme with multiple destinations. Uses its own preview selection so taps and drags stay inside the editor. |
@@ -226,6 +234,6 @@ The default specification stays `2021` to preserve existing colors; single-spec 
 
 - **Back transitions**: On MD3, Expressive, and Miuix, users can pick **Miuix**, **Android**, **Scale**, **Classic**, **Parallax**, **Crossfade**, **Lift**, or disable back motion. Android 14+ drives the real back stack; **Scale** rounds around touch height, dims the previous page by 50%, restores on cancel, and exits over `200 ms` on release. Custom shared elements can return a transition from `FuyaoNavHost` or `null` to keep the library default.
 - **Bar modes**: One chooser selects Standard, Transparent (independent clipped blur and opacity), or Liquid Glass. Insufficient space, missing safe layers, or unsupported hardware automatically fall back to the standard bar; turning off top blur leaves dock blur intact.
-- **Liquid glass editor**: [GlassEditor.kt](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/GlassEditor.kt) ships four presets—**Balanced** (default: InstallerX-Revived dev optics + Locale geometry), **Clear**, **Frosted**, and **Wide crystal**. Balanced defaults: `65 dp` capsule height, `4 dp` inset, `16 dp` side margins (`0` fits tabs evenly at `>= 76 dp` each), `0 dp` extra vertical margin, `40%` surface opacity, `4 dp` blur, `24 dp` base refraction height/amount, `10 dp`/`14 dp` pressed indicator refraction with `0.5` dispersion, and lens growth from `57 dp` to `79 dp` magnifying icons/text by `20%`. Users can tune all **19 parameters** ([GlassStyle.kt](../core/src/main/kotlin/ing/fuyaoskyrocket/ui/GlassStyle.kt)), crossfade the fixed preview between colors and grid without shifting the list, compare against defaults, copy parameters, reset, or apply (leaving unsaved edits prompts confirmation).
+- **Liquid glass editor**: [GlassEditor.kt](../ui/src/main/kotlin/ing/fuyaoskyrocket/ui/app/GlassEditor.kt) ships five presets—**Balanced** (default: InstallerX-Revived dev optics + Locale geometry), **Clear**, **Frosted**, **Wide crystal**, and **Soft light**. Balanced defaults: `65 dp` capsule height, `4 dp` inset, `16 dp` side margins (`0` fits tabs evenly at `>= 76 dp` each), `0 dp` extra vertical margin, `40%` surface opacity, `4 dp` blur, `24 dp` base refraction height/amount, `10 dp`/`14 dp` pressed indicator refraction with `0.5` dispersion, and lens growth from `57 dp` to `79 dp` magnifying icons/text by `20%`. Users can tune all **19 parameters** ([GlassStyle.kt](../core/src/main/kotlin/ing/fuyaoskyrocket/ui/GlassStyle.kt)), crossfade the fixed preview between colors and grid without shifting the list, compare against defaults, copy parameters, reset, or apply (leaving unsaved edits prompts confirmation).
 
 See [Catalog](../catalog/src/main/kotlin/MainActivity.kt), [Integration.md](Integration.md), and [NOTICE](../NOTICE) for full examples, trials, and licensing details.

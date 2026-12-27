@@ -27,7 +27,7 @@ Fuyao UI provides a unified component layer, app shell, settings stack, progress
 - **Unified app shell & shared pages**: Ready-to-use paged/non-paged navigation, settings (personalization, app language picker, accent colors, 7 back transitions, splash-screen duration), About, searchable Open Source Licenses, value tables, and form fields.
 - **Progressive top-edge blur & liquid glass**: LibChecker-based progressive blur under the status bar on Android 13+ (with layered fallback on Android 12), plus optional `liquidglass` toolbar buttons, dock, and live 19-parameter glass editor (API 33+, explicit SDR sampling only).
 - **ALWave audio spectrum**: Standalone `alwave` module providing the Kotlin capsule spectrum view and tuning controls without requiring microphone permission in the library itself.
-- **Interactive Catalog**: Search 105 indexed components ([Components.md](docs/Components.md)), test editable examples, switch styles per preview pane without touching app preferences, and compare themes side by side.
+- **Interactive Catalog**: Browse 22 control groups and 11 scenes. Find all 105 [original IDs](docs/Components.md) in their respective directories. Each comparison pane owns its own style and sample state while Settings keeps the app style.
 
 ## Prerequisites & Quick Start
 
@@ -74,8 +74,8 @@ See [docs/AppDesign.md](docs/AppDesign.md) for complete setup snippets and page 
 | `mochi/` | [Mochi Compose 0.7.0](https://github.com/feice11/mochi-compose/tree/v0.7.0) Android compatibility build using the shared MaterialKolor version, excluding the separately licensed glass engine |
 | `themes/` | 12 flat theme implementations (`eclair` through `expressive`, `miuix`, and `mochi`) |
 | `rendering/` | Shared drawables, nine-patch handling, vintage windows, typography, and measurement helpers |
-| `catalog/` | Interactive component browser, preview sandbox, and theme comparison app |
-| `registry/` | Single-source component registry (`components.json`) generating CSV & component indexes |
+| `catalog/` | Components, Scenes and Settings with local style previews and side-by-side comparison |
+| `registry/` | `components.json` defines APIs and acceptance criteria. [showcases.json](registry/showcases.json) assigns each ID to one example |
 | `apk/`, `diagnostics/` | Shared APK build plugin, debug-only ribbon and error reports |
 | `tools/` | Registry, asset verification, ALWave sync, consumer trial runner, and upstream update scripts |
 | `skills/fuyao-app-ui/` | Cross-app Android and Apple UI design/integration skill and references |
@@ -83,7 +83,7 @@ See [docs/AppDesign.md](docs/AppDesign.md) for complete setup snippets and page 
 
 ## Maintenance
 
-- **Component registry**: Edit [registry/components.json](registry/components.json), then run `./gradlew generateComponents` to regenerate the CSV and component indexes (verified by `:verifyComponents`).
+- **Component registry**: Edit [registry/components.json](registry/components.json) or the display groups, then run `./gradlew generateComponents` to regenerate the CSV and component indexes (verified by `:verifyComponents`).
 - **Vintage assets**: Run `python3 tools/assets.py` to verify all 2,682 tracked assets against [docs/assets/manifest.json](docs/assets/manifest.json) (use `--from-repo ../FuyaoLocale --module ui` with optional `--res` to re-import from the pinned host).
 - **Upstream checks**: Run `./gradlew checkUpstream` to query registered Maven coordinates on demand. Selection, isolated validation, and rollback are covered in [docs/Integration.md#updates](docs/Integration.md#updates). Regular builds stay pinned with lockfiles and SHA-256 verification.
 

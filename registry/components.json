@@ -593,7 +593,7 @@
       "MATERIAL_YOU": "IconButton",
       "MATERIAL3_EXPRESSIVE": "ExpressiveIconButton",
       "MIUIX": "GlassIconButton 或 IconButton",
-      "MOCHI": "共享玻璃镜片与 MochiIconButton"
+      "MOCHI": "MochiIconButton 叠加本页镜片，按压光照由公共宿主管理"
     },
     "check": "图标与读屏标签同步。顶部玻璃默认开启，独立开关可持久化。切换底栏、模糊和动画不改变开关。私密页面只用安全底色，回退保留触控区。"
   },
@@ -1269,7 +1269,7 @@
       "MATERIAL_YOU": "滚入正文分层渐进模糊，避免与原生效果重复",
       "MATERIAL3_EXPRESSIVE": "滚入正文分层渐进模糊，避免与原生效果重复",
       "MIUIX": "滚入正文分层渐进模糊，避免与原生效果重复",
-      "MOCHI": "滚入正文分层渐进模糊，避免与原生效果重复"
+      "MOCHI": "Mochi 原生渐进模糊，按滚入距离衰减，禁用原生硬边"
     },
     "check": "滚入后从状态栏最上沿保持强模糊，向正文减弱至零。中段停住不消失，回顶归零。标题、操作与固定预览清晰，关闭采样后不叠字。"
   },
@@ -1867,7 +1867,7 @@
       "MATERIAL_YOU": "图标行与单选列表",
       "MATERIAL3_EXPRESSIVE": "图标行与单选列表",
       "MIUIX": "WindowDropdownPreference 或原生单选面板",
-      "MOCHI": "MochiDropdown 或 MochiSheet"
+      "MOCHI": "短选项使用 MochiDropdown，分组、说明与预览使用选择面板"
     },
     "check": "选中项和说明可读。分区标题与选项对齐，长列表延伸至窗口底边，末项停在安全区内。关闭后恢复焦点。"
   },
@@ -2179,9 +2179,9 @@
       "MATERIAL_YOU": "BasicAlertDialog",
       "MATERIAL3_EXPRESSIVE": "BasicAlertDialog",
       "MIUIX": "OverlayDialog 或 WindowDialog",
-      "MOCHI": "MochiDialog"
+      "MOCHI": "MochiDialog 使用同窗厚玻璃或原生底色"
     },
-    "check": "窗口独立于页面采样。检查错误报告的主题、长文本滚动、复制及关闭。检查输入框、键盘焦点、重复确认、取消与关闭完成的单次回调。"
+    "check": "窗口独立于页面采样。检查错误报告的主题、长文本滚动、复制及关闭。检查输入框、键盘焦点、重复确认、取消与关闭完成的单次回调。 独立窗口和未批准的页面不读取背景。"
   },
   "FuyaoConfirmDialog": {
     "group": "弹层",
@@ -2231,7 +2231,7 @@
       "MATERIAL_YOU": "ModalBottomSheet",
       "MATERIAL3_EXPRESSIVE": "ModalBottomSheet",
       "MIUIX": "WindowBottomSheet",
-      "MOCHI": "MochiSheet"
+      "MOCHI": "MochiSheet 同窗浮层，支持受控毛玻璃与纯色回退"
     },
     "check": "检查中断重开和焦点恢复。滚动内容自行避让系统栏，固定按钮保留原生避让，弹层不继承页面采样。"
   },
@@ -2699,9 +2699,9 @@
       "MATERIAL_YOU": "按年代分组，保留风格标识和偏好",
       "MATERIAL3_EXPRESSIVE": "按年代分组，保留风格标识和偏好",
       "MIUIX": "按年代分组，保留风格标识和偏好",
-      "MOCHI": "按年代分组，保留风格标识和偏好"
+      "MOCHI": "同页分组选择，按稳定 ID 显示风格简介"
     },
-    "check": "按已接入的风格分组，一次点按选中。稳定 ID 和偏好保留，不重建业务状态。"
+    "check": "按已接入的风格分组，一次点按选中。稳定 ID 和偏好保留，不重建业务状态。 核对每个名称下的本地化简介，大字和窄窗下不截断。"
   },
   "FuyaoGlassNavigation": {
     "group": "导航",
@@ -2725,8 +2725,8 @@
       "MATERIAL_YOU": "Kyant 圆形镜片与原版玻璃底栏",
       "MATERIAL3_EXPRESSIVE": "Kyant 圆形镜片与原版玻璃底栏",
       "MIUIX": "Kyant 圆形镜片与原版玻璃底栏",
-      "MOCHI": "Kyant 圆形镜片与原版玻璃底栏，预览用 MochiSegmentedControl"
+      "MOCHI": "Mochi 背景与毛玻璃，Kyant 折射，Photos 底栏"
     },
-    "check": "返回与操作按钮共用 44 dp 镜片和 48 dp 点击区。各页独立取样。开启顶部模糊时，镜片内不能重新露出清晰的底层文字。弹层和禁采样区不参与。关闭效果或设备不支持时保留原生操作。"
+    "check": "返回与操作按钮共用 44 dp 镜片和 48 dp 点击区。各页独立取样。开启顶部模糊时，镜片内不能重新露出清晰的底层文字。弹层和禁采样区不参与。关闭效果或设备不支持时保留原生操作。 检查柔光与均衡对照、长标签按压边界和背景撤销。Mochi 不得自动读取窗口亮度。"
   }
 }

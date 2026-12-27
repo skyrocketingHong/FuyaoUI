@@ -43,13 +43,13 @@
 - `core` 提供 `FuyaoStyle`、`ThemeCatalog`、`Appearance`、`navigationCapabilities` 和 `Activity.FuyaoSplashScreen()`。`ui` 将 `themes/`、`rendering/` 与 `navigation/src/` 编到同一个 AAR，组件入口位于 `ing.fuyaoskyrocket.ui.component`。可选折射独立编到 `liquidglass`。
 - 核对 `ThemeCatalog.styles`、`FuyaoTheme` 分发和 `FuyaoAppearancePage` 的实际调用。`FuyaoAppearanceHost` 接收宿主存储，自行管理偏好的应用直接传 `Appearance`。保留原有业务配色时传 `materialColors`。对照预览独立持有外观，不写正式偏好。
 - 检查编译和运行时解析的 Miuix 版本，保持 UI、图标、弹窗和偏好接口匹配。用真实页面切至 Miuix，复核冷启动、开关、弹层返回和再次切换。保留已安装应用，核对签名、版本码和 ABI 后再考虑覆盖。
-- 新增主题或组件后核对 `registry/components.json`、`tools/registry.py` 和 Catalog 样例。版本取自 `gradle/libs.versions.toml` 与各模块锁文件。只有主动检查升级才运行 `checkUpstream`。先预览 `updateUpstream` 的选版差异。变更后复核清单、依赖图、Release 缩减资源和独立消费结果。
+- 新增主题或组件后核对 `registry/components.json`、`registry/showcases.json`、`tools/registry.py` 和 Catalog 样例。版本取自 `gradle/libs.versions.toml` 与各模块锁文件。只有主动检查升级才运行 `checkUpstream`。先预览 `updateUpstream` 的选版差异。变更后复核清单、依赖图、Release 缩减资源和独立消费结果。
 - 接入源码由各应用主仓库维护。更新后在 `tools/consumers.py` 固定通过验证的应用提交，隔离联调直接使用该快照。ALWave 上游及音频来源独立固定。
 - 安装包从应用主仓库构建。按 `output-metadata.json` 选变体和 ABI，核对包名、签名和版本码。隔离目录没有正式签名配置和主计数，禁止用它交付覆盖更新。若先前用过隔离包，凭可信构建记录核对已用序号，只向前接续，不能重置计数、强制降级或卸载清数据。
 
 ## 平级主题与存储
 
-源码在 `themes/` 下直接放置 12 个同级实现。注册和用户可见的选择器采用同一份已装配目录，按下表排序。完整选择器按经典 Android、Holo、Material Design、Material 3、小米风格和 Mochi 风格加分组标题。所有选项同层直达，分组不进入标识或存储。共享绘制机制可以独立复用。下列标识来自 FuyaoLocale，目录名为设计约定。
+源码在 `themes/` 下直接放置 12 个同级实现。注册和用户可见的选择器采用同一份已装配目录，按下表排序。完整选择器按经典 Android、Holo、Material Design、Material 3、小米风格和 Mochi 风格加分组标题。所有选项同层直达，分组不进入标识或存储。共享绘制机制可以独立复用。普通页面通过皮肤渲染接口和能力选择表现。设置及预览选择器按稳定 ID 显示本地化简介，核对所有已交付语言的大字号换行。目录按单个条目 ID 恢复位置。验收一个登记项只归属一个展示页，双栏的输入、滚动和选择不串联。下列标识来自 FuyaoLocale，目录名为设计约定。
 
 | 目录 | 稳定标识 | 选型与复核 |
 |---|---|---|
