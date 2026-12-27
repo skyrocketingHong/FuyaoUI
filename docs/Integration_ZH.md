@@ -91,11 +91,13 @@ python3 tools/consumers.py Keyboard
 
 以 [Catalog](../catalog/build.gradle.kts) 为参考，向 `fuyaoApk.productVersion` 传完整 SemVer。Gradle 根目录的 [build-baseline.properties](../build-baseline.properties) 记录上次正式版本、构建号、累计计数和版本码。若已有跨平台配置，用 `fuyaoApk.baselineFile` 指定同样的四项。不要把本机迁移起点当作正式发布证明。
 
-插件加锁预约一次序号。上次正式序号为 r，第 k 批 n=r+k−1，Beta 使用原 Train 拼接 9 和 n。升版后单独运行 `assembleRelease` 或 `bundleRelease` 复用最后一批预约。两渠道一起构建时共同预约新一批。升补丁沿用 Train 和 n（至少 r+1），升功能版字母加一，Z 后为 AA，换年时数字加一、字母回到 A。后两种均从本周期批次数取序号。未升产品版本的本地 Release 试包用 n+1。源版本和 Train 不从应用名称反推。
+插件加锁预约一次序号。上次正式序号为 r，第 k 批 n=r+k−1，Beta 使用原 Train 拼接 9 和 n。升版后单独运行 `assembleRelease` 或 `bundleRelease` 复用最后一批预约。两渠道一起构建时共同预约新一批。正式版字母按目标版本的 M 计算，0 对应 A，1 对应 B，25 对应 Z，26 对应 AA。同年禁止倒退。补丁版用 n（至少 r+1），即使纠正历史字母也保留序号。升功能版或换年时使用本周期批次数，换年数字加一、字母回到 A。未升产品版本的本地 Release 试包用 n+1。源版本和 Train 不从应用名称反推。
 
 APK 的 `versionName` 保存完整 Build Number。FuyaoUI 公共“关于”页读取它与插件提供的产品版本，展示为“产品版本 (构建号)”。`versionCode` 只供 Android 比较安装顺序，低五位与构建号数字部分一致，包含 Beta 标记。以上次正式版本码整除 100000 为基数，Beta 和同版试包取下一档，升版正式包再进一档。同一包名的版本码须递增。n 超过 9999 或版本码超过 2100000000 时中止，先规划迁移。
 
 确认正式发布后，按同一份回执更新 `LAST_VERSION`、`LAST_BUILD`、`LAST_COUNTER`、`LAST_CODE`。累计计数取该次预约值，即原累计基线加 n−r+1。保留 `.build-counter`，不因重试回拨。
+
+发布前在 FuyaoUI 根目录运行 `python3 tools/android_ci.py baseline FuyaoUI . --tag vY.M.P`，将标签替换为实际目标。核对其他宿主时将仓库名与路径替换为对应的 GitHub 项目名和仓库根目录。命令通过已登录的 GitHub CLI 核对最近正式 Release 的标签源码、两渠道全部附件和摘要。基线不一致或版本倒退时停止发布。确认发布后，去掉 `--tag vY.M.P` 并加 `--write` 同步四项，复查差异后提交。保留历史构建号、Apple 计数和本机预约。
 
 ### GitHub Actions
 

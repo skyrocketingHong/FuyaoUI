@@ -62,6 +62,15 @@ jobs:
           ref: ${{ inputs.library }}
           path: FuyaoUI
           persist-credentials: false
+      - name: Check the last published baseline before a stable tag
+        if: github.event_name == 'push' && github.ref_type == 'tag' && !contains(github.ref_name, '-')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 FuyaoUI/tools/android_ci.py baseline "$REPO" "$APP" --tag "$GITHUB_REF_NAME"
+      - name: Test packaging rules
+        if: env.REPO == 'FuyaoUI'
+        working-directory: FuyaoUI/tools
+        run: python3 -m unittest test_android_ci
       - name: Check out the upstream spectrum tests
         if: env.REPO == 'FuyaoKeyboard'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

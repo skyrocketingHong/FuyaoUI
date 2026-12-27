@@ -1,13 +1,54 @@
 """Publishing must include exactly the two signed types; Beta pushes must never build Release."""
-from pathlib import Path
 import os
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
-from android_ci import APPLICATIONS, check_number, collect, variants
+from android_ci import (
+    APPLICATIONS,
+    check_number,
+    collect,
+    read_baseline,
+    release_receipt,
+    train_letters,
+    variants,
+)
 
 
 class ArtifactPolicyTest(unittest.TestCase):
+    def test_patch_corrects_train_without_resetting_serial_or_rewriting_beta(self):
+        baseline = {'LAST_VERSION': '27.3.1', 'LAST_BUILD': '1B112', 'LAST_CODE': '27400112'}
+        check_number('1B9126', 27509126, True, baseline, 126, '27.3.3')
+        check_number('1D126', 27600126, False, baseline, 126, '27.3.3')
+        for bad, code in [('1B126', 27600126), ('1D15', 27600015)]:
+            with self.assertRaises(ValueError):
+                check_number(bad, code, False, baseline, 126, '27.3.3')
+        with self.assertRaises(ValueError):
+            check_number('1D9126', 27509126, True, baseline, 126, '27.3.3')
+
+    def test_minor_is_absolute_and_never_goes_backwards(self):
+        self.assertEqual([train_letters(m) for m in (0, 1, 2, 3, 25, 26, 51, 52)],
+                         ['A', 'B', 'C', 'D', 'Z', 'AA', 'AZ', 'BA'])
+        baseline = {'LAST_VERSION': '27.1.0', 'LAST_BUILD': '1A112', 'LAST_CODE': '27400112'}
+        check_number('1D15', 27600015, False, baseline, 126, '27.3')
+        with self.assertRaises(ValueError):
+            check_number('1B126', 27600126, False, dict(baseline, LAST_BUILD='1D112'), 126, '27.1.1')
+        with self.assertRaises(ValueError):
+            check_number('1B126', 27600126, False, dict(baseline, LAST_CODE='27400113'), 126, '27.1.1')
+
+    def test_published_checkpoint_uses_one_complete_pair(self):
+        old = {'LAST_VERSION': '27.1.0', 'LAST_BUILD': '1B12', 'LAST_CODE': '400012', 'LAST_COUNTER': '42'}
+        names = [f'FuyaoUICatalog-ing.fuyaoskyrocket.ui.catalog{suffix}-27.2-{build}-{abi}-{variant}.apk'
+                 for suffix, build, variant in [('', '1C50', 'release'), ('.beta', '1B961', 'Beta')]
+                 for abi in ('arm64-v8a', 'armeabi-v7a', 'x86', 'x86_64', 'universal')]
+        self.assertEqual(release_receipt('FuyaoUI', 'v27.2.0', old, names),
+                         {'LAST_VERSION': '27.2.0', 'LAST_BUILD': '1C50', 'LAST_COUNTER': '92', 'LAST_CODE': '600050'})
+        for bad in [names[1:], [n.replace('1C50', '1C49') for n in names]]:
+            with self.assertRaises(ValueError):
+                release_receipt('FuyaoUI', 'v27.2.0', old, bad)
+        with self.assertRaises(ValueError):
+            read_baseline('LAST_VERSION=27.1.0\nLAST_BUILD=1B12\nLAST_BUILD=1B13\nLAST_CODE=400012')
+
     def test_both_signing_types_have_their_own_identity(self):
         for repo in APPLICATIONS:
             signed = list(variants(repo, 'both'))

@@ -4,11 +4,11 @@ import base64
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import subprocess
 import tempfile
 import zipfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TYPES = {'release': '', 'debug': '.beta'}
@@ -35,6 +35,8 @@ def sha(file):
 
 
 def module(repo, root):
+    if repo == 'FuyaoKeyboard' and (root / 'Android').is_dir():
+        root /= 'Android'
     if repo == 'FuyaoPhotos':
         root /= 'android'
     return root / ('catalog' if repo == 'FuyaoUI' else 'app')
@@ -47,6 +49,108 @@ def variants(repo, mode):
             variant = flavor + kind[0].upper() + kind[1:] if flavor else kind
             identity = 'com.baidu.input_mi' if flavor.startswith('miui') else APPLICATIONS[repo]
             yield kind, flavor, variant, identity + TYPES[kind]
+
+
+def baseline_path(app, repo):
+    return (app.parent.parent / 'shared/Version.xcconfig' if repo == 'FuyaoPhotos'
+            else app.parent / 'build-baseline.properties')
+
+
+def read_baseline(text):
+    rows = re.findall(r'^[ \t]*(LAST_(?:VERSION|BUILD|COUNTER|CODE))[ \t]*=[ \t]*(\S+)[ \t]*$', text, re.MULTILINE)
+    require(len(rows) == len(dict(rows)) == 4, 'Missing or duplicate release baseline field')
+    return dict(rows)
+
+
+def stable_version(version):
+    require(re.fullmatch(r'(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}', version),
+            f'Invalid production version: {version}')
+    return tuple(map(int, version.split('.')))
+
+
+def release_receipt(repo, tag, before, names):
+    """Recover the reservation from BOTH channels, including historical train corrections."""
+    require(tag.startswith('v'), 'Expected a stable vY.M.P tag')
+    version = tag[1:]
+    current, previous = stable_version(version), stable_version(before['LAST_VERSION'])
+    require(current >= previous, 'Published version precedes its checkpoint')
+    display = version.removesuffix('.0').removesuffix('.0')
+    product = 'FuyaoUICatalog' if repo == 'FuyaoUI' else repo
+    numbers = {}
+    remaining = set(names)
+    for kind, _, variant, identity in variants(repo, 'both'):
+        for abi in (*ABIS, 'universal'):
+            prefix = f'{product}-{identity}-{display}-'
+            suffix = '-' + abi + '-' + re.sub('[dD]ebug$', 'Beta', variant) + '.apk'
+            matches = [name for name in remaining if name.startswith(prefix) and name.endswith(suffix)]
+            require(len(matches) == 1, f'Expected one {variant} {abi} APK in {tag}')
+            name = matches[0]
+            remaining.remove(name)
+            number = name[len(prefix):-len(suffix)]
+            require(numbers.setdefault(kind, number) == number, 'Mixed published build numbers')
+    require(not remaining, 'Unexpected release assets')
+    old = re.fullmatch(r'([1-9][0-9]*[A-Z]+)([1-9][0-9]{0,3})', before['LAST_BUILD'])
+    release = re.fullmatch(r'[1-9][0-9]*[A-Z]+([1-9][0-9]{0,3})', numbers['release'])
+    require(old and release, 'Invalid release build number')
+    beta = re.fullmatch(old[1] + r'9([1-9][0-9]{0,3})', numbers['debug'])
+    require(beta and int(beta[1]) >= int(old[2]), 'Invalid Beta reservation')
+    n, r = int(beta[1]), int(old[2])
+    if current[:2] != previous[:2]:
+        serial = n - r + 1
+    else:
+        serial = n + 1 if current == previous else max(n, r + 1)
+    require(int(release[1]) == serial, 'Published channels do not share a reservation')
+    code = (int(before['LAST_CODE']) // 100000 + (1 if current == previous else 2)) * 100000 + serial
+    require(0 < int(before['LAST_CODE']) < code <= 2100000000, 'Invalid published versionCode')
+    return {'LAST_VERSION': version, 'LAST_BUILD': numbers['release'],
+            'LAST_COUNTER': str(int(before['LAST_COUNTER']) + n - r + 1), 'LAST_CODE': str(code)}
+
+
+def verify_baseline(app, repo, write=False, target=None):
+    """Match the latest published pair and its checksums to the source at that tag."""
+    path = baseline_path(app, repo)
+    source = path.read_text()
+    local = read_baseline(source)
+
+    def api(endpoint, accept='application/vnd.github+json'):
+        return subprocess.check_output(['gh', 'api', f'repos/skyrocketingHong/{repo}/{endpoint}',
+                                        '-H', f'Accept: {accept}'])
+
+    release = json.loads(api('releases/latest'))
+    tag = release['tag_name']
+    require(not release['draft'] and not release['prerelease'] and release['published_at'], 'Not a stable release')
+    stable_version(tag.removeprefix('v'))
+    if target:
+        require(target.startswith('v') and stable_version(target[1:]) > stable_version(tag[1:]),
+                'Target must be newer than the latest published release')
+    relative = ('Android/' if repo == 'FuyaoKeyboard' else '') + (
+        'shared/Version.xcconfig' if repo == 'FuyaoPhotos' else 'build-baseline.properties')
+    previous = read_baseline(api(f'contents/{relative}?ref={tag}', 'application/vnd.github.raw+json').decode())
+    assets = {a['name']: a for a in release['assets'] if a['state'] == 'uploaded'}
+    require(len(assets) == len(release['assets']) and 'SHA256SUMS' in assets, 'Incomplete release assets')
+    manifest = assets.pop('SHA256SUMS')
+    sums = api(f"releases/assets/{manifest['id']}", 'application/octet-stream')
+    require(manifest['digest'] == 'sha256:' + hashlib.sha256(sums).hexdigest(), 'Invalid checksum manifest')
+    expected = {asset['digest'].removeprefix('sha256:') + '  ' + name for name, asset in assets.items()}
+    require(sorted(sums.decode().splitlines()) == sorted(expected), 'Release asset digests differ from SHA256SUMS')
+    receipt = release_receipt(repo, tag, previous, assets)
+    print(repo, tag, receipt, flush=True)
+    if local == receipt:
+        return
+    require(write, 'Baseline differs from the published receipt. Review and sync with baseline --write.')
+    require(stable_version(receipt['LAST_VERSION']) > stable_version(local['LAST_VERSION']) and
+            int(receipt['LAST_COUNTER']) >= int(local['LAST_COUNTER']) and
+            int(receipt['LAST_CODE']) > int(local['LAST_CODE']), 'Refusing to replace a conflicting checkpoint')
+    updated = source
+    for key, value in receipt.items():
+        updated = re.sub(rf'^([ \t]*{key}[ \t]*=[ \t]*)\S+', r'\g<1>' + value, updated, flags=re.MULTILINE)
+    with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
+        pending = Path(tmp) / path.name
+        pending.write_text(updated)
+        pending.chmod(path.stat().st_mode)
+        require(not path.is_symlink() and path.read_text() == source and read_baseline(updated) == receipt,
+                'Baseline file changed during verification')
+        pending.replace(path)
 
 
 def run_gradle(app, repo, mode, floor):
@@ -89,17 +193,17 @@ def sign(tool, source, target, store, kind):
                     '--ks-pass', 'env:STORE_PASSWORD', '--key-pass', 'env:KEY_PASSWORD',
                     '--v1-signing-enabled', 'true', '--v2-signing-enabled', 'true',
                     '--v4-signing-enabled', 'false', '--out', target, source],
-                   env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                   env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
     require(result.returncode == 0, f'{kind} signing failed. Check the key and signing credentials.')
 
 
 def certificate(tool, apk, unsigned):
-    result = subprocess.run([tool, 'verify', '--print-certs', apk], capture_output=True, text=True)
+    result = subprocess.run([tool, 'verify', '--print-certs', apk], capture_output=True, text=True, check=False)
     if unsigned:
         require(result.returncode != 0 and 'DOES NOT VERIFY' in result.stderr + result.stdout,
                 f'Unexpected signer or verification error for {apk.name}')
         with zipfile.ZipFile(apk) as z:
-            require(not any(re.fullmatch(r'META-INF/[^/]+\.(RSA|DSA|EC|SF)', n, re.I)
+            require(not any(re.fullmatch(r'META-INF/[^/]+\.(RSA|DSA|EC|SF)', n, re.IGNORECASE)
                             for n in z.namelist()), 'Unexpected signature file')
         with apk.open('rb') as stream:
             stream.seek(max(0, z.start_dir - 16))
@@ -118,7 +222,7 @@ def verify_apk(tools, apk, identity, abi, kind, meta):
                 ('versionName', meta['versionName'])]), f'Manifest mismatch for {apk.name}')
     beta = kind.startswith('debug')
     require(('application-debuggable' in info) == beta, f'Wrong debug flag in {apk.name}')
-    label = re.search(r"^application-label:'([^']+)'", info, re.M)
+    label = re.search(r"^application-label:'([^']+)'", info, re.MULTILINE)
     require(label and ('Beta' in label[1].split()) == beta
             and 'Debug' not in label[1].split(), f'Wrong channel label in {apk.name}')
     tree = subprocess.check_output([tools / 'aapt2', 'dump', 'xmltree', apk, '--file', 'AndroidManifest.xml'], text=True)
@@ -134,6 +238,15 @@ def verify_apk(tools, apk, identity, abi, kind, meta):
     return certificate(tools / 'apksigner', apk, False)
 
 
+def train_letters(minor):
+    letters = ''
+    index = minor + 1
+    while index:
+        index, digit = divmod(index - 1, 26)
+        letters = chr(65 + digit) + letters
+    return letters
+
+
 def check_number(number, code, beta, baseline, n, marketing):
     """Independently verify both channel IDs against one Gradle reservation."""
     last = re.fullmatch(r'([1-9][0-9]*)([A-Z]+)([1-9][0-9]*)', baseline['LAST_BUILD'])
@@ -141,13 +254,15 @@ def check_number(number, code, beta, baseline, n, marketing):
     year, letters, serial = last.groups()
     core = marketing.split('+', 1)[0].split('-', 1)[0].split('.')
     current = tuple(map(int, core + ['0'] * (3 - len(core))))
-    previous = tuple(map(int, baseline['LAST_VERSION'].split('.')))
+    previous = stable_version(baseline['LAST_VERSION'])
+    last_code = int(baseline['LAST_CODE'])
+    require(0 < last_code <= 2100000000 and last_code % 100000 == int(serial), 'Invalid baseline versionCode')
     require(current >= previous, 'Product version regressed')
     if current[0] != previous[0]:
         require(current[1:] == (0, 0), 'Annual change must reset minor and patch')
     elif current[1] != previous[1]:
         require(current[2] == 0, 'Minor change must reset patch')
-    prefix = (int(baseline['LAST_CODE']) // 100000 + 1) * 100000
+    prefix = (last_code // 100000 + 1) * 100000
     if beta:
         digits = '9' + str(n)
     elif current == previous:
@@ -157,11 +272,12 @@ def check_number(number, code, beta, baseline, n, marketing):
         digits = str(n - int(serial) + 1)
         if current[0] != previous[0]:
             year, letters = str(int(year) + 1), 'A'
-        elif current[1] != previous[1]:
-            stem = letters.rstrip('Z')
-            letters = (stem[:-1] + chr(ord(stem[-1]) + 1) if stem else 'A') + 'A' * (len(letters) - len(stem))
         else:
-            digits = str(max(int(serial) + 1, n))
+            target = train_letters(current[1])
+            require((len(target), target) >= (len(letters), letters), 'Release train would regress')
+            letters = target
+            if current[1] == previous[1]:
+                digits = str(max(int(serial) + 1, n))
     require(number == year + letters + digits and code == prefix + int(digits)
             and 0 < code <= 2100000000, f'Build number or versionCode mismatch: {number}')
 
@@ -174,14 +290,12 @@ def collect(app, repo, mode, destination=None, release_tag=None):
         require(mode == 'both' and re.fullmatch(r'v(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}', release_tag), 'Invalid Release request')
     require(mode in MODES, 'Unsupported APK mode')
     if destination:
-        for kind in pins:
+        for kind, pin in pins.items():
             if kind in MODES[mode]:
-                require(re.fullmatch('[0-9a-f]{64}', pins[kind]), f'Missing or invalid {kind} fingerprint')
+                require(re.fullmatch('[0-9a-f]{64}', pin), f'Missing or invalid {kind} fingerprint')
         require(not pins['release'] or pins['release'] != pins['debug'], 'Release and Beta keys must differ')
         destination.mkdir(parents=True, exist_ok=False)
-    path = (app.parent.parent / 'shared/Version.xcconfig' if repo == 'FuyaoPhotos'
-            else app.parent / 'build-baseline.properties')
-    baseline = dict(re.findall(r'^\s*(LAST_\w+)\s*=\s*(\S+)', path.read_text(), re.M))
+    baseline = read_baseline(baseline_path(app, repo).read_text())
     n = int((app / 'build/intermediates/build-number/sequence.txt').read_text())
     versions, files, signers = {}, [], {}
     commit = None
@@ -243,16 +357,23 @@ def collect(app, repo, mode, destination=None, release_tag=None):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('command', choices=['build', 'collect', 'check'])
+    parser.add_argument('command', choices=['build', 'collect', 'check', 'baseline'])
     parser.add_argument('repo', choices=APPLICATIONS)
     parser.add_argument('root', type=Path)
-    parser.add_argument('mode', choices=MODES)
+    parser.add_argument('mode', nargs='?', choices=MODES)
+    parser.add_argument('--write', action='store_true', help='Sync the confirmed published baseline')
     parser.add_argument('--out', type=Path)
     parser.add_argument('--tag')
     parser.add_argument('--floor', type=int, default=0)
     args = parser.parse_args()
     app = module(args.repo, args.root.resolve())
-    if args.command == 'build':
+    if args.write and (args.command != 'baseline' or args.tag):
+        parser.error('--write is only available with baseline and no tag')
+    if args.command == 'baseline':
+        verify_baseline(app, args.repo, args.write, args.tag)
+    elif not args.mode:
+        parser.error('Select beta, release or both')
+    elif args.command == 'build':
         run_gradle(app, args.repo, args.mode, args.floor)
     else:
         if args.command == 'collect' and not args.out:
