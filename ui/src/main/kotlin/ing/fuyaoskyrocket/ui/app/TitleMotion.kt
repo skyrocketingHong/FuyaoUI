@@ -1,34 +1,57 @@
 package ing.fuyaoskyrocket.ui.app
 
+import android.os.Bundle
+import android.util.Log
 import androidx.compose.animation.*
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavBackStackEntry
-import androidx.navigation.NavHostController
-import java.util.UUID
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.core.os.bundleOf
+import androidx.navigation.FloatingWindow
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import ing.fuyaoskyrocket.ui.motion.DetailEasing
+import java.util.UUID
 
 internal class TitleHost(
     val layout: SharedTransitionScope,
     val controller: NavHostController,
     val millis: Int,
     val popMillis: Int,
+    val debug: Boolean,
 )
 
-internal const val TitleOrigin = "fuyaoui.title.origin"
-private const val SourceRow = "fuyaoui.title.row"
-private const val ParentTitle = "fuyaoui.title.parent"
+private const val TitleLink = "fuyaoui.title.link"
 internal val LocalTitleHost = staticCompositionLocalOf<TitleHost?> { null }
 internal val LocalTitlePage = compositionLocalOf<TitlePage?> { null }
-private val LocalRowTarget = compositionLocalOf<String?> { null }
+private val LocalRowTarget = compositionLocalOf<RowTitle?> { null }
 private val LocalLinkHeading = compositionLocalOf { true }
 
+private class RowTitle(val key: String) {
+    var coordinates: LayoutCoordinates? = null
+}
+
+internal fun NavBackStackEntry.hasTitleFrom(previous: NavBackStackEntry): Boolean =
+    savedStateHandle.get<Bundle>(TitleLink)?.getString("from") == previous.id
+
 internal class TitlePage(val scope: AnimatedVisibilityScope, val entry: NavBackStackEntry, val forward: Boolean) {
-    val heading = entry.savedStateHandle.get<String>(SourceRow) ?: entry.id
-    val parent = entry.savedStateHandle.get<String>(ParentTitle)
+    private val link = entry.savedStateHandle.get<Bundle>(TitleLink)
+    val heading = link?.getString("row") ?: entry.id
+    val parent = link?.getString("parent")
+    var target by mutableStateOf<SharedTransitionScope.SharedContentState?>(null)
 }
 
 /** Secondary panes can contain navigable rows but must not register a second page heading. */
@@ -37,63 +60,113 @@ fun UnlinkedTitle(unlinked: Boolean = true, content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalLinkHeading provides (LocalLinkHeading.current && !unlinked), content = content)
 }
 
-/** Attach only the clicked row to an actual push. A dialog, rejected command, tab
- * selection or replacement must never leave an anchor for the next navigation.
- * Save tokens only, never route arguments, labels or business content. */
-@Composable
-fun NavigationTitleSource(onOpen: () -> Unit, content: @Composable (() -> Unit) -> Unit) {
-    val controller = LocalTitleHost.current?.controller
-    val page = LocalTitlePage.current
-    if (controller == null || page == null) {
-        content(onOpen)
+/** Listen only for this click. Navigation dispatches the new destination before
+ * publishing its entry to Compose. Rejections, replacements and external intents
+ * leave no pending source, even when the callback throws. */
+private fun TitleHost.open(page: TitlePage, row: RowTitle, onOpen: () -> Unit) {
+    if (controller.currentBackStackEntry !== page.entry) return
+    val bounds = row.coordinates?.takeIf { it.isAttached }?.boundsInRoot()
+    if (bounds == null || bounds.isEmpty) {
+        if (debug) Log.d("FuyaoTitle", "fallback=no_visible_label")
+        onOpen()
         return
     }
-    val row = rememberSaveable { UUID.randomUUID().toString() }
-    CompositionLocalProvider(LocalRowTarget provides row) {
-        content {
-            if (controller.currentBackStackEntry === page.entry) {
-                onOpen()
-                val next = controller.currentBackStackEntry
-                if (next != null && next !== page.entry && controller.previousBackStackEntry === page.entry &&
-                    next.destination !is androidx.navigation.FloatingWindow) {
-                    next.savedStateHandle[TitleOrigin] = page.entry.id
-                    next.savedStateHandle[SourceRow] = row
-                    next.savedStateHandle[ParentTitle] = page.heading
-                }
-            }
+    val listener = NavController.OnDestinationChangedListener { nav, _, _ ->
+        val next = nav.currentBackStackEntry ?: return@OnDestinationChangedListener
+        if (next !== page.entry && nav.previousBackStackEntry === page.entry && next.destination !is FloatingWindow) {
+            // Only opaque tokens survive process recreation. Do not persist text or coordinates.
+            next.savedStateHandle[TitleLink] = bundleOf(
+                "from" to page.entry.id, "row" to row.key, "parent" to page.heading,
+            )
+            if (debug) Log.d("FuyaoTitle", "source=$bounds")
         }
+    }
+    controller.addOnDestinationChangedListener(listener)
+    try {
+        onOpen()
+    } finally {
+        controller.removeOnDestinationChangedListener(listener)
     }
 }
 
 @Composable
-fun Modifier.linkTitle(): Modifier = linkTitle(nativeRow = false)
+fun NavigationTitleSource(onOpen: () -> Unit, content: @Composable (() -> Unit) -> Unit) {
+    val host = LocalTitleHost.current
+    val page = LocalTitlePage.current
+    if (host == null || page == null) {
+        content(onOpen)
+        return
+    }
+    val key = rememberSaveable { UUID.randomUUID().toString() }
+    val row = remember(key) { RowTitle(key) }
+    CompositionLocalProvider(LocalRowTarget provides row) {
+        content { host.open(page, row, onOpen) }
+    }
+}
+
+/** A source token is just a candidate. Delay the body only if the two actual labels
+ * matched in the same layout. With no heading, use a regular full-page crossfade. */
+internal fun titlePageAlpha(progress: Float, matched: Boolean): Float {
+    val fraction = if (matched) 2f * progress - 1f else progress
+    return FastOutSlowInEasing.transform(fraction.coerceIn(0f, 1f))
+}
 
 @Composable
-internal fun Modifier.linkTitle(
-    heading: Boolean = false,
-    back: Boolean = false,
-    nativeRow: Boolean = false,
-): Modifier {
+internal fun Modifier.titleEntrance(page: TitlePage, host: TitleHost): Modifier {
+    if (!page.forward || page.parent == null || page.scope.transition.currentState != EnterExitState.PreEnter) return this
+    val progress by page.scope.transition.animateFloat(transitionSpec = {
+        if (initialState == EnterExitState.PreEnter) tween(host.millis, easing = LinearEasing) else snap()
+    }, label = "Title entrance") { if (it == EnterExitState.PreEnter) 0f else 1f }
+    if (host.debug) LaunchedEffect(page) {
+        snapshotFlow { (progress * 4).toInt() to (page.target?.isMatchFound == true) }.collect { (step, match) ->
+            Log.d("FuyaoTitle", "progress=${step * 25}% matched=$match" +
+                if (!match && step > 0) " fallback=unmatched_label" else "")
+        }
+    }
+    return graphicsLayer { alpha = titlePageAlpha(progress, page.target?.isMatchFound == true) }
+}
+
+@Composable
+fun Modifier.linkTitle(): Modifier = linkTitle(heading = false, back = false)
+
+@Composable
+internal fun Modifier.linkTitle(heading: Boolean = false, back: Boolean = false): Modifier {
     val host = LocalTitleHost.current ?: return this
     val page = LocalTitlePage.current ?: return this
     val duration = if (page.forward) host.millis else host.popMillis
-    if (duration == 0) return this
-    if ((back || heading) && !LocalLinkHeading.current) return this
+    if (duration == 0 || (back || heading) && !LocalLinkHeading.current) return this
+    val row = if (heading || back) null else LocalRowTarget.current ?: return this
     val key = when {
         back -> page.parent ?: return this
         heading -> page.heading
-        else -> LocalRowTarget.current ?: return this
+        else -> requireNotNull(row).key
     }
-    // String-only native preferences own their label. Hand off their measured
-    // bounds early so trailing controls do not travel into the toolbar.
-    val fade = if (nativeRow) duration / 6 else duration / 2
     return with(host.layout) {
-        this@linkTitle.sharedBounds(
-            rememberSharedContentState(key), page.scope,
-            boundsTransform = { _, _ -> tween(duration, easing = DetailEasing) },
-            resizeMode = SharedTransitionScope.ResizeMode.scaleToBounds(ContentScale.Fit),
-            enter = fadeIn(tween(fade, delayMillis = if (nativeRow) duration - fade else 0)),
-            exit = fadeOut(tween(fade)),
+        val state = rememberSharedContentState(key)
+        if (heading && page.parent != null) DisposableEffect(page, state) {
+            page.target = state
+            onDispose { if (page.target === state) page.target = null }
+        }
+        val label = if (row != null) this@linkTitle.onGloballyPositioned { row.coordinates = it }
+            else this@linkTitle
+        // The incoming heading supplies the single moving glyph layer. Keep both
+        // native endpoints visible if the other endpoint is absent.
+        val single = page.forward && (row != null || heading && page.parent != null)
+        val shared = label.sharedBounds(
+            state, page.scope,
+            boundsTransform = { start, end ->
+                if (host.debug && heading && page.forward) {
+                    Log.d("FuyaoTitle", "matched=true start=$start end=$end durationMs=$duration")
+                }
+                tween(duration, easing = DetailEasing)
+            },
+            resizeMode = SharedTransitionScope.ResizeMode.scaleToBounds(ContentScale.Fit, Alignment.CenterStart),
+            enter = if (single) EnterTransition.None else fadeIn(tween(duration / 2)),
+            exit = if (row != null && single) ExitTransition.None else fadeOut(tween(duration / 2)),
         )
+        if (row == null || !single) shared else shared.drawWithContent {
+            if (!state.isMatchFound || !isTransitionActive ||
+                page.scope.transition.targetState == EnterExitState.Visible) drawContent()
+        }
     }
 }

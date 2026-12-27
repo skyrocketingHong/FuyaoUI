@@ -173,3 +173,9 @@ FuyaoLocale (7723e41). Media anchors, sheet motion and progress adapt FuyaoPhoto
 (ba4ceaa). These adaptations retain the AGPL-3.0-only terms of the original
 implementations. The applications own the data, editing state and eligible
 media, and FuyaoUI drives transitions and cancellation.
+
+The preference and list title slots in themes/miuix/MiuixRenderers.kt adapt
+ArrowPreference.kt and Component.kt from compose-miuix-ui/miuix 0.9.5-rc06
+(5c732e1), Copyright 2025 compose-miuix-ui contributors, Apache-2.0.
+The MochiListRow source adaptation exposes the primary text modifier and
+preserves the row layout and line limits. See LICENSES/Apache-2.0.txt.

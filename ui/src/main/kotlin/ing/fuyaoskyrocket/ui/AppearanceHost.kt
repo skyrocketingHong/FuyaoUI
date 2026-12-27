@@ -177,5 +177,7 @@ fun FuyaoThemeReveal(content: @Composable () -> Unit) {
             alpha.snapTo(1f)
         }
     }
-    Box(Modifier.graphicsLayer { this.alpha = alpha.value }) { content() }
+    val fading by remember { derivedStateOf { alpha.value < 1f } }
+    val frame = if (fading) Modifier.graphicsLayer { this.alpha = alpha.value } else Modifier
+    Box(frame) { content() }
 }

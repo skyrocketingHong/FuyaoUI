@@ -21,6 +21,7 @@ import androidx.compose.material.icons.twotone.*
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
@@ -40,6 +41,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ing.fuyaoskyrocket.ui.*
@@ -49,6 +51,8 @@ import ing.fuyaoskyrocket.ui.miuix.MiuixDivider
 import ing.fuyaoskyrocket.ui.miuix.MiuixPreferenceIcon
 import ing.fuyaoskyrocket.ui.miuix.MiuixText
 import ing.fuyaoskyrocket.ui.miuix.miuixSymbolVector
+import top.yukonga.miuix.kmp.basic.BasicComponent
+import top.yukonga.miuix.kmp.basic.BasicComponentDefaults
 import top.yukonga.miuix.kmp.basic.NavigationBar as MiBar
 import top.yukonga.miuix.kmp.basic.NavigationBarItem as MiItem
 import top.yukonga.miuix.kmp.basic.NavigationRail as MiRail
@@ -58,9 +62,10 @@ import top.yukonga.miuix.kmp.basic.SmallTopAppBar
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.*
 import top.yukonga.miuix.kmp.layout.BottomSheetDefaults
-import top.yukonga.miuix.kmp.preference.ArrowPreference
 import top.yukonga.miuix.kmp.preference.SwitchPreference
 import top.yukonga.miuix.kmp.squircle.squircleBorder
+import top.yukonga.miuix.kmp.symbol.SymbolWeights
+import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
 import top.yukonga.miuix.kmp.symbol.toImageVector
 import top.yukonga.miuix.kmp.theme.LocalContentColor as MiuixLocalContentColor
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -699,8 +704,51 @@ internal object MiuixRenderers : SkinRenderers {
         summary: String?,
         materialIcon: ImageVector?,
     ) {
-        top.yukonga.miuix.kmp.preference.ArrowPreference(title = title, modifier = Modifier.linkTitle(nativeRow = true), summary = summary,
-            startAction = preferenceLeading(materialIcon), onClick = onOpen)
+        NavigationRow(title, summary, materialIcon, true, onOpen)
+    }
+
+    // Adapted from ArrowPreference.kt and Component.kt, Miuix 0.9.5-rc06 (5c732e1).
+    // Copyright 2025, compose-miuix-ui contributors. SPDX-License-Identifier: Apache-2.0
+    // ArrowPreference accepts only a String. Use its BasicComponent content slot so
+    // the text alone moves while the native row keeps the click, ripple and semantics.
+    @Composable
+    private fun NavigationRow(
+        title: String, summary: String?, icon: ImageVector?, enabled: Boolean, onClick: () -> Unit,
+    ) {
+        BasicComponent(
+            startAction = preferenceLeading(icon, enabled),
+            endActions = {
+                val colors = MiuixTheme.colorScheme
+                val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+                Image(
+                    painter = rememberSymbolPainter(MiuixIcons.Symbol.Next, weight = SymbolWeights.Light),
+                    contentDescription = null,
+                    colorFilter = ColorFilter.tint(if (enabled) colors.onSurfaceVariantActions else colors.disabledOnSecondaryVariant),
+                    modifier = Modifier.size(10.dp, 16.dp).align(Alignment.CenterVertically)
+                        .wrapContentSize(unbounded = true).size(12.dp, 32.dp)
+                        .then(if (rtl) Modifier.graphicsLayer { scaleX = -1f } else Modifier),
+                )
+            },
+            onClick = onClick,
+            enabled = enabled,
+        ) {
+            val titleColors = BasicComponentDefaults.titleColor()
+            top.yukonga.miuix.kmp.basic.Text(
+                text = title,
+                modifier = Modifier.linkTitle(),
+                fontSize = MiuixTheme.textStyles.headline1.fontSize,
+                fontWeight = FontWeight.Medium,
+                color = if (enabled) titleColors.color else titleColors.disabledColor,
+            )
+            if (summary != null) {
+                val colors = BasicComponentDefaults.summaryColor()
+                top.yukonga.miuix.kmp.basic.Text(
+                    text = summary,
+                    fontSize = MiuixTheme.textStyles.body2.fontSize,
+                    color = if (enabled) colors.color else colors.disabledColor,
+                )
+            }
+        }
     }
 
     @Composable
@@ -763,8 +811,7 @@ internal object MiuixRenderers : SkinRenderers {
         groupSize: Int,
         materialIcon: ImageVector?,
     ) {
-        top.yukonga.miuix.kmp.preference.ArrowPreference(title = title, modifier = Modifier.linkTitle(nativeRow = true), summary = value, enabled = enabled,
-                startAction = preferenceLeading(materialIcon, enabled), onClick = onClick)
+        NavigationRow(title, value, materialIcon, enabled, onClick)
     }
 
     @Composable

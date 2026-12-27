@@ -2,6 +2,8 @@ package ing.fuyaoskyrocket.ui.app
 
 import ing.fuyaoskyrocket.ui.component.delete.*
 import android.content.SharedPreferences
+import android.content.pm.ApplicationInfo
+import androidx.compose.ui.platform.LocalContext
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -113,11 +115,11 @@ fun FuyaoNavHost(
     val dispatcher = if (scale == null) emptyArray() else arrayOf(LocalNavigationEventDispatcherOwner provides scale)
     val millis = sharedMotionMillis()
     val titles = motion && value.style.capabilities.motion
-    fun paired(from: NavBackStackEntry, to: NavBackStackEntry) = titles &&
-        to.savedStateHandle.get<String>(TitleOrigin) == from.id
+    val debug = LocalContext.current.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
+    fun candidate(from: NavBackStackEntry, to: NavBackStackEntry) = titles && to.hasTitleFrom(from)
     SharedTransitionLayout {
-        val host = remember(this, controller, millis, titles, transitions.titlePopMillis) {
-            if (titles) TitleHost(this, controller, millis, transitions.titlePopMillis) else null
+        val host = remember(this, controller, millis, titles, transitions.titlePopMillis, debug) {
+            if (titles) TitleHost(this, controller, millis, transitions.titlePopMillis, debug) else null
         }
         CompositionLocalProvider(LocalTitleHost provides host, LocalScaleHost provides scale,
             LocalActiveEntry provides current, *dispatcher) {
@@ -125,13 +127,13 @@ fun FuyaoNavHost(
                 enterTransition = {
                     if (!motion) EnterTransition.None
                     else transition(initialState, targetState)?.targetContentEnter
-                        ?: if (paired(initialState, targetState)) fadeIn(tween(millis / 2, delayMillis = millis / 2))
+                        ?: if (candidate(initialState, targetState)) EnterTransition.None
                         else transitions.enter
                 },
                 exitTransition = {
                     if (!motion) ExitTransition.None
                     else transition(initialState, targetState)?.initialContentExit
-                        ?: if (paired(initialState, targetState)) fadeOut(tween(millis), targetAlpha = 1f)
+                        ?: if (candidate(initialState, targetState)) fadeOut(tween(millis), targetAlpha = 1f)
                         else transitions.exit
                 },
                 popEnterTransition = { transitions.restore },
@@ -168,12 +170,17 @@ internal fun AnimatedContentScope.PageContent(
         val forward = when (transition.targetState) {
             EnterExitState.PostExit -> host.controller.previousBackStackEntry === entry
             EnterExitState.PreEnter -> false
-            EnterExitState.Visible -> active && (!seen || transition.currentState == EnterExitState.Visible)
+            // Navigation updates its top before AnimatedContent switches the old
+            // page to PostExit. Keep the still-visible source mounted across that
+            // frame, including styles with no separate pop overlay (Scale/Off).
+            EnterExitState.Visible -> transition.currentState == EnterExitState.Visible ||
+                (!seen && host.controller.currentBackStackEntry === entry)
         }
         if (!seen && transition.currentState == EnterExitState.Visible) SideEffect { seen = true }
         remember(entry, this, forward) { TitlePage(this, entry, forward) }
     }
+    val surface = if (page != null && host != null) effect.titleEntrance(page, host) else effect
     CompositionLocalProvider(LocalTitlePage provides page, LocalPageInteractive provides active, *parent) {
-        Box(Modifier.fillMaxSize().then(effect).activeWhile(active)) { content(entry) }
+        Box(Modifier.fillMaxSize().then(surface).activeWhile(active)) { content(entry) }
     }
 }

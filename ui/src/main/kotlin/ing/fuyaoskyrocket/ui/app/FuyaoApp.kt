@@ -162,7 +162,7 @@ private fun AppGraph(spec: AppSpec, binding: SettingsBinding) {
             ) { index, capability ->
                 val tabs = capability.form == NavigationForm.Tabs
                 val id = ids[index]
-                CompositionLocalProvider(LocalTitlePage provides LocalTitlePage.current.takeIf { selected == id && !tabs }) {
+                UnlinkedTitle(unlinked = tabs) {
                     if (id == SettingsRoute) {
                         AppSettings(spec, binding, tabs, null, screen::open, screen::request)
                     } else {

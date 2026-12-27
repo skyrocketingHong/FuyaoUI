@@ -39,6 +39,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.derivedStateOf
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.hypot
 
 /** The existing appearance transaction owns capture and reveal timing. */
@@ -47,7 +49,10 @@ class ThemeRevealState internal constructor(private val layer: GraphicsLayer, in
     private val visibility = Animatable(if (initiallyVisible) 1f else 0f)
     val acceptsInput by derivedStateOf { visibility.value >= .5f }
 
-    fun contentModifier(modifier: Modifier = Modifier) = modifier.graphicsLayer { alpha = visibility.value }
+    private val fading by derivedStateOf { visibility.value < 1f }
+
+    fun contentModifier(modifier: Modifier = Modifier) =
+        if (fading) modifier.graphicsLayer { alpha = visibility.value } else modifier
 
     suspend fun fade(visible: Boolean, immediate: Boolean) {
         val target = if (visible) 1f else 0f
@@ -63,7 +68,7 @@ class ThemeRevealState internal constructor(private val layer: GraphicsLayer, in
     internal var size by mutableStateOf(IntSize.Zero)
     internal var snapshot by mutableStateOf<ImageBitmap?>(null)
         private set
-    internal var capturing by mutableStateOf(false)
+    internal var captureFrame by mutableStateOf<CompletableDeferred<Boolean>?>(null)
         private set
     internal val progress = Animatable(1f)
     private var generation = -1L
@@ -73,8 +78,12 @@ class ThemeRevealState internal constructor(private val layer: GraphicsLayer, in
         this.generation = generation
         if (size.width == 0 || size.height == 0 ||
             size.width.toLong() * size.height > 3_000_000L) return false
-        capturing = true
+        // A theme change is the only operation that needs a recording. Do not
+        // put a recording layer around shared elements on ordinary navigation.
+        val frame = CompletableDeferred<Boolean>()
+        captureFrame = frame
         try {
+            if (withTimeoutOrNull(250L) { frame.await() } != true || captureFrame !== frame) return false
             val image = layer.toImageBitmap()
             if (this.generation != generation || image.width != size.width || image.height != size.height) return false
             snapshot = image
@@ -87,7 +96,7 @@ class ThemeRevealState internal constructor(private val layer: GraphicsLayer, in
             discard(generation)
             return false
         } finally {
-            if (this.generation == generation) capturing = false
+            if (captureFrame === frame) captureFrame = null
         }
     }
 
@@ -106,7 +115,8 @@ class ThemeRevealState internal constructor(private val layer: GraphicsLayer, in
         if (generation != null && generation != this.generation) return
         this.generation = -1L
         snapshot = null
-        capturing = false
+        captureFrame?.complete(false)
+        captureFrame = null
     }
 }
 
@@ -129,16 +139,16 @@ fun ThemeRevealHost(
     DisposableEffect(state) { onDispose { state.discard() } }
     Box(Modifier.fillMaxSize()) {
         Box(Modifier.fillMaxSize().onSizeChanged { state.size = it }.drawWithContent {
-            when {
-                state.capturing -> drawLayer(layer)
-                state.snapshot != null || !enabled -> drawContent()
-                else -> {
-                    layer.record { this@drawWithContent.drawContent() }
-                    drawLayer(layer)
-                }
+            val request = state.captureFrame
+            if (request == null || !enabled || !visible) {
+                drawContent()
+            } else {
+                if (!request.isCompleted) layer.record { this@drawWithContent.drawContent() }
+                drawLayer(layer)
+                request.complete(true)
             }
         }) { content(state) }
-        if (state.capturing || state.snapshot != null) Canvas(
+        if (state.snapshot != null) Canvas(
             Modifier.fillMaxSize().clearAndSetSemantics { },
         ) {
             state.snapshot?.let { image ->

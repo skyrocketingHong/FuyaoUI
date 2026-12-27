@@ -9,6 +9,17 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class PageTransitionsTest {
+    @Test fun destinationDelaysItsBodyOnlyForMatchedLabels() {
+        assertEquals(0f, titlePageAlpha(.5f, matched = true), 0f)
+        assertTrue(titlePageAlpha(.5f, matched = false) > 0f)
+        for (matched in listOf(true, false)) {
+            val frames = (0..100).map { titlePageAlpha(it / 100f, matched) }
+            assertEquals(0f, frames.first(), 0f)
+            assertEquals(1f, frames.last(), 0f)
+            assertTrue(frames.zipWithNext().all { (a, b) -> b >= a })
+        }
+    }
+
     @Test fun reducedMotionClearsBothSidesOfEveryTransition() {
         for (animation in BackAnimation.entries) for (rtl in listOf(false, true)) {
             val still = pageTransitions(FuyaoStyle.MATERIAL_YOU, animation, false, rtl, 96)

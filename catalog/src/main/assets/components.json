@@ -1959,8 +1959,8 @@
         "MATERIAL_ROUNDED": "ListItem",
         "MATERIAL_YOU": "ListItem",
         "MATERIAL3_EXPRESSIVE": "SegmentedListItem",
-        "MIUIX": "ArrowPreference",
-        "MOCHI": "MochiListRow"
+        "MIUIX": "BasicComponent、Miuix Text 和 Symbol.Next，主标题文字单独过渡",
+        "MOCHI": "MochiListRow，主标题文字单独过渡"
       },
       "check": "单击详情行与实际目标标题配对，回到原列表位置。多选、禁用、外链及无目标操作不触发标题平移。"
     },
@@ -2910,7 +2910,7 @@
         "Color": "",
         "Locale": "AppSettingsCategoryItem",
         "Photos": "",
-        "Keyboard": "Destination、ArrowPreference"
+        "Keyboard": "MainPage、SettingsDestination"
       },
       "themes": {
         "ECLAIR": "EclairSettingsRow",
@@ -2923,10 +2923,10 @@
         "MATERIAL_ROUNDED": "ListItem",
         "MATERIAL_YOU": "ListItem",
         "MATERIAL3_EXPRESSIVE": "ListItem",
-        "MIUIX": "ArrowPreference",
-        "MOCHI": "MochiListRow 原生箭头"
+        "MIUIX": "BasicComponent、Miuix Text 和 Symbol.Next，主标题文字单独过渡",
+        "MOCHI": "MochiListRow，主标题文字单独过渡"
       },
-      "check": "单击入栈时，当前行标题与目标页标题配对。参数路由、同名入口、多级返回、旋转和重复进入不串行。弹窗、外链、同页选择和拒绝跳转不遗留配对。"
+      "check": "标题从当前选项的文字位置起步，在 25%、50%、75% 处连续移动到顶栏。缩放返回或单独关闭返回仍保留前进动效。图标、摘要及箭头不跟随。"
     },
     {
       "id": "FuyaoSwitchPreference",
@@ -4255,7 +4255,7 @@
       "hosts": {
         "Color": "",
         "Locale": "配置、系统语言与草稿条目",
-        "Photos": "已保存镜头",
+        "Photos": "已保存镜头与卡片、元数据、色彩工作区的照片关闭",
         "Keyboard": "剪贴板、常用语、方案、更新源和学习词条"
       },
       "themes": {
@@ -4272,7 +4272,7 @@
         "MIUIX": "共享：删除动效",
         "MOCHI": "共享：删除动效"
       },
-      "check": "单项确认后移除，撤销立即中断，私密行禁录制，连续删除最多三个完整效果"
+      "check": "确认后再移除，撤销中断，私密行禁录制。关闭照片仅使用当前可见 SDR 副本，关闭动效时不取图。会话退出只播放一次，不触发列表移位或文件删除播报。"
     }
   ]
 }

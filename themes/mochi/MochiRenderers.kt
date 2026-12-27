@@ -47,6 +47,7 @@ import ing.fuyaoskyrocket.ui.mochi.MochiWindow
 import kotlinx.collections.immutable.toImmutableList
 import ui.feice.mochi.basic.*
 import ui.feice.mochi.basic.Text as MochiText
+import ui.feice.mochi.list.LocalRowTitleModifier
 import ui.feice.mochi.list.MochiListDefaults
 import ui.feice.mochi.list.MochiListRow
 import ui.feice.mochi.list.MochiListSection
@@ -416,7 +417,17 @@ internal object MochiRenderers : SkinRenderers {
         summary: String?,
         materialIcon: ImageVector?,
     ) {
-        MochiListRow(title, Modifier.linkTitle(nativeRow = true), onClick = onOpen, subtitle = summary, leading = preferenceLeading(materialIcon), chevron = true)
+        NavigationRow(title, summary, materialIcon, true, onOpen)
+    }
+
+    @Composable
+    private fun NavigationRow(
+        title: String, summary: String?, icon: ImageVector?, enabled: Boolean, onClick: () -> Unit,
+    ) {
+        CompositionLocalProvider(LocalRowTitleModifier provides Modifier.linkTitle()) {
+            MochiListRow(title, subtitle = summary, enabled = enabled, chevron = true,
+                leading = preferenceLeading(icon, enabled), onClick = onClick)
+        }
     }
 
     @Composable
@@ -492,8 +503,7 @@ internal object MochiRenderers : SkinRenderers {
         groupSize: Int,
         materialIcon: ImageVector?,
     ) {
-        ui.feice.mochi.list.MochiListRow(title, Modifier.linkTitle(nativeRow = true), subtitle = value, enabled = enabled, chevron = true,
-                leading = preferenceLeading(materialIcon, enabled), onClick = onClick)
+        NavigationRow(title, value, materialIcon, enabled, onClick)
     }
 
     @Composable

@@ -35,13 +35,6 @@ val prepareMochi = tasks.register<Sync>("prepareMochi") {
         exclude("**/MochiGlassGroup.kt", "**/GlPyramid.kt", "**/engine/LegacyFrosted.kt",
             "**/engine/LiquidShaders.kt", "**/engine/LiquidRecipe.kt", "**/engine/LiquidPress.kt",
             "**/engine/LiquidTracks.kt", "**/engine/LiquidUniforms.kt", "**/engine/LiquidNode.kt")
-        // Keep the host line limits for long names, diagnostic values and translations.
-        filesMatching("**/MochiListRow.kt") {
-            filter { line: String ->
-                line.replace("maxLines = 1,", "maxLines = LocalRowTitleLines.current,")
-                    .replace("maxLines = 2,", "maxLines = LocalRowSummaryLines.current,")
-            }
-        }
         // Keep the shader getter behind the same API boundary as its Android actual.
         filesMatching("**/MochiRuntimeShader.kt") {
             filter { line: String ->
@@ -90,7 +83,22 @@ val prepareMochi = tasks.register<Sync>("prepareMochi") {
             val original = file.readText()
             val adjusted = edit(original)
             check(adjusted != original) { "Review upstream changes in $path" }
-            file.writeText("// Modified by FuyaoUI for host-scoped materials.\n$adjusted")
+            file.writeText("// Modified by FuyaoUI for host-scoped materials and row presentation.\n$adjusted")
+        }
+        adapt("commonMain/ui/feice/mochi/list/MochiListRow.kt") { text ->
+            // Mochi 0.7.0 has three title paths. Keep the native row weight on the two
+            // inline paths and never attach the title modifier to supporting text.
+            val title = Regex("""(?m)^([ \t]*)maxLines = 1,(?:\r?\n\1modifier = (Modifier\.weight\(1f, fill = false\)),)?""")
+            val branches = title.findAll(text).toList()
+            check(branches.size == 3 && branches.count { it.groups[2] != null } == 2) {
+                "Review MochiListRow title layouts"
+            }
+            title.replace(text) { match ->
+                val indent = match.groupValues[1]
+                val anchor = "LocalRowTitleModifier.current"
+                val modifier = match.groups[2]?.let { "${it.value}.then($anchor)" } ?: anchor
+                "${indent}maxLines = LocalRowTitleLines.current,\n${indent}modifier = $modifier,"
+            }.replace("maxLines = 2,", "maxLines = LocalRowSummaryLines.current,")
         }
         val glass = "commonMain/ui/feice/mochi/effect/glass"
         adapt("$glass/engine/GlassBody.kt") { text ->
