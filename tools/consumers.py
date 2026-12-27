@@ -11,13 +11,14 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = {
-    'FuyaoLocale': 'dc842b9adc7f1c11352036916e1f2ca260575bff',
-    'FuyaoPhotos': '13b7c2bf49bb2a690e6c5012932677d44d53e531',
-    'FuyaoColorPicker': '4f28f299789c949cb2084a0de31c2859efb1df4e',
-    'Keyboard': '41d12eabe6c6321409e8d32fed09c69468c17057',
+    'FuyaoLocale': '649b8d59238b012c8835d58e1eb262e7c71b7986',
+    'FuyaoPhotos': '650947e30de1b2bd7aa37b6661990b376a3baa94',
+    'FuyaoColorPicker': '5e643639e839da8e718c48f8af02260ba6d3e602',
+    'Keyboard': 'fc00240a22884ef5ee2da72cdadef8981e79c0aa',
 }
 CLIENTS = tuple(PINS)
 ANDROID = '{http://schemas.android.com/apk/res/android}'
+VERSION = re.search(r'^fuyaoVersion=(.+)$', (ROOT / 'gradle.properties').read_text(), re.M)[1]
 
 
 def extract(name, directory, sources):
@@ -47,7 +48,7 @@ def validate_classpaths(compile_graph, runtime_graph):
         for line in graph.splitlines():
             if ' (c)' in line:
                 continue
-            match = re.search(r'(top\.yukonga\.miuix\.kmp:[\w.-]+):([^\s]+)(?: -> ([^\s]+))?', line)
+            match = re.search(r'((?:top\.yukonga\.miuix\.kmp|ing\.fuyaoskyrocket\.ui):[\w.-]+):([^\s]+)(?: -> ([^\s]+))?', line)
             if match:
                 selected[match[1]] = match[3] or match[2]
         return selected
@@ -56,9 +57,13 @@ def validate_classpaths(compile_graph, runtime_graph):
     for module, version in compile_deps.items():
         if module in runtime_deps and runtime_deps[module] != version:
             raise ValueError(f'{module} compiled with {version}, packaged with {runtime_deps[module]}')
-    for artifact in ('core', 'ui', 'liquidglass'):
-        if f'ing.fuyaoskyrocket.ui:{artifact}:' not in runtime_graph:
-            raise ValueError(f'Missing UI integration: {artifact}')
+    for scope, modules in (('compile', compile_deps), ('runtime', runtime_deps)):
+        for artifact in ('core', 'ui', 'liquidglass'):
+            if f'ing.fuyaoskyrocket.ui:{artifact}' not in modules:
+                raise ValueError(f'Missing {scope} UI integration: {artifact}')
+        for module, version in modules.items():
+            if module.startswith('ing.fuyaoskyrocket.ui:') and version != VERSION:
+                raise ValueError(f'{scope} {module} resolved {version}, expected {VERSION}')
 
 
 def validate_languages(manifest, packaged):
@@ -86,6 +91,8 @@ def build(name, sources, directory, repo):
     env = {**os.environ, 'GIT_CEILING_DIRECTORIES': str(directory.resolve())}
     if name == 'FuyaoPhotos':
         project /= 'android'
+    elif name == 'Keyboard':
+        project /= 'Android'
     if 'fuyaoRepository' not in (project / 'settings.gradle.kts').read_text():
         raise ValueError(f'{name} does not accept the FuyaoUI repository override')
     variant = 'fuyaoLiteRelease' if name == 'Keyboard' else 'release'
@@ -107,13 +114,18 @@ def build(name, sources, directory, repo):
         raise ValueError('Only Keyboard should require the ALWave module')
     if name == 'Keyboard' and 'project :alwave' in runtime_graph:
         raise ValueError('The original project module must not be packaged alongside the FuyaoUI adapter')
-    subprocess.run([*args, task], cwd=project, check=True, env=env)
+    subprocess.run([*args, ':app:lintFuyaoMotion', task], cwd=project, check=True, env=env)
     intermediates = project / 'app/build/intermediates'
     merged = intermediates / 'merged_manifest' / variant
     manifest = ET.parse(next(merged.glob('*/AndroidManifest.xml')))
     minimum = {'Keyboard': '37', 'FuyaoLocale': '33'}.get(name, '26')
     if manifest.find('uses-sdk').get(ANDROID + 'minSdkVersion') != minimum:
         raise ValueError('Minimum API changed')
+    app = manifest.find('application')
+    if app.get(ANDROID + 'enableOnBackInvokedCallback') != 'true' or any(
+            a.get(ANDROID + 'enableOnBackInvokedCallback') == 'false' for a in app.findall('activity')
+            if a.get(ANDROID + 'name').split('.')[-1] in ('MainActivity', 'ImeSettingsActivity')):
+        raise ValueError('Predictive Back disabled on a settings host')
     validate_languages(manifest, intermediates / 'packaged_res' / variant)
     entries = {e.get(ANDROID + 'name').split('.')[-1] for e in manifest.findall('application/activity')
                if e.get(ANDROID + 'theme') == '@style/Theme.Fuyao.Starting'}

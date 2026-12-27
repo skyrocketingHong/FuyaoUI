@@ -136,8 +136,19 @@ class FuyaoApkPlugin implements Plugin<Project> {
                 })
             }
         }
+        def motionLint = project.tasks.register('lintFuyaoMotion', LintFuyaoMotion) { task ->
+            task.group = 'verification'
+            task.description = 'Keep application navigation and control motion in FuyaoUI.'
+            def modules = project.name == 'catalog' ? [project] : project.rootProject.allprojects
+            modules.each { module ->
+                task.sources.from(module.fileTree('src') {
+                    include '*/*/**/*.kt', '*/*/**/*.java', '*/res/anim*/*.xml'
+                    exclude 'test*/**', 'androidTest*/**', '*Test/**', '*/testFixtures/**'
+                })
+            }
+        }
         project.tasks.matching { it.name in ['preBuild', 'check', 'lint'] }.configureEach {
-            dependsOn(copyLint)
+            dependsOn(copyLint, motionLint)
         }
         spec.product.convention(project.rootProject.name)
         spec.baselineFile.convention(project.rootProject.layout.projectDirectory.file('build-baseline.properties'))
