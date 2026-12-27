@@ -4,22 +4,38 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.*
 import androidx.compose.material.icons.automirrored.twotone.FactCheck
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalConfiguration
 import ing.fuyaoskyrocket.ui.LocalAppearance
-import ing.fuyaoskyrocket.ui.LaunchDuration
-import ing.fuyaoskyrocket.ui.component.FuyaoSettingsGroup
-import ing.fuyaoskyrocket.ui.AppUiTheme
 import ing.fuyaoskyrocket.ui.R as UiR
 import ing.fuyaoskyrocket.ui.app.*
 import ing.fuyaoskyrocket.ui.glass.FuyaoGlassActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.json.JSONArray
+import ing.fuyaoskyrocket.ui.FuyaoStyle
+import org.json.JSONObject
 import java.io.FileNotFoundException
 
-internal data class Example(val id: String, val group: String, val title: String, val path: String, val coordinates: String,
-                            val check: String, val themes: Map<String, String>, val search: String)
+private data class Component(
+    val id: String, val title: String, val path: String, val coordinates: List<String>,
+    val check: String, val targets: Map<String, String>, val search: String,
+)
+
+private data class Showcase(
+    val id: String, val section: String, val title: String, val english: String,
+    val group: String, val englishGroup: String, val members: List<Component>,
+) {
+    fun name(zh: Boolean) = if (zh) title else english
+    val route = members.first().id
+    val search = listOf(title, english, group, englishGroup, members.joinToString("\n") { it.search }).joinToString("\n")
+    val sources = members.map { it.path }.distinct().joinToString("\n")
+    val dependencies = members.flatMap { it.coordinates }.distinct().joinToString("\n")
+    val checks = members.map { it.check }.distinct().joinToString("\n\n")
+
+    fun alternatives(style: FuyaoStyle) = members.any { member ->
+        val target = member.targets.getValue(style.name)
+        listOf("替代", "关闭", "不适用").any { it in target }
+    }
+}
 
 internal val chinese: Boolean
     @Composable get() = LocalConfiguration.current.locales[0].language == "zh"
@@ -27,56 +43,36 @@ internal val chinese: Boolean
 @Composable
 internal fun label(en: String, zh: String) = if (chinese) zh else en
 
-private fun readExamples(raw: String): List<Example> {
-    val entries = JSONArray(raw)
-    return List(entries.length()) { index ->
-        val item = entries.getJSONObject(index)
-        val themes = item.getJSONObject("themes")
-        val coords = item.getJSONArray("coords")
-        Example(item.getString("id"), item.getString("group"), item.getString("title"), item.getString("path"),
-            List(coords.length()) { coords.getString(it) }.joinToString("\n"), item.getString("check"),
-            themes.keys().asSequence().associateWith { themes.getString(it) }, item.toString())
+private fun JSONObject.strings(key: String) = getJSONArray(key).let { values ->
+    List(values.length()) { values.getString(it) }
+}
+
+private fun readExamples(raw: String): List<Showcase> {
+    val index = JSONObject(raw)
+    val entries = index.getJSONArray("components")
+    val components = List(entries.length()) { i ->
+        val row = entries.getJSONObject(i)
+        val targets = row.getJSONObject("themes")
+        val id = row.getString("id")
+        val alias = id.removePrefix("Fuyao").replace(Regex("(?<=[a-z])(?=[A-Z])"), " ")
+        Component(id, row.getString("title"), row.getString("path"), row.strings("coords"),
+            row.getString("check"), targets.keys().asSequence().associateWith { targets.getString(it) },
+            "$alias\n$row")
+    }.associateBy { it.id }
+    val groups = index.getJSONArray("showcases")
+    return List(groups.length()) { i ->
+        val group = groups.getJSONObject(i)
+        Showcase(group.getString("id"), group.getString("section"), group.getString("title"),
+            group.getString("en"), group.getString("group"), group.getString("groupEn"),
+            group.strings("components").map { components.getValue(it) })
     }
 }
-
-private val groupNames = mapOf(
-    "主题" to "Theme", "音频" to "Audio", "基础" to "Basics", "操作" to "Actions", "输入" to "Input",
-    "页面" to "Pages", "导航" to "Navigation", "玻璃" to "Glass", "设置" to "Settings",
-    "弹层" to "Overlays", "反馈" to "Feedback",
-)
-
-/** The spectrum and its controls stay registered as two entries but open one page. */
-private const val WavePage = "FuyaoALWave"
-private const val WaveControls = "FuyaoALWaveSettings"
-private const val WavePageTitleEn = "ALWave spectrum and controls"
-private const val WaveControlsTitleEn = "ALWave controls"
-private val waveIds = setOf(WavePage, WaveControls)
-
-private fun Example.displayName(zh: Boolean): String = when {
-    id == WavePage -> if (zh) "ALWave 胶囊频谱与调节" else WavePageTitleEn
-    zh -> title
-    else -> id.removePrefix("Fuyao").replace(Regex("(?<=[a-z])(?=[A-Z])"), " ")
-}
-
-/** Fold the removed duplicate into the remaining entry so its names still match. */
-private fun List<Example>.mergeWaveKeywords(): List<Example> {
-    val controls = firstOrNull { it.id == WaveControls } ?: return this
-    return filterNot { it.id == WaveControls }.map { item ->
-        if (item.id != WavePage) item else item.copy(search = listOf(
-            item.search, controls.search, controls.id, controls.title, WaveControlsTitleEn,
-        ).joinToString("\n"))
-    }
-}
-
-/** One implementation note for both registry IDs, listing every source file once. */
-private fun List<Example>.waveSource(): String =
-    filter { it.id in waveIds }.map { it.path }.distinct().joinToString("\n")
 
 class MainActivity : FuyaoGlassActivity() {
     @Composable
     override fun app(): AppSpec {
         var retry by remember { mutableIntStateOf(0) }
-        val data by produceState<Result<Pair<List<Example>, Set<String>>>?>(null, retry) {
+        val data by produceState<Result<Pair<List<Showcase>, Set<String>>>?>(null, retry) {
             value = null
             value = withContext(Dispatchers.IO) {
                 runCatching {
@@ -88,56 +84,56 @@ class MainActivity : FuyaoGlassActivity() {
                 }
             }
         }
-        val sample = rememberSaveable(saver = DemoState.Saver) { DemoState() }
-        val items = data?.getOrNull()?.first.orEmpty()
-        val listed = remember(items) { items.mergeWaveKeywords() }
+        val shows = data?.getOrNull()?.first.orEmpty()
         val affected = data?.getOrNull()?.second.orEmpty()
+        val byRoute = remember(shows) {
+            buildMap { shows.forEach { show -> show.members.forEach { put(it.id, show) } } }
+        }
         val zh = chinese
         val style = LocalAppearance.current.style
-        val showIcons = style.effects
-        val library = when {
-            data == null -> PageBody.Loading(label("Loading components", "正在加载组件"))
-            data?.isFailure == true -> PageBody.Error(label("Could not read components", "无法读取组件"),
-                AppAction(label("Retry", "重试")) { retry++ })
-            else -> PageBody.Directory(
-                entries = remember(listed, zh, showIcons) {
-                    listed.map { item ->
-                        AppEntry(item.id, item.displayName(zh),
-                            if (zh) item.group else groupNames[item.group] ?: item.group,
-                            keywords = item.search, materialIcon = if (showIcons) componentIcon(item.id) else null)
-                    }
+        val search = label("Search by name or API", "搜索名称或接口")
+        val updates = label("Updates", "受更新影响")
+        val alternatives = label("Alternatives", "替代与关闭")
+        val loading = label("Loading examples", "正在加载示例")
+        val error = label("Could not read examples", "无法读取示例")
+        val retryTitle = label("Retry", "重试")
+        fun directory(section: String): PageBody {
+            if (data == null) return PageBody.Loading(loading)
+            if (data?.isFailure == true) return PageBody.Error(error, AppAction(retryTitle) { retry++ })
+            val listed = shows.filter { it.section == section }
+            val changed = listed.filter { show -> show.members.any { it.id in affected } }.map { it.route }.toSet()
+            val limited = listed.filter { it.alternatives(style) }.map { it.route }.toSet()
+            return PageBody.Directory(
+                entries = listed.map { show ->
+                    AppEntry(show.route, show.name(zh), if (zh) show.group else show.englishGroup,
+                        keywords = show.search, materialIcon = componentIcon(show.route))
                 },
-                searchHint = label("Search components", "搜索组件"),
-                filters = listOf(
-                    AppFilter("updates", label("Updates", "受更新影响")) { it.id in affected },
-                    AppFilter("fallbacks", label("Alternatives", "替代与关闭")) { entry ->
-                        val renderer = items.first { it.id == entry.id }.themes.getValue(style.name)
-                        listOf("替代", "关闭", "不适用").any { it in renderer }
-                    },
-                    AppFilter("pending", label("Pending QA", "待验收")) { true },
-                ),
-                selectable = true,
+                searchHint = search,
+                filters = buildList {
+                    if (changed.isNotEmpty() && changed.size < listed.size) add(AppFilter("updates", updates) { it.id in changed })
+                    if (limited.isNotEmpty() && limited.size < listed.size) add(AppFilter("fallbacks", alternatives) { it.id in limited })
+                },
             )
         }
         val source = label("Source", "源码")
         val dependencies = label("Dependencies", "依赖")
         val target = label("Design target", "设计目标")
         val manual = label("Acceptance criteria", "验收条件")
+        val interfaces = label("Component APIs", "组件接口")
         return AppSpec(
             pages = listOf(
-                AppPage("library", label("Components", "组件"), library, Icons.TwoTone.Widgets,
+                AppPage("library", label("Components", "组件"), directory("library"), Icons.TwoTone.Widgets,
                     UiR.drawable.eclair_ic_menu_manage),
-                AppPage("preview", label("Preview", "预览"), previewControls(), Icons.TwoTone.Preview,
+                AppPage("preview", label("Scenes", "场景"), directory("preview"), Icons.TwoTone.Preview,
                     UiR.drawable.eclair_ic_menu_view),
             ),
-            about = About(label("Explore Android components across twelve design styles.",
-                "在十二种 Android 设计风格中体验组件与交互。"), author = "扶摇skyrocketing",
-                version = BuildConfig.MARKETING_VERSION,
+            about = About(label("Compare twelve Android design styles.", "对照体验十二种 Android 设计风格。"),
+                author = "扶摇skyrocketing", version = BuildConfig.MARKETING_VERSION,
                 features = listOf(
                     AppRow.Info("components", label("Components", "组件"), label(
-                        "Search by name and compare a component across themes.", "按名称查找组件，在不同主题间对照效果。")),
-                    AppRow.Info("preview", label("Preview", "预览"), label(
-                        "Try form controls and tune the ALWave spectrum.", "试用表单控件，调节 ALWave 胶囊频谱。")),
+                        "Compare related controls on the same page.", "在同一页对照同类控件的样式和操作。")),
+                    AppRow.Info("preview", label("Scenes", "场景"), label(
+                        "Try navigation, glass and audio controls.", "体验页面导航、玻璃材质和音频频谱。")),
                 ),
                 usage = listOf(AppRow.Info("styles", label("Design style", "设计风格"), label(
                     "A preview style affects only that example. Use Settings to change the app.",
@@ -145,70 +141,28 @@ class MainActivity : FuyaoGlassActivity() {
                 licenses = ing.fuyaoskyrocket.ui.alwave.alWaveLicenses +
                     License("ALWave", "PCM", "alwave/NOTICE.txt")),
             detail = { id ->
-                val wave = id in waveIds
-                items.firstOrNull { it.id == if (wave) WavePage else id }?.let { example ->
-                    val path = if (wave) items.waveSource() else example.path
-                    val details: (ing.fuyaoskyrocket.ui.FuyaoStyle) -> List<AppRow.Info> = { preview ->
+                byRoute[id]?.let { show ->
+                    val details: (FuyaoStyle) -> List<AppRow.Info> = { preview ->
+                        val targets = show.members.map { it.targets.getValue(preview.name) }.distinct()
                         listOf(
-                            AppRow.Info("source", source, path, technical = true, materialIcon = Icons.TwoTone.Code),
-                            AppRow.Info("deps", dependencies, example.coordinates, technical = true, materialIcon = Icons.TwoTone.Layers),
-                            AppRow.Info("target", target, example.themes.getValue(preview.name), materialIcon = Icons.TwoTone.Style),
-                            AppRow.Info("manual", manual, example.check, materialIcon = Icons.AutoMirrored.TwoTone.FactCheck),
+                            AppRow.Info("apis", interfaces, show.members.joinToString("\n") { it.id }, true, Icons.TwoTone.Widgets),
+                            AppRow.Info("source", source, show.sources, true, Icons.TwoTone.Code),
+                            AppRow.Info("deps", dependencies, show.dependencies, true, Icons.TwoTone.Layers),
+                            AppRow.Info("target", target, targets.joinToString("\n"), materialIcon = Icons.TwoTone.Style),
+                            AppRow.Info("manual", manual, show.checks, materialIcon = Icons.AutoMirrored.TwoTone.FactCheck),
                         )
                     }
-                    if (wave) {
-                        AppPage(WavePage, example.displayName(zh), PageBody.Workspace { padding -> WaveDemo(padding, details) })
-                    } else AppPage(id, example.displayName(zh), PageBody.Form(listOf(
-                        AppSection("", listOf(AppRow.Custom("example", safeUi = true) {
-                            if (id == "FuyaoSplashScreen" || id == "FuyaoLaunchChoice") {
-                                var duration by rememberSaveable { mutableIntStateOf(LaunchDuration.read(appearanceStore)) }
-                                FuyaoSettingsGroup("") { FuyaoLaunchChoice(duration) { duration = it } }
-                            } else Sample(id, sample)
-                        })),
-                    ), compareStyles = true, details = details))
+                    // Old detail routes resolve to their canonical example, with one state per pane.
+                    val body = if (show.id == "Wave") PageBody.Workspace { padding -> WaveDemo(padding, details) }
+                    else PageBody.Form(listOf(AppSection("", listOf(
+                        AppRow.Custom("example", safeUi = show.id !in setOf("Password", "Fields", "Reminder", "Glass")) {
+                            key(show.id) { Sample(show.id) }
+                        }
+                    ))), compareStyles = true, details = details)
+                    AppPage(show.route, show.name(zh), body)
                 }
             },
             appIcons = catalogAppIcons(),
         )
     }
-}
-
-/** A local example of an event reminder. None of these controls write preferences. */
-@Composable
-private fun previewControls(): PageBody.Form {
-    var sound by rememberSaveable { mutableStateOf(true) }
-    var vibration by rememberSaveable { mutableStateOf(true) }
-    var volume by rememberSaveable { mutableFloatStateOf(.6f) }
-    var selected by rememberSaveable { mutableIntStateOf(1) }
-    var details by rememberSaveable { mutableStateOf(true) }
-    var location by rememberSaveable { mutableStateOf(false) }
-    val times = listOf(label("At the event", "活动开始时"), label("10 minutes before", "提前 10 分钟"),
-        label("30 minutes before", "提前 30 分钟"))
-    val summary = listOfNotNull(
-        times[selected], if (location) label("Lakeside trail", "湖畔步道") else null,
-        if (sound) label("Volume", "音量") + " ${(volume * 100).toInt()}%" else null,
-        if (vibration) label("Vibrate", "振动") else null,
-    ).joinToString(label(", ", "，"))
-    return PageBody.Form(compareStyles = true, sections = listOf(
-        AppSection("ALWave", listOf(
-            AppRow.Link("open-wave", label("Spectrum and controls", "胶囊频谱与调节"), "FuyaoALWave",
-                label("Speech, sweep or live microphone", "语音片段、扫频信号或实时麦克风"), Icons.TwoTone.GraphicEq),
-        )),
-        AppSection(label("Sample reminder", "提醒示例"), listOf(
-            AppRow.Info("notification", if (details) label("Weekend walk", "周末徒步") else label("Upcoming event", "活动提醒"),
-                summary, materialIcon = Icons.TwoTone.NotificationsActive),
-        )),
-        AppSection(label("Sound and vibration", "声音与振动"), buildList {
-            add(AppRow.Toggle("sound", label("Sound", "提示音"), sound, materialIcon = Icons.TwoTone.MusicNote) { sound = it })
-            if (sound) add(AppRow.Slider("volume", label("Volume", "音量"), volume, Icons.TwoTone.VolumeUp) { volume = it })
-            add(AppRow.Toggle("vibrate", label("Vibrate", "振动"), vibration, materialIcon = Icons.TwoTone.Vibration) { vibration = it })
-        }),
-        AppSection(label("Show in notification", "通知内容"), listOf(
-            AppRow.Check("details", label("Event name", "活动名称"), details, Icons.TwoTone.Event) { details = it },
-            AppRow.Check("location", label("Location", "地点"), location, Icons.TwoTone.Place) { location = it },
-        )),
-        AppSection(label("Remind me", "提醒时间"), times.mapIndexed { index, title ->
-            AppRow.Radio("time-$index", title, index == selected) { selected = index }
-        }),
-    ))
 }

@@ -61,7 +61,8 @@ def host_inventory():
 
 def baseline():
     digest = hashlib.sha256()
-    for file in sorted([ROOT / name for name in MANAGED] + [ROOT / 'registry/components.json',
+    for file in sorted([ROOT / name for name in MANAGED] + [ROOT / 'registry/components.json', ROOT/'registry/showcases.json',
+                       ROOT/'catalog/src/main/kotlin/Samples.kt',
                        ROOT/'gradle/wrapper/gradle-wrapper.properties', ROOT/'settings.gradle.kts', ROOT/'registry/host-dependencies.json',
                        ROOT/'tools/registry.py', ROOT/'tools/upstream.py', ROOT/'build.gradle.kts',
                        ROOT/'apk/build.gradle', ROOT/'apk/settings.gradle', *(ROOT/'apk/src').rglob('*.groovy'),

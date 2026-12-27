@@ -97,6 +97,30 @@ def verify_skin_boundaries():
             raise ValueError(f'Missing or duplicate renderer: {name}')
 
 
+def showcases(registry):
+    groups = json.loads((ROOT / 'registry/showcases.json').read_bytes(), object_pairs_hook=unique)
+    owners = {}
+    ids = set()
+    for group in groups:
+        name = group['id']
+        if not name or name in ids or group['section'] not in ('library', 'preview'):
+            raise ValueError(f'Invalid showcase: {name}')
+        ids.add(name)
+        if not group['components'] or not all(group[k] for k in ('title', 'en', 'group', 'groupEn')):
+            raise ValueError(f'Incomplete showcase: {name}')
+        for item in group['components']:
+            if item in owners or item not in registry:
+                raise ValueError(f'Duplicate or unknown component in {name}: {item}')
+            owners[item] = name
+    if set(registry) != owners.keys():
+        raise ValueError(f'Components without samples: {set(registry) - owners.keys()}')
+    sample = (ROOT / 'catalog/src/main/kotlin/Samples.kt').read_text()
+    implemented = set(re.findall(r'^            "(\w+)" ->', sample, re.M)) | {'Wave'}
+    if implemented != ids:
+        raise ValueError(f'Unmatched showcase implementations: {ids ^ implemented}')
+    return groups
+
+
 def generate(check):
     verify_skin_boundaries()
     registry = components()
@@ -132,7 +156,7 @@ def generate(check):
         index.append(dict(id=key, path=source, coords=coords, **row))
         guide.append(f"| [{key}](../{source}) | `{row['source']}` | {', '.join(aliases(key))} |")
     outputs = {
-        'catalog/src/main/assets/components.json': json.dumps(index, ensure_ascii=False, indent=2) + '\n',
+        'catalog/src/main/assets/components.json': json.dumps(dict(showcases=showcases(registry), components=index), ensure_ascii=False, indent=2) + '\n',
         'docs/组件映射.csv': '\ufeff' + out.getvalue(),
         'docs/Components.md': '# Component index\n\n' + '\n'.join(guide) + '\n',
         'docs/Components_ZH.md': '# 组件索引\n\n' + '\n'.join(guide).replace('Component | Source | Dependencies', '组件 | 实现入口 | 依赖别名') + '\n',

@@ -1,0 +1,437 @@
+[
+  {
+    "id": "Typography",
+    "title": "文字与标题",
+    "en": "Text and headings",
+    "section": "library",
+    "group": "基础",
+    "groupEn": "Basics",
+    "components": [
+      "FuyaoText",
+      "FuyaoPageHeading",
+      "FuyaoSectionHeading"
+    ]
+  },
+  {
+    "id": "Symbols",
+    "title": "图标与标记",
+    "en": "Icons and badges",
+    "section": "library",
+    "group": "基础",
+    "groupEn": "Basics",
+    "components": [
+      "FuyaoIcon",
+      "FuyaoStatusLabel",
+      "FuyaoBadge"
+    ]
+  },
+  {
+    "id": "Surfaces",
+    "title": "表面与分隔",
+    "en": "Surfaces and dividers",
+    "section": "library",
+    "group": "基础",
+    "groupEn": "Basics",
+    "components": [
+      "FuyaoSurface",
+      "FuyaoCard",
+      "FuyaoDivider"
+    ]
+  },
+  {
+    "id": "Buttons",
+    "title": "按钮",
+    "en": "Buttons",
+    "section": "library",
+    "group": "操作",
+    "groupEn": "Actions",
+    "components": [
+      "FuyaoButton",
+      "FuyaoTonalButton",
+      "FuyaoOutlinedButton",
+      "FuyaoTextButton"
+    ]
+  },
+  {
+    "id": "IconButtons",
+    "title": "图标按钮",
+    "en": "Icon buttons",
+    "section": "library",
+    "group": "操作",
+    "groupEn": "Actions",
+    "components": [
+      "FuyaoIconButton",
+      "FuyaoTonalIconButton",
+      "FuyaoOutlinedIconButton",
+      "FuyaoIconToggle"
+    ]
+  },
+  {
+    "id": "Fields",
+    "title": "输入与校验",
+    "en": "Text input and validation",
+    "section": "library",
+    "group": "输入与选择",
+    "groupEn": "Input and selection",
+    "components": [
+      "FuyaoTextField",
+      "FuyaoFormField",
+      "FuyaoTextPreference"
+    ]
+  },
+  {
+    "id": "Password",
+    "title": "密码输入",
+    "en": "Password input",
+    "section": "library",
+    "group": "输入与选择",
+    "groupEn": "Input and selection",
+    "components": [
+      "FuyaoPasswordField"
+    ]
+  },
+  {
+    "id": "Search",
+    "title": "搜索与清除",
+    "en": "Search and clear",
+    "section": "library",
+    "group": "输入与选择",
+    "groupEn": "Input and selection",
+    "components": [
+      "FuyaoSearchField",
+      "FuyaoSearchClear",
+      "FuyaoSearchTopBar"
+    ]
+  },
+  {
+    "id": "Switches",
+    "title": "开关",
+    "en": "Switches",
+    "section": "library",
+    "group": "输入与选择",
+    "groupEn": "Input and selection",
+    "components": [
+      "FuyaoSwitch",
+      "FuyaoSwitchPreference"
+    ]
+  },
+  {
+    "id": "Choices",
+    "title": "单选与复选",
+    "en": "Single and multiple selection",
+    "section": "library",
+    "group": "输入与选择",
+    "groupEn": "Input and selection",
+    "components": [
+      "FuyaoCheckbox",
+      "FuyaoRadioButton",
+      "FuyaoChoiceRow",
+      "FuyaoChoicePreference"
+    ]
+  },
+  {
+    "id": "Sliders",
+    "title": "滑杆",
+    "en": "Sliders",
+    "section": "library",
+    "group": "输入与选择",
+    "groupEn": "Input and selection",
+    "components": [
+      "FuyaoSlider",
+      "FuyaoSliderPreference"
+    ]
+  },
+  {
+    "id": "Chips",
+    "title": "标签与筛选",
+    "en": "Chips and filters",
+    "section": "library",
+    "group": "输入与选择",
+    "groupEn": "Input and selection",
+    "components": [
+      "FuyaoFilterChip",
+      "FuyaoAssistChip"
+    ]
+  },
+  {
+    "id": "Menu",
+    "title": "下拉菜单",
+    "en": "Dropdown menus",
+    "section": "library",
+    "group": "输入与选择",
+    "groupEn": "Input and selection",
+    "components": [
+      "FuyaoDropdownButton",
+      "FuyaoDropdownMenu"
+    ]
+  },
+  {
+    "id": "Rows",
+    "title": "列表行与排序",
+    "en": "Lists and reordering",
+    "section": "library",
+    "group": "列表与设置",
+    "groupEn": "Lists and settings",
+    "components": [
+      "FuyaoListRow",
+      "FuyaoReorderRow",
+      "FuyaoRowAffordance"
+    ]
+  },
+  {
+    "id": "Preferences",
+    "title": "设置分组与行",
+    "en": "Preference groups and rows",
+    "section": "library",
+    "group": "列表与设置",
+    "groupEn": "Lists and settings",
+    "components": [
+      "FuyaoSettingsGroup",
+      "FuyaoSettingsSurface",
+      "FuyaoPreference",
+      "FuyaoNavigationPreference"
+    ]
+  },
+  {
+    "id": "Languages",
+    "title": "语言与地区",
+    "en": "Languages and regions",
+    "section": "library",
+    "group": "列表与设置",
+    "groupEn": "Lists and settings",
+    "components": [
+      "FuyaoAppLanguagePreference",
+      "FuyaoLocaleBadge"
+    ]
+  },
+  {
+    "id": "Values",
+    "title": "参数与色样",
+    "en": "Values and colors",
+    "section": "library",
+    "group": "列表与设置",
+    "groupEn": "Lists and settings",
+    "components": [
+      "FuyaoInfoRow",
+      "FuyaoValueTable",
+      "FuyaoValueSheet",
+      "FuyaoColorSample"
+    ]
+  },
+  {
+    "id": "Dialogs",
+    "title": "对话框与确认",
+    "en": "Dialogs and confirmation",
+    "section": "library",
+    "group": "弹层与反馈",
+    "groupEn": "Overlays and feedback",
+    "components": [
+      "FuyaoDialog",
+      "FuyaoConfirmDialog"
+    ]
+  },
+  {
+    "id": "Sheets",
+    "title": "底部面板",
+    "en": "Bottom sheets",
+    "section": "library",
+    "group": "弹层与反馈",
+    "groupEn": "Overlays and feedback",
+    "components": [
+      "FuyaoBottomSheet",
+      "FuyaoScrollableSheet",
+      "FuyaoSheetViewport"
+    ]
+  },
+  {
+    "id": "Feedback",
+    "title": "提示与触觉",
+    "en": "Messages and haptics",
+    "section": "library",
+    "group": "弹层与反馈",
+    "groupEn": "Overlays and feedback",
+    "components": [
+      "FuyaoTooltip",
+      "FuyaoSnackbar",
+      "FuyaoHaptics"
+    ]
+  },
+  {
+    "id": "Progress",
+    "title": "进度与加载",
+    "en": "Progress and loading",
+    "section": "library",
+    "group": "弹层与反馈",
+    "groupEn": "Overlays and feedback",
+    "components": [
+      "FuyaoCircularProgress",
+      "FuyaoLinearProgress",
+      "FuyaoLoading"
+    ]
+  },
+  {
+    "id": "States",
+    "title": "空态与错误",
+    "en": "Empty and error states",
+    "section": "library",
+    "group": "弹层与反馈",
+    "groupEn": "Overlays and feedback",
+    "components": [
+      "FuyaoEmptyState",
+      "FuyaoErrorState"
+    ]
+  },
+  {
+    "id": "Launch",
+    "title": "启动屏与时长",
+    "en": "Splash and duration",
+    "section": "preview",
+    "group": "外观",
+    "groupEn": "Appearance",
+    "components": [
+      "FuyaoSplashScreen",
+      "FuyaoLaunchChoice"
+    ]
+  },
+  {
+    "id": "Appearance",
+    "title": "主题与外观切换",
+    "en": "Themes and appearance",
+    "section": "preview",
+    "group": "外观",
+    "groupEn": "Appearance",
+    "components": [
+      "FuyaoTheme",
+      "FuyaoAppearanceHost",
+      "FuyaoThemeReveal",
+      "FuyaoAppearancePage",
+      "FuyaoMotion",
+      "FuyaoStyleHost",
+      "FuyaoStylePreference"
+    ]
+  },
+  {
+    "id": "Toolbar",
+    "title": "标题栏与页面操作",
+    "en": "Titles and page actions",
+    "section": "preview",
+    "group": "页面",
+    "groupEn": "Pages",
+    "components": [
+      "FuyaoTopAppBar",
+      "FuyaoSelectionBar",
+      "FuyaoToolbarAction",
+      "FuyaoFloatingAction"
+    ]
+  },
+  {
+    "id": "Scrolling",
+    "title": "滚动与系统栏",
+    "en": "Scrolling and system bars",
+    "section": "preview",
+    "group": "页面",
+    "groupEn": "Pages",
+    "components": [
+      "FuyaoSystemBars",
+      "FuyaoScaffold",
+      "FuyaoPage",
+      "FuyaoLazyPage",
+      "FuyaoScrollBar",
+      "FuyaoRefresh",
+      "FuyaoScrollEdge"
+    ]
+  },
+  {
+    "id": "Adaptive",
+    "title": "自适应与固定预览",
+    "en": "Adaptive layout and pinned previews",
+    "section": "preview",
+    "group": "页面",
+    "groupEn": "Pages",
+    "components": [
+      "FuyaoAdaptiveLayout",
+      "FuyaoFixedPreview"
+    ]
+  },
+  {
+    "id": "Back",
+    "title": "页面导航与返回",
+    "en": "Page navigation and Back",
+    "section": "preview",
+    "group": "页面",
+    "groupEn": "Pages",
+    "components": [
+      "FuyaoNavHost",
+      "FuyaoBackHandler"
+    ]
+  },
+  {
+    "id": "Navigation",
+    "title": "主导航与分页",
+    "en": "Navigation and paging",
+    "section": "preview",
+    "group": "导航",
+    "groupEn": "Navigation",
+    "components": [
+      "FuyaoNavigationHost",
+      "FuyaoNavigationBar",
+      "FuyaoNavigationRail",
+      "FuyaoTabs",
+      "FuyaoPager"
+    ]
+  },
+  {
+    "id": "Glass",
+    "title": "玻璃材质与交互",
+    "en": "Glass materials and gestures",
+    "section": "preview",
+    "group": "导航",
+    "groupEn": "Navigation",
+    "components": [
+      "FuyaoNavigationIndicator",
+      "FuyaoLiquidGlassBar",
+      "FuyaoNavigationBackdrop",
+      "FuyaoDockGeometry",
+      "FuyaoDockGesture",
+      "FuyaoGlassNavigation"
+    ]
+  },
+  {
+    "id": "Reminder",
+    "title": "提醒设置",
+    "en": "Reminder settings",
+    "section": "preview",
+    "group": "应用示例",
+    "groupEn": "Examples",
+    "components": [
+      "FuyaoSettingsPage",
+      "FuyaoApp",
+      "FuyaoScreen",
+      "FuyaoSettings"
+    ]
+  },
+  {
+    "id": "About",
+    "title": "关于与许可",
+    "en": "About and licenses",
+    "section": "preview",
+    "group": "应用示例",
+    "groupEn": "Examples",
+    "components": [
+      "FuyaoAboutPage",
+      "FuyaoLicensePage"
+    ]
+  },
+  {
+    "id": "Wave",
+    "title": "ALWave 频谱与调节",
+    "en": "ALWave spectrum and controls",
+    "section": "preview",
+    "group": "应用示例",
+    "groupEn": "Examples",
+    "components": [
+      "FuyaoALWave",
+      "FuyaoALWaveSettings"
+    ]
+  }
+]
