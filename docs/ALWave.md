@@ -11,7 +11,7 @@ Try the live demo in Catalog under **Components → Audio → ALWave spectrum an
 Add the local artifact:
 
 ```kotlin
-implementation("ing.fuyaoskyrocket.ui:alwave:27.1.0")
+implementation("ing.fuyaoskyrocket.ui:alwave:27.1.1")
 ```
 
 - Depends on `ui` only—no `liquidglass` module and no microphone permission declared in the library.

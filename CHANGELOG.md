@@ -4,6 +4,25 @@ English | [简体中文](./CHANGELOG_ZH.md)
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## 27.1.1 (2026-12-27)
+
+### Added
+
+- Added the Mochi design style. Settings and examples now show descriptions for all 12 styles in nine languages.
+- Added an optional Soft light dock preset and a choice of toolbar lens materials for Mochi. In-window menus, dialogs and sheets can reuse the background approved by the page.
+
+### Improved
+
+- Catalog groups 105 APIs and behaviors into 22 component pages and 11 scenes. Existing API names remain searchable. Comparison panes keep separate state and password samples stay in memory.
+- Shared controls now delegate drawing to skin renderers. Stable directory row IDs preserve scroll position and selection across style changes.
+- Toolbar lenses sample the blurred scroll edge to reduce ghosting. Dock measurements allow room for magnified labels on press.
+
+### Compatibility
+
+- Android 8.0 remains the minimum. Align all FuyaoUI artifacts at `27.1.1` and handle `FuyaoStyle.MOCHI`, `ThemeFamily.MOCHI` and `AppControlFamily.Mochi` in exhaustive branches. Mochi uses scoped backdrops and native blur with Kyant refraction.
+
+[Full changelog](https://github.com/skyrocketingHong/FuyaoUI/blob/v27.1.1/CHANGELOG.md)
+
 ## 27.1 (2026-12-25)
 
 Adds four launcher icon styles for Catalog with icon and splash preview confirmation, binds launcher aliases to their splash themes, and updates the library artifacts to `27.1.0`. Minimum runtime remains Android 8.0 (API 26).

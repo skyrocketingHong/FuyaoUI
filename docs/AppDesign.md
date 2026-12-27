@@ -56,7 +56,7 @@ Mochi uses its native progressive blur and local backdrops with Kyant lenses. Wi
 
 New apps extend `FuyaoActivity` (or `FuyaoGlassActivity` for glass). Existing activities can call `FuyaoApp` in Compose with an app-specific preference store and `AppSpec`, embed `FuyaoScreen` inside `FuyaoTheme` to keep an existing nav graph, or use `FuyaoStyleHost` + `FuyaoStylePreference` for style selection alone. Always keep one navigation and inset owner per page.
 
-First publish the local Maven repo (see [Integration.md](Integration.md)) and pass `-PfuyaoRepository=<uri>`. The single-module starter below needs only `ing.fuyaoskyrocket.ui:ui:27.1.0` (replace example strings with localized resources in production; fresh samples match Catalog's 3 GB Gradle heap for Release shrinking):
+First publish the local Maven repo (see [Integration.md](Integration.md)) and pass `-PfuyaoRepository=<uri>`. The single-module starter below needs only `ing.fuyaoskyrocket.ui:ui:27.1.1` (replace example strings with localized resources in production; fresh samples match Catalog's 3 GB Gradle heap for Release shrinking):
 
 `gradle.properties`
 
@@ -101,7 +101,7 @@ android {
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
     } }
 }
-dependencies { implementation("ing.fuyaoskyrocket.ui:ui:27.1.0") }
+dependencies { implementation("ing.fuyaoskyrocket.ui:ui:27.1.1") }
 ```
 
 `src/main/res/values/styles.xml`
