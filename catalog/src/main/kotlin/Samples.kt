@@ -11,7 +11,12 @@ import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.twotone.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.res.stringArrayResource
+import ing.fuyaoskyrocket.ui.R as UiR
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
@@ -329,10 +334,34 @@ private fun NavigationSample(glass: Boolean) {
     FuyaoSwitchPreference(label("SDR source", "登记 SDR 背景"), safe, { safe = it })
     FuyaoSwitchPreference(label("Show navigation", "显示导航"), visible, { visible = it })
     val appearance = LocalAppearance.current
+    var background by rememberSaveable { mutableIntStateOf(0) }
+    var refined by rememberSaveable { mutableStateOf(true) }
+    var blur by rememberSaveable { mutableStateOf(appearance.blur) }
+    var toolbar by rememberSaveable { mutableStateOf(true) }
+    var finish by rememberSaveable { mutableStateOf(GlassFinish.Theme) }
+    val finishes = AppUiTheme.glassFinishes
+    if (glass) {
+        FuyaoSettingsGroup("") {
+            FuyaoChoicePreference(label("Background", "背景"), listOf(label("Text", "文字列表"),
+                label("Grid", "网格"), label("Colors", "色块"), label("Gradient", "渐变色")), background, { background = it })
+            FuyaoSwitchPreference(label("Progressive blur", "渐进式模糊"), blur, { blur = it })
+            FuyaoSwitchPreference(label("Toolbar lenses", "顶部玻璃按钮"), toolbar, { toolbar = it })
+            if (toolbar && finishes.isNotEmpty() && android.os.Build.VERSION.SDK_INT >= 33) {
+                val names = stringArrayResource(UiR.array.fuyao_glass_finishes)
+                FuyaoChoicePreference(label("Lens material", "镜片材质"), finish,
+                    finishes.map { AppPreferenceOption(it, names[it.ordinal]) }, { next, _ -> finish = next })
+            }
+            FuyaoSwitchPreference(label("Soft light dock", "柔光底栏"), refined, { refined = it })
+        }
+    }
     var rail by rememberSaveable { mutableStateOf(false) }
     if (!glass) FuyaoSwitchPreference(label("Use sidebar", "使用侧栏"), rail, { rail = it })
-    val preview = appearance.copy(glass = glass, transparentBar = false)
-    FuyaoTheme(preview) {
+    val preview = appearance.copy(glass = glass, transparentBar = false, blur = blur, toolbarGlass = toolbar)
+    CompositionLocalProvider(
+        LocalGlassStyle provides if (refined) GlassStyle.Refined else GlassStyle.Default,
+        LocalGlassFinish provides if (finish in finishes) finish else GlassFinish.Theme,
+        LocalAppearance provides preview,
+    ) {
         ing.fuyaoskyrocket.ui.glass.FuyaoGlassNavigation { bar ->
             val frame = Modifier.height(340.dp).consumeWindowInsets(WindowInsets.safeDrawing)
             @Composable fun panel(index: Int, capability: NavigationCapabilities) {
@@ -352,12 +381,30 @@ private fun NavigationSample(glass: Boolean) {
                                 FuyaoToolbarAction(AppSymbol.Sort, label("Reverse order", "反转顺序"), { reversed = !reversed })
                             })
                         }) { padding ->
+                        val material = when {
+                            !visible -> label("Hidden", "已隐藏")
+                            capability.glassAvailable -> label("Liquid glass", "液态玻璃")
+                            !safe -> label("Standard, no background", "普通导航，未登记背景")
+                            bar == null -> label("Standard, device limit", "普通导航，设备不支持折射")
+                            else -> label("Standard, style or width", "普通导航，风格或宽度受限")
+                        }
                         FuyaoLazyPage(state = list, padding = padding, safe = safe) {
-                            items(12) { i -> FuyaoInfoRow(entries[index].label, "${capability.form} (${if (reversed) 12 - i else i + 1}/12)") }
+                            items(16) { i ->
+                                val order = if (reversed) 16 - i else i + 1
+                                Box(Modifier.fillMaxWidth().heightIn(min = 72.dp).testPattern(background, order),
+                                    contentAlignment = Alignment.Center) {
+                                    FuyaoText("$material ($order/16)")
+                                }
+                            }
                         }
                     }
                 } else Box(Modifier.fillMaxSize()) {
-                    FuyaoPageHeading(entries[index].label)
+                    Column {
+                        FuyaoTabs(entries.map { it.label }, index, { next ->
+                            if (paged) scope.launch { pager.scrollToPage(next) } else selected = next
+                        })
+                        FuyaoPageHeading(entries[index].label)
+                    }
                     FuyaoText(capability.form.name, Modifier.align(Alignment.Center))
                 }
             }
@@ -413,5 +460,28 @@ private fun ReminderSample() {
     ))
     Box(Modifier.fillMaxWidth().height(420.dp).consumeWindowInsets(WindowInsets.safeDrawing)) {
         FuyaoScreen(AppPage("reminder", label("Reminders", "活动提醒"), form), onOpen = {})
+    }
+}
+
+/** Synthetic colors only. Draw behind the label so the dock and the top
+ * lens receive the same approved scene without recording one another. */
+private fun Modifier.testPattern(mode: Int, row: Int): Modifier = drawBehind {
+    val colors = listOf(Color(0xff3b82f6), Color(0xff14b8a6), Color(0xfff59e0b), Color(0xffe55075))
+    when (mode) {
+        1 -> {
+            val step = 12.dp.toPx()
+            var x = 0f
+            while (x < size.width) {
+                drawLine(Color.Gray, Offset(x, 0f), Offset(x, size.height), alpha = .35f)
+                x += step
+            }
+            var y = 0f
+            while (y < size.height) {
+                drawLine(Color.Gray, Offset(0f, y), Offset(size.width, y), alpha = .35f)
+                y += step
+            }
+        }
+        2 -> drawRect(colors[row % colors.size], alpha = .42f)
+        3 -> drawRect(Brush.horizontalGradient(colors), alpha = .45f)
     }
 }

@@ -155,6 +155,13 @@ val LocalAppUiTheme = staticCompositionLocalOf<AppUiThemeValues> {
 
 /** Read-only access to the neutral palette and text roles of the current theme. */
 object AppUiTheme {
+    /** Available overrides for a local preview, independent of stored preferences. */
+    val glassFinishes: List<GlassFinish>
+        @Composable get() = LocalAppUiTheme.current.renderers.finishes
+
+    val dockSurface: Color
+        @Composable get() = LocalAppUiTheme.current.renderers.dockSurface()
+
     val spec: AppThemeSpec @Composable get() = LocalAppUiTheme.current.spec
     val shapes: AppShapeTokens @Composable get() = spec.shapes
     val spacing: AppSpacingTokens @Composable get() = spec.spacing

@@ -213,4 +213,13 @@
     <string name="fuyao_icon_apply">確認切換</string>
     <string name="fuyao_icon_failed">無法切換圖示，請再試一次。</string>
     <string name="fuyao_app_icon_hint">主畫面啟動器更新圖示可能需要片刻，部分啟動器在切換圖示時可能會短暫關閉應用程式。</string>
+    <string name="fuyao_glass_refined">柔光</string>
+    <string name="fuyao_glass_finish">頂部工具列玻璃材質</string>
+    <string-array name="fuyao_glass_finishes">
+        <item>跟隨設計風格</item>
+        <item>扶搖玻璃</item>
+        <item>Mochi 標準</item>
+        <item>Mochi 厚玻璃</item>
+        <item>Mochi 霧面玻璃</item>
+    </string-array>
 </resources>

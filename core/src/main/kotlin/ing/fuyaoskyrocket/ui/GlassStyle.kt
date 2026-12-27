@@ -50,6 +50,13 @@ class GlassStyle private constructor(private val values: Map<GlassParameter, Int
         val Default = GlassStyle(GlassParameter.entries.associateWith { it.original })
         val Original = Default
 
+        /** Opt-in comparison. Existing presets, keys and positional drafts are unchanged. */
+        val Refined = Default.with(GlassParameter.Opacity, 36).with(GlassParameter.Blur, 6)
+            .with(GlassParameter.LensHeight, 22).with(GlassParameter.LensAmount, 20)
+            .with(GlassParameter.Highlight, 60).with(GlassParameter.Shadow, 70)
+            .with(GlassParameter.InnerShadow, 6).with(GlassParameter.PressGrowth, 18)
+            .with(GlassParameter.Magnification, 15)
+
         fun restore(saved: IntArray) = GlassStyle(GlassParameter.entries.associateWith {
             (saved.getOrNull(it.ordinal) ?: it.original).coerceIn(it.range)
         })

@@ -28,7 +28,7 @@ fun rememberGlassButtonEffect(): GlassButtonEffect? {
     if (Build.VERSION.SDK_INT < 33 || !LocalView.current.isHardwareAccelerated) return null
     val palette = AppUiTheme.palette
     val dark = palette.background.luminance() < .5f
-    val tint = if (dark) palette.secondarySurface.copy(alpha = .62f) else Color(0x8afdfdfd)
+    val tint = palette.surface.copy(alpha = if (dark) .56f else .46f)
     val surface = rememberCanvasBackdrop { drawRect(palette.background) }
     val layer = rememberLayerBackdrop()
     val backdrop = rememberCombinedBackdrop(surface, layer)
@@ -37,11 +37,11 @@ fun rememberGlassButtonEffect(): GlassButtonEffect? {
         effects = {
             padding = 24.dp.toPx()
             vibrancy()
-            blur(2.5.dp.toPx())
+            blur(3.dp.toPx())
             // The 44 dp button has a smaller bevel than a full navigation dock.
-            lens(8.dp.toPx(), 12.dp.toPx(), depthEffect = true)
+            lens(7.dp.toPx(), 10.dp.toPx(), depthEffect = true)
         },
-        highlight = { Highlight(alpha = .38f) },
+        highlight = { Highlight(alpha = if (dark) .36f else .30f) },
         shadow = { Shadow(radius = 3.dp, color = Color.Black.copy(alpha = if (dark) .12f else .055f)) },
         onDrawSurface = { drawRect(tint) },
     )

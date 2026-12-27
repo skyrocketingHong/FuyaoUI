@@ -51,7 +51,7 @@ fun FuyaoToolbarAction(
 internal fun ToolbarButton(
     onClick: () -> Unit, modifier: Modifier, enabled: Boolean, icon: @Composable () -> Unit,
 ) {
-    val lens = toolbarLens()
+    val lens = toolbarLens(enabled)
     FuyaoIconButton(onClick, modifier.size(48.dp), enabled) {
         if (lens == null) icon()
         else Box(Modifier.size(44.dp).then(lens), contentAlignment = Alignment.Center) { icon() }

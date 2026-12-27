@@ -20,6 +20,11 @@ import ing.fuyaoskyrocket.ui.miuix.MiuixAppTheme
 
 /** Null preserves the host blur switch for low-level navigation integrations. */
 val LocalGlassStyle = compositionLocalOf<GlassStyle?> { null }
+/** Overrides are scoped to the host or an individual Catalog pane. */
+enum class GlassFinish { Theme, Fuyao, Regular, Thick, Frosted }
+val LocalGlassFinish = compositionLocalOf { GlassFinish.Theme }
+internal const val GlassFinishKey = "glass.mochi_toolbar_finish"
+
 val LocalAppearance = compositionLocalOf { Appearance() }
 val LocalDockHeight = compositionLocalOf { 0.dp }
 

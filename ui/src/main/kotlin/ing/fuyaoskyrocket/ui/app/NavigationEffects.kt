@@ -38,6 +38,9 @@ internal class StoredEffects(private val store: SharedPreferences) {
     var glass by mutableStateOf<GlassStyle?>(null)
         private set
 
+    var finish by mutableStateOf(GlassFinish.Theme)
+        private set
+
     init { refresh(null) }
 
     fun refresh(key: String?): Boolean {
@@ -47,6 +50,10 @@ internal class StoredEffects(private val store: SharedPreferences) {
         }
         if (key == null || key == BackExitKey) {
             direction = readExitDirection(store)
+        }
+        if (key == null || key == GlassFinishKey) {
+            val saved = store.getString(GlassFinishKey, null)
+            finish = GlassFinish.entries.firstOrNull { it.name == saved } ?: GlassFinish.Theme
         }
         val glassKey = key?.startsWith("glass.") == true
         if (key == null || glassKey) {

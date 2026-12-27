@@ -90,7 +90,7 @@ fun LiquidBottomTabs(
     val motion = LocalPhotoMotionEnabled.current
     val tuning = LocalGlassStyle.current ?: GlassStyle.Default
     val inset = tuning[Inset].dp
-    val stretch = tuning[Stretch] / 100f
+    val stretch = if (motion) tuning[Stretch] / 100f else 0f
     val pressedScale = 1f + tuning[PressGrowth].toFloat() / tuning.contentHeight
     val magnification = tuning[Magnification] / 100f
     val blurRadius = tuning[Blur].dp

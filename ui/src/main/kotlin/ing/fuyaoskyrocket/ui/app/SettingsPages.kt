@@ -131,11 +131,21 @@ internal fun MotionSettings(binding: SettingsBinding, destinations: List<Destina
         }
         Sections(binding.motionOptions, open)
         if (!value.style.capabilities.motion) return@SettingsPage
+        val finishes = skin.finishes
+        val supportsFinish = finishes.isNotEmpty() && Build.VERSION.SDK_INT >= 33
         if (LocalGlassButtonFactory.current != null &&
-            Build.VERSION.SDK_INT >= 33 && androidx.compose.ui.platform.LocalView.current.isHardwareAccelerated) {
+            (Build.VERSION.SDK_INT >= 33 || finishes.isNotEmpty() && Build.VERSION.SDK_INT >= 31) &&
+            androidx.compose.ui.platform.LocalView.current.isHardwareAccelerated) {
             FuyaoSettingsGroup("") {
                 FuyaoSwitchPreference(stringResource(R.string.fuyao_glass_toolbar), value.toolbarGlass,
                     { change(value.copy(toolbarGlass = it)) }, materialIcon = Icons.TwoTone.WaterDrop)
+                if (supportsFinish && value.toolbarGlass) {
+                    val labels = stringArrayResource(R.array.fuyao_glass_finishes)
+                    FuyaoChoicePreference(stringResource(R.string.fuyao_glass_finish), LocalGlassFinish.current,
+                        finishes.map { AppPreferenceOption(it, labels[it.ordinal]) },
+                        { choice, _ -> binding.store.edit { putString(GlassFinishKey, choice.name) } },
+                        materialIcon = Icons.TwoTone.ColorLens)
+                }
             }
         }
         if (multiple) {

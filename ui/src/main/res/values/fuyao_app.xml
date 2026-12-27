@@ -213,4 +213,13 @@
     <string name="fuyao_icon_apply">Apply</string>
     <string name="fuyao_icon_failed">Could not change the icon. Try again.</string>
     <string name="fuyao_app_icon_hint">Your home screen launcher may take a moment to update the icon and some launchers may close the app while applying the change.</string>
+    <string name="fuyao_glass_refined">Balanced light</string>
+    <string name="fuyao_glass_finish">Toolbar glass</string>
+    <string-array name="fuyao_glass_finishes">
+        <item>Follow style</item>
+        <item>Fuyao</item>
+        <item>Mochi regular</item>
+        <item>Mochi thick</item>
+        <item>Mochi frosted</item>
+    </string-array>
 </resources>

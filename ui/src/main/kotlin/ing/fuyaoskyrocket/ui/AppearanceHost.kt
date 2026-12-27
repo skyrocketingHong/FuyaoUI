@@ -64,6 +64,7 @@ private fun StoredAppearance(
     }
     CompositionLocalProvider(
         LocalGlassStyle provides effects.glass,
+        LocalGlassFinish provides effects.finish,
         LocalTabAnimation provides effects.tabs,
         LocalExitDirection provides effects.direction,
     ) {

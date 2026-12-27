@@ -57,6 +57,15 @@ import ui.feice.mochi.theme.LocalContentColor as MochiContentColor
 import ui.feice.mochi.theme.MochiTheme
 
 internal object MochiRenderers : SkinRenderers {
+    override val finishes = GlassFinish.entries
+
+    @Composable
+    override fun toolbarGlass() = ing.fuyaoskyrocket.ui.mochi.mochiLens()
+
+    @Composable
+    override fun progressiveEdge(height: Dp, radius: Dp, strength: () -> Float) =
+        ing.fuyaoskyrocket.ui.mochi.mochiEdge(height, radius, strength)
+
     @Composable
     override fun directoryFrame(index: Int, count: Int, modifier: Modifier, content: @Composable () -> Unit) {
         DirectorySurface(index, count, modifier, AppUiTheme.shapes.section.radius, 0.dp,

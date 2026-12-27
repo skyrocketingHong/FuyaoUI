@@ -215,4 +215,13 @@
     <string name="fuyao_icon_apply">Anwenden</string>
     <string name="fuyao_icon_failed">Das Symbol konnte nicht geändert werden. Erneut versuchen.</string>
     <string name="fuyao_app_icon_hint">Der Startbildschirm benötigt möglicherweise einen Moment zur Aktualisierung des Symbols und manche Launcher schließen die App beim Wechsel.</string>
+    <string name="fuyao_glass_refined">Sanftes Licht</string>
+    <string name="fuyao_glass_finish">Glas der Symbolleiste</string>
+    <string-array name="fuyao_glass_finishes">
+        <item>Wie Designstil</item>
+        <item>Fuyao</item>
+        <item>Mochi Standard</item>
+        <item>Mochi Dickglas</item>
+        <item>Mochi Mattglas</item>
+    </string-array>
 </resources>

@@ -4,6 +4,18 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class PolicyTest {
+    @Test fun softLightIsOptInAndKeepsTheExistingDraftFormat() {
+        val before = GlassStyle.Default.snapshot()
+        val softer = GlassStyle.Refined
+        assertEquals(19, before.size)
+        assertEquals(40, GlassStyle.Default[GlassParameter.Opacity])
+        assertEquals(36, softer[GlassParameter.Opacity])
+        assertEquals(15, softer[GlassParameter.Magnification])
+        assertEquals(GlassStyle.Default.contentHeight, softer.contentHeight)
+        assertEquals(softer, GlassStyle.restore(softer.snapshot()))
+        assertArrayEquals(before, GlassStyle.Default.snapshot())
+    }
+
     @Test fun stableStylesAndFallbacks() {
         val catalog = ThemeCatalog()
         assertEquals(12, catalog.styles.size)

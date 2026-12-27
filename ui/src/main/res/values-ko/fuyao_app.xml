@@ -215,4 +215,13 @@
     <string name="fuyao_icon_apply">변경</string>
     <string name="fuyao_icon_failed">아이콘을 변경할 수 없습니다. 다시 시도하세요.</string>
     <string name="fuyao_app_icon_hint">홈 화면 런처에서 아이콘이 갱신되기까지 잠시 걸릴 수 있으며 일부 런처에서는 변경 중 앱이 닫힐 수 있습니다.</string>
+    <string name="fuyao_glass_refined">부드러운 빛</string>
+    <string name="fuyao_glass_finish">상단 바 유리 효과</string>
+    <string-array name="fuyao_glass_finishes">
+        <item>디자인 스타일 따르기</item>
+        <item>Fuyao</item>
+        <item>Mochi 기본</item>
+        <item>Mochi 두꺼운 유리</item>
+        <item>Mochi 반투명 유리</item>
+    </string-array>
 </resources>

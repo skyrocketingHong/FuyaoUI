@@ -64,6 +64,9 @@ internal fun defaultVector(symbol: AppSymbol) = symbol.materialSymbolVector()
 
 internal object Material3Renderers : SkinRenderers {
     @Composable
+    override fun dockSurface() = MaterialTheme.colorScheme.surfaceContainer
+
+    @Composable
     override fun settingsSurface(modifier: Modifier) = modifier.settingSurface()
 
     @Composable

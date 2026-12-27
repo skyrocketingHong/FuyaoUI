@@ -45,7 +45,13 @@ fun Modifier.FuyaoScrollEdge(height: Dp, distancePx: () -> Float, safe: Boolean 
     // viewport below a fixed preview has zero overlap but still owns its 32 dp fade.
     val opacity = rememberBlurProgress(appearance.blur)
     if (!appearance.blur && opacity.value == 0f) return protectChrome(height)
-    val radiusPx = with(LocalDensity.current) { appearance.edgeRadius.coerceIn(2, 32).dp.toPx() }
+    val radius = appearance.edgeRadius.coerceIn(2, 32).dp
+    val reach = with(LocalDensity.current) { 24.dp.toPx() }
+    val edge = skin.progressiveEdge(height, radius) {
+        opacity.value * edgeStrength(distancePx(), reach, 0f)
+    }
+    if (edge != null) return then(edge)
+    val radiusPx = with(LocalDensity.current) { radius.toPx() }
     if (Build.VERSION.SDK_INT >= 33) {
         val native = remember(radiusPx) {
             try {

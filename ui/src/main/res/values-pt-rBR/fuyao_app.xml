@@ -213,4 +213,13 @@
     <string name="fuyao_icon_apply">Aplicar</string>
     <string name="fuyao_icon_failed">Não foi possível alterar o ícone. Tente novamente.</string>
     <string name="fuyao_app_icon_hint">O inicializador da tela inicial pode levar um momento para atualizar o ícone e alguns inicializadores podem fechar o aplicativo ao aplicar a alteração.</string>
+    <string name="fuyao_glass_refined">Luz suave</string>
+    <string name="fuyao_glass_finish">Vidro da barra superior</string>
+    <string-array name="fuyao_glass_finishes">
+        <item>Seguir o estilo</item>
+        <item>Fuyao</item>
+        <item>Mochi padrão</item>
+        <item>Mochi espesso</item>
+        <item>Mochi fosco</item>
+    </string-array>
 </resources>

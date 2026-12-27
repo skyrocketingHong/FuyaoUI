@@ -213,4 +213,13 @@
     <string name="fuyao_icon_apply">変更</string>
     <string name="fuyao_icon_failed">アイコンを変更できませんでした。もう一度お試しください。</string>
     <string name="fuyao_app_icon_hint">ホーム画面のアイコンが更新されるまで少し時間がかかる場合があり、一部のランチャーでは切り替え時にアプリが閉じることがあります。</string>
+    <string name="fuyao_glass_refined">柔らかな光</string>
+    <string name="fuyao_glass_finish">上部バーのガラス</string>
+    <string-array name="fuyao_glass_finishes">
+        <item>デザインに合わせる</item>
+        <item>Fuyao</item>
+        <item>Mochi 標準</item>
+        <item>Mochi 厚手</item>
+        <item>Mochi すりガラス</item>
+    </string-array>
 </resources>

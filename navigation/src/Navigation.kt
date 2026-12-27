@@ -126,12 +126,14 @@ fun FuyaoNavigationHost(
             val sides = glass[GlassParameter.Sides]
             val inset = 2 * glass[GlassParameter.Inset].dp.roundToPx()
             val available = (width - 2 * sides.dp.roundToPx()).coerceIn(0, 600.dp.roundToPx())
+            // Budget for the pressed optical copy, including the widest translated label.
+            val zoom = 1f + glass[GlassParameter.Magnification] * glass[GlassParameter.Stretch] / 10000f
             val minimum = maxOf(if (sides == 0) 76.dp.roundToPx() else 48.dp.roundToPx(),
-                (labels.maxOfOrNull { it.width } ?: 0) + 12.dp.roundToPx())
+                kotlin.math.ceil((labels.maxOfOrNull { it.width } ?: 0) * zoom).toInt() + 12.dp.roundToPx())
             val required = minimum * destinations.size + inset
             val maxLabel = (glass.contentHeight - 28).dp.roundToPx()
             val barWidth = if (sides == 0) minOf(required, available) else available
-            barWidth.toDp() to (required <= available && labels.all { it.height <= maxLabel })
+            barWidth.toDp() to (required <= available && labels.all { it.height * zoom <= maxLabel })
         }
         val eligible = visible && destinations.isNotEmpty()
         val wide = useRail ?: (width >= with(density) { 600.dp.roundToPx() })

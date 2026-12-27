@@ -213,4 +213,13 @@
     <string name="fuyao_icon_apply">确认切换</string>
     <string name="fuyao_icon_failed">图标切换失败，请重试。</string>
     <string name="fuyao_app_icon_hint">桌面启动器更新图标可能需要片刻，部分启动器在切换图标时可能会短暂关闭应用。</string>
+    <string name="fuyao_glass_refined">柔光</string>
+    <string name="fuyao_glass_finish">顶栏玻璃材质</string>
+    <string-array name="fuyao_glass_finishes">
+        <item>跟随设计风格</item>
+        <item>扶摇玻璃</item>
+        <item>Mochi 标准</item>
+        <item>Mochi 厚玻璃</item>
+        <item>Mochi 毛玻璃</item>
+    </string-array>
 </resources>

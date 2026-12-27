@@ -501,6 +501,17 @@ internal interface ListRenderer {
 }
 
 internal interface ChromeRenderer {
+    val finishes: List<GlassFinish> get() = emptyList()
+
+    @Composable
+    fun toolbarGlass(): GlassButtonEffect? = null
+
+    @Composable
+    fun progressiveEdge(height: Dp, radius: Dp, strength: () -> Float): Modifier? = null
+
+    @Composable
+    fun dockSurface(): Color = AppUiTheme.palette.secondarySurface
+
     @Composable
     fun renderToolbarAction(
         icon: ImageVector,

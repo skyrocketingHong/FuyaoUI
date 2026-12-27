@@ -118,13 +118,14 @@ internal fun GlassEditor(
     FuyaoBackHandler(draft != saved, close)
     val context = LocalContext.current
     val title = stringResource(R.string.fuyao_glass_editor)
-    val presets = listOf(GlassStyle.Default, clear, soft, wide)
+    val presets = listOf(GlassStyle.Default, clear, soft, wide, GlassStyle.Refined)
     val selected = presets.indexOf(draft)
     val options = buildList {
         add(R.string.fuyao_glass_original)
         add(R.string.fuyao_glass_clear)
         add(R.string.fuyao_glass_soft)
         add(R.string.fuyao_glass_wide)
+        add(R.string.fuyao_glass_refined)
         if (selected < 0) add(R.string.fuyao_glass_custom)
     }
     CompositionLocalProvider(
