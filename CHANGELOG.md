@@ -4,16 +4,23 @@ English | [简体中文](./CHANGELOG_ZH.md)
 
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## 27.2.0 (Unreleased)
+## 27.2 (2026-12-27)
 
 ### Added
 
-- Choose Burn, Plume, Blocks or Peel for deletions, select a palette and control nearby row motion and heat separately.
-- Confirm deletion and undo by stable ID. Grouped reorder rows follow the pointer and make room before release.
+- Choose Burn, Plume, Blocks or Peel for single-item deletions, or turn the effects off. Choose from three palettes and control nearby row motion and heat distortion separately.
+- Lists track removal and undo by stable ID. Dragging a reorder handle moves the whole row and makes room before release.
 
 ### Changed
 
-- Connected list titles, icon previews, wide comparison panes and dependent settings. Standard Mochi navigation follows the pager and menus open from their anchor.
+- List titles transition into detail headings and app icons move into their preview. Wide comparison panes and related settings expand and collapse smoothly.
+- Standard Mochi navigation follows the pager in both orientations. Dropdown menus open from their trigger.
+
+### Compatibility
+
+- Align all FuyaoUI artifacts at `27.2.0`. Burn, Plume and heat distortion require Android 13 and hardware acceleration. Blocks and Peel remain available on earlier Android versions.
+
+[Full changelog](https://github.com/skyrocketingHong/FuyaoUI/blob/v27.2.0/CHANGELOG.md)
 
 ## 27.1.1 (2026-12-27)
 
