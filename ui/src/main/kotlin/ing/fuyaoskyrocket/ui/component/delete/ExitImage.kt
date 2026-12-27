@@ -32,6 +32,8 @@ internal class ExitImage(val width: Int, val height: Int, val hit: Offset, val m
 
     fun fallback() { exit = Exit.Fade }
 
+    fun preparePreview(image: Bitmap) { bitmap = image }
+
     fun attach(image: Bitmap) {
         bitmap = image
         when (exit) {

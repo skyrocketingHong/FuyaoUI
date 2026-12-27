@@ -1,10 +1,23 @@
 package ing.fuyaoskyrocket.ui.component
 
 import ing.fuyaoskyrocket.ui.component.delete.*
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.unit.IntSize
 import org.junit.Assert.*
 import org.junit.Test
 
 class DeleteMotionTest {
+    @Test fun previewMustBeVisibleInItsViewport() {
+        val viewport = IntSize(300, 600)
+        assertTrue(Rect(0f, 40f, 300f, 400f).fitsPreview(viewport))
+        assertTrue(Rect(-.5f, 0f, 300.5f, 600f).fitsPreview(viewport))
+        assertFalse(Rect(-100f, 0f, 200f, 600f).fitsPreview(viewport))
+        assertFalse(Rect(0f, 0f, 300f, 602f).fitsPreview(viewport))
+        assertFalse(Rect(0f, 0f, Float.NaN, 10f).fitsPreview(viewport))
+        assertFalse(Rect.Zero.fitsPreview(viewport))
+        assertFalse(Rect(0f, 0f, 1f, 1f).fitsPreview(IntSize.Zero))
+    }
+
     @Test fun boundsAndFallbacks() {
         val defaults = DeleteMotion()
         assertEquals(Exit.Blocks, defaults.resolve(true, false, 2, 26))
