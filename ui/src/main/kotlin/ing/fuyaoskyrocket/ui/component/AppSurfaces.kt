@@ -20,7 +20,7 @@ fun FuyaoCard(
     containerColor: Color = AppUiTheme.palette.secondarySurface,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    skin.renderCard(modifier, containerColor, content)
+    skin.RenderCard(modifier, containerColor, content)
 }
 
 /**
@@ -36,7 +36,7 @@ fun FuyaoSurface(
     contentColor: Color = AppUiTheme.palette.surfaceContent,
     content: @Composable () -> Unit,
 ) {
-    skin.renderSurface(modifier, shape, color, contentColor, content)
+    skin.RenderSurface(modifier, shape, color, contentColor, content)
 }
 
 /**
@@ -54,7 +54,7 @@ fun AppPanel(
     contentColor: Color = AppUiTheme.palette.surfaceContent,
     content: @Composable () -> Unit,
 ) {
-    skin.renderAppPanel(modifier, cornerRadius, color, contentColor, content)
+    skin.RenderAppPanel(modifier, cornerRadius, color, contentColor, content)
 }
 
 /** Finite section roles for grouped page containers (round-5 020-A). */
@@ -82,5 +82,5 @@ fun AppSectionSurface(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    skin.renderAppSectionSurface(role, modifier, content)
+    skin.RenderAppSectionSurface(role, modifier, content)
 }

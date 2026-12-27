@@ -4,6 +4,7 @@
 package ing.fuyaoskyrocket.ui.component
 
 import androidx.compose.foundation.*
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.items
@@ -64,13 +65,26 @@ internal fun defaultVector(symbol: AppSymbol) = symbol.materialSymbolVector()
 
 internal object Material3Renderers : SkinRenderers {
     @Composable
+    override fun errorInk() = androidx.compose.material3.MaterialTheme.colorScheme.error
+
+    @Composable
+    override fun sectionGap() = ListItemDefaults.SegmentedGap
+
+    @Composable
+    override fun ForwardIcon() = MaterialForwardIcon()
+
+    @Composable
+    override fun choiceInset() = ChoiceSheetOuterInset +
+        ListItemDefaults.ContentPadding.calculateStartPadding(LocalLayoutDirection.current)
+
+    @Composable
     override fun dockSurface() = MaterialTheme.colorScheme.surfaceContainer
 
     @Composable
-    override fun settingsSurface(modifier: Modifier) = modifier.settingSurface()
+    override fun Modifier.settingsSurface() = settingSurface()
 
     @Composable
-    override fun directoryFrame(index: Int, count: Int, modifier: Modifier, content: @Composable () -> Unit) {
+    override fun DirectoryFrame(index: Int, count: Int, modifier: Modifier, content: @Composable () -> Unit) {
         if (AppUiTheme.capabilities.cards) {
             CompositionLocalProvider(LocalMaterialGroup provides true) {
                 DirectorySurface(index, count, modifier, 16.dp, ListItemDefaults.SegmentedGap, Color.Transparent, content)
@@ -79,14 +93,14 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun selectableRow(item: AppEntry, index: Int, count: Int, checked: Boolean, change: (Boolean) -> Unit) {
+    override fun SelectableRow(item: AppEntry, index: Int, count: Int, checked: Boolean, change: (Boolean) -> Unit) {
         MaterialDirectoryRow(item.title, item.summary, item.enabled, index, count, item.materialIcon, checked) {
             change(!checked)
         }
     }
 
     @Composable
-    override fun renderIconButton(
+    override fun RenderIconButton(
         onClick: () -> Unit,
         modifier: Modifier,
         enabled: Boolean,
@@ -103,7 +117,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTextButton(
+    override fun RenderTextButton(
         text: String,
         onClick: () -> Unit,
         modifier: Modifier,
@@ -121,7 +135,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTonalButton(
+    override fun RenderTonalButton(
         text: String,
         onClick: () -> Unit,
         modifier: Modifier,
@@ -139,7 +153,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderThemeActionButton(
+    override fun RenderThemeActionButton(
         text: String,
         onClick: () -> Unit,
         modifier: Modifier,
@@ -165,7 +179,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTonalIconButton(
+    override fun RenderTonalIconButton(
         onClick: () -> Unit,
         modifier: Modifier,
         enabled: Boolean,
@@ -180,7 +194,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderOutlinedIconButton(
+    override fun RenderOutlinedIconButton(
         onClick: () -> Unit,
         modifier: Modifier,
         enabled: Boolean,
@@ -195,7 +209,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderIcon(
+    override fun RenderIcon(
         imageVector: ImageVector,
         contentDescription: String?,
         modifier: Modifier,
@@ -218,7 +232,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderAppSymbolIcon(
+    override fun RenderAppSymbolIcon(
         symbol: AppSymbol,
         contentDescription: String?,
         modifier: Modifier,
@@ -241,7 +255,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSwitch(
+    override fun RenderSwitch(
         checked: Boolean,
         onCheckedChange: ((Boolean) -> Unit)?,
         modifier: Modifier,
@@ -253,7 +267,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderCheckbox(
+    override fun RenderCheckbox(
         checked: Boolean,
         onCheckedChange: ((Boolean) -> Unit)?,
         modifier: Modifier,
@@ -268,7 +282,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderRadioButton(
+    override fun RenderRadioButton(
         selected: Boolean,
         onClick: (() -> Unit)?,
         modifier: Modifier,
@@ -283,7 +297,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderCircularProgress(modifier: Modifier, strokeWidth: androidx.compose.ui.unit.Dp?) {
+    override fun RenderCircularProgress(modifier: Modifier, strokeWidth: androidx.compose.ui.unit.Dp?) {
         if (AppUiTheme.motion.feedback == ing.fuyaoskyrocket.ui.TouchFeedback.ShapeMorph) {
                 androidx.compose.material3.LoadingIndicator(modifier = modifier)
             } else if (strokeWidth != null) {
@@ -297,12 +311,12 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderLinearProgress(modifier: Modifier) {
+    override fun RenderLinearProgress(modifier: Modifier) {
         androidx.compose.material3.LinearProgressIndicator(modifier = modifier)
     }
 
     @Composable
-    override fun renderText(
+    override fun RenderText(
         text: String,
         modifier: Modifier,
         style: TextStyle,
@@ -327,7 +341,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderText(
+    override fun RenderText(
         text: AnnotatedString,
         modifier: Modifier,
         style: TextStyle,
@@ -352,12 +366,12 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderDivider(modifier: Modifier) {
+    override fun RenderDivider(modifier: Modifier) {
         MaterialDivider(modifier)
     }
 
     @Composable
-    override fun renderSearchField(
+    override fun RenderSearchField(
         query: String,
         onQueryChange: (String) -> Unit,
         placeholder: String,
@@ -395,7 +409,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderRefresh(
+    override fun RenderRefresh(
         isRefreshing: Boolean,
         onRefresh: () -> Unit,
         modifier: Modifier,
@@ -411,7 +425,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderFilterChip(
+    override fun RenderFilterChip(
         selected: Boolean,
         onClick: () -> Unit,
         label: String,
@@ -442,7 +456,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderAssistChip(
+    override fun RenderAssistChip(
         onClick: () -> Unit,
         label: String,
         modifier: Modifier,
@@ -467,7 +481,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderCard(
+    override fun RenderCard(
         modifier: Modifier,
         containerColor: Color,
         content: @Composable ColumnScope.() -> Unit,
@@ -483,7 +497,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSurface(
+    override fun RenderSurface(
         modifier: Modifier,
         shape: Shape?,
         color: Color,
@@ -500,7 +514,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderAppPanel(
+    override fun RenderAppPanel(
         modifier: Modifier,
         cornerRadius: Dp,
         color: Color,
@@ -518,7 +532,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderAppSectionSurface(
+    override fun RenderAppSectionSurface(
         role: AppSectionRole,
         modifier: Modifier,
         content: @Composable () -> Unit,
@@ -540,7 +554,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderPreference(
+    override fun RenderPreference(
         title: String,
         modifier: Modifier,
         summary: String?,
@@ -557,7 +571,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSectionHeading(title: String, modifier: Modifier) {
+    override fun RenderSectionHeading(title: String, modifier: Modifier) {
         androidx.compose.material3.Text(title,
             modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 10.dp).semantics { heading() },
             style = androidx.compose.material3.MaterialTheme.typography.titleSmall,
@@ -565,7 +579,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSettingsGroup(
+    override fun RenderSettingsGroup(
         title: String,
         modifier: Modifier,
         content: @Composable ColumnScope.() -> Unit,
@@ -574,7 +588,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSwitchPreference(
+    override fun RenderSwitchPreference(
         title: String,
         checked: Boolean,
         onChange: (Boolean) -> Unit,
@@ -587,7 +601,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderNavigationPreference(
+    override fun RenderNavigationPreference(
         title: String,
         onOpen: () -> Unit,
         summary: String?,
@@ -598,7 +612,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTextFieldBody(
+    override fun RenderTextFieldBody(
         value: String,
         onChange: (String) -> Unit,
         label: String,
@@ -611,7 +625,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTextField(
+    override fun RenderTextField(
         state: TextFieldState,
         label: String,
         modifier: Modifier,
@@ -632,7 +646,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderRangeSlider(
+    override fun RenderRangeSlider(
         value: Float,
         onChange: (Float) -> Unit,
         label: String,
@@ -649,12 +663,12 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderFloatingAction(label: String, onClick: () -> Unit) {
+    override fun RenderFloatingAction(label: String, onClick: () -> Unit) {
         ExtendedFloatingActionButton(onClick) { Text(label) }
     }
 
     @Composable
-    override fun renderListRow(
+    override fun RenderListRow(
         title: String,
         value: String?,
         onClick: () -> Unit,
@@ -667,13 +681,13 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTooltip(label: String, content: @Composable () -> Unit) {
+    override fun RenderTooltip(label: String, content: @Composable () -> Unit) {
         TooltipBox(TooltipDefaults.rememberPlainTooltipPositionProvider(),
             tooltip = { PlainTooltip { Text(label) } }, state = rememberTooltipState(), content = content)
     }
 
     @Composable
-    override fun renderTopAppBar(
+    override fun RenderTopAppBar(
         title: String,
         modifier: Modifier,
         back: (() -> Unit)?,
@@ -692,7 +706,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderDialog(
+    override fun RenderDialog(
         show: Boolean,
         onDismissRequest: () -> Unit,
         title: String?,
@@ -718,7 +732,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderDialog(
+    override fun RenderDialog(
         visible: Boolean,
         title: String,
         message: String,
@@ -759,7 +773,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderDropdownMenu(
+    override fun RenderDropdownMenu(
         expanded: Boolean,
         onDismiss: () -> Unit,
         items: List<AppDropdownItem>,
@@ -791,7 +805,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderFormField(
+    override fun RenderFormField(
         value: String,
         onValueChange: (String) -> Unit,
         modifier: Modifier,
@@ -819,7 +833,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderChoiceRow(
+    override fun RenderChoiceRow(
         title: String,
         subtitle: String?,
         selected: Boolean,
@@ -909,7 +923,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSheet(
+    override fun RenderSheet(
         visible: Boolean,
         onDismiss: () -> Unit,
         modifier: Modifier,
@@ -1024,7 +1038,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderNavigationBar(
+    override fun RenderNavigationBar(
         state: NavigationItems,
         modifier: Modifier,
         color: Color,
@@ -1032,14 +1046,14 @@ internal object Material3Renderers : SkinRenderers {
     ) {
         if (AppUiTheme.motion.feedback == TouchFeedback.ShapeMorph) {
             androidx.compose.material3.ShortNavigationBar(modifier = modifier, containerColor = color) {
-                state.forItems { item, selected, click, mod, enabled ->
+                state.ForItems { item, selected, click, mod, enabled ->
                     androidx.compose.material3.ShortNavigationBarItem(selected, click, { FuyaoIcon(item.icon, null) },
                         label = { androidx.compose.material3.Text(item.label) }, modifier = mod, enabled = enabled)
                 }
             }
         } else {
             androidx.compose.material3.NavigationBar(modifier = modifier, containerColor = color) {
-                state.forItems { item, selected, click, mod, enabled ->
+                state.ForItems { item, selected, click, mod, enabled ->
                     NavigationBarItem(selected, click, { FuyaoIcon(item.icon, null) },
                         label = { androidx.compose.material3.Text(item.label) }, modifier = mod, enabled = enabled)
                 }
@@ -1048,9 +1062,9 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderNavigationRail(state: NavigationItems) {
+    override fun RenderNavigationRail(state: NavigationItems) {
         androidx.compose.material3.NavigationRail {
-            state.forItems { item, selected, click, mod, enabled ->
+            state.ForItems { item, selected, click, mod, enabled ->
                 androidx.compose.material3.NavigationRailItem(selected, click, { FuyaoIcon(item.icon, null) },
                     label = { androidx.compose.material3.Text(item.label) }, modifier = mod, enabled = enabled)
             }
@@ -1058,7 +1072,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTabs(
+    override fun RenderTabs(
         titles: List<String>,
         selected: Int,
         select: (Int) -> Unit,
@@ -1079,24 +1093,24 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSnackbar(state: AppSnackbarHostState, modifier: Modifier) {
+    override fun RenderSnackbar(state: AppSnackbarHostState, modifier: Modifier) {
         val host = remember { androidx.compose.material3.SnackbarHostState() }
         LaunchedEffect(state, host) { state.present { host.showSnackbar(it) } }
         androidx.compose.material3.SnackbarHost(host, modifier)
     }
 
     @Composable
-    override fun sliderFrame(icon: ImageVector?, content: @Composable (Dp, Dp, TextStyle) -> Unit) {
+    override fun SliderFrame(icon: ImageVector?, content: @Composable (Dp, Dp, TextStyle) -> Unit) {
         content(16.dp, 12.dp, AppUiTheme.textStyles.itemTitle)
     }
 
     @Composable
-    override fun sliderIcon(icon: ImageVector?) {
+    override fun SliderIcon(icon: ImageVector?) {
         materialLeading(icon)?.invoke()
     }
 
     @Composable
-    override fun fontSample(
+    override fun FontSample(
         title: String,
         checked: Boolean,
         fontChange: (Boolean) -> Unit,
@@ -1113,7 +1127,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun radioRow(
+    override fun RadioRow(
         title: String,
         summary: String?,
         selected: Boolean,
@@ -1127,7 +1141,7 @@ internal object Material3Renderers : SkinRenderers {
     override val segmented = true
 
     @Composable
-    override fun renderCollapsingActions(
+    override fun RenderCollapsingActions(
         back: (() -> Unit)?,
         backModifier: Modifier,
         trailing: @Composable RowScope.() -> Unit,
@@ -1146,7 +1160,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun technicalRow(title: String, value: String, icon: ImageVector?) {
+    override fun TechnicalRow(title: String, value: String, icon: ImageVector?) {
         MaterialPreference(title, leading = preferenceLeading(icon), supporting = {
             SelectionContainer {
                 Text(value, style = AppUiTheme.textStyles.body, fontFamily = FontFamily.Monospace)
@@ -1155,7 +1169,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun previewPicker(
+    override fun PreviewPicker(
         labels: List<String>,
         selected: Int,
         narrow: Boolean,
@@ -1175,7 +1189,7 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun aboutInformation(
+    override fun AboutInformation(
         app: Identity,
         actions: List<AppAction>,
         title: String,
@@ -1220,12 +1234,12 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun aboutPage(app: Identity, title: String, back: () -> Unit) {
+    override fun AboutPage(app: Identity, title: String, back: () -> Unit) {
         MaterialAbout(app, title, back)
     }
 
     @Composable
-    override fun identity(app: Identity) {
+    override fun IdentityHeader(app: Identity) {
         FluidStatusCard(app)
     }
 

@@ -26,7 +26,7 @@ fun FuyaoDialog(
     val current by rememberUpdatedState(show)
     val finish by rememberUpdatedState(onDismissFinished)
     val dismiss = { if (current) onDismissRequest() }
-    skin.renderDialog(show, dismiss, title, summary, { if (!current) finish() }, content)
+    skin.RenderDialog(show, dismiss, title, summary, { if (!current) finish() }, content)
 }
 
 @Composable
@@ -70,7 +70,7 @@ fun FuyaoDialog(
     val guardedConfirm: () -> Unit = { if (latestVisible) onConfirm() }
     val guardedDismiss: () -> Unit = { if (latestVisible) onDismiss() }
     val finished = { if (!latestVisible) latestOnDismissFinished() }
-    skin.renderDialog(visible, title, message, confirmText, guardedConfirm, dismissText, guardedDismiss, finished)
+    skin.RenderDialog(visible, title, message, confirmText, guardedConfirm, dismissText, guardedDismiss, finished)
 }
 
 /** Each mounted presenter handles one message at a time. Leaving finishes the
@@ -117,7 +117,7 @@ fun FuyaoSnackbar(
     } else {
         modifier
     }
-    skin.renderSnackbar(state, clearanceModifier)
+    skin.RenderSnackbar(state, clearanceModifier)
 }
 
 /** One entry of an [FuyaoDropdownMenu]. */
@@ -139,5 +139,5 @@ fun FuyaoDropdownMenu(
     onDismiss: () -> Unit,
     items: List<AppDropdownItem>,
 ) {
-    skin.renderDropdownMenu(expanded, onDismiss, items)
+    skin.RenderDropdownMenu(expanded, onDismiss, items)
 }

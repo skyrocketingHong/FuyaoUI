@@ -177,13 +177,7 @@ object AppUiTheme {
 
     /** Error ink for text and icons on neutral surfaces. Palette.error is a container. */
     val errorText: Color
-        @Composable get() = when (policy.controls) {
-            AppControlFamily.Material3 -> androidx.compose.material3.MaterialTheme.colorScheme.error
-            AppControlFamily.Material2 -> androidx.compose.material.MaterialTheme.colors.error
-            AppControlFamily.Mochi -> ui.feice.mochi.theme.MochiTheme.colorScheme.error
-            AppControlFamily.Miuix -> top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme.error
-            else -> palette.error
-        }
+        @Composable get() = LocalAppUiTheme.current.renderers.errorInk()
 
     /** The style of the provider that is actually rendering right now. */
     val style: FuyaoStyle

@@ -10,9 +10,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.calculateStartPadding
-import androidx.compose.material3.ListItemDefaults
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,10 +28,7 @@ import ing.fuyaoskyrocket.ui.animateLayoutSize
 internal val ChoiceSheetOuterInset = 8.dp
 
 @Composable
-internal fun choiceSheetTextInset() =
-    if (skin.segmented)
-        ChoiceSheetOuterInset + ListItemDefaults.ContentPadding.calculateStartPadding(LocalLayoutDirection.current)
-    else AppUiTheme.spacing.contentInset
+internal fun choiceSheetTextInset() = skin.choiceInset()
 
 /**
  * Theme-aware modal bottom sheet. The Miuix style shows the native miuix window
@@ -104,7 +98,7 @@ internal fun SheetWindow(
     visible: Boolean, onDismiss: () -> Unit, modifier: Modifier = Modifier, title: String? = null,
     onDismissFinished: () -> Unit, scrollable: Boolean, content: @Composable () -> Unit,
 ) {
-    skin.renderSheet(visible, onDismiss, modifier, title, onDismissFinished, scrollable, content)
+    skin.RenderSheet(visible, onDismiss, modifier, title, onDismissFinished, scrollable, content)
 }
 
 internal data class SheetSettlePhase(

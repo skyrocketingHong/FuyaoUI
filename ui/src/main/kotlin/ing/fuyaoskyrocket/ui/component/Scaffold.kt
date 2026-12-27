@@ -67,7 +67,7 @@ fun FuyaoTopAppBar(
         CollapsingTopBar(title, back, actions, behavior, modifier, titleModifier, backModifier)
         return
     }
-    skin.renderTopAppBar(title, modifier, back, actions, titleModifier, backModifier)
+    skin.RenderTopAppBar(title, modifier, back, actions, titleModifier, backModifier)
 }
 
 @Composable
@@ -80,7 +80,7 @@ fun FuyaoSearchTopBar(query: String, onChange: (String) -> Unit, hint: String, o
 
 @Composable
 fun FuyaoSelectionBar(title: String, onClose: () -> Unit, actions: @Composable RowScope.() -> Unit) {
-    skin.renderSelectionBar(title, onClose, actions)
+    skin.RenderSelectionBar(title, onClose, actions)
 }
 
 /** Pass the padding into the scrollable, keeping the viewport full height. */
@@ -137,7 +137,7 @@ internal fun ScaffoldLayout(
     } else null
     val frame = if (scroll == null) modifier else modifier.nestedScroll(scroll.nestedScrollConnection)
     val dock = LocalDockHeight.current
-    val surface = skin.pageSurface()
+    val surface = with(skin) { Modifier.pageSurface() }
     var consumed by remember { mutableStateOf(WindowInsets(0)) }
     val remaining = insets.exclude(consumed)
     // Native sheets own their surface and may wrap a short list. Only the scrolling

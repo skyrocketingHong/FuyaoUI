@@ -75,7 +75,7 @@ internal fun CollapsingTopBar(
             },
         ),
         content = {
-            skin.renderCollapsingActions(back, backModifier, trailing)
+            skin.RenderCollapsingActions(back, backModifier, trailing)
             FuyaoText(title, titleModifier.semantics { heading() }, style = large, maxLines = 2,
                 color = AppUiTheme.palette.foreground, overflow = TextOverflow.Ellipsis)
         },

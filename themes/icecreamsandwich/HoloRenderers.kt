@@ -33,13 +33,13 @@ import ing.fuyaoskyrocket.ui.legacy.*
 
 internal object HoloRenderers : SkinRenderers {
     @Composable
-    override fun pageSurface(): Modifier {
-        val background = LocalHoloWindowBackground.current ?: return super.pageSurface()
-        return Modifier.holoBackground(rememberLegacyDrawable(background))
+    override fun Modifier.pageSurface(): Modifier {
+        val background = LocalHoloWindowBackground.current ?: return background(AppUiTheme.palette.background)
+        return holoBackground(rememberLegacyDrawable(background))
     }
 
     @Composable
-    override fun renderIconButton(
+    override fun RenderIconButton(
         onClick: () -> Unit,
         modifier: Modifier,
         enabled: Boolean,
@@ -54,7 +54,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTextButton(
+    override fun RenderTextButton(
         text: String,
         onClick: () -> Unit,
         modifier: Modifier,
@@ -71,7 +71,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTonalButton(
+    override fun RenderTonalButton(
         text: String,
         onClick: () -> Unit,
         modifier: Modifier,
@@ -86,7 +86,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderThemeActionButton(
+    override fun RenderThemeActionButton(
         text: String,
         onClick: () -> Unit,
         modifier: Modifier,
@@ -98,7 +98,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTonalIconButton(
+    override fun RenderTonalIconButton(
         onClick: () -> Unit,
         modifier: Modifier,
         enabled: Boolean,
@@ -113,7 +113,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderOutlinedIconButton(
+    override fun RenderOutlinedIconButton(
         onClick: () -> Unit,
         modifier: Modifier,
         enabled: Boolean,
@@ -128,7 +128,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderIcon(
+    override fun RenderIcon(
         imageVector: ImageVector,
         contentDescription: String?,
         modifier: Modifier,
@@ -149,7 +149,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderAppSymbolIcon(
+    override fun RenderAppSymbolIcon(
         symbol: AppSymbol,
         contentDescription: String?,
         modifier: Modifier,
@@ -163,7 +163,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSwitch(
+    override fun RenderSwitch(
         checked: Boolean,
         onCheckedChange: ((Boolean) -> Unit)?,
         modifier: Modifier,
@@ -178,7 +178,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderCheckbox(
+    override fun RenderCheckbox(
         checked: Boolean,
         onCheckedChange: ((Boolean) -> Unit)?,
         modifier: Modifier,
@@ -193,7 +193,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderRadioButton(
+    override fun RenderRadioButton(
         selected: Boolean,
         onClick: (() -> Unit)?,
         modifier: Modifier,
@@ -208,17 +208,17 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderCircularProgress(modifier: Modifier, strokeWidth: androidx.compose.ui.unit.Dp?) {
+    override fun RenderCircularProgress(modifier: Modifier, strokeWidth: androidx.compose.ui.unit.Dp?) {
         HoloCircularProgress(modifier = modifier)
     }
 
     @Composable
-    override fun renderLinearProgress(modifier: Modifier) {
+    override fun RenderLinearProgress(modifier: Modifier) {
         HoloLinearIndeterminateProgress(modifier = modifier)
     }
 
     @Composable
-    override fun renderText(
+    override fun RenderText(
         text: String,
         modifier: Modifier,
         style: TextStyle,
@@ -243,7 +243,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderText(
+    override fun RenderText(
         text: AnnotatedString,
         modifier: Modifier,
         style: TextStyle,
@@ -268,12 +268,12 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderDivider(modifier: Modifier) {
+    override fun RenderDivider(modifier: Modifier) {
         HoloDivider(modifier)
     }
 
     @Composable
-    override fun renderSearchField(
+    override fun RenderSearchField(
         query: String,
         onQueryChange: (String) -> Unit,
         placeholder: String,
@@ -289,7 +289,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderScrollBar(listState: LazyListState, modifier: Modifier) {
+    override fun RenderScrollBar(listState: LazyListState, modifier: Modifier) {
         ing.fuyaoskyrocket.ui.holo.HoloVerticalScrollBar(
                 listState = listState,
                 modifier = modifier,
@@ -297,7 +297,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderToolbarAction(
+    override fun RenderToolbarAction(
         icon: ImageVector,
         contentDescription: String,
         onClick: () -> Unit,
@@ -320,7 +320,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderToolbarAction(
+    override fun RenderToolbarAction(
         symbol: AppSymbol,
         contentDescription: String,
         onClick: () -> Unit,
@@ -340,7 +340,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderFilterChip(
+    override fun RenderFilterChip(
         selected: Boolean,
         onClick: () -> Unit,
         label: String,
@@ -364,7 +364,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderAssistChip(
+    override fun RenderAssistChip(
         onClick: () -> Unit,
         label: String,
         modifier: Modifier,
@@ -379,7 +379,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderCard(
+    override fun RenderCard(
         modifier: Modifier,
         containerColor: Color,
         content: @Composable ColumnScope.() -> Unit,
@@ -388,7 +388,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSurface(
+    override fun RenderSurface(
         modifier: Modifier,
         shape: Shape?,
         color: Color,
@@ -399,7 +399,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderAppPanel(
+    override fun RenderAppPanel(
         modifier: Modifier,
         cornerRadius: Dp,
         color: Color,
@@ -410,7 +410,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderAppSectionSurface(
+    override fun RenderAppSectionSurface(
         role: AppSectionRole,
         modifier: Modifier,
         content: @Composable () -> Unit,
@@ -419,7 +419,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderPreference(
+    override fun RenderPreference(
         title: String,
         modifier: Modifier,
         summary: String?,
@@ -446,12 +446,12 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSectionHeading(title: String, modifier: Modifier) {
+    override fun RenderSectionHeading(title: String, modifier: Modifier) {
         HoloPreferenceCategory(title, modifier)
     }
 
     @Composable
-    override fun renderSectionHeading(
+    override fun RenderSectionHeading(
         title: String,
         modifier: Modifier,
         trailing: @Composable RowScope.() -> Unit,
@@ -460,12 +460,12 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderDropdownButton(text: String, onClick: () -> Unit, modifier: Modifier) {
+    override fun RenderDropdownButton(text: String, onClick: () -> Unit, modifier: Modifier) {
         HoloDropdownButton(text, onClick, modifier)
     }
 
     @Composable
-    override fun renderTextFieldBody(
+    override fun RenderTextFieldBody(
         value: String,
         onChange: (String) -> Unit,
         label: String,
@@ -477,7 +477,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTopAppBar(
+    override fun RenderTopAppBar(
         title: String,
         modifier: Modifier,
         back: (() -> Unit)?,
@@ -494,7 +494,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSelectionBar(
+    override fun RenderSelectionBar(
         title: String,
         onClose: () -> Unit,
         actions: @Composable RowScope.() -> Unit,
@@ -514,7 +514,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderDialog(
+    override fun RenderDialog(
         visible: Boolean,
         title: String,
         message: String,
@@ -558,7 +558,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderDropdownMenu(
+    override fun RenderDropdownMenu(
         expanded: Boolean,
         onDismiss: () -> Unit,
         items: List<AppDropdownItem>,
@@ -580,23 +580,20 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun appContinuousRow(
-        modifier: Modifier,
+    override fun Modifier.continuousSurface(
         state: LegacyControlState,
         interaction: androidx.compose.foundation.interaction.InteractionSource,
         activated: Boolean,
     ): Modifier {
-        return with(modifier) {
+        return run {
             val base = if (activated) holoBackground(rememberHoloDrawable(HoloAsset.ActivatedBackground), state) else this
             base.holoBackground(rememberHoloDrawable(HoloAsset.ItemBackground), state).holoListDivider()
         }
     }
 
     @Composable
-    override fun appListDivider(modifier: Modifier): Modifier {
-        return with(modifier) {
-            holoListDivider()
-        }
+    override fun Modifier.listDivider(): Modifier {
+        return holoListDivider()
     }
 
     @Composable
@@ -605,7 +602,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderChoiceRow(
+    override fun RenderChoiceRow(
         title: String,
         subtitle: String?,
         selected: Boolean,
@@ -632,7 +629,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSheet(
+    override fun RenderSheet(
         visible: Boolean,
         onDismiss: () -> Unit,
         modifier: Modifier,
@@ -671,7 +668,7 @@ internal object HoloRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSnackbar(state: AppSnackbarHostState, modifier: Modifier) {
+    override fun RenderSnackbar(state: AppSnackbarHostState, modifier: Modifier) {
         val host = remember { HoloToastQueue() }
         LaunchedEffect(state, host) { state.present { host.show(it) } }
         HoloToastHost(host, modifier)

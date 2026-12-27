@@ -3,6 +3,9 @@
 package ing.fuyaoskyrocket.ui.component
 
 import androidx.compose.foundation.*
+import androidx.compose.foundation.shape.GenericShape
+import top.yukonga.miuix.kmp.squircle.addSquircleRect
+import top.yukonga.miuix.kmp.squircle.isSquircleEnabled
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
@@ -64,16 +67,28 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 internal object MiuixRenderers : SkinRenderers {
     @Composable
+    override fun errorInk() = top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme.error
+
+    @Composable
+    override fun rowShape(token: AppShapeToken): Shape {
+        if (!isSquircleEnabled()) return token.roundedShape()
+        val radius = with(LocalDensity.current) { token.radius.toPx() }
+        return remember(radius) {
+            GenericShape { size, _ -> addSquircleRect(size.width, size.height, radius) }
+        }
+    }
+
+    @Composable
     override fun vector(symbol: AppSymbol) = symbol.miuixSymbolVector()
 
     @Composable
-    override fun directoryFrame(index: Int, count: Int, modifier: Modifier, content: @Composable () -> Unit) {
+    override fun DirectoryFrame(index: Int, count: Int, modifier: Modifier, content: @Composable () -> Unit) {
         DirectorySurface(index, count, modifier, AppUiTheme.shapes.section.radius, 0.dp,
             AppUiTheme.palette.secondarySurface, content)
     }
 
     @Composable
-    override fun renderIconButton(
+    override fun RenderIconButton(
         onClick: () -> Unit,
         modifier: Modifier,
         enabled: Boolean,
@@ -100,7 +115,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTextButton(
+    override fun RenderTextButton(
         text: String,
         onClick: () -> Unit,
         modifier: Modifier,
@@ -124,7 +139,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTonalButton(
+    override fun RenderTonalButton(
         text: String,
         onClick: () -> Unit,
         modifier: Modifier,
@@ -141,7 +156,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderThemeActionButton(
+    override fun RenderThemeActionButton(
         text: String,
         onClick: () -> Unit,
         modifier: Modifier,
@@ -170,7 +185,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTonalIconButton(
+    override fun RenderTonalIconButton(
         onClick: () -> Unit,
         modifier: Modifier,
         enabled: Boolean,
@@ -205,7 +220,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderOutlinedIconButton(
+    override fun RenderOutlinedIconButton(
         onClick: () -> Unit,
         modifier: Modifier,
         enabled: Boolean,
@@ -238,7 +253,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderIcon(
+    override fun RenderIcon(
         imageVector: ImageVector,
         contentDescription: String?,
         modifier: Modifier,
@@ -261,7 +276,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderAppSymbolIcon(
+    override fun RenderAppSymbolIcon(
         symbol: AppSymbol,
         contentDescription: String?,
         modifier: Modifier,
@@ -284,7 +299,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSwitch(
+    override fun RenderSwitch(
         checked: Boolean,
         onCheckedChange: ((Boolean) -> Unit)?,
         modifier: Modifier,
@@ -302,7 +317,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderCheckbox(
+    override fun RenderCheckbox(
         checked: Boolean,
         onCheckedChange: ((Boolean) -> Unit)?,
         modifier: Modifier,
@@ -319,7 +334,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderRadioButton(
+    override fun RenderRadioButton(
         selected: Boolean,
         onClick: (() -> Unit)?,
         modifier: Modifier,
@@ -334,7 +349,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderCircularProgress(modifier: Modifier, strokeWidth: androidx.compose.ui.unit.Dp?) {
+    override fun RenderCircularProgress(modifier: Modifier, strokeWidth: androidx.compose.ui.unit.Dp?) {
         top.yukonga.miuix.kmp.basic.CircularProgressIndicator(
             modifier = modifier,
             strokeWidth = strokeWidth
@@ -343,12 +358,12 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderLinearProgress(modifier: Modifier) {
+    override fun RenderLinearProgress(modifier: Modifier) {
         top.yukonga.miuix.kmp.basic.LinearProgressIndicator(modifier = modifier)
     }
 
     @Composable
-    override fun renderText(
+    override fun RenderText(
         text: String,
         modifier: Modifier,
         style: TextStyle,
@@ -373,7 +388,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderText(
+    override fun RenderText(
         text: AnnotatedString,
         modifier: Modifier,
         style: TextStyle,
@@ -398,12 +413,12 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderDivider(modifier: Modifier) {
+    override fun RenderDivider(modifier: Modifier) {
         MiuixDivider(modifier)
     }
 
     @Composable
-    override fun renderSearchField(
+    override fun RenderSearchField(
         query: String,
         onQueryChange: (String) -> Unit,
         placeholder: String,
@@ -441,7 +456,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderRefresh(
+    override fun RenderRefresh(
         isRefreshing: Boolean,
         onRefresh: () -> Unit,
         modifier: Modifier,
@@ -456,7 +471,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderScrollBar(listState: LazyListState, modifier: Modifier) {
+    override fun RenderScrollBar(listState: LazyListState, modifier: Modifier) {
         top.yukonga.miuix.kmp.basic.VerticalScrollBar(
             adapter = top.yukonga.miuix.kmp.basic.rememberScrollBarAdapter(
                 scrollState = listState,
@@ -466,7 +481,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderFilterChip(
+    override fun RenderFilterChip(
         selected: Boolean,
         onClick: () -> Unit,
         label: String,
@@ -486,7 +501,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderAssistChip(
+    override fun RenderAssistChip(
         onClick: () -> Unit,
         label: String,
         modifier: Modifier,
@@ -502,7 +517,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderCard(
+    override fun RenderCard(
         modifier: Modifier,
         containerColor: Color,
         content: @Composable ColumnScope.() -> Unit,
@@ -518,7 +533,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSurface(
+    override fun RenderSurface(
         modifier: Modifier,
         shape: Shape?,
         color: Color,
@@ -535,7 +550,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderAppPanel(
+    override fun RenderAppPanel(
         modifier: Modifier,
         cornerRadius: Dp,
         color: Color,
@@ -558,7 +573,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderAppSectionSurface(
+    override fun RenderAppSectionSurface(
         role: AppSectionRole,
         modifier: Modifier,
         content: @Composable () -> Unit,
@@ -585,7 +600,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderPreference(
+    override fun RenderPreference(
         title: String,
         modifier: Modifier,
         summary: String?,
@@ -641,7 +656,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSectionHeading(title: String, modifier: Modifier) {
+    override fun RenderSectionHeading(title: String, modifier: Modifier) {
         top.yukonga.miuix.kmp.basic.SmallTitle(
             title, modifier.semantics { heading() },
             insideMargin = androidx.compose.foundation.layout.PaddingValues(
@@ -650,7 +665,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSettingsGroup(
+    override fun RenderSettingsGroup(
         title: String,
         modifier: Modifier,
         content: @Composable ColumnScope.() -> Unit,
@@ -664,7 +679,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSwitchPreference(
+    override fun RenderSwitchPreference(
         title: String,
         checked: Boolean,
         onChange: (Boolean) -> Unit,
@@ -678,7 +693,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderNavigationPreference(
+    override fun RenderNavigationPreference(
         title: String,
         onOpen: () -> Unit,
         summary: String?,
@@ -689,7 +704,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTextFieldBody(
+    override fun RenderTextFieldBody(
         value: String,
         onChange: (String) -> Unit,
         label: String,
@@ -702,7 +717,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTextField(
+    override fun RenderTextField(
         state: TextFieldState,
         label: String,
         modifier: Modifier,
@@ -723,7 +738,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderRangeSlider(
+    override fun RenderRangeSlider(
         value: Float,
         onChange: (Float) -> Unit,
         label: String,
@@ -739,7 +754,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderListRow(
+    override fun RenderListRow(
         title: String,
         value: String?,
         onClick: () -> Unit,
@@ -753,7 +768,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTopAppBar(
+    override fun RenderTopAppBar(
         title: String,
         modifier: Modifier,
         back: (() -> Unit)?,
@@ -770,7 +785,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderDialog(
+    override fun RenderDialog(
         show: Boolean,
         onDismissRequest: () -> Unit,
         title: String?,
@@ -785,7 +800,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderDialog(
+    override fun RenderDialog(
         visible: Boolean,
         title: String,
         message: String,
@@ -834,7 +849,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderDropdownMenu(
+    override fun RenderDropdownMenu(
         expanded: Boolean,
         onDismiss: () -> Unit,
         items: List<AppDropdownItem>,
@@ -876,7 +891,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderFormField(
+    override fun RenderFormField(
         value: String,
         onValueChange: (String) -> Unit,
         modifier: Modifier,
@@ -907,7 +922,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderChoiceRow(
+    override fun RenderChoiceRow(
         title: String,
         subtitle: String?,
         selected: Boolean,
@@ -993,7 +1008,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSheet(
+    override fun RenderSheet(
         visible: Boolean,
         onDismiss: () -> Unit,
         modifier: Modifier,
@@ -1034,7 +1049,7 @@ internal object MiuixRenderers : SkinRenderers {
     override val inlineChoiceLimit = Int.MAX_VALUE
 
     @Composable
-    override fun renderInlineChoice(
+    override fun RenderInlineChoice(
         title: String,
         labels: List<String>,
         selected: Int,
@@ -1055,30 +1070,30 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderNavigationBar(
+    override fun RenderNavigationBar(
         state: NavigationItems,
         modifier: Modifier,
         color: Color,
         divider: Boolean,
     ) {
         MiBar(modifier, color = color, showDivider = divider) {
-            state.forItems { item, selected, click, mod, enabled ->
+            state.ForItems { item, selected, click, mod, enabled ->
                 MiItem(selected, click, item.icon, item.label, modifier = mod, enabled = enabled)
             }
         }
     }
 
     @Composable
-    override fun renderNavigationRail(state: NavigationItems) {
+    override fun RenderNavigationRail(state: NavigationItems) {
         MiRail {
-            state.forItems { item, selected, click, mod, enabled ->
+            state.ForItems { item, selected, click, mod, enabled ->
                 MiRailItem(selected, click, item.icon, item.label, modifier = mod, enabled = enabled)
             }
         }
     }
 
     @Composable
-    override fun renderTabs(
+    override fun RenderTabs(
         titles: List<String>,
         selected: Int,
         select: (Int) -> Unit,
@@ -1099,27 +1114,27 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSnackbar(state: AppSnackbarHostState, modifier: Modifier) {
+    override fun RenderSnackbar(state: AppSnackbarHostState, modifier: Modifier) {
         val host = remember { top.yukonga.miuix.kmp.basic.SnackbarHostState() }
         LaunchedEffect(state, host) { state.present { host.showSnackbar(it) } }
         top.yukonga.miuix.kmp.basic.SnackbarHost(host, modifier)
     }
 
     @Composable
-    override fun sliderIcon(icon: ImageVector?) {
+    override fun SliderIcon(icon: ImageVector?) {
         preferenceLeading(icon)?.invoke()
     }
 
     @Composable
-    override fun renderInfo(icon: ImageVector?, text: @Composable () -> Unit) {
-        if (icon == null) super.renderInfo(icon, text)
+    override fun RenderInfo(icon: ImageVector?, text: @Composable () -> Unit) {
+        if (icon == null) super.RenderInfo(icon, text)
         else top.yukonga.miuix.kmp.basic.BasicComponent(startAction = preferenceLeading(icon)) { text() }
     }
 
     override val rebound = true
 
     @Composable
-    override fun renderCollapsingActions(
+    override fun RenderCollapsingActions(
         back: (() -> Unit)?,
         backModifier: Modifier,
         trailing: @Composable RowScope.() -> Unit,
@@ -1135,7 +1150,7 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun previewPicker(
+    override fun PreviewPicker(
         labels: List<String>,
         selected: Int,
         narrow: Boolean,
@@ -1149,12 +1164,12 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun aboutPage(app: Identity, title: String, back: () -> Unit) {
+    override fun AboutPage(app: Identity, title: String, back: () -> Unit) {
         MiuixAbout(app, title, back)
     }
 
     @Composable
-    override fun identity(app: Identity) {
+    override fun IdentityHeader(app: Identity) {
         MiuixIdentity(app, Modifier.padding(vertical = 24.dp)) { 0f }
     }
 }

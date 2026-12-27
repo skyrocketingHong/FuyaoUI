@@ -28,7 +28,7 @@ fun FuyaoFilterChip(
     leadingIcon: ImageVector? = null,
     widthSample: String? = null,
 ) {
-    skin.renderFilterChip(selected, onClick, label, modifier, leadingIcon, widthSample)
+    skin.RenderFilterChip(selected, onClick, label, modifier, leadingIcon, widthSample)
 }
 
 @Composable
@@ -38,7 +38,7 @@ fun FuyaoAssistChip(
     modifier: Modifier = Modifier,
     leadingIcon: ImageVector? = null,
 ) {
-    skin.renderAssistChip(onClick, label, modifier, leadingIcon)
+    skin.RenderAssistChip(onClick, label, modifier, leadingIcon)
 }
 
 internal fun Modifier.drawFilterIndicator(visible: Boolean): Modifier = drawWithContent {

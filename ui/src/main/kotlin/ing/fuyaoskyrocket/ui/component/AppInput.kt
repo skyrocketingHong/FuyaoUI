@@ -41,7 +41,7 @@ fun FuyaoSearchField(
     resultsEmpty: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    skin.renderSearchField(query, onQueryChange, placeholder, resultsEmpty, modifier)
+    skin.RenderSearchField(query, onQueryChange, placeholder, resultsEmpty, modifier)
 }
 
 
@@ -58,7 +58,7 @@ fun FuyaoRefresh(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    skin.renderRefresh(isRefreshing, onRefresh, modifier, content)
+    skin.RenderRefresh(isRefreshing, onRefresh, modifier, content)
 }
 
 @Composable

@@ -19,5 +19,5 @@ fun FuyaoFormField(
     trailingIcon: (@Composable () -> Unit)? = null,
 ) {
     val field = if (isError && supportingText != null) modifier.semantics { error(supportingText) } else modifier
-    skin.renderFormField(value, onValueChange, field, label, enabled, maxLines, isError, supportingText, placeholder, suffix, keyboardOptions, keyboardActions, trailingIcon)
+    skin.RenderFormField(value, onValueChange, field, label, enabled, maxLines, isError, supportingText, placeholder, suffix, keyboardOptions, keyboardActions, trailingIcon)
 }

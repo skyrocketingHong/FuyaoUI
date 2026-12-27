@@ -12,15 +12,12 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
-import ing.fuyaoskyrocket.ui.material.MaterialForwardIcon
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,8 +50,7 @@ internal fun DisclosureArrow(expanded: Boolean) {
         label = "Disclosure",
     )
     Box(Modifier.graphicsLayer { rotationZ = rotation }) {
-        if (skin.segmented) MaterialForwardIcon()
-        else AppSymbolIcon(AppSymbol.Forward, null)
+        skin.ForwardIcon()
     }
 }
 
@@ -64,7 +60,7 @@ internal fun DisclosureContent(expanded: Boolean, content: @Composable () -> Uni
     val focus = LocalFocusManager.current
     var focused by remember { mutableStateOf(false) }
     LaunchedEffect(expanded) { if (!expanded && focused) focus.clearFocus() }
-    val gap = if (skin.segmented) ListItemDefaults.SegmentedGap else 0.dp
+    val gap = skin.sectionGap()
     AnimatedVisibility(
         visible = expanded,
         modifier = Modifier.activeWhile(expanded),

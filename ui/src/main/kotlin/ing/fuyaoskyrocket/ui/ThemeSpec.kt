@@ -161,6 +161,6 @@ internal fun makeThemeSpec(
         AppComponentTokens(policy,
             if (continuous) ToolbarActionPresentation.Menu else ToolbarActionPresentation.Inline,
             if (continuous) FilterPresentation.Dropdown else FilterPresentation.Chips,
-            if (policy.usesContextualActions) SelectionPresentation.ContextBar else SelectionPresentation.BottomBar),
+            if (variant.capabilities.bottomSelection) SelectionPresentation.BottomBar else SelectionPresentation.ContextBar),
     )
 }

@@ -43,7 +43,7 @@ import ing.fuyaoskyrocket.ui.legacy.*
 
 internal interface ActionRenderer {
     @Composable
-    fun renderIconButton(
+    fun RenderIconButton(
         onClick: () -> Unit,
         modifier: Modifier,
         enabled: Boolean,
@@ -51,7 +51,7 @@ internal interface ActionRenderer {
     )
 
     @Composable
-    fun renderTextButton(
+    fun RenderTextButton(
         text: String,
         onClick: () -> Unit,
         modifier: Modifier,
@@ -59,7 +59,7 @@ internal interface ActionRenderer {
     )
 
     @Composable
-    fun renderTonalButton(
+    fun RenderTonalButton(
         text: String,
         onClick: () -> Unit,
         modifier: Modifier,
@@ -67,7 +67,7 @@ internal interface ActionRenderer {
     )
 
     @Composable
-    fun renderThemeActionButton(
+    fun RenderThemeActionButton(
         text: String,
         onClick: () -> Unit,
         modifier: Modifier,
@@ -77,7 +77,7 @@ internal interface ActionRenderer {
     )
 
     @Composable
-    fun renderTonalIconButton(
+    fun RenderTonalIconButton(
         onClick: () -> Unit,
         modifier: Modifier,
         enabled: Boolean,
@@ -85,7 +85,7 @@ internal interface ActionRenderer {
     )
 
     @Composable
-    fun renderOutlinedIconButton(
+    fun RenderOutlinedIconButton(
         onClick: () -> Unit,
         modifier: Modifier,
         enabled: Boolean,
@@ -93,7 +93,7 @@ internal interface ActionRenderer {
     )
 
     @Composable
-    fun renderFilterChip(
+    fun RenderFilterChip(
         selected: Boolean,
         onClick: () -> Unit,
         label: String,
@@ -103,7 +103,7 @@ internal interface ActionRenderer {
     )
 
     @Composable
-    fun renderAssistChip(
+    fun RenderAssistChip(
         onClick: () -> Unit,
         label: String,
         modifier: Modifier,
@@ -113,13 +113,24 @@ internal interface ActionRenderer {
 
 internal interface FoundationRenderer {
     @Composable
+    fun rowShape(token: AppShapeToken): Shape = token.roundedShape()
+
+    @Composable
+    fun errorInk(): Color = AppUiTheme.palette.error
+
+    @Composable
+    fun SwatchMark(symbol: AppSymbol, ink: Color) {
+        AppSymbolIcon(symbol, null, tint = ink)
+    }
+
+    @Composable
     fun vector(symbol: AppSymbol): ImageVector = ing.fuyaoskyrocket.ui.component.defaultVector(symbol)
 
     @Composable
-    fun settingsSurface(modifier: Modifier): Modifier = modifier
+    fun Modifier.settingsSurface(): Modifier = this
 
     @Composable
-    fun renderIcon(
+    fun RenderIcon(
         imageVector: ImageVector,
         contentDescription: String?,
         modifier: Modifier,
@@ -127,7 +138,7 @@ internal interface FoundationRenderer {
     )
 
     @Composable
-    fun renderAppSymbolIcon(
+    fun RenderAppSymbolIcon(
         symbol: AppSymbol,
         contentDescription: String?,
         modifier: Modifier,
@@ -135,7 +146,7 @@ internal interface FoundationRenderer {
     )
 
     @Composable
-    fun renderText(
+    fun RenderText(
         text: String,
         modifier: Modifier,
         style: TextStyle,
@@ -152,7 +163,7 @@ internal interface FoundationRenderer {
     }
 
     @Composable
-    fun renderText(
+    fun RenderText(
         text: AnnotatedString,
         modifier: Modifier,
         style: TextStyle,
@@ -169,17 +180,17 @@ internal interface FoundationRenderer {
     }
 
     @Composable
-    fun renderDivider(modifier: Modifier)
+    fun RenderDivider(modifier: Modifier)
 
     @Composable
-    fun renderCard(
+    fun RenderCard(
         modifier: Modifier,
         containerColor: Color,
         content: @Composable ColumnScope.() -> Unit,
     )
 
     @Composable
-    fun renderSurface(
+    fun RenderSurface(
         modifier: Modifier,
         shape: Shape?,
         color: Color,
@@ -188,7 +199,7 @@ internal interface FoundationRenderer {
     )
 
     @Composable
-    fun renderAppPanel(
+    fun RenderAppPanel(
         modifier: Modifier,
         cornerRadius: Dp,
         color: Color,
@@ -197,7 +208,7 @@ internal interface FoundationRenderer {
     )
 
     @Composable
-    fun renderAppSectionSurface(
+    fun RenderAppSectionSurface(
         role: AppSectionRole,
         modifier: Modifier,
         content: @Composable () -> Unit,
@@ -211,7 +222,7 @@ internal interface FoundationRenderer {
 
 internal interface InputRenderer {
     @Composable
-    fun renderSwitch(
+    fun RenderSwitch(
         checked: Boolean,
         onCheckedChange: ((Boolean) -> Unit)?,
         modifier: Modifier,
@@ -219,7 +230,7 @@ internal interface InputRenderer {
     )
 
     @Composable
-    fun renderCheckbox(
+    fun RenderCheckbox(
         checked: Boolean,
         onCheckedChange: ((Boolean) -> Unit)?,
         modifier: Modifier,
@@ -227,7 +238,7 @@ internal interface InputRenderer {
     )
 
     @Composable
-    fun renderRadioButton(
+    fun RenderRadioButton(
         selected: Boolean,
         onClick: (() -> Unit)?,
         modifier: Modifier,
@@ -235,7 +246,7 @@ internal interface InputRenderer {
     )
 
     @Composable
-    fun renderSearchField(
+    fun RenderSearchField(
         query: String,
         onQueryChange: (String) -> Unit,
         placeholder: String,
@@ -244,7 +255,7 @@ internal interface InputRenderer {
     )
 
     @Composable
-    fun renderRefresh(
+    fun RenderRefresh(
         isRefreshing: Boolean,
         onRefresh: () -> Unit,
         modifier: Modifier,
@@ -258,7 +269,7 @@ internal interface InputRenderer {
     }
 
     @Composable
-    fun renderTextFieldBody(
+    fun RenderTextFieldBody(
         value: String,
         onChange: (String) -> Unit,
         label: String,
@@ -267,7 +278,7 @@ internal interface InputRenderer {
     )
 
     @Composable
-    fun renderTextField(
+    fun RenderTextField(
         state: TextFieldState,
         label: String,
         modifier: Modifier,
@@ -294,7 +305,7 @@ internal interface InputRenderer {
     }
 
     @Composable
-    fun renderRangeSlider(
+    fun RenderRangeSlider(
         value: Float,
         onChange: (Float) -> Unit,
         label: String,
@@ -317,7 +328,7 @@ internal interface InputRenderer {
     }
 
     @Composable
-    fun renderFormField(
+    fun RenderFormField(
         value: String,
         onValueChange: (String) -> Unit,
         modifier: Modifier,
@@ -360,25 +371,25 @@ internal interface InputRenderer {
 
 internal interface FeedbackRenderer {
     @Composable
-    fun renderCircularProgress(modifier: Modifier, strokeWidth: androidx.compose.ui.unit.Dp?)
+    fun RenderCircularProgress(modifier: Modifier, strokeWidth: androidx.compose.ui.unit.Dp?)
 
     @Composable
-    fun renderLinearProgress(modifier: Modifier)
+    fun RenderLinearProgress(modifier: Modifier)
 
     @Composable
-    fun renderFloatingAction(label: String, onClick: () -> Unit) {
+    fun RenderFloatingAction(label: String, onClick: () -> Unit) {
         FuyaoButton(label, onClick)
     }
 
     @Composable
-    fun renderBadge(count: Int) {
+    fun RenderBadge(count: Int) {
         val palette = AppUiTheme.palette
         FuyaoText(count.toString(), Modifier.clip(CircleShape).background(palette.accent)
             .padding(horizontal = 8.dp, vertical = 2.dp), color = palette.onAccent, style = AppUiTheme.textStyles.label)
     }
 
     @Composable
-    fun renderTooltip(label: String, content: @Composable () -> Unit) {
+    fun RenderTooltip(label: String, content: @Composable () -> Unit) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             content()
             FuyaoText(label, style = AppUiTheme.textStyles.label)
@@ -386,7 +397,7 @@ internal interface FeedbackRenderer {
     }
 
     @Composable
-    fun renderEmptyState(message: String, action: String, onClick: () -> Unit) {
+    fun RenderEmptyState(message: String, action: String, onClick: () -> Unit) {
         Column(Modifier.padding(16.dp)) {
             FuyaoText(message)
             FuyaoButton(action, onClick)
@@ -394,17 +405,17 @@ internal interface FeedbackRenderer {
     }
 
     @Composable
-    fun renderSnackbar(state: AppSnackbarHostState, modifier: Modifier)
+    fun RenderSnackbar(state: AppSnackbarHostState, modifier: Modifier)
 }
 
 internal interface ListRenderer {
     @Composable
-    fun directoryFrame(index: Int, count: Int, modifier: Modifier, content: @Composable () -> Unit) {
+    fun DirectoryFrame(index: Int, count: Int, modifier: Modifier, content: @Composable () -> Unit) {
         Box(modifier) { content() }
     }
 
     @Composable
-    fun selectableRow(item: AppEntry, index: Int, count: Int, checked: Boolean, change: (Boolean) -> Unit) {
+    fun SelectableRow(item: AppEntry, index: Int, count: Int, checked: Boolean, change: (Boolean) -> Unit) {
         FuyaoPreference(item.title, Modifier.toggleable(checked, enabled = item.enabled, role = Role.Checkbox,
             onValueChange = change), summary = item.summary, leading = preferenceLeading(item.materialIcon, item.enabled), trailing = {
             Box(Modifier.clearAndSetSemantics {}) { FuyaoCheckbox(checked, null, enabled = item.enabled) }
@@ -412,13 +423,13 @@ internal interface ListRenderer {
     }
 
     @Composable
-    fun renderScrollBar(listState: LazyListState, modifier: Modifier) = Unit
+    fun RenderScrollBar(listState: LazyListState, modifier: Modifier) = Unit
 
     @Composable
-    fun renderSectionHeading(title: String, modifier: Modifier)
+    fun RenderSectionHeading(title: String, modifier: Modifier)
 
     @Composable
-    fun renderSectionHeading(
+    fun RenderSectionHeading(
         title: String,
         modifier: Modifier,
         trailing: @Composable RowScope.() -> Unit,
@@ -431,12 +442,12 @@ internal interface ListRenderer {
     }
 
     @Composable
-    fun renderDropdownButton(text: String, onClick: () -> Unit, modifier: Modifier) {
+    fun RenderDropdownButton(text: String, onClick: () -> Unit, modifier: Modifier) {
         FuyaoButton(text, onClick, modifier)
     }
 
     @Composable
-    fun renderListRow(
+    fun RenderListRow(
         title: String,
         value: String?,
         onClick: () -> Unit,
@@ -450,22 +461,17 @@ internal interface ListRenderer {
     }
 
     @Composable
-    fun appContinuousRow(
-        modifier: Modifier,
+    fun Modifier.continuousSurface(
         state: LegacyControlState,
         interaction: androidx.compose.foundation.interaction.InteractionSource,
         activated: Boolean,
     ): Modifier {
-        return with(modifier) {
-            error("Continuous row requested by a modern provider")
-        }
+        return error("Continuous row requested by a modern provider")
     }
 
     @Composable
-    fun appListDivider(modifier: Modifier): Modifier {
-        return with(modifier) {
-            this
-        }
+    fun Modifier.listDivider(): Modifier {
+        return this
     }
 
     @Composable
@@ -474,7 +480,7 @@ internal interface ListRenderer {
     }
 
     @Composable
-    fun renderChoiceRow(
+    fun RenderChoiceRow(
         title: String,
         subtitle: String?,
         selected: Boolean,
@@ -498,6 +504,15 @@ internal interface ListRenderer {
     }
 
     val segmented: Boolean get() = false
+
+    @Composable
+    fun sectionGap(): Dp = 0.dp
+
+    @Composable
+    fun ForwardIcon() = AppSymbolIcon(AppSymbol.Forward, null)
+
+    @Composable
+    fun choiceInset(): Dp = AppUiTheme.spacing.contentInset
 }
 
 internal interface ChromeRenderer {
@@ -513,7 +528,7 @@ internal interface ChromeRenderer {
     fun dockSurface(): Color = AppUiTheme.palette.secondarySurface
 
     @Composable
-    fun renderToolbarAction(
+    fun RenderToolbarAction(
         icon: ImageVector,
         contentDescription: String,
         onClick: () -> Unit,
@@ -526,7 +541,7 @@ internal interface ChromeRenderer {
     }
 
     @Composable
-    fun renderToolbarAction(
+    fun RenderToolbarAction(
         symbol: AppSymbol,
         contentDescription: String,
         onClick: () -> Unit,
@@ -539,7 +554,7 @@ internal interface ChromeRenderer {
     }
 
     @Composable
-    fun renderTopAppBar(
+    fun RenderTopAppBar(
         title: String,
         modifier: Modifier,
         back: (() -> Unit)?,
@@ -549,7 +564,7 @@ internal interface ChromeRenderer {
     )
 
     @Composable
-    fun renderSelectionBar(
+    fun RenderSelectionBar(
         title: String,
         onClose: () -> Unit,
         actions: @Composable RowScope.() -> Unit,
@@ -558,7 +573,7 @@ internal interface ChromeRenderer {
     }
 
     @Composable
-    fun renderNavigationBar(
+    fun RenderNavigationBar(
         state: NavigationItems,
         modifier: Modifier,
         color: Color,
@@ -568,12 +583,12 @@ internal interface ChromeRenderer {
     }
 
     @Composable
-    fun renderNavigationRail(state: NavigationItems) {
+    fun RenderNavigationRail(state: NavigationItems) {
         error("Vintage styles use top tabs")
     }
 
     @Composable
-    fun renderTabs(
+    fun RenderTabs(
         titles: List<String>,
         selected: Int,
         select: (Int) -> Unit,
@@ -590,7 +605,7 @@ internal interface ChromeRenderer {
     val rebound: Boolean get() = false
 
     @Composable
-    fun renderCollapsingActions(
+    fun RenderCollapsingActions(
         back: (() -> Unit)?,
         backModifier: Modifier,
         trailing: @Composable RowScope.() -> Unit,
@@ -604,7 +619,7 @@ internal interface ChromeRenderer {
     }
 
     @Composable
-    fun previewPicker(
+    fun PreviewPicker(
         labels: List<String>,
         selected: Int,
         narrow: Boolean,
@@ -616,7 +631,7 @@ internal interface ChromeRenderer {
 
 internal interface PreferenceRenderer {
     @Composable
-    fun renderPreference(
+    fun RenderPreference(
         title: String,
         modifier: Modifier,
         summary: String?,
@@ -630,7 +645,7 @@ internal interface PreferenceRenderer {
     )
 
     @Composable
-    fun renderSettingsGroup(
+    fun RenderSettingsGroup(
         title: String,
         modifier: Modifier,
         content: @Composable ColumnScope.() -> Unit,
@@ -644,7 +659,7 @@ internal interface PreferenceRenderer {
     }
 
     @Composable
-    fun renderSwitchPreference(
+    fun RenderSwitchPreference(
         title: String,
         checked: Boolean,
         onChange: (Boolean) -> Unit,
@@ -666,7 +681,7 @@ internal interface PreferenceRenderer {
     }
 
     @Composable
-    fun renderNavigationPreference(
+    fun RenderNavigationPreference(
         title: String,
         onOpen: () -> Unit,
         summary: String?,
@@ -684,7 +699,7 @@ internal interface PreferenceRenderer {
     val inlineChoiceLimit: Int get() = 0
 
     @Composable
-    fun renderInlineChoice(
+    fun RenderInlineChoice(
         title: String,
         labels: List<String>,
         selected: Int,
@@ -698,7 +713,7 @@ internal interface PreferenceRenderer {
     val stepperLimit: Int get() = 0
 
     @Composable
-    fun renderStepper(
+    fun RenderStepper(
         label: String,
         value: Int,
         range: IntRange,
@@ -710,21 +725,21 @@ internal interface PreferenceRenderer {
     }
 
     @Composable
-    fun sliderFrame(icon: ImageVector?, content: @Composable (Dp, Dp, TextStyle) -> Unit) {
+    fun SliderFrame(icon: ImageVector?, content: @Composable (Dp, Dp, TextStyle) -> Unit) {
         content(AppUiTheme.spacing.contentInset, 12.dp, AppUiTheme.textStyles.itemTitle)
     }
 
     @Composable
-    fun sliderIcon(icon: ImageVector?) = Unit
+    fun SliderIcon(icon: ImageVector?) = Unit
 
     @Composable
-    fun renderInfo(icon: ImageVector?, text: @Composable () -> Unit) {
+    fun RenderInfo(icon: ImageVector?, text: @Composable () -> Unit) {
         Column(Modifier.fillMaxWidth().FuyaoSettingsSurface().padding(horizontal = AppUiTheme.spacing.contentInset, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)) { text() }
     }
 
     @Composable
-    fun fontSample(
+    fun FontSample(
         title: String,
         checked: Boolean,
         fontChange: (Boolean) -> Unit,
@@ -749,7 +764,7 @@ internal interface PreferenceRenderer {
     }
 
     @Composable
-    fun radioRow(
+    fun RadioRow(
         title: String,
         summary: String?,
         selected: Boolean,
@@ -762,14 +777,14 @@ internal interface PreferenceRenderer {
     }
 
     @Composable
-    fun technicalRow(title: String, value: String, icon: ImageVector?) {
+    fun TechnicalRow(title: String, value: String, icon: ImageVector?) {
         InfoRow(title, value, icon)
     }
 }
 
 internal interface OverlayRenderer {
     @Composable
-    fun renderDialog(
+    fun RenderDialog(
         show: Boolean,
         onDismissRequest: () -> Unit,
         title: String?,
@@ -786,7 +801,7 @@ internal interface OverlayRenderer {
     }
 
     @Composable
-    fun renderDialog(
+    fun RenderDialog(
         visible: Boolean,
         title: String,
         message: String,
@@ -798,14 +813,14 @@ internal interface OverlayRenderer {
     )
 
     @Composable
-    fun renderDropdownMenu(
+    fun RenderDropdownMenu(
         expanded: Boolean,
         onDismiss: () -> Unit,
         items: List<AppDropdownItem>,
     )
 
     @Composable
-    fun renderSheet(
+    fun RenderSheet(
         visible: Boolean,
         onDismiss: () -> Unit,
         modifier: Modifier,
@@ -818,10 +833,10 @@ internal interface OverlayRenderer {
 
 internal interface PageRenderer {
     @Composable
-    fun pageSurface(): Modifier = Modifier.background(AppUiTheme.palette.background)
+    fun Modifier.pageSurface(): Modifier = background(AppUiTheme.palette.background)
 
     @Composable
-    fun aboutInformation(
+    fun AboutInformation(
         app: Identity,
         actions: List<AppAction>,
         title: String,
@@ -848,14 +863,14 @@ internal interface PageRenderer {
     }
 
     @Composable
-    fun aboutPage(app: Identity, title: String, back: () -> Unit) {
+    fun AboutPage(app: Identity, title: String, back: () -> Unit) {
         FuyaoScaffold(topBar = { FuyaoTopAppBar(title, back = back) }) { padding ->
             Centered { FuyaoPage(padding = padding, safe = app.about.sections.all { it.safeToRecord }) { AboutContent(app) } }
         }
     }
 
     @Composable
-    fun identity(app: Identity) {
+    fun IdentityHeader(app: Identity) {
         // The original rows supply era-specific icon slots, type, separators and padding.
         FuyaoPreference(app.name, summary = app.about.description, leading = { app.Logo(AppUiTheme.icons.heroSize) })
     }

@@ -9,7 +9,7 @@ import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.component.*
 
 @Composable
-internal fun NavigationItems.forItems(render: @Composable (Destination, Boolean, () -> Unit, Modifier, Boolean) -> Unit) {
+internal fun NavigationItems.ForItems(render: @Composable (Destination, Boolean, () -> Unit, Modifier, Boolean) -> Unit) {
     items.forEach { item ->
         key(item.id) { render(item, highlighted == item.id, { request(item.id) }, itemModifier(item), active && item.enabled) }
     }
@@ -24,10 +24,10 @@ fun FuyaoNavigationBar(state: NavigationItems, background: DockBackground? = nul
     val effect = remember(radius) { if (radius > 0f) BlurEffect(radius, radius, TileMode.Clamp) else null }
     val modifier = background?.modifier(effect) ?: Modifier
     val color = if (background == null) AppUiTheme.palette.surface else Color.Transparent
-    skin.renderNavigationBar(state, modifier, color, background == null)
+    skin.RenderNavigationBar(state, modifier, color, background == null)
 }
 
 @Composable
 fun FuyaoNavigationRail(state: NavigationItems) {
-    skin.renderNavigationRail(state)
+    skin.RenderNavigationRail(state)
 }

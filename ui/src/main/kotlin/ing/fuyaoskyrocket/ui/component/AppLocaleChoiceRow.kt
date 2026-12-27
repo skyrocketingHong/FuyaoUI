@@ -51,7 +51,7 @@ fun FuyaoChoiceRow(
     titleMaxLines: Int = 2,
     subtitleMaxLines: Int = 2,
 ) {
-    skin.renderChoiceRow(title, subtitle, selected, onSelect, modifier, leading, trailingAction, contentPadding, titleMaxLines, subtitleMaxLines)
+    skin.RenderChoiceRow(title, subtitle, selected, onSelect, modifier, leading, trailingAction, contentPadding, titleMaxLines, subtitleMaxLines)
 }
 
 /**

@@ -262,7 +262,7 @@ private fun Screen(
     FuyaoBackHandler(active && body is PageBody.Directory && (selecting || state.query.isNotEmpty())) {
         if (selecting) state.close() else state.query = ""
     }
-    val classic = AppUiTheme.capabilities.bottomSelection
+    val classic = AppUiTheme.components.selection == SelectionPresentation.BottomBar
     // The action (including an outstanding confirmation) moves between slots.
     val selection = remember(state) {
         movableContentOf<PageBody> { current ->

@@ -28,7 +28,7 @@ fun FuyaoToolbarAction(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    skin.renderToolbarAction(icon, contentDescription, onClick, modifier, enabled)
+    skin.RenderToolbarAction(icon, contentDescription, onClick, modifier, enabled)
 }
 
 /**
@@ -44,7 +44,7 @@ fun FuyaoToolbarAction(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    skin.renderToolbarAction(symbol, contentDescription, onClick, modifier, enabled)
+    skin.RenderToolbarAction(symbol, contentDescription, onClick, modifier, enabled)
 }
 
 @Composable

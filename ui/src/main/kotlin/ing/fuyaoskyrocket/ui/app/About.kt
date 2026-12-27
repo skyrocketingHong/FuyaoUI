@@ -64,7 +64,7 @@ internal fun AboutScreen(about: About, iconRevision: Int = 0, back: () -> Unit, 
     val app = Identity(pm.getApplicationLabel(context.applicationInfo).toString(), version,
         stringResource(R.string.fuyao_licenses), licenses, about, icon, context.packageName)
     val title = stringResource(R.string.fuyao_about)
-    skin.aboutPage(app, title, back)
+    skin.AboutPage(app, title, back)
 }
 
 /** Inline content already has a scroll owner. Do not attribute its version to the host package. */
@@ -81,7 +81,7 @@ internal fun Identity.Logo(size: Dp) {
 
 @Composable
 internal fun AboutContent(app: Identity) {
-    skin.identity(app)
+    skin.IdentityHeader(app)
     AboutRows(app)
 }
 
@@ -106,7 +106,7 @@ private fun AppInformation(app: Identity, actions: List<AppAction>) {
 
     val author = app.about.author
     val summary = if (app.packageName != null) stringResource(R.string.fuyao_license_summary) else null
-    skin.aboutInformation(app, actions, title, author, summary)
+    skin.AboutInformation(app, actions, title, author, summary)
 }
 
 @Composable

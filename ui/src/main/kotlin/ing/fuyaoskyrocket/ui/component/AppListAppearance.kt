@@ -17,26 +17,26 @@ import ing.fuyaoskyrocket.ui.legacy.*
 /** Layout remains shared; each provider explicitly owns row selectors and dividers. */
 @Composable
 internal fun Modifier.appContinuousRow(state: LegacyControlState, interaction: androidx.compose.foundation.interaction.InteractionSource, activated: Boolean = false): Modifier =
-    skin.appContinuousRow(this, state, interaction, activated)
+    with(skin) { continuousSurface(state, interaction, activated) }
 
 @Composable
 internal fun Modifier.appListDivider(): Modifier =
-    skin.appListDivider(this)
+    with(skin) { listDivider() }
 
 @Composable
 fun FuyaoSectionHeading(title: String, modifier: Modifier = Modifier) {
-    skin.renderSectionHeading(title, modifier)
+    skin.RenderSectionHeading(title, modifier)
 }
 
 /** Actions live inside the complete category background on vintage themes. */
 @Composable
 fun FuyaoSectionHeading(title: String, modifier: Modifier = Modifier, trailing: @Composable RowScope.() -> Unit) {
-    skin.renderSectionHeading(title, modifier, trailing)
+    skin.RenderSectionHeading(title, modifier, trailing)
 }
 
 @Composable
 fun FuyaoDropdownButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    skin.renderDropdownButton(text, onClick, modifier)
+    skin.RenderDropdownButton(text, onClick, modifier)
 }
 
 @Composable

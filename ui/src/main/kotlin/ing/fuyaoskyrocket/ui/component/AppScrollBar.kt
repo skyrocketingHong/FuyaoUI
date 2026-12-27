@@ -14,5 +14,5 @@ fun FuyaoScrollBar(
     listState: LazyListState,
     modifier: Modifier = Modifier,
 ) {
-    skin.renderScrollBar(listState, modifier)
+    skin.RenderScrollBar(listState, modifier)
 }

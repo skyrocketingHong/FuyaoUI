@@ -85,7 +85,7 @@ private fun RenderRow(row: AppRow, open: (String) -> Unit) {
             onValueChange = row.change), leading = preferenceLeading(row.materialIcon), trailing = {
             Box(Modifier.clearAndSetSemantics {}) { FuyaoCheckbox(row.checked, null) }
         })
-        is AppRow.Radio -> skin.radioRow(row.title, null, row.selected, row.choose, Modifier, preferenceLeading(row.materialIcon))
+        is AppRow.Radio -> skin.RadioRow(row.title, null, row.selected, row.choose, Modifier, preferenceLeading(row.materialIcon))
         is AppRow.Toggle -> FuyaoSwitchPreference(row.title, row.checked, row.change,
             summary = row.summary, enabled = row.enabled, materialIcon = row.materialIcon)
         is AppRow.Choice -> FuyaoChoicePreference(row.title, row.selected, row.options,
@@ -99,7 +99,7 @@ private fun RenderRow(row: AppRow, open: (String) -> Unit) {
         }
         is AppRow.Slider -> SliderPreference(row.title, row.fraction.coerceIn(0f, 1f), row.change, row.materialIcon)
         is AppRow.Link -> FuyaoNavigationPreference(row.title, { open(row.target) }, row.summary, row.materialIcon)
-        is AppRow.Info -> if (row.technical) skin.technicalRow(row.title, row.value, row.materialIcon)
+        is AppRow.Info -> if (row.technical) skin.TechnicalRow(row.title, row.value, row.materialIcon)
             else FuyaoPreference(row.title, summary = row.value, summaryMaxLines = Int.MAX_VALUE, leading = preferenceLeading(row.materialIcon))
         is AppRow.Button -> ActionEntry(row.action)
         is AppRow.Custom -> row.content()

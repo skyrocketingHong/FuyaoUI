@@ -37,14 +37,14 @@ fun FuyaoIconToggle(checked: Boolean, onChange: (Boolean) -> Unit, label: String
 fun FuyaoFloatingAction(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val clearance = maxOf(LocalDockHeight.current, WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding())
     Box(modifier.padding(bottom = clearance).padding(16.dp)) {
-        skin.renderFloatingAction(label, onClick)
+        skin.RenderFloatingAction(label, onClick)
     }
 }
 
 @Composable
 fun FuyaoBadge(count: Int) {
     if (count <= 0) return
-    skin.renderBadge(count)
+    skin.RenderBadge(count)
 }
 
 @Composable
@@ -72,7 +72,7 @@ fun FuyaoListRow(
     title: String, value: String?, onClick: () -> Unit, enabled: Boolean = true,
     groupIndex: Int = 0, groupSize: Int = 1, materialIcon: ImageVector?,
 ) {
-    skin.renderListRow(title, value, onClick, enabled, groupIndex, groupSize, materialIcon)
+    skin.RenderListRow(title, value, onClick, enabled, groupIndex, groupSize, materialIcon)
 }
 
 /** Only the handle owns drag. The caller decides if and where to move the stable row. */
@@ -140,7 +140,7 @@ fun FuyaoConfirmDialog(visible: Boolean, title: String, message: String, accept:
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
 fun FuyaoTooltip(label: String, content: @Composable () -> Unit) {
-    skin.renderTooltip(label, content)
+    skin.RenderTooltip(label, content)
 }
 
 @Composable
@@ -154,7 +154,7 @@ fun FuyaoLoading(message: String) {
 
 @Composable
 fun FuyaoEmptyState(message: String, action: String, onClick: () -> Unit) {
-    skin.renderEmptyState(message, action, onClick)
+    skin.RenderEmptyState(message, action, onClick)
 }
 
 @Composable

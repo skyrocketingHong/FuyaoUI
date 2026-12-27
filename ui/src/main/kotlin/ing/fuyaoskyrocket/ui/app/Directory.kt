@@ -50,7 +50,7 @@ internal fun SelectionBar(state: DirectoryState, body: PageBody.Directory) {
     val select = stringResource(if (all) R.string.fuyao_clear_selection else R.string.fuyao_select_all)
     FuyaoSelectionBar(stringResource(R.string.fuyao_selected, selected.size), state::close) {
         val toggle = { state.selected = if (all) emptySet() else available }
-        if (AppUiTheme.capabilities.bottomSelection) FuyaoButton(select, toggle)
+        if (AppUiTheme.components.selection == SelectionPresentation.BottomBar) FuyaoButton(select, toggle)
         else FuyaoToolbarAction(if (all) AppSymbol.Close else AppSymbol.SelectAll, select, toggle)
         if (selected.isNotEmpty()) body.batchAction?.let { ActionEntry(it(selected), toolbar = true) }
     }
@@ -85,7 +85,7 @@ internal fun Directory(
                 // One lazy item per business ID in every skin. Changing the surface can
                 // never reinterpret a block index as a row index or reset the anchor.
                 itemsIndexed(items, key = { _, item -> "row:" + item.id }, contentType = { _, _ -> "entry" }) { i, item ->
-                    skin.directoryFrame(i, items.size, animateListRow()) {
+                    skin.DirectoryFrame(i, items.size, animateListRow()) {
                         DirectoryRow(item, i, items.size, state, open)
                     }
                 }
@@ -106,7 +106,7 @@ private fun DirectoryRow(item: AppEntry, index: Int, count: Int, state: Director
     if (!state.selecting) {
         FuyaoListRow(item.title, item.summary, { open(item.id) }, item.enabled, index, count, item.materialIcon)
     } else {
-        skin.selectableRow(item, index, count, checked, change)
+        skin.SelectableRow(item, index, count, checked, change)
     }
 }
 

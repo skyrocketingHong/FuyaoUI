@@ -46,7 +46,7 @@ internal fun PreviewChoice(
     thumbnail: @Composable () -> Unit,
 ) {
     val leading: @Composable () -> Unit = { LiveThumbnail(thumbnail) }
-    skin.radioRow(title, summary, selected, choose, Modifier, leading)
+    skin.RadioRow(title, summary, selected, choose, Modifier, leading)
 }
 
 @Composable

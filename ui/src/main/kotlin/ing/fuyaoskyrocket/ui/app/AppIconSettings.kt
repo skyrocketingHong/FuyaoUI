@@ -79,7 +79,7 @@ internal fun AppIconSettings(
                 val leading: @Composable () -> Unit = {
                     AdaptiveIconBadge(option.previewRes, size = 44.dp, shape = RoundedCornerShape(12.dp))
                 }
-                skin.radioRow(option.label, option.summary, isSelected, choose, Modifier, leading)
+                skin.RadioRow(option.label, option.summary, isSelected, choose, Modifier, leading)
             }
         }
         FuyaoText(

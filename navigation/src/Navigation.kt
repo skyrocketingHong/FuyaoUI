@@ -260,7 +260,7 @@ fun FuyaoTabs(
             onSelect(index)
         }
     }
-    skin.renderTabs(titles, selected, select, modifier)
+    skin.RenderTabs(titles, selected, select, modifier)
 }
 
 /**

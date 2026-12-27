@@ -86,7 +86,7 @@ internal fun <T : Any> ChoicePreference(
     require(options.any { it.value == selected })
     if (preview == null && options.size <= skin.inlineChoiceLimit &&
         options.all { it.summary == null && it.section == null }) {
-        skin.renderInlineChoice(title, options.map { it.title }, options.indexOfFirst { it.value == selected },
+        skin.RenderInlineChoice(title, options.map { it.title }, options.indexOfFirst { it.value == selected },
             modifier, materialIcon) { index, trigger ->
             options.getOrNull(index)?.takeIf { it.value != selected }?.let { onSelected(it.value, trigger) }
         }
@@ -196,7 +196,7 @@ internal fun <T : Any> ChoicePreference(
                         LiveThumbnail { preview(option.value) }
                     })
                     val row = if (skin.segmented) focus.padding(horizontal = ChoiceSheetOuterInset) else focus
-                    skin.radioRow(option.title, option.summary, option.value == selected, choose, row, leading)
+                    skin.RadioRow(option.title, option.summary, option.value == selected, choose, row, leading)
                 }
             }
         }

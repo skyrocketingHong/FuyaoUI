@@ -28,7 +28,7 @@ fun FuyaoText(
     fontWeight: FontWeight? = null,
     softWrap: Boolean = true,
 ) {
-    skin.renderText(text, modifier, style, color, maxLines, overflow, textAlign, fontWeight, softWrap)
+    skin.RenderText(text, modifier, style, color, maxLines, overflow, textAlign, fontWeight, softWrap)
 }
 
 /**
@@ -48,7 +48,7 @@ fun FuyaoText(
     fontWeight: FontWeight? = null,
     softWrap: Boolean = true,
 ) {
-    skin.renderText(text, modifier, style, color, maxLines, overflow, textAlign, fontWeight, softWrap)
+    skin.RenderText(text, modifier, style, color, maxLines, overflow, textAlign, fontWeight, softWrap)
 }
 
 /**
@@ -58,7 +58,7 @@ fun FuyaoText(
  */
 @Composable
 fun FuyaoDivider(modifier: Modifier = Modifier) {
-    skin.renderDivider(modifier)
+    skin.RenderDivider(modifier)
 }
 
 @Composable

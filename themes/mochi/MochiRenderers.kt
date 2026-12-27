@@ -57,6 +57,12 @@ import ui.feice.mochi.theme.LocalContentColor as MochiContentColor
 import ui.feice.mochi.theme.MochiTheme
 
 internal object MochiRenderers : SkinRenderers {
+    @Composable
+    override fun errorInk() = MochiTheme.colorScheme.error
+
+    @Composable
+    override fun rowShape(token: AppShapeToken) = MochiRoundedRectangle(token.radius)
+
     override val finishes = GlassFinish.entries
 
     @Composable
@@ -67,13 +73,13 @@ internal object MochiRenderers : SkinRenderers {
         ing.fuyaoskyrocket.ui.mochi.mochiEdge(height, radius, strength)
 
     @Composable
-    override fun directoryFrame(index: Int, count: Int, modifier: Modifier, content: @Composable () -> Unit) {
+    override fun DirectoryFrame(index: Int, count: Int, modifier: Modifier, content: @Composable () -> Unit) {
         DirectorySurface(index, count, modifier, AppUiTheme.shapes.section.radius, 0.dp,
             AppUiTheme.palette.secondarySurface, content)
     }
 
     @Composable
-    override fun renderIconButton(
+    override fun RenderIconButton(
         onClick: () -> Unit,
         modifier: Modifier,
         enabled: Boolean,
@@ -83,7 +89,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTextButton(
+    override fun RenderTextButton(
         text: String,
         onClick: () -> Unit,
         modifier: Modifier,
@@ -93,7 +99,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTonalButton(
+    override fun RenderTonalButton(
         text: String,
         onClick: () -> Unit,
         modifier: Modifier,
@@ -103,7 +109,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderThemeActionButton(
+    override fun RenderThemeActionButton(
         text: String,
         onClick: () -> Unit,
         modifier: Modifier,
@@ -116,7 +122,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTonalIconButton(
+    override fun RenderTonalIconButton(
         onClick: () -> Unit,
         modifier: Modifier,
         enabled: Boolean,
@@ -126,7 +132,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderOutlinedIconButton(
+    override fun RenderOutlinedIconButton(
         onClick: () -> Unit,
         modifier: Modifier,
         enabled: Boolean,
@@ -136,7 +142,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderIcon(
+    override fun RenderIcon(
         imageVector: ImageVector,
         contentDescription: String?,
         modifier: Modifier,
@@ -147,7 +153,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderAppSymbolIcon(
+    override fun RenderAppSymbolIcon(
         symbol: AppSymbol,
         contentDescription: String?,
         modifier: Modifier,
@@ -158,7 +164,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSwitch(
+    override fun RenderSwitch(
         checked: Boolean,
         onCheckedChange: ((Boolean) -> Unit)?,
         modifier: Modifier,
@@ -168,7 +174,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderCheckbox(
+    override fun RenderCheckbox(
         checked: Boolean,
         onCheckedChange: ((Boolean) -> Unit)?,
         modifier: Modifier,
@@ -178,7 +184,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderRadioButton(
+    override fun RenderRadioButton(
         selected: Boolean,
         onClick: (() -> Unit)?,
         modifier: Modifier,
@@ -188,17 +194,17 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderCircularProgress(modifier: Modifier, strokeWidth: androidx.compose.ui.unit.Dp?) {
+    override fun RenderCircularProgress(modifier: Modifier, strokeWidth: androidx.compose.ui.unit.Dp?) {
         MochiActivityIndicator(modifier)
     }
 
     @Composable
-    override fun renderLinearProgress(modifier: Modifier) {
+    override fun RenderLinearProgress(modifier: Modifier) {
         MochiProgressBar(modifier)
     }
 
     @Composable
-    override fun renderText(
+    override fun RenderText(
         text: String,
         modifier: Modifier,
         style: TextStyle,
@@ -215,7 +221,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderText(
+    override fun RenderText(
         text: AnnotatedString,
         modifier: Modifier,
         style: TextStyle,
@@ -232,12 +238,12 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderDivider(modifier: Modifier) {
+    override fun RenderDivider(modifier: Modifier) {
         ui.feice.mochi.basic.MochiHorizontalDivider(modifier)
     }
 
     @Composable
-    override fun renderSearchField(
+    override fun RenderSearchField(
         query: String,
         onQueryChange: (String) -> Unit,
         placeholder: String,
@@ -253,7 +259,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderRefresh(
+    override fun RenderRefresh(
         isRefreshing: Boolean,
         onRefresh: () -> Unit,
         modifier: Modifier,
@@ -274,7 +280,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderFilterChip(
+    override fun RenderFilterChip(
         selected: Boolean,
         onClick: () -> Unit,
         label: String,
@@ -287,7 +293,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderAssistChip(
+    override fun RenderAssistChip(
         onClick: () -> Unit,
         label: String,
         modifier: Modifier,
@@ -298,7 +304,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderCard(
+    override fun RenderCard(
         modifier: Modifier,
         containerColor: Color,
         content: @Composable ColumnScope.() -> Unit,
@@ -309,7 +315,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSurface(
+    override fun RenderSurface(
         modifier: Modifier,
         shape: Shape?,
         color: Color,
@@ -321,7 +327,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderAppPanel(
+    override fun RenderAppPanel(
         modifier: Modifier,
         cornerRadius: Dp,
         color: Color,
@@ -333,7 +339,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderAppSectionSurface(
+    override fun RenderAppSectionSurface(
         role: AppSectionRole,
         modifier: Modifier,
         content: @Composable () -> Unit,
@@ -345,7 +351,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderPreference(
+    override fun RenderPreference(
         title: String,
         modifier: Modifier,
         summary: String?,
@@ -366,13 +372,13 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSectionHeading(title: String, modifier: Modifier) {
+    override fun RenderSectionHeading(title: String, modifier: Modifier) {
         ui.feice.mochi.list.MochiListSectionHeader(
             title, modifier.semantics { heading() })
     }
 
     @Composable
-    override fun renderSettingsGroup(
+    override fun RenderSettingsGroup(
         title: String,
         modifier: Modifier,
         content: @Composable ColumnScope.() -> Unit,
@@ -386,7 +392,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSwitchPreference(
+    override fun RenderSwitchPreference(
         title: String,
         checked: Boolean,
         onChange: (Boolean) -> Unit,
@@ -404,7 +410,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderNavigationPreference(
+    override fun RenderNavigationPreference(
         title: String,
         onOpen: () -> Unit,
         summary: String?,
@@ -414,7 +420,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTextFieldBody(
+    override fun RenderTextFieldBody(
         value: String,
         onChange: (String) -> Unit,
         label: String,
@@ -426,7 +432,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTextField(
+    override fun RenderTextField(
         state: TextFieldState,
         label: String,
         modifier: Modifier,
@@ -456,7 +462,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderRangeSlider(
+    override fun RenderRangeSlider(
         value: Float,
         onChange: (Float) -> Unit,
         label: String,
@@ -472,12 +478,12 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderBadge(count: Int) {
+    override fun RenderBadge(count: Int) {
         ui.feice.mochi.basic.MochiBadge(count.toString())
     }
 
     @Composable
-    override fun renderListRow(
+    override fun RenderListRow(
         title: String,
         value: String?,
         onClick: () -> Unit,
@@ -491,18 +497,18 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderTooltip(label: String, content: @Composable () -> Unit) {
+    override fun RenderTooltip(label: String, content: @Composable () -> Unit) {
         ui.feice.mochi.basic.MochiTooltip(label, content = content)
     }
 
     @Composable
-    override fun renderEmptyState(message: String, action: String, onClick: () -> Unit) {
+    override fun RenderEmptyState(message: String, action: String, onClick: () -> Unit) {
         ui.feice.mochi.basic.MochiEmptyState(message, Modifier.padding(16.dp),
             action = { FuyaoButton(action, onClick) })
     }
 
     @Composable
-    override fun renderTopAppBar(
+    override fun RenderTopAppBar(
         title: String,
         modifier: Modifier,
         back: (() -> Unit)?,
@@ -515,7 +521,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderDialog(
+    override fun RenderDialog(
         show: Boolean,
         onDismissRequest: () -> Unit,
         title: String?,
@@ -527,7 +533,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderDialog(
+    override fun RenderDialog(
         visible: Boolean,
         title: String,
         message: String,
@@ -542,7 +548,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderDropdownMenu(
+    override fun RenderDropdownMenu(
         expanded: Boolean,
         onDismiss: () -> Unit,
         items: List<AppDropdownItem>,
@@ -561,7 +567,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderFormField(
+    override fun RenderFormField(
         value: String,
         onValueChange: (String) -> Unit,
         modifier: Modifier,
@@ -594,7 +600,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderChoiceRow(
+    override fun RenderChoiceRow(
         title: String,
         subtitle: String?,
         selected: Boolean,
@@ -620,7 +626,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSheet(
+    override fun RenderSheet(
         visible: Boolean,
         onDismiss: () -> Unit,
         modifier: Modifier,
@@ -635,7 +641,7 @@ internal object MochiRenderers : SkinRenderers {
     override val inlineChoiceLimit = 6
 
     @Composable
-    override fun renderInlineChoice(
+    override fun RenderInlineChoice(
         title: String,
         labels: List<String>,
         selected: Int,
@@ -677,7 +683,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderNavigationBar(
+    override fun RenderNavigationBar(
         state: NavigationItems,
         modifier: Modifier,
         color: Color,
@@ -687,12 +693,12 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderNavigationRail(state: NavigationItems) {
+    override fun RenderNavigationRail(state: NavigationItems) {
         MochiDestinations(state, rail = true)
     }
 
     @Composable
-    override fun renderTabs(
+    override fun RenderTabs(
         titles: List<String>,
         selected: Int,
         select: (Int) -> Unit,
@@ -703,7 +709,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderSnackbar(state: AppSnackbarHostState, modifier: Modifier) {
+    override fun RenderSnackbar(state: AppSnackbarHostState, modifier: Modifier) {
         val host = rememberMochiToastState()
         LaunchedEffect(state, host) { state.present { host.enqueue(it) } }
         DisposableEffect(host) { onDispose { host.dismiss() } }
@@ -713,7 +719,7 @@ internal object MochiRenderers : SkinRenderers {
     override val stepperLimit = 36
 
     @Composable
-    override fun renderStepper(
+    override fun RenderStepper(
         label: String,
         value: Int,
         range: IntRange,
@@ -728,14 +734,14 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun sliderFrame(icon: ImageVector?, content: @Composable (Dp, Dp, TextStyle) -> Unit) {
+    override fun SliderFrame(icon: ImageVector?, content: @Composable (Dp, Dp, TextStyle) -> Unit) {
         Box(Modifier.fillMaxWidth().mochiListDivider(mochiTitleInset(icon))) {
             content(MochiListDefaults.RowPadding, MochiListDefaults.SymbolGap, MochiTheme.textStyles.body)
         }
     }
 
     @Composable
-    override fun sliderIcon(icon: ImageVector?) {
+    override fun SliderIcon(icon: ImageVector?) {
         if (icon != null) Box(Modifier.width(mochiSymbolWidth()), contentAlignment = Alignment.Center) {
             preferenceLeading(icon)?.invoke()
         }
@@ -747,7 +753,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun renderCollapsingActions(
+    override fun RenderCollapsingActions(
         back: (() -> Unit)?,
         backModifier: Modifier,
         trailing: @Composable RowScope.() -> Unit,
@@ -761,7 +767,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun previewPicker(
+    override fun PreviewPicker(
         labels: List<String>,
         selected: Int,
         narrow: Boolean,
@@ -772,7 +778,7 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun identity(app: Identity) {
+    override fun IdentityHeader(app: Identity) {
         FuyaoSettingsGroup("") {
             ui.feice.mochi.list.MochiListRow(app.name, subtitle = app.about.description,
                 leading = { app.Logo(40.dp) }, leadingSize = 40.dp,

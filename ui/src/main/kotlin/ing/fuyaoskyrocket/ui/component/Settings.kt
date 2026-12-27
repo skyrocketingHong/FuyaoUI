@@ -34,7 +34,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import ing.fuyaoskyrocket.ui.*
 import ing.fuyaoskyrocket.ui.eclair.EclairFont
-import ing.fuyaoskyrocket.ui.lollipop.LocalLollipopContentColor
 import ing.fuyaoskyrocket.ui.material.*
 
 /**
@@ -42,11 +41,11 @@ import ing.fuyaoskyrocket.ui.material.*
  * Apply before content padding. Leaves ungrouped content and continuous lists unchanged.
  */
 @Composable
-fun Modifier.FuyaoSettingsSurface(): Modifier = skin.settingsSurface(this)
+fun Modifier.FuyaoSettingsSurface(): Modifier = with(skin) { settingsSurface() }
 
 @Composable
 fun FuyaoSettingsGroup(title: String, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    skin.renderSettingsGroup(title, modifier, content)
+    skin.RenderSettingsGroup(title, modifier, content)
 }
 
 @Composable
@@ -65,7 +64,7 @@ fun FuyaoSwitchPreference(
     modifier: Modifier = Modifier, summary: String? = null, enabled: Boolean = true,
 ) {
     val submit: (Boolean) -> Unit = { if (enabled && it != checked) onChange(it) }
-    skin.renderSwitchPreference(title, checked, submit, materialIcon, modifier, summary, enabled)
+    skin.RenderSwitchPreference(title, checked, submit, materialIcon, modifier, summary, enabled)
 }
 
 @Composable
@@ -74,7 +73,7 @@ fun FuyaoNavigationPreference(title: String, onOpen: () -> Unit, summary: String
 
 @Composable
 fun FuyaoNavigationPreference(title: String, onOpen: () -> Unit, summary: String? = null, materialIcon: ImageVector?) {
-    skin.renderNavigationPreference(title, onOpen, summary, materialIcon)
+    skin.RenderNavigationPreference(title, onOpen, summary, materialIcon)
 }
 
 @Composable
@@ -84,7 +83,7 @@ fun FuyaoTextField(value: String, onChange: (String) -> Unit, label: String, mod
 @Composable
 private fun TextFieldBody(value: String, onChange: (String) -> Unit, label: String, modifier: Modifier,
                           materialIcon: ImageVector?) {
-    skin.renderTextFieldBody(value, onChange, label, modifier, materialIcon)
+    skin.RenderTextFieldBody(value, onChange, label, modifier, materialIcon)
 }
 
 /** Keep the editor state and IME composition with the caller across appearance changes. */
@@ -96,7 +95,7 @@ fun FuyaoTextField(
     textStyle: TextStyle = AppUiTheme.textStyles.body, useLabelAsPlaceholder: Boolean = false,
     readOnly: Boolean = false,
 ) {
-    skin.renderTextField(state, label, modifier, enabled, lineLimits, keyboardOptions, onKeyboardAction, textStyle, useLabelAsPlaceholder, readOnly)
+    skin.RenderTextField(state, label, modifier, enabled, lineLimits, keyboardOptions, onKeyboardAction, textStyle, useLabelAsPlaceholder, readOnly)
 }
 
 /** The caller owns a non-saveable draft. Never expose cleartext to selection or previews. */
@@ -133,7 +132,7 @@ fun FuyaoSlider(value: Float, onChange: (Float) -> Unit, label: String, modifier
 private fun RangeSlider(value: Float, onChange: (Float) -> Unit, label: String, modifier: Modifier,
                         range: ClosedFloatingPointRange<Float>, steps: Int, enabled: Boolean, finish: (() -> Unit)?) {
     require(range.start < range.endInclusive && steps >= 0)
-    skin.renderRangeSlider(value, onChange, label, modifier, range, steps, enabled, finish)
+    skin.RenderRangeSlider(value, onChange, label, modifier, range, steps, enabled, finish)
 }
 
 /** Share the measured label, editable value and native track. Only the host commits a draft. */
@@ -166,7 +165,7 @@ internal fun ParameterSlider(label: String, value: Int, range: IntRange, unit: S
     val width = range.last - range.first
     require(width > 0)
     if (width <= skin.stepperLimit && display == "$value $unit") {
-        skin.renderStepper(label, value, range, unit, materialIcon, change)
+        skin.RenderStepper(label, value, range, unit, materialIcon, change)
         return
     }
     SliderSetting(label, display, materialIcon) {
@@ -185,12 +184,12 @@ internal fun SliderSetting(
     edit: (() -> Unit)? = null, actions: (@Composable RowScope.() -> Unit)? = null,
     slider: @Composable () -> Unit,
 ) {
-    skin.sliderFrame(materialIcon) { inset, gap, style ->
+    skin.SliderFrame(materialIcon) { inset, gap, style ->
         Column(Modifier.fillMaxWidth().FuyaoSettingsSurface().padding(horizontal = inset)
             .padding(top = 16.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(gap)) {
-                skin.sliderIcon(materialIcon)
+                skin.SliderIcon(materialIcon)
                 FuyaoText(title, Modifier.weight(1f).alignByBaseline(), style = style)
                 val target = if (edit == null) Modifier else Modifier.clickable(role = Role.Button, onClick = edit)
                     .padding(vertical = 12.dp, horizontal = 4.dp)
@@ -230,7 +229,7 @@ internal fun InfoRow(title: String, value: String, icon: ImageVector?) {
             FuyaoText(value, style = AppUiTheme.textStyles.body.copy(fontFamily = FontFamily.Monospace))
         }
     }
-    skin.renderInfo(icon, text)
+    skin.RenderInfo(icon, text)
 }
 
 @Composable
@@ -275,7 +274,7 @@ internal fun StyleOptions(value: Appearance, catalog: ThemeCatalog, onStyle: (Fu
         catalog.styles.groupBy { it.sectionTitle }.forEach { (title, styles) ->
             FuyaoSettingsGroup(stringResource(title)) {
                 styles.forEach { style ->
-                    skin.radioRow(style.label, stringResource(style.descriptionRes), value.style == style,
+                    skin.RadioRow(style.label, stringResource(style.descriptionRes), value.style == style,
                         { onStyle(style) }, Modifier, null)
                 }
             }
@@ -436,7 +435,7 @@ private fun FontChoice(value: Appearance, onChange: (Appearance) -> Unit) {
     val sample = stringResource(R.string.fuyao_font_sample, fontLabel)
     val sampleStyle = AppUiTheme.textStyles.body.copy(fontFamily = sampleFamily)
     val fontChange: (Boolean) -> Unit = { onChange(value.copy(systemFont = it)) }
-    skin.fontSample(title, value.systemFont, fontChange, hint, sample, sampleStyle)
+    skin.FontSample(title, value.systemFont, fontChange, hint, sample, sampleStyle)
 }
 
 @Composable
@@ -463,9 +462,7 @@ internal fun AccentOptions(current: Accent, available: List<Accent>, choose: (Ac
                             Box(Modifier.size(34.dp).background(color, shape), contentAlignment = Alignment.Center) {
                                 if (accent == selected || accent == Accent.Default) {
                                     val ink = if (color.luminance() > .18f) Color.Black else Color.White
-                                    CompositionLocalProvider(LocalLollipopContentColor provides ink) {
-                                        AppSymbolIcon(if (accent == selected) AppSymbol.Check else AppSymbol.Refresh, null, tint = ink)
-                                    }
+                                    skin.SwatchMark(if (accent == selected) AppSymbol.Check else AppSymbol.Refresh, ink)
                                 }
                             }
                         }

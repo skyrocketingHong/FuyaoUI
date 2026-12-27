@@ -24,7 +24,7 @@ fun FuyaoIconButton(
     enabled: Boolean = true,
     content: @Composable () -> Unit,
 ) {
-    skin.renderIconButton(onClick, modifier, enabled, content)
+    skin.RenderIconButton(onClick, modifier, enabled, content)
 }
 
 @Composable
@@ -34,7 +34,7 @@ fun FuyaoTextButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    skin.renderTextButton(text, onClick, modifier, enabled)
+    skin.RenderTextButton(text, onClick, modifier, enabled)
 }
 
 @Composable
@@ -56,7 +56,7 @@ fun FuyaoTonalButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    skin.renderTonalButton(text, onClick, modifier, enabled)
+    skin.RenderTonalButton(text, onClick, modifier, enabled)
 }
 
 /** Outlined button; miuix renders a transparent button with a squircle border, Holo the standard button. */
@@ -115,7 +115,7 @@ private fun ThemeActionButton(
     outlined: Boolean,
     labelModifier: Modifier,
 ) {
-    skin.renderThemeActionButton(text, onClick, modifier, enabled, outlined, labelModifier)
+    skin.RenderThemeActionButton(text, onClick, modifier, enabled, outlined, labelModifier)
 }
 
 /** Filled tonal icon button; miuix paints the secondary-container squircle, Holo a plain action button. */
@@ -126,7 +126,7 @@ fun FuyaoTonalIconButton(
     enabled: Boolean = true,
     content: @Composable () -> Unit,
 ) {
-    skin.renderTonalIconButton(onClick, modifier, enabled, content)
+    skin.RenderTonalIconButton(onClick, modifier, enabled, content)
 }
 
 /** Outlined icon button; miuix renders a transparent squircle with a border, Holo a plain action button. */
@@ -137,7 +137,7 @@ fun FuyaoOutlinedIconButton(
     enabled: Boolean = true,
     content: @Composable () -> Unit,
 ) {
-    skin.renderOutlinedIconButton(onClick, modifier, enabled, content)
+    skin.RenderOutlinedIconButton(onClick, modifier, enabled, content)
 }
 
 /**
@@ -152,7 +152,7 @@ fun FuyaoIcon(
     modifier: Modifier = Modifier,
     tint: Color = Color.Unspecified,
 ) {
-    skin.renderIcon(imageVector, contentDescription, modifier, tint)
+    skin.RenderIcon(imageVector, contentDescription, modifier, tint)
 }
 
 /**
@@ -168,7 +168,7 @@ fun AppSymbolIcon(
     /** Modern-backend tint; the pre-coloured era bitmaps ignore it. */
     tint: Color = Color.Unspecified,
 ) {
-    skin.renderAppSymbolIcon(symbol, contentDescription, modifier, tint)
+    skin.RenderAppSymbolIcon(symbol, contentDescription, modifier, tint)
 }
 
 @Composable
@@ -182,7 +182,7 @@ fun FuyaoSwitch(
         FuyaoCheckbox(checked, onCheckedChange, modifier, enabled)
         return
     }
-    skin.renderSwitch(checked, onCheckedChange, modifier, enabled)
+    skin.RenderSwitch(checked, onCheckedChange, modifier, enabled)
 }
 
 @Composable
@@ -192,7 +192,7 @@ fun FuyaoCheckbox(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    skin.renderCheckbox(checked, onCheckedChange, modifier, enabled)
+    skin.RenderCheckbox(checked, onCheckedChange, modifier, enabled)
 }
 
 @Composable
@@ -202,7 +202,7 @@ fun FuyaoRadioButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    skin.renderRadioButton(selected, onClick, modifier, enabled)
+    skin.RenderRadioButton(selected, onClick, modifier, enabled)
 }
 
 @Composable
@@ -210,12 +210,12 @@ fun FuyaoCircularProgress(
     modifier: Modifier = Modifier,
     strokeWidth: androidx.compose.ui.unit.Dp? = null,
 ) {
-    skin.renderCircularProgress(modifier, strokeWidth)
+    skin.RenderCircularProgress(modifier, strokeWidth)
 }
 
 @Composable
 fun FuyaoLinearProgress(
     modifier: Modifier = Modifier,
 ) {
-    skin.renderLinearProgress(modifier)
+    skin.RenderLinearProgress(modifier)
 }

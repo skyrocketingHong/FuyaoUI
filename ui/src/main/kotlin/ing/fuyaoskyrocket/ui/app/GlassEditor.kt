@@ -271,7 +271,7 @@ private fun PreviewHeader(material: Boolean, comparing: Boolean, grid: Boolean, 
             verticalAlignment = Alignment.CenterVertically) {
             FuyaoSectionHeading(stringResource(if (comparing) R.string.fuyao_preview_default else R.string.fuyao_live_preview),
                 Modifier.weight(1f).padding(top = if (material) 6.dp else 0.dp))
-            skin.previewPicker(labels, selected, narrow, change)
+            skin.PreviewPicker(labels, selected, narrow, change)
         }
     }
 }
