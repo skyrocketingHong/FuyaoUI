@@ -71,7 +71,7 @@
 <a id="era-layout"></a>
 ## 年代页面验收
 
-按年代核对操作位置、原版图标、列表组织、菜单和状态反馈。Android 5 和 9 按默认色与 18 组固定色阶核对栏位、深浅色对比及色块选中标记，保留其他主题的壁纸与色板偏好。Android 2.x 在标题下显示图文标签，批量操作置底。Honeycomb 使用复选框，ICS 与 KitKat 使用文字开关和上下文栏，KitKat 浅色正文保持暗色操作栏。Lollipop 使用 Toolbar 和水波纹列表。Material 2 保留连续设置行，Material You 使用分组卡片，Expressive 使用原生分段列表，Miuix 采用 SmallTitle、Card 和 ArrowPreference。
+按年代核对操作位置、原版图标、列表组织、菜单和状态反馈。Android 5 和 9 按默认色与 18 组固定色阶核对栏位、深浅色对比及色块选中标记，保留其他主题的壁纸与色板偏好。Android 2.x 在标题下显示图文标签，批量操作置底。Honeycomb 使用复选框，ICS 与 KitKat 使用文字开关和上下文栏，KitKat 浅色正文保持暗色操作栏。Lollipop 使用 Toolbar 和水波纹列表。Material 2 保留连续设置行，Material You 使用分组卡片，Expressive 使用原生分段列表，Miuix 采用 SmallTitle、Card 和带文字槽的 BasicComponent，箭头使用 Symbol.Next。
 
 <a id="system-font"></a>
 ## 系统字体切换

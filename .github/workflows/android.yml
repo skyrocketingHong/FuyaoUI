@@ -99,6 +99,12 @@ jobs:
           ./gradlew --max-workers=3 :core:publishReleasePublicationToStagingRepository \
             :ui:publishReleasePublicationToStagingRepository :liquidglass:publishReleasePublicationToStagingRepository \
             :alwave:publishReleasePublicationToStagingRepository :alwave:testDebugUnitTest
+      - name: Check title transitions and preview exits against the staged AAR
+        if: env.REPO == 'FuyaoUI'
+        working-directory: FuyaoUI
+        run: |
+          ./gradlew --max-workers=3 :core:publishReleasePublicationToStagingRepository :ui:publishReleasePublicationToStagingRepository
+          ./gradlew --max-workers=3 -p tools/title-tests testDebugUnitTest
       - name: Check Kotlin spectrum and release tag
         if: env.REPO == 'FuyaoKeyboard'
         run: |

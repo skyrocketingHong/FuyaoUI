@@ -17,7 +17,7 @@ Fuyao Android 应用、Catalog 和所有 FuyaoUI 消费端共用本节。新页�
 1. **[玻璃导航](references/liquid-glass.md)**　使用 `FuyaoGlassNavigation` 或 `FuyaoGlassActivity` 共用顶部返回和操作按钮。支持的主题默认开启顶部玻璃，只跟随“顶部液态玻璃按钮”开关。顶部镜片采样渐进式模糊处理后的正文。禁止采样的工作区改用安全底色，保留按钮。`FuyaoNavigationHost` 直接调用 Photos 的 `LiquidBottomTabs`、`LiquidBottomTab`。默认采用 Locale 尺寸和 InstallerX-Revived dev 光效，对照与复位读取同一默认值，不提供 Photos 预设。禁止在应用或库内另画胶囊、指示器和折射。只登记安全的普通界面与 SDR 图层，条件不足回退普通导航。检查点击、拖动取消、拒绝跳转和唯一选中项。
 2. **[年代设计](references/fuyaoui.md#era-layout)**　按年代选择真实资源、栏位、菜单、多选操作位置、列表、配色、窗口和反馈。Android 2 至 9 主题的上下系统栏用不透明底色，滚动时正文不得穿透。仅换色、字体或圆角不能通过验收。用同一任务切换主题，核对操作仍可达、状态不丢失。
 3. **[顶部渐进式模糊](references/android.md#top-edge)**　支持时默认开启，保留已保存的选择。正文滚入时，强模糊覆盖到状态栏最上沿，向正文连续减弱。不得把顶部样本淡成空白。中段停留保持效果，回顶归零。标题、操作和固定预览保持清晰。关闭底栏玻璃后单独复核顶部效果。
-4. **[预测性返回](references/android.md#predictive-back)**　应用自有页与公共页共用 `FuyaoNavHost` 和 `fuyaoPage`，行标题与实际入栈条目配对。手势跟随进度预览上一页。缩放模式跟随触点收圆，松手保留滑出时间。先处理临时模式和未保存编辑。中途取消保留当前页及草稿，完成只退一层，恢复列表位置。回到设置后连续打开其他入口。
+4. **[预测性返回](references/android.md#predictive-back)**　应用自有页与公共页共用 `FuyaoNavHost` 和 `fuyaoPage`，仅主标题文字与实际入栈条目配对。缩放或关闭返回不能中断前进平移。手势跟随进度预览上一页。缩放模式跟随触点收圆，松手保留滑出时间。先处理临时模式和未保存编辑。中途取消保留当前页及草稿，完成只退一层，恢复列表位置。回到设置后连续打开其他入口。
 5. **[页面与弹层内距](references/android.md#content-insets)**　核算主题控件自带内距、安全区、输入法和实测底栏高度，每项只消费一次。逐个打开详情、子页、弹窗和底部面板，检查视觉基线、末项可达及双栏边界。可滚动面板延伸至屏幕底边，末项在内容内避让手势区。
 6. **[系统字体开关](references/fuyaoui.md#system-font)**　提供年代主题时，让开关实际切换系统字族和原版字体，预览与使用该偏好的控件同步更新。检查标题、列表、输入框和弹窗，切换主题及重启后复核。原字体缺字由系统补齐。
 7. **[触边与交互动效](references/motion.md#android-feedback)**　沿用 InstallerX-Revived dev 的调用，复用 Miuix `scrollEndHaptic()`，挂在实际纵向滚动容器，每个视口一次。Tab 在有效点按或实际跨格时轻触，动画结束不补震。遵循系统触觉设置。核对首尾惯性触边、取消、反向和关闭动画。 单项删除按[删除动效](references/motion.md#delete-motion)接入，核对撤销、并发与私密行。

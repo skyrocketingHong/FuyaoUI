@@ -39,6 +39,10 @@ Register string or typed routes with `fuyaoPage` and install `SettingsPages` in 
 
 The back preference applies only to pops. The `transition` callback selects a shared-element entrance on pushes. Previewing a page preserves drafts and scroll position without reauthorizing, saving or importing. Use `rememberTabSelection`, `DisclosureContent`, `MotionPanel` and `animateListRow` for common controls. Builds run `lintFuyaoMotion` on app sources and animation resources. Hosts retain conditional back guards and system splash icons.
 
+Attach transitions to the primary text only. Keep the visible source mounted until navigation confirms the next entry. A missing heading or unsuccessful match falls back to a normal fade. Beta logs matching, bounds and progress under `FuyaoTitle` without recording labels or route parameters.
+
+After staging the library, run `./gradlew -p tools/title-tests testDebugUnitTest`. Add `-PfuyaoRepository=<repository URI>` for an isolated staging directory. This separate JVM host checks the label, the heading at 25%, 50% and 75%, the settled heading, gesture cancellation and preview closure. Check glyph visibility, clipping and GPU effects on hardware.
+
 ### Mochi integration and rollback
 
 Publishing `:ui` also stages its matching `:mochi` runtime dependency. Hosts continue to use `ui` or `liquidglass` without an extra upstream AAR. To test unpublished sources, append `-PfuyaoStagingRepository=<file URI of an isolated directory>` to the command above and use the same URI for the host’s `-PfuyaoRepository`. Check resolved compile and runtime versions. Align older dependency pins in the trial checkout. Remove the isolated directory after verification.
@@ -185,6 +189,8 @@ Build verification, device QA, and release publication are tracked separately (t
 ## Single deletion and reordering
 
 Call `rememberDeleteEffects(rows.map { it.id })` outside the list. Attach `Modifier.deleteViewport(effects)` to the scroll viewport and `Modifier.deleteRow(effects, row.id)` before row backgrounds and clipping. After confirmation call `effects.capture(row.id)` with optional `category` and `brand` colors, then perform the mutation immediately. Fixed colors default to the host’s `@color/fuyao_delete_brand`. Use `effects.cancel(row.id)` on failure or undo. Removing the stable ID starts the effect and restoring it cancels it. Supply authoritative membership even while loading or filtering. Keep swipe and batch operations separate.
+
+For a closing preview, keep `deleteViewport` on the container shared by the image and empty state. After confirming the current session and image, call `effects.capturePreview(id, boundsInWindow) { snapshot }` with an independent SDR copy of the visible preview. Never read HDR originals, video, private surfaces or export canvases. Close the session immediately. Removal of the ID starts one effect. Call `cancel(id)` on workspace changes or reimport. This path leaves adjacent rows alone and makes no file deletion announcement.
 
 In native grids disable Compose recording with `privateContent = true`, verify the binding before calling `captureView(id, child, privateContent)`, and forward pixel scroll deltas. Always use true for private data. Each viewport supports three concurrent full effects. Burn, Plume and heat require hardware acceleration on Android 13 or newer. Disabling system animation removes the row immediately.
 

@@ -39,6 +39,10 @@ python3 tools/consumers.py Keyboard
 
 返回样式只控制返回。自定义 `transition` 只用于前进时的共享元素。预览上一页时保留草稿和列表位置，不触发授权、保存或重新导入。用 `rememberTabSelection`、`DisclosureContent`、`MotionPanel` 和 `animateListRow` 处理通用界面动效。`lintFuyaoMotion` 随构建检查应用源码和动画资源。条件式返回保护及系统启动图标仍由应用负责。
 
+设置选项只在主标题文字上绑定过渡。页面切换时必须保留可见来源，直到导航图确认新栈条目。缺少真实标题或没有成功配对时，正文正常淡入。Beta 可通过 `FuyaoTitle` 日志核对配对、边界和进度，不记录标题内容或路由参数。
+
+在生成本地制品后，运行 `./gradlew -p tools/title-tests testDebugUnitTest`。使用独立制品目录时，追加 `-PfuyaoRepository=<仓库 URI>`。该工程只在 JVM 上测试，核对实际点击后的起点、四分之一、二分之一、四分之三和终点坐标，并检查手势取消和预览关闭。真机仍需检查字形可见性、遮挡和 GPU 效果。
+
 ### Mochi 接入与回退
 
 `:ui` 在本地发布时自动生成同版本的 `:mochi` 运行时依赖。宿主继续依赖 `ui` 或 `liquidglass`，无需另加官方 AAR。联调未发布的源码时，在上述命令追加 `-PfuyaoStagingRepository=<独立目录的文件 URI>`，宿主用 `-PfuyaoRepository` 指向同一目录。核对编译与运行时实际解析的版本，旧版宿主仍需在联调副本中对齐依赖版本。验证后可删除独立目录。
@@ -185,6 +189,8 @@ python3 tools/test_upstream.py
 ## 单项删除和排序
 
 在列表外调用 `rememberDeleteEffects(rows.map { it.id })`，将 `Modifier.deleteViewport(effects)` 挂到滚动视口，将 `Modifier.deleteRow(effects, row.id)` 放在行背景和裁切之前。确认单项删除后先调用 `effects.capture(row.id)`，随即执行原业务操作。可传入 `category` 和 `brand` 颜色。固定配色默认读取宿主的 `@color/fuyao_delete_brand`。撤销或失败时可调用 `effects.cancel(row.id)`。稳定 ID 消失才播放，恢复后自动取消。筛选结果和临时加载态不能代替真实数据。批量和滑动操作保留原流程。
+
+关闭预览时，将 `deleteViewport` 留在照片和空态共用的容器上。确认当前会话和照片后，调用 `effects.capturePreview(id, boundsInWindow) { snapshot }`，只提供当前可见预览的独立 SDR 副本。不要读取 HDR 原片、视频、私密界面或导出画布。随后立即关闭会话。标识从真实集合消失后只播放一次，切换工作区或重新导入时调用 `cancel(id)`。这一路径不会移动列表邻项，也不会播报删除文件。
 
 原生网格在绑定行中用 `privateContent = true` 禁止 Compose 录制，核实当前绑定后用 `captureView(id, child, privateContent)` 指定该行是否允许截图，滚动回调传入实际像素增量。私密内容始终传 `true`。每个视口最多同时播放三个完整效果。燃烧、焰羽与热浪要求 Android 13 及硬件加速。系统关闭动画时直接移除。
 
