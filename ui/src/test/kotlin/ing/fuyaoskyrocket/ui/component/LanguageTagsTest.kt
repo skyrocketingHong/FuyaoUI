@@ -19,6 +19,15 @@ class LanguageTagsTest {
         assertEquals("zh-Hans", matchLanguage("zh-CN", listOf("zh-Hans", "en")))
     }
 
+    @Test fun flagFallbackAffectsOnlyTheMarkerAndRespectsExplicitRegions() {
+        assertEquals("🇯🇵" to true, localeMarker("ja",true,true) { "JP" })
+        assertEquals("🇨🇳" to true, localeMarker("zh-CN",true,true) { error("explicit region") })
+        assertEquals("EN" to false, localeMarker("en-001",true,true) { error("numeric region") })
+        assertEquals("JA" to false, localeMarker("ja",true,false) { error("flags off") })
+        assertEquals("UND" to false, localeMarker("und",true,true) { error("unknown language") })
+        assertEquals("ja",matchLanguage("ja",listOf("ja","zh-CN")))
+    }
+
     @Test fun regionMarkersRespectTheHostSetting() {
         assertEquals("EN" to false, localeMarker("en-001", true, false))
         assertEquals("BR" to false, localeMarker("pt-BR", true, false))

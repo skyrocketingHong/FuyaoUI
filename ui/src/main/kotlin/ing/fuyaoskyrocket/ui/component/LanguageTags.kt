@@ -34,9 +34,17 @@ internal fun matchLanguage(tag: String?, languages: List<String>): String? {
     return null
 }
 
-internal fun localeMarker(tag: String, region: Boolean, flags: Boolean): Pair<String, Boolean> {
+internal fun localeMarker(
+    tag: String, region: Boolean, flags: Boolean,
+    likelyRegion: (Locale) -> String = { locale ->
+        android.icu.util.ULocale.addLikelySubtags(android.icu.util.ULocale.forLocale(locale)).country
+    },
+): Pair<String, Boolean> {
     val locale = Locale.forLanguageTag(tag)
-    val country = locale.country.uppercase(Locale.ROOT)
+    // A generic resource folder (e.g. values-ja) has no region. Resolve its marker only,
+    // leaving the language tag, choice identity and Android locale untouched.
+    val country = if (region && flags && locale.country.isEmpty() && locale.language.isNotEmpty())
+        likelyRegion(locale).uppercase(Locale.ROOT) else locale.country.uppercase(Locale.ROOT)
     if (region && flags && country.length == 2 && country.all { it in 'A'..'Z' }) {
         return buildString { country.forEach { appendCodePoint(0x1F1E6 + (it - 'A')) } } to true
     }

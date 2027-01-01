@@ -27,6 +27,7 @@ import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import ing.fuyaoskyrocket.ui.AppSpacing
@@ -76,15 +77,25 @@ fun <T : Any> FuyaoChoicePreference(
     modifier: Modifier = Modifier,
 ) = ChoicePreference(title, selected, options, onSelected, modifier, materialIcon)
 
+/** Options that carry a marker need the same leading slot on the selected row and in the sheet. */
+@Composable
+fun <T : Any> FuyaoChoicePreference(
+    title: String, selected: T, options: List<AppPreferenceOption<T>>,
+    onSelected: (T, FocusRequester) -> Unit, optionLeading: @Composable (T) -> Unit,
+    modifier: Modifier = Modifier, enabled: Boolean = true,
+) = ChoicePreference(title, selected, options, onSelected, modifier,
+    optionLeading = optionLeading, enabled = enabled)
+
 @Composable
 internal fun <T : Any> ChoicePreference(
     title: String, selected: T, options: List<AppPreferenceOption<T>>,
     onSelected: (T, FocusRequester) -> Unit, modifier: Modifier = Modifier,
-    materialIcon: ImageVector? = null, preview: (@Composable (T) -> Unit)? = null,
+    materialIcon: ImageVector? = null, optionLeading: (@Composable (T) -> Unit)? = null,
+    enabled: Boolean = true, preview: (@Composable (T) -> Unit)? = null,
 ) {
     require(options.isNotEmpty() && options.map { it.value }.distinct().size == options.size)
     require(options.any { it.value == selected })
-    if (preview == null && options.size <= skin.inlineChoiceLimit &&
+    if (optionLeading == null && preview == null && options.size <= skin.inlineChoiceLimit &&
         options.all { it.summary == null && it.section == null }) {
         skin.RenderInlineChoice(title, options.map { it.title }, options.indexOfFirst { it.value == selected },
             modifier, materialIcon) { index, trigger ->
@@ -103,13 +114,17 @@ internal fun <T : Any> ChoicePreference(
         title = title,
         summary = listOfNotNull(current.title, current.summary).joinToString("\n"),
         summaryMaxLines = Int.MAX_VALUE,
-        modifier = modifier.focusRequester(keyboardFocus.trigger),
-        onClick = {
+        modifier = if (enabled) modifier.focusRequester(keyboardFocus.trigger) else modifier.semantics { disabled() },
+        onClick = if (!enabled) null else ({
             pending = null
             keyboardFocus.open(inputMode.inputMode)
             visible = true
+        }),
+        leading = when {
+            optionLeading != null -> ({ optionLeading(selected) })
+            preview != null -> ({ LiveThumbnail { preview(selected) } })
+            else -> preferenceLeading(materialIcon)
         },
-        leading = if (preview == null) preferenceLeading(materialIcon) else ({ LiveThumbnail { preview(selected) } }),
         trailing = if (continuousRows || skin.segmented) null else {
             {
                 FuyaoIcon(
@@ -120,6 +135,12 @@ internal fun <T : Any> ChoicePreference(
             }
         },
     )
+    LaunchedEffect(enabled) {
+        if (!enabled) {
+            pending = null
+            visible = false
+        }
+    }
     FuyaoScrollableSheet(
         titleInset = choiceSheetTextInset(),
         visible = visible,
@@ -127,7 +148,7 @@ internal fun <T : Any> ChoicePreference(
         onDismiss = { visible = false },
         onDismissFinished = {
             // ASVS 2.3.1: close the outgoing window before committing the choice.
-            val choice = pending?.takeIf { it.value != selected }
+            val choice = pending?.takeIf { enabled && it.value != selected && options.any { row -> row.value == it.value } }
             pending = null
             keyboardFocus.close(scope, restore = true)
             choice?.let { onSelected(it.value, keyboardFocus.trigger) }
@@ -192,9 +213,11 @@ internal fun <T : Any> ChoicePreference(
                         }
                     }
                     val focus = Modifier.focusChoiceOnOpen(firstChoice == option.value)
-                    val leading: (@Composable () -> Unit)? = if (preview == null) null else ({
-                        LiveThumbnail { preview(option.value) }
-                    })
+                    val leading: (@Composable () -> Unit)? = when {
+                        optionLeading != null -> ({ optionLeading(option.value) })
+                        preview != null -> ({ LiveThumbnail { preview(option.value) } })
+                        else -> null
+                    }
                     val row = if (skin.segmented) focus.padding(horizontal = ChoiceSheetOuterInset) else focus
                     skin.RadioRow(option.title, option.summary, option.value == selected, choose, row, leading)
                 }

@@ -2019,7 +2019,7 @@
         "Color": "",
         "Locale": "AppReorderRow、AppDragSurface",
         "Photos": "",
-        "Keyboard": "ReorderRows"
+        "Keyboard": "输入方案排序行"
       },
       "themes": {
         "ECLAIR": "共享：原版行拖动",
@@ -2035,7 +2035,7 @@
         "MIUIX": "共享：拖动适配",
         "MOCHI": "共享：拖动适配"
       },
-      "check": "仅拖动手柄起拖，保留无障碍等价动作"
+      "check": "仅手柄起拖，保留无障碍操作。带摘要的排序行支持跨行拖动和边缘滚动，取消不提交。"
     },
     {
       "id": "FuyaoRowAffordance",
@@ -2988,7 +2988,7 @@
         "Color": "",
         "Locale": "AppChoicePreference",
         "Photos": "SettingsChoiceRow",
-        "Keyboard": "OverlayDropdownPreference"
+        "Keyboard": "单选设置和语言选项"
       },
       "themes": {
         "ECLAIR": "EclairChoiceContent",
@@ -3063,7 +3063,7 @@
       "hosts": {
         "Photos": "本应用语言",
         "Color": "本应用语言",
-        "Keyboard": "界面语言",
+        "Keyboard": "界面语言、输入语言和词库语言",
         "Locale": "界面语言与语言列表"
       },
       "themes": {
@@ -3080,7 +3080,7 @@
         "MIUIX": "主题色块内的语言或地区标记",
         "MOCHI": "主题色块内的语言或地区标记"
       },
-      "check": "语言码、脚本和地区正确。只对有效的两字母地区使用可选旗帜，数字地区回退语言标记。固定占位，日夜均清晰，读屏不重复。"
+      "check": "语言码、脚本和地区正确。旗帜只使用两字母地区。纯语言标签用 ICU 补足显示地区，数字地区保留语言标记。固定占位，日夜均清晰，读屏不重复。"
     },
     {
       "id": "FuyaoSliderPreference",
@@ -4221,7 +4221,7 @@
         "Color": "",
         "Locale": "",
         "Photos": "",
-        "Keyboard": ""
+        "Keyboard": "输入方案排序列表"
       },
       "themes": {
         "ECLAIR": "共享：排序行联动",

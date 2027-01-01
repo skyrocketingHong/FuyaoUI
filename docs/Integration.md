@@ -124,6 +124,8 @@ CI signs after compilation and checks the manifest, certificate, ABI set, debug 
 
 `FuyaoApp`, `FuyaoSettings`, and `SettingsPages.rows(entry).Content()` place **App language** first under Personalization. In custom layouts, add `Item(SettingsItem.Language)` or `FuyaoAppLanguagePreference()` once. The row hides automatically if the host declares fewer than two languages—translations from dependency libraries never add extra options.
 
+Use `FuyaoAppLanguagePreference(showRegionFlags = true)` to show regional flags. A language without a region uses the likely region from ICU for its marker only. The stored tag stays unchanged. Supply `FuyaoLocaleBadge` through `optionLeading` in `FuyaoChoicePreference` to mark the current value and each option in a language list. The selection takes effect after the sheet closes.
+
 1. Declare shipped locales in `res/xml/locales_config.xml`:
 
 ```xml
@@ -195,3 +197,5 @@ For a closing preview, keep `deleteViewport` on the container shared by the imag
 In native grids disable Compose recording with `privateContent = true`, verify the binding before calling `captureView(id, child, privateContent)`, and forward pixel scroll deltas. Always use true for private data. Each viewport supports three concurrent full effects. Burn, Plume and heat require hardware acceleration on Android 13 or newer. Disabling system animation removes the row immediately.
 
 Group keyed reorder rows in `FuyaoReorderGroup`. Check reversal, cancellation, one-step moves, accessibility actions and undo on the Catalog rows page.
+
+For multi-row dragging, pass the page scroll state and its content padding to `FuyaoReorderGroup`. Attach its viewport modifier to the scrolling page. Use `FuyaoReorderRow` with a stable key, summary and leading grip. The grip handles drag and accessibility actions independently of taps and long presses on the row. Apply the relative move once on release. Cancellation leaves the order unchanged.

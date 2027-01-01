@@ -5,11 +5,18 @@ import androidx.compose.animation.core.*
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.onPlaced
-import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.zIndex
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.*
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.gestures.verticalDrag
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
@@ -86,19 +93,51 @@ fun FuyaoListRow(
     }
 }
 
-private class ReorderItem {
-    var top = 0f
-    var height = 0f
-    val offset = Animatable(0f)
-    var drag by mutableStateOf<Float?>(null)
+internal data class ReorderSlot(val top: Float, val height: Float) {
+    val middle get() = top + height / 2
+    val bottom get() = top + height
 }
 
-private class ReorderGroup {
+/** Compare the leading edge with each neighbour's centre, including the gaps between rows. */
+internal fun reorderDestination(slots: List<ReorderSlot>, from: Int, distance: Float): Int {
+    val source = slots[from]
+    var target = from
+    if (distance > 0f) {
+        while (target < slots.lastIndex && source.bottom + distance >= slots[target + 1].middle) target++
+    } else if (distance < 0f) {
+        while (target > 0 && source.top + distance <= slots[target - 1].middle) target--
+    }
+    return target
+}
+
+internal fun reorderTravel(slots: List<ReorderSlot>, from: Int, to: Int): Float =
+    if (to > from) slots[to].bottom - slots[from].bottom else slots[to].top - slots[from].top
+
+/** The speed ramps up inside the visible edge band, independently of the display refresh rate. */
+internal fun reorderScroll(pointer: Float, top: Float, bottom: Float, band: Float, maxDelta: Float): Float {
+    val edge = minOf(band, (bottom - top) / 2)
+    if (edge <= 0f) return 0f
+    return when {
+        pointer < top + edge -> -maxDelta * ((top + edge - pointer) / edge).coerceAtMost(1f)
+        pointer > bottom - edge -> maxDelta * ((pointer - bottom + edge) / edge).coerceAtMost(1f)
+        else -> 0f
+    }
+}
+
+private class ReorderGoal(val shift: Float, val start: Float? = null, val velocity: Float? = null)
+
+private class ReorderItem {
+    var coordinates: LayoutCoordinates? = null
+    val offset = Animatable(0f)
+    var drag by mutableStateOf<Float?>(null)
+    var goal by mutableStateOf(ReorderGoal(0f))
+}
+
+private class ReorderGroup(val scroll: ScrollState? = null) {
     val rows = mutableListOf<ReorderItem>()
-    var displaced by mutableStateOf<ReorderItem?>(null)
-    var shift by mutableFloatStateOf(0f)
-    fun neighbor(row: ReorderItem, direction: Int) = rows.filter { (it.top - row.top) * direction > 0 }
-        .minByOrNull { kotlin.math.abs(it.top - row.top) }
+    var active: ReorderItem? = null
+    var viewport: LayoutCoordinates? = null
+    var padding: PaddingValues = PaddingValues()
 }
 
 private val LocalReorder = compositionLocalOf<ReorderGroup?> { null }
@@ -109,90 +148,224 @@ fun FuyaoReorderGroup(content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalReorder provides remember { ReorderGroup() }, content = content)
 }
 
-/** Only the handle owns drag. The caller decides if and where to move the stable row. */
+/** Apply the returned modifier to the scrolling viewport. The padding only defines its usable edges. */
+@Composable
+fun FuyaoReorderGroup(
+    scrollState: ScrollState, contentPadding: PaddingValues, content: @Composable (Modifier) -> Unit
+) {
+    val group = remember(scrollState) { ReorderGroup(scrollState) }
+    SideEffect { group.padding = contentPadding }
+    CompositionLocalProvider(LocalReorder provides group) {
+        content(Modifier.onGloballyPositioned { group.viewport = it })
+    }
+}
+
+/** The caller commits one relative move when the handle is released, never while crossing rows. */
 @Composable
 fun FuyaoReorderRow(title: String, handle: String, up: String, down: String,
-                    canMoveUp: Boolean, canMoveDown: Boolean, move: (Int) -> Unit) {
+                    canMoveUp: Boolean, canMoveDown: Boolean, move: (Int) -> Unit) =
+    FuyaoReorderRow(title, handle, up, down, canMoveUp, canMoveDown, Modifier, move = move)
+
+/** A leading grip owns immediate dragging. The default trailing sort icon retains long-press activation. */
+@Composable
+fun FuyaoReorderRow(
+    title: String, handle: String, up: String, down: String, canMoveUp: Boolean, canMoveDown: Boolean,
+    modifier: Modifier, summary: String? = null, leadingHandle: (@Composable () -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null, move: (Int) -> Unit,
+) {
     val latest by rememberUpdatedState(move)
     val row = remember { ReorderItem() }
     val group = LocalReorder.current ?: remember { ReorderGroup() }
     val scope = rememberCoroutineScope()
     val motion = LocalAppMotionEnabled.current
     val duration = rowMotionMillis()
+    val immediate = leadingHandle != null
     DisposableEffect(group, row) {
         group.rows.add(row)
-        onDispose {
-            group.rows.remove(row)
-            if (group.displaced === row || row.drag != null) group.displaced = null
-        }
+        onDispose { group.rows.remove(row) }
     }
     val actions = buildList {
         if (canMoveUp) add(CustomAccessibilityAction(up) { latest(-1); true })
         if (canMoveDown) add(CustomAccessibilityAction(down) { latest(1); true })
     }
-    LaunchedEffect(group.displaced === row, motion) {
-        val target = if (group.displaced === row) group.shift else 0f
-        if (motion) row.offset.animateTo(target, tween(duration, easing = EaseInOut))
-        else row.offset.snapTo(0f)
+    val goal = row.goal
+    LaunchedEffect(goal, motion) {
+        if (!motion) {
+            row.offset.snapTo(goal.shift)
+        } else {
+            goal.start?.let { row.offset.snapTo(it) }
+            if (goal.velocity != null) {
+                row.offset.animateTo(0f, spring(
+                    dampingRatio = AppMotion.ReturnDampingRatio,
+                    stiffness = AppMotion.ReturnStiffness,
+                    visibilityThreshold = AppMotion.PixelThreshold,
+                ), initialVelocity = goal.velocity)
+            } else row.offset.animateTo(goal.shift, tween(duration, easing = EaseInOut))
+        }
     }
-    val frame = Modifier.onPlaced {
-        row.top = it.positionInParent().y
-        row.height = it.size.height.toFloat()
-    }.zIndex(if (row.drag != null || row.offset.isRunning) 1f else 0f).graphicsLayer {
-        translationY = if (motion) row.drag ?: row.offset.value else 0f
+    val raised by remember { derivedStateOf { row.drag != null || row.offset.isRunning } }
+    val frame = Modifier.onPlaced { row.coordinates = it }.zIndex(if (raised) 1f else 0f).graphicsLayer {
+        translationY = row.drag ?: if (motion) row.offset.value else row.goal.shift
     }
-    FuyaoPreference(title, modifier = frame, trailing = {
-        Box(Modifier.size(48.dp).focusable().semantics {
+    val grip: @Composable () -> Unit = {
+        Box(Modifier.size(48.dp).focusable().semantics(mergeDescendants = true) {
             contentDescription = handle
             customActions = actions
-        }.pointerInput(canMoveUp, canMoveDown, motion) {
+            if (actions.isEmpty()) disabled()
+        }.pointerInput(group, canMoveUp, canMoveDown, immediate, motion) {
+            if (!canMoveUp && !canMoveDown) return@pointerInput
             val tracker = VelocityTracker()
-            var step = 0
-            fun settle(commit: Boolean) {
-                val distance = row.drag ?: return
-                val delta = if (commit) step else 0
-                val other = group.displaced
-                val travel = if (delta == 0) 0f else if (other == null) delta * row.height
-                    else if (delta > 0) other.top + other.height - row.top - row.height else other.top - row.top
-                val speed = if (commit) tracker.calculateVelocity().y else 0f
-                group.displaced = null
-                row.drag = null
-                if (delta != 0) {
-                    if (other != null) scope.launch { other.offset.snapTo(other.offset.value - group.shift) }
-                    latest(delta)
-                }
-                if (motion) scope.launch {
-                    row.offset.snapTo(distance - travel)
-                    row.offset.animateTo(0f, spring(dampingRatio = 1f, stiffness = 300f), initialVelocity = speed)
+            var gesture: ReorderDrag? = null
+            var autoScroll: Job? = null
+            fun begin(handleY: Float) {
+                if (group.active != null) return
+                val drag = ReorderDrag.start(group, row, canMoveUp, canMoveDown) ?: return
+                group.active = row
+                gesture = drag
+                tracker.resetTracking()
+                drag.pointer += handleY - size.height / 2f
+                val origin = drag.pointer
+                val scroll = group.scroll ?: return
+                val band = AppMotion.ReorderEdgeZone.toPx()
+                val speed = AppMotion.ReorderMaxSpeed.toPx()
+                val slop = viewConfiguration.touchSlop
+                autoScroll = scope.launch {
+                    var moving = false
+                    var last = withFrameNanos { it }
+                    while (gesture === drag) {
+                        val now = withFrameNanos { it }
+                        val seconds = ((now - last) / 1e9f).coerceIn(0f, .05f)
+                        last = now
+                        if (!moving && kotlin.math.abs(drag.pointer - origin) < slop) continue
+                        moving = true
+                        val viewport = group.viewport?.takeIf { it.isAttached } ?: continue
+                        val bounds = viewport.boundsInWindow()
+                        val top = bounds.top + group.padding.calculateTopPadding().toPx()
+                        val bottom = bounds.bottom - group.padding.calculateBottomPadding().toPx()
+                        val step = reorderScroll(drag.pointer, top, bottom, band, speed * seconds)
+                        val available = drag.clampStep(step)
+                        if (available != 0f) drag.move(scroll.dispatchRawDelta(available))
+                    }
                 }
             }
+            fun update(dy: Float, time: Long) {
+                val drag = gesture ?: return
+                drag.pointer += dy
+                tracker.addPosition(time, androidx.compose.ui.geometry.Offset(0f, drag.pointer))
+                drag.move(dy)
+            }
+            fun settle(commit: Boolean) {
+                val drag = gesture ?: return
+                gesture = null
+                autoScroll?.cancel()
+                group.active = null
+                val velocity = if (commit && motion) tracker.calculateVelocity().y else 0f
+                val delta = drag.finish(commit, velocity)
+                if (delta != 0) latest(delta)
+            }
             try {
-                detectDragGesturesAfterLongPress(
-                    onDragStart = {
-                        tracker.resetTracking()
-                        step = 0
-                        row.drag = row.offset.value
-                        scope.launch { row.offset.stop() }
-                    },
+                if (immediate) {
+                    awaitEachGesture {
+                        val downEvent = awaitFirstDown(requireUnconsumed = false)
+                        downEvent.consume()
+                        begin(downEvent.position.y)
+                        val completed = verticalDrag(downEvent.id) { change ->
+                            update(change.position.y - change.previousPosition.y, change.uptimeMillis)
+                            change.consume()
+                        }
+                        settle(completed)
+                    }
+                } else detectDragGesturesAfterLongPress(
+                    onDragStart = { begin(it.y) },
                     onDragEnd = { settle(true) },
                     onDragCancel = { settle(false) },
-                    onDrag = { change, delta ->
-                        change.consume()
-                        val distance = (row.drag ?: 0f) + delta.y
-                        tracker.addPosition(change.uptimeMillis, androidx.compose.ui.geometry.Offset(0f, distance))
-                        val direction = if (distance < 0) -1 else 1
-                        val allowed = if (direction < 0) canMoveUp else canMoveDown
-                        val other = group.neighbor(row, direction)
-                        val stride = other?.let { kotlin.math.abs(it.top - row.top) } ?: row.height
-                        row.drag = if (allowed) distance.coerceIn(-stride, stride) else 0f
-                        step = if (allowed && kotlin.math.abs(distance) > stride / 2) direction else 0
-                        group.shift = if (direction > 0) -stride else stride + row.height - (other?.height ?: row.height)
-                        group.displaced = other.takeIf { step != 0 }
-                    },
+                    onDrag = { change, delta -> change.consume(); update(delta.y, change.uptimeMillis) },
                 )
             } finally { settle(false) }
-        }, contentAlignment = Alignment.Center) { AppSymbolIcon(AppSymbol.Sort, null) }
-    })
+        }, contentAlignment = Alignment.Center) {
+            if (leadingHandle != null) leadingHandle() else AppSymbolIcon(AppSymbol.Sort, null)
+        }
+    }
+    val end: (@Composable () -> Unit)? = when {
+        immediate -> trailing
+        trailing == null -> grip
+        else -> ({ Row(verticalAlignment = Alignment.CenterVertically) { grip(); trailing() } })
+    }
+    FuyaoPreference(title, modifier = frame.then(modifier), summary = summary,
+        leading = if (immediate) grip else null, trailing = end)
+}
+
+/** Freeze layout geometry only for the duration of a drag. Scrolling contributes the actual consumed pixels. */
+private class ReorderDrag(
+    private val group: ReorderGroup,
+    private val rows: List<ReorderItem>,
+    private val slots: List<ReorderSlot>,
+    private val from: Int, private val first: Int, private val last: Int
+) {
+    private val active = rows[from]
+    // A standalone row has no neighbour geometry. Preserve its one-step callback in either direction.
+    private val standalone = rows.size == 1
+    private fun travel(to: Int) =
+        if (standalone) (to - from) * slots[from].height else reorderTravel(slots, from, to)
+    private val min = travel(first)
+    private val max = travel(last)
+    private var target = from
+    var pointer = slots[from].middle
+    private var distance = active.offset.value.coerceIn(min, max)
+
+    init { active.drag = distance }
+
+    fun clampStep(delta: Float) = (distance + delta).coerceIn(min, max) - distance
+
+    fun move(delta: Float) {
+        distance += clampStep(delta)
+        active.drag = distance
+        val next = when {
+            !standalone -> reorderDestination(slots, from, distance)
+            distance > slots[from].height / 2 -> from + 1
+            distance < -slots[from].height / 2 -> from - 1
+            else -> from
+        }.coerceIn(first, last)
+        if (next == target) return
+        target = next
+        rows.forEachIndexed { i, item ->
+            val shift = when {
+                i > from && i <= target -> slots[from].top - slots[from + 1].top
+                i < from && i >= target -> slots[from].bottom - slots[from - 1].bottom
+                else -> 0f
+            }
+            if (item.goal.shift != shift) item.goal = ReorderGoal(shift)
+        }
+    }
+
+    fun finish(commit: Boolean, velocity: Float): Int {
+        val valid = commit && group.rows.size == rows.size && group.rows.toSet() == rows.toSet()
+        val to = if (valid) target else from
+        for (item in rows) {
+            val shift = item.goal.shift
+            if (shift != 0f) item.goal = ReorderGoal(0f, item.offset.value - if (valid) shift else 0f)
+        }
+        active.goal = ReorderGoal(0f, distance - travel(to), velocity)
+        active.drag = null
+        return to - from
+    }
+
+    companion object {
+        fun start(group: ReorderGroup, active: ReorderItem, up: Boolean, down: Boolean): ReorderDrag? {
+            val measured = group.rows.map { item ->
+                val coords = item.coordinates?.takeIf { it.isAttached && it.size.height > 0 } ?: return null
+                item to ReorderSlot(coords.positionInWindow().y, coords.size.height.toFloat())
+            }.sortedBy { it.second.top }
+            val rows = measured.map { it.first }
+            val from = rows.indexOf(active)
+            if (from < 0) return null
+            val multi = group.scroll != null && rows.size > 1
+            val first = if (multi) 0 else if (rows.size == 1) -1 else maxOf(0, from - 1)
+            val last = if (multi) rows.lastIndex else if (rows.size == 1) 1 else minOf(rows.lastIndex, from + 1)
+            return ReorderDrag(group, rows, measured.map { it.second }, from,
+                if (up) first else from, if (down) last else from)
+        }
+    }
 }
 
 @Composable

@@ -124,6 +124,8 @@ CI 在编译结束后按包分别签名，并检查真实清单、证书、ABI�
 
 `FuyaoApp`、`FuyaoSettings` 与 `SettingsPages.rows(entry).Content()` 默认把“界面语言”放在个性化分组首位。自定义布局中使用 `Item(SettingsItem.Language)` 或 `FuyaoAppLanguagePreference()`（每页仅放一处）。若宿主声明的语言少于两种，该行自动隐藏；依赖库自带的翻译不会混入选项。
 
+使用 `FuyaoAppLanguagePreference(showRegionFlags = true)` 显示地区旗帜。对于没有地区的语言，徽标使用 ICU 推荐的地区，保存时沿用原标签。业务语言列表可在 `FuyaoChoicePreference` 的 `optionLeading` 中调用 `FuyaoLocaleBadge`。选项和当前值共用标记，关闭选择面板后再提交。
+
 1. 在 `res/xml/locales_config.xml` 中声明应用交付的语言：
 
 ```xml
@@ -195,3 +197,5 @@ python3 tools/test_upstream.py
 原生网格在绑定行中用 `privateContent = true` 禁止 Compose 录制，核实当前绑定后用 `captureView(id, child, privateContent)` 指定该行是否允许截图，滚动回调传入实际像素增量。私密内容始终传 `true`。每个视口最多同时播放三个完整效果。燃烧、焰羽与热浪要求 Android 13 及硬件加速。系统关闭动画时直接移除。
 
 稳定键排序行放入 `FuyaoReorderGroup`。在 Catalog 的列表页验证反向拖动、取消、单步移动、无障碍操作和撤销。
+
+需要跨多行拖动时，给 `FuyaoReorderGroup` 传入页面滚动状态和内容内距，将返回的修饰符挂到滚动页面。为 `FuyaoReorderRow` 设置稳定键、摘要和前置手柄。手柄单独处理拖动和辅助功能操作，行正文可处理点按和长按。松手时只提交一次相对移动，取消时顺序保持不变。

@@ -182,7 +182,7 @@ internal fun Sample(id: String) {
             "Languages" -> {
                 var choice by rememberSaveable { mutableStateOf<String?>(null) }
                 val languages = listOf("zh-CN", "en", "ja", "pt-BR")
-                FuyaoSettingsGroup("") { FuyaoAppLanguagePreference(languages, choice) { choice = it } }
+                FuyaoSettingsGroup("") { FuyaoAppLanguagePreference(languages, choice, showRegionFlags = true) { choice = it } }
                 FlowRow(Modifier.padding(horizontal = inset), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     languages.forEach { FuyaoLocaleBadge(it, true, false) }
                 }
