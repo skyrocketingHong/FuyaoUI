@@ -21,7 +21,8 @@
       "MATERIAL_YOU": "共享：系统启动屏与首帧交接",
       "MATERIAL3_EXPRESSIVE": "共享：系统启动屏与首帧交接",
       "MIUIX": "共享：系统启动屏与首帧交接",
-      "MOCHI": "共享：系统启动屏与首帧交接"
+      "MOCHI": "共享：系统启动屏与首帧交接",
+      "MIUIX_OS4": "共享：系统启动屏与首帧交接"
     },
     "check": "冷启动和新建窗口的温启动显示本应用图标。零时长不额外等待，热恢复和配置重建不重播，外部入口仅处理一次。"
   },
@@ -47,9 +48,10 @@
       "MATERIAL_YOU": "MaterialTheme",
       "MATERIAL3_EXPRESSIVE": "MaterialExpressiveTheme",
       "MIUIX": "MiuixTheme",
-      "MOCHI": "MochiHostTheme 与原生配色、字阶和形状"
+      "MOCHI": "MochiHostTheme 与原生配色、字阶和形状",
+      "MIUIX_OS4": "Miuix OS4 共用 MiuixTheme 配色与字阶，使用悬浮导航和玻璃弹层"
     },
-    "check": "五个应用都能切换 12 套风格。保留路由、已选项和草稿，核对栏位、分组和日夜文字对比度。"
+    "check": "五个应用都能切换 13 套风格。Miuix 与 Miuix OS4 各自按稳定标识恢复，API 33 以下核对 OS4 的原生 Miuix 回退。保留路由、已选项和草稿，核对栏位、分组和日夜文字对比度。"
   },
   "FuyaoAppearanceHost": {
     "group": "主题",
@@ -73,7 +75,8 @@
       "MATERIAL_YOU": "共享：宿主偏好",
       "MATERIAL3_EXPRESSIVE": "共享：宿主偏好",
       "MIUIX": "共享：宿主偏好",
-      "MOCHI": "共享：宿主偏好"
+      "MOCHI": "共享：宿主偏好",
+      "MIUIX_OS4": "共享：宿主偏好"
     },
     "check": "恢复已保存的风格、色板和动效。未知偏好在无关编辑时保持原值，组件对照不写宿主偏好。"
   },
@@ -99,7 +102,8 @@
       "MATERIAL_YOU": "适配：颜色揭示",
       "MATERIAL3_EXPRESSIVE": "适配：颜色揭示",
       "MIUIX": "适配：主题过渡",
-      "MOCHI": "适配：主题过渡"
+      "MOCHI": "适配：主题过渡",
+      "MIUIX_OS4": "适配：主题过渡"
     },
     "check": "减少动效时即时切换，不重启业务"
   },
@@ -125,7 +129,8 @@
       "MATERIAL_YOU": "系统语义色",
       "MATERIAL3_EXPRESSIVE": "系统语义色",
       "MIUIX": "surface",
-      "MOCHI": "宿主统一管理明暗与透明系统栏"
+      "MOCHI": "宿主统一管理明暗与透明系统栏",
+      "MIUIX_OS4": "surface"
     },
     "check": "状态栏和窗口标题栏取并集。年代主题的系统栏不透出正文，上下图标分别匹配背景。"
   },
@@ -151,7 +156,8 @@
       "MATERIAL_YOU": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
       "MATERIAL3_EXPRESSIVE": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
       "MIUIX": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
-      "MOCHI": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱"
+      "MOCHI": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "MIUIX_OS4": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱"
     },
     "check": "使用真实 PCM 验证 6 至 36 个频段、起音、增益、门限、暂停、弹簧、改色和复位。离页停止分析与采集，逐帧数据不触发页面重组。"
   },
@@ -177,7 +183,8 @@
       "MATERIAL_YOU": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
       "MATERIAL3_EXPRESSIVE": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
       "MIUIX": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
-      "MOCHI": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱"
+      "MOCHI": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱",
+      "MIUIX_OS4": "AppleLikeWavesKotlin 的 Voice Glow、主题色与原生频谱"
     },
     "check": "使用真实 PCM 验证 6 至 36 个频段、起音、增益、门限、暂停、弹簧、改色和复位。离页停止分析与采集，逐帧数据不触发页面重组。"
   },
@@ -203,7 +210,8 @@
       "MATERIAL_YOU": "Text",
       "MATERIAL3_EXPRESSIVE": "Text",
       "MIUIX": "Text",
-      "MOCHI": "Mochi Text，富文本保留 BasicText 与原始标注"
+      "MOCHI": "Mochi Text，富文本保留 BasicText 与原始标注",
+      "MIUIX_OS4": "Text"
     },
     "check": "切换年代系统字体，核对中英文预览、标题、列表、输入、弹层与重启恢复。中文缺字使用系统回退"
   },
@@ -229,7 +237,8 @@
       "MATERIAL_YOU": "Icon",
       "MATERIAL3_EXPRESSIVE": "Icon",
       "MIUIX": "Icon + Symbol",
-      "MOCHI": "共享矢量与 Mochi 前景色"
+      "MOCHI": "共享矢量与 Mochi 前景色",
+      "MIUIX_OS4": "Icon + Symbol"
     },
     "check": "缺图形时采用同义文字，图标动作有可访问名称"
   },
@@ -255,7 +264,8 @@
       "MATERIAL_YOU": "Surface",
       "MATERIAL3_EXPRESSIVE": "Surface",
       "MIUIX": "主题背景或 Card",
-      "MOCHI": "MochiSurface"
+      "MOCHI": "MochiSurface",
+      "MIUIX_OS4": "Miuix Surface"
     },
     "check": "同一表面仅绘制一次背景"
   },
@@ -281,7 +291,8 @@
       "MATERIAL_YOU": "Card",
       "MATERIAL3_EXPRESSIVE": "Card",
       "MIUIX": "Card",
-      "MOCHI": "MochiSurface 连续曲率圆角"
+      "MOCHI": "MochiSurface 连续曲率圆角",
+      "MIUIX_OS4": "Card"
     },
     "check": "外轮廓统一裁切反馈，避免嵌套背景"
   },
@@ -307,7 +318,8 @@
       "MATERIAL_YOU": "HorizontalDivider",
       "MATERIAL3_EXPRESSIVE": "HorizontalDivider",
       "MIUIX": "HorizontalDivider",
-      "MOCHI": "MochiHorizontalDivider"
+      "MOCHI": "MochiHorizontalDivider",
+      "MIUIX_OS4": "HorizontalDivider"
     },
     "check": "首尾和列表缩进正确"
   },
@@ -333,7 +345,8 @@
       "MATERIAL_YOU": "Text",
       "MATERIAL3_EXPRESSIVE": "Text",
       "MIUIX": "Text",
-      "MOCHI": "Text"
+      "MOCHI": "Text",
+      "MIUIX_OS4": "Text"
     },
     "check": "状态不能只使用颜色"
   },
@@ -359,7 +372,8 @@
       "MATERIAL_YOU": "Badge",
       "MATERIAL3_EXPRESSIVE": "Badge",
       "MIUIX": "适配：标记或计数",
-      "MOCHI": "MochiBadge"
+      "MOCHI": "MochiBadge",
+      "MIUIX_OS4": "适配：标记或计数"
     },
     "check": "数值溢出与读屏不丢信息"
   },
@@ -385,7 +399,8 @@
       "MATERIAL_YOU": "Button",
       "MATERIAL3_EXPRESSIVE": "ExpressiveButton",
       "MIUIX": "Button",
-      "MOCHI": "MochiButton Filled"
+      "MOCHI": "MochiButton Filled",
+      "MIUIX_OS4": "Button"
     },
     "check": "按下、聚焦、禁用、忙碌只提交一次"
   },
@@ -411,7 +426,8 @@
       "MATERIAL_YOU": "FilledTonalButton",
       "MATERIAL3_EXPRESSIVE": "FilledTonalButton",
       "MIUIX": "适配：Button",
-      "MOCHI": "MochiButton Tonal"
+      "MOCHI": "MochiButton Tonal",
+      "MIUIX_OS4": "适配：Button"
     },
     "check": "次级操作有底色，与主操作层级分明。窄屏和大字号下，多行文字居中。"
   },
@@ -437,7 +453,8 @@
       "MATERIAL_YOU": "OutlinedButton",
       "MATERIAL3_EXPRESSIVE": "OutlinedButton",
       "MIUIX": "替代：次级 Button",
-      "MOCHI": "MochiButton Outlined"
+      "MOCHI": "MochiButton Outlined",
+      "MIUIX_OS4": "Button 与连续圆角描边"
     },
     "check": "低对比度下保留可识别边界或完整文字"
   },
@@ -463,7 +480,8 @@
       "MATERIAL_YOU": "TextButton",
       "MATERIAL3_EXPRESSIVE": "TextButton",
       "MIUIX": "TextButton",
-      "MOCHI": "MochiButton Text"
+      "MOCHI": "MochiButton Text",
+      "MIUIX_OS4": "TextButton"
     },
     "check": "取消与破坏性操作不混淆"
   },
@@ -489,7 +507,8 @@
       "MATERIAL_YOU": "IconButton",
       "MATERIAL3_EXPRESSIVE": "ExpressiveIconButton",
       "MIUIX": "IconButton",
-      "MOCHI": "MochiIconButton Text"
+      "MOCHI": "MochiIconButton Text",
+      "MIUIX_OS4": "IconButton"
     },
     "check": "48 dp 命中区与图形尺寸分别验证"
   },
@@ -515,7 +534,8 @@
       "MATERIAL_YOU": "FilledTonalIconButton",
       "MATERIAL3_EXPRESSIVE": "FilledTonalIconButton",
       "MIUIX": "适配：IconButton",
-      "MOCHI": "MochiIconButton Tonal"
+      "MOCHI": "MochiIconButton Tonal",
+      "MIUIX_OS4": "适配：IconButton"
     },
     "check": "禁用时不响应，焦点可见"
   },
@@ -541,7 +561,8 @@
       "MATERIAL_YOU": "OutlinedIconButton",
       "MATERIAL3_EXPRESSIVE": "OutlinedIconButton",
       "MIUIX": "适配：IconButton",
-      "MOCHI": "MochiIconButton Outlined"
+      "MOCHI": "MochiIconButton Outlined",
+      "MIUIX_OS4": "适配：IconButton"
     },
     "check": "悬浮提示不替代读屏名称"
   },
@@ -567,7 +588,8 @@
       "MATERIAL_YOU": "FilledIconToggleButton",
       "MATERIAL3_EXPRESSIVE": "FilledIconToggleButton",
       "MIUIX": "适配：IconButton",
-      "MOCHI": "MochiIconButton 与共享切换语义"
+      "MOCHI": "MochiIconButton 与共享切换语义",
+      "MIUIX_OS4": "适配：IconButton"
     },
     "check": "使用同一控件切换，选中语义可读"
   },
@@ -593,7 +615,8 @@
       "MATERIAL_YOU": "IconButton",
       "MATERIAL3_EXPRESSIVE": "ExpressiveIconButton",
       "MIUIX": "GlassIconButton 或 IconButton",
-      "MOCHI": "MochiIconButton 叠加本页镜片，按压光照由公共宿主管理"
+      "MOCHI": "MochiIconButton 叠加本页镜片，按压光照由公共宿主管理",
+      "MIUIX_OS4": "共享按钮配合 GlassTopAppBarDefaults 顶栏材质"
     },
     "check": "图标与读屏标签同步。顶部玻璃默认开启，独立开关可持久化。切换底栏、模糊和动画不改变开关。私密页面只用安全底色，回退保留触控区。"
   },
@@ -619,7 +642,8 @@
       "MATERIAL_YOU": "FloatingActionButton",
       "MATERIAL3_EXPRESSIVE": "FloatingActionButton",
       "MIUIX": "适配：悬浮操作",
-      "MOCHI": "MochiButton 悬浮操作"
+      "MOCHI": "MochiButton 悬浮操作",
+      "MIUIX_OS4": "适配：悬浮操作"
     },
     "check": "避开底栏和键盘，没有明确主操作时不显示"
   },
@@ -645,7 +669,8 @@
       "MATERIAL_YOU": "TextField",
       "MATERIAL3_EXPRESSIVE": "TextField",
       "MIUIX": "TextField",
-      "MOCHI": "MochiTextField，状态式输入沿用宿主 BasicTextField"
+      "MOCHI": "MochiTextField，状态式输入沿用宿主 BasicTextField",
+      "MIUIX_OS4": "TextField"
     },
     "check": "切换主题、布局和输入法后保留组合文本、选区、校验及只读状态。敏感编辑区禁止采样。"
   },
@@ -671,7 +696,8 @@
       "MATERIAL_YOU": "适配：安全输入与主题标签",
       "MATERIAL3_EXPRESSIVE": "适配：安全输入与主题标签",
       "MIUIX": "适配：安全输入与主题标签",
-      "MOCHI": "适配：安全输入与主题标签"
+      "MOCHI": "适配：安全输入与主题标签",
+      "MIUIX_OS4": "适配：安全输入与主题标签"
     },
     "check": "全程掩码、禁用复制和剪切。切换主题时保留内存草稿，禁止进入可保存状态或界面采样。"
   },
@@ -697,7 +723,8 @@
       "MATERIAL_YOU": "TextField",
       "MATERIAL3_EXPRESSIVE": "TextField",
       "MIUIX": "TextField",
-      "MOCHI": "MochiTextField 与表单验证"
+      "MOCHI": "MochiTextField 与表单验证",
+      "MIUIX_OS4": "TextField"
     },
     "check": "切换主题保留宿主草稿、错误、焦点和输入类型。检查多行、提示、单位与下一字段操作。"
   },
@@ -723,7 +750,8 @@
       "MATERIAL_YOU": "SearchBar",
       "MATERIAL3_EXPRESSIVE": "SearchBar",
       "MIUIX": "SearchBar",
-      "MOCHI": "MochiSearchBar"
+      "MOCHI": "MochiSearchBar",
+      "MIUIX_OS4": "SearchBar"
     },
     "check": "输入随时可编辑，清除和退出分开。MD3、Miuix 仅对前台有焦点的新空结果反馈一次，关闭动画后图标静止。"
   },
@@ -749,7 +777,8 @@
       "MATERIAL_YOU": "IconButton",
       "MATERIAL3_EXPRESSIVE": "IconButton",
       "MIUIX": "适配：搜索清除",
-      "MOCHI": "适配：搜索清除"
+      "MOCHI": "适配：搜索清除",
+      "MIUIX_OS4": "适配：搜索清除"
     },
     "check": "清空查询不退出搜索"
   },
@@ -775,7 +804,8 @@
       "MATERIAL_YOU": "Switch 与连续拖动预览",
       "MATERIAL3_EXPRESSIVE": "Switch 与连续拖动预览",
       "MIUIX": "Switch",
-      "MOCHI": "MochiSwitch"
+      "MOCHI": "MochiSwitch",
+      "MIUIX_OS4": "Switch"
     },
     "check": "MD3 使用原生 Switch 与勾叉图标，拖动连续跟手，取消不提交，RTL 只镜像一次。"
   },
@@ -801,7 +831,8 @@
       "MATERIAL_YOU": "Checkbox",
       "MATERIAL3_EXPRESSIVE": "Checkbox",
       "MIUIX": "Checkbox",
-      "MOCHI": "MochiCheckbox"
+      "MOCHI": "MochiCheckbox",
+      "MIUIX_OS4": "Checkbox"
     },
     "check": "整行与控件合并语义，禁用不触发"
   },
@@ -827,7 +858,8 @@
       "MATERIAL_YOU": "RadioButton",
       "MATERIAL3_EXPRESSIVE": "RadioButton",
       "MIUIX": "RadioButton",
-      "MOCHI": "MochiRadioButton"
+      "MOCHI": "MochiRadioButton",
+      "MIUIX_OS4": "RadioButton"
     },
     "check": "同组互斥，方向键与读屏一致"
   },
@@ -853,7 +885,8 @@
       "MATERIAL_YOU": "Slider",
       "MATERIAL3_EXPRESSIVE": "Slider",
       "MIUIX": "Slider",
-      "MOCHI": "MochiSlider"
+      "MOCHI": "MochiSlider",
+      "MIUIX_OS4": "Slider"
     },
     "check": "拖动跟手，松手按契约提交，数值槽不跳动"
   },
@@ -879,7 +912,8 @@
       "MATERIAL_YOU": "FilterChip",
       "MATERIAL3_EXPRESSIVE": "FilterChip",
       "MIUIX": "适配：MiuixChip",
-      "MOCHI": "MochiChip"
+      "MOCHI": "MochiChip",
+      "MIUIX_OS4": "适配：MiuixChip"
     },
     "check": "筛选含义、顺序、清除保持一致"
   },
@@ -905,7 +939,8 @@
       "MATERIAL_YOU": "AssistChip",
       "MATERIAL3_EXPRESSIVE": "AssistChip",
       "MIUIX": "适配：MiuixChip",
-      "MOCHI": "MochiChip 与前置图标"
+      "MOCHI": "MochiChip 与前置图标",
+      "MIUIX_OS4": "适配：MiuixChip"
     },
     "check": "辅助动作有标签并可键盘激活"
   },
@@ -931,7 +966,8 @@
       "MATERIAL_YOU": "适配：锚定按钮",
       "MATERIAL3_EXPRESSIVE": "适配：锚定按钮",
       "MIUIX": "适配：下拉按钮",
-      "MOCHI": "MochiButton"
+      "MOCHI": "MochiButton",
+      "MIUIX_OS4": "适配：下拉按钮"
     },
     "check": "展开状态可读，取消后恢复焦点"
   },
@@ -957,7 +993,8 @@
       "MATERIAL_YOU": "Scaffold",
       "MATERIAL3_EXPRESSIVE": "Scaffold",
       "MIUIX": "Scaffold",
-      "MOCHI": "共享窗口测量与 Mochi 标题栏"
+      "MOCHI": "共享窗口测量与 Mochi 标题栏",
+      "MIUIX_OS4": "Scaffold"
     },
     "check": "安全区只消费一次。年代主题的独立详情页滚动后，上下系统栏内不出现列表内容，末项可达。"
   },
@@ -983,7 +1020,8 @@
       "MATERIAL_YOU": "共享：Column 滚动",
       "MATERIAL3_EXPRESSIVE": "共享：Column 滚动",
       "MIUIX": "scrollEndHaptic 与 overScrollVertical",
-      "MOCHI": "共享滚动视口和触边反馈"
+      "MOCHI": "共享滚动视口和触边反馈",
+      "MIUIX_OS4": "scrollEndHaptic 与 overScrollVertical"
     },
     "check": "页面按真实安全区滚动，首尾惯性触边调用 scrollEndHaptic。短页、恢复位置和持续顶住边缘不重复反馈。"
   },
@@ -1009,7 +1047,8 @@
       "MATERIAL_YOU": "共享：LazyColumn",
       "MATERIAL3_EXPRESSIVE": "共享：LazyColumn",
       "MIUIX": "scrollEndHaptic 与 overScrollVertical",
-      "MOCHI": "共享惰性列表和触边反馈"
+      "MOCHI": "共享惰性列表和触边反馈",
+      "MIUIX_OS4": "scrollEndHaptic 与 overScrollVertical"
     },
     "check": "稳定行键、末项可达、主题切换保留锚点。快速滚到首尾有一次触觉，Miuix 不叠加第二层回弹。"
   },
@@ -1035,7 +1074,8 @@
       "MATERIAL_YOU": "适配：标题或任务卡",
       "MATERIAL3_EXPRESSIVE": "适配：标题或任务卡",
       "MIUIX": "原生标题栏",
-      "MOCHI": "Mochi 大标题和导航标题"
+      "MOCHI": "Mochi 大标题和导航标题",
+      "MIUIX_OS4": "随滚动收起的单标题"
     },
     "check": "每页只有一个标题和一套必要操作"
   },
@@ -1061,7 +1101,8 @@
       "MATERIAL_YOU": "适配：Adaptive",
       "MATERIAL3_EXPRESSIVE": "适配：Adaptive",
       "MIUIX": "共享：单双栏",
-      "MOCHI": "共享：单双栏"
+      "MOCHI": "共享：单双栏",
+      "MIUIX_OS4": "共享：单双栏"
     },
     "check": "分离铰链留空，正文宽度由任务决定"
   },
@@ -1087,7 +1128,8 @@
       "MATERIAL_YOU": "共享：固定预览槽",
       "MATERIAL3_EXPRESSIVE": "共享：固定预览槽",
       "MIUIX": "共享：固定预览槽",
-      "MOCHI": "共享：固定预览槽"
+      "MOCHI": "共享：固定预览槽",
+      "MIUIX_OS4": "共享：固定预览槽"
     },
     "check": "预览内容由宿主管理，滚动与固定层不互相遮挡"
   },
@@ -1113,7 +1155,8 @@
       "MATERIAL_YOU": "ListItem",
       "MATERIAL3_EXPRESSIVE": "SegmentedListItem",
       "MIUIX": "BasicComponent、Miuix Text 和 Symbol.Next，主标题文字单独过渡",
-      "MOCHI": "MochiListRow，主标题文字单独过渡"
+      "MOCHI": "MochiListRow，主标题文字单独过渡",
+      "MIUIX_OS4": "BasicComponent、Miuix Text 和 Symbol.Next，主标题文字单独过渡"
     },
     "check": "单击详情行与实际目标标题配对，回到原列表位置。多选、禁用、外链及无目标操作不触发标题平移。"
   },
@@ -1139,7 +1182,8 @@
       "MATERIAL_YOU": "适配：单选行",
       "MATERIAL3_EXPRESSIVE": "适配：单选行",
       "MIUIX": "RadioButtonPreference",
-      "MOCHI": "MochiListRow 与 MochiRadioButton"
+      "MOCHI": "MochiListRow 与 MochiRadioButton",
+      "MIUIX_OS4": "BasicComponent 与单选语义"
     },
     "check": "按年代检查单选指示、按压反馈和文字间距。整行仅一个单选入口，附加操作独立。"
   },
@@ -1165,7 +1209,8 @@
       "MATERIAL_YOU": "共享：拖动适配",
       "MATERIAL3_EXPRESSIVE": "共享：拖动适配",
       "MIUIX": "共享：拖动适配",
-      "MOCHI": "共享：拖动适配"
+      "MOCHI": "共享：拖动适配",
+      "MIUIX_OS4": "共享：拖动适配"
     },
     "check": "仅手柄起拖，保留无障碍操作。带摘要的排序行支持跨行拖动和边缘滚动，取消不提交。"
   },
@@ -1191,7 +1236,8 @@
       "MATERIAL_YOU": "Icon",
       "MATERIAL3_EXPRESSIVE": "Icon",
       "MIUIX": "Icon",
-      "MOCHI": "Mochi 行箭头或共享图标"
+      "MOCHI": "Mochi 行箭头或共享图标",
+      "MIUIX_OS4": "Icon"
     },
     "check": "隐藏时释放焦点且不拦截触摸"
   },
@@ -1217,7 +1263,8 @@
       "MATERIAL_YOU": "替代：原生滚动反馈",
       "MATERIAL3_EXPRESSIVE": "替代：原生滚动反馈",
       "MIUIX": "VerticalScrollBar",
-      "MOCHI": "不适用，沿用原生无滚动条列表"
+      "MOCHI": "不适用，沿用原生无滚动条列表",
+      "MIUIX_OS4": "VerticalScrollBar"
     },
     "check": "读取原列表状态，不建立第二个滚动状态"
   },
@@ -1243,7 +1290,8 @@
       "MATERIAL_YOU": "PullToRefreshBox",
       "MATERIAL3_EXPRESSIVE": "PullToRefreshBox",
       "MIUIX": "PullToRefresh",
-      "MOCHI": "共享下拉手势与 MochiActivityIndicator"
+      "MOCHI": "共享下拉手势与 MochiActivityIndicator",
+      "MIUIX_OS4": "PullToRefresh"
     },
     "check": "刷新不清除草稿，保留非手势入口"
   },
@@ -1269,7 +1317,8 @@
       "MATERIAL_YOU": "滚入正文分层渐进模糊，避免与原生效果重复",
       "MATERIAL3_EXPRESSIVE": "滚入正文分层渐进模糊，避免与原生效果重复",
       "MIUIX": "滚入正文分层渐进模糊，避免与原生效果重复",
-      "MOCHI": "Mochi 原生渐进模糊，按滚入距离衰减，禁用原生硬边"
+      "MOCHI": "Mochi 原生渐进模糊，按滚入距离衰减，禁用原生硬边",
+      "MIUIX_OS4": "滚入正文分层渐进模糊，避免与原生效果重复"
     },
     "check": "滚入后从状态栏最上沿保持强模糊，向正文减弱至零。中段停住不消失，回顶归零。标题、操作与固定预览清晰，关闭采样后不叠字。"
   },
@@ -1295,7 +1344,8 @@
       "MATERIAL_YOU": "AndroidX 导航与主题转场",
       "MATERIAL3_EXPRESSIVE": "AndroidX 导航与主题转场",
       "MIUIX": "AndroidX 导航与主题转场",
-      "MOCHI": "AndroidX 导航与主题转场"
+      "MOCHI": "AndroidX 导航与主题转场",
+      "MIUIX_OS4": "AndroidX 导航与主题转场"
     },
     "check": "字符串路由和类型化路由共用真实返回栈。普通页面与共享元素页面遵循同一返回偏好。缩放围绕触点收圆，松手后保留 200 ms 滑出。半滑取消保留草稿、列表和焦点，完整返回只退一层。"
   },
@@ -1321,7 +1371,8 @@
       "MATERIAL_YOU": "底栏或侧栏",
       "MATERIAL3_EXPRESSIVE": "底栏或侧栏",
       "MIUIX": "底栏或侧栏",
-      "MOCHI": "普通标签栏、侧栏或共享玻璃导航"
+      "MOCHI": "普通标签栏、侧栏或共享玻璃导航",
+      "MIUIX_OS4": "悬浮底栏、可选的 Photos 液态玻璃底栏或宽屏侧栏"
     },
     "check": "点击、横滑和玻璃拖动共用分页位置。滑动切页 540 ms，淡化 220 ms，拖动无补间。点按切页立即反馈，横滑跨格时反馈，落定只确认读屏选中项。"
   },
@@ -1347,7 +1398,8 @@
       "MATERIAL_YOU": "TopAppBar",
       "MATERIAL3_EXPRESSIVE": "适配：Expressive 标题栏",
       "MIUIX": "GlassTopAppBar 或普通标题栏",
-      "MOCHI": "共享单标题布局与 Mochi 原生文字和操作"
+      "MOCHI": "共享单标题布局与 Mochi 原生文字和操作",
+      "MIUIX_OS4": "单标题与 Miuix 返回键、同排操作"
     },
     "check": "主页面标题与操作同排，子页保留返回。单标题连续缩放且字重一致。安全区只计一次，首组无空栏，固定预览工作区的标题保持收缩，滑动时预览高度不变。"
   },
@@ -1373,7 +1425,8 @@
       "MATERIAL_YOU": "SearchBar",
       "MATERIAL3_EXPRESSIVE": "SearchBar",
       "MIUIX": "SearchBar",
-      "MOCHI": "MochiSearchBar"
+      "MOCHI": "MochiSearchBar",
+      "MIUIX_OS4": "SearchBar"
     },
     "check": "搜索转场只有一份可编辑输入框"
   },
@@ -1399,7 +1452,8 @@
       "MATERIAL_YOU": "适配：上下文栏",
       "MATERIAL3_EXPRESSIVE": "适配：上下文栏",
       "MIUIX": "适配：多选操作区",
-      "MOCHI": "适配：多选操作区"
+      "MOCHI": "适配：多选操作区",
+      "MIUIX_OS4": "适配：多选操作区"
     },
     "check": "Android 2.x 的批量操作置底，Holo 用上下文操作栏。退出只清选择"
   },
@@ -1425,9 +1479,10 @@
       "MATERIAL_YOU": "NavigationBar",
       "MATERIAL3_EXPRESSIVE": "NavigationBar",
       "MIUIX": "NavigationBar",
-      "MOCHI": "MochiTabBar 或宿主控制的 MochiSurface 标签"
+      "MOCHI": "MochiTabBar 或宿主控制的 MochiSurface 标签",
+      "MIUIX_OS4": "InstallerX Revived 的 OS4 悬浮导航，使用 GlassNavigationBar"
     },
-    "check": "目的地按标识选择，切换不压栈。透明背景的模糊不越过栏边，不叠加分隔线。"
+    "check": "目的地按标识选择，切换不压栈。透明背景的模糊不越过栏边，不叠加分隔线。Miuix OS4 悬浮栏避让手势区，窄屏长标签保留完整的朗读名称。"
   },
   "FuyaoNavigationRail": {
     "group": "导航",
@@ -1451,9 +1506,10 @@
       "MATERIAL_YOU": "NavigationRail",
       "MATERIAL3_EXPRESSIVE": "NavigationRail",
       "MIUIX": "NavigationRail",
-      "MOCHI": "MochiNavigationRail 或宿主控制的 MochiSurface 侧栏"
+      "MOCHI": "MochiNavigationRail 或宿主控制的 MochiSurface 侧栏",
+      "MIUIX_OS4": "GlassNavigationRail 宽屏悬浮侧栏"
     },
-    "check": "仅宽窗使用，侧栏不叠玻璃底栏"
+    "check": "仅宽窗使用，侧栏不叠加玻璃底栏。Miuix OS4 侧栏与正文、标题和系统栏互不遮挡。"
   },
   "FuyaoTabs": {
     "group": "导航",
@@ -1477,7 +1533,8 @@
       "MATERIAL_YOU": "PrimaryTabRow",
       "MATERIAL3_EXPRESSIVE": "PrimaryTabRow",
       "MIUIX": "TabRow 或 GlassScrollableTabRow",
-      "MOCHI": "MochiTabRow"
+      "MOCHI": "MochiTabRow",
+      "MIUIX_OS4": "按最大标签宽度测量的 Miuix TabRow"
     },
     "check": "点按与横滑共用页状态，Miuix 按最宽标签实测宽度，长标签可滚动，固定取色区不随结果移动。"
   },
@@ -1503,7 +1560,8 @@
       "MATERIAL_YOU": "共享：分页坐标",
       "MATERIAL3_EXPRESSIVE": "共享：分页坐标",
       "MIUIX": "共享：分页坐标",
-      "MOCHI": "共享：分页坐标"
+      "MOCHI": "共享：分页坐标",
+      "MIUIX_OS4": "共享：分页坐标"
     },
     "check": "预览跟随滑动，落定后更新选中项。主分页优先于嵌套筛选，取消手势不提交业务。"
   },
@@ -1529,7 +1587,8 @@
       "MATERIAL_YOU": "原生选中态",
       "MATERIAL3_EXPRESSIVE": "原生选中态",
       "MIUIX": "原生选中态",
-      "MOCHI": "原生选中态"
+      "MOCHI": "原生选中态",
+      "MIUIX_OS4": "原生选中态"
     },
     "check": "按实际尺寸定位。正文滑动与镜片拖动双向同步。预览选中项独立，松手只请求一次，支持 RTL。"
   },
@@ -1555,7 +1614,8 @@
       "MATERIAL_YOU": "临时状态优先，页面由 NavHost 处理预测性返回",
       "MATERIAL3_EXPRESSIVE": "临时状态优先，页面由 NavHost 处理预测性返回",
       "MIUIX": "临时状态优先，页面由 NavHost 处理预测性返回",
-      "MOCHI": "临时状态优先，页面由 NavHost 处理预测性返回"
+      "MOCHI": "临时状态优先，页面由 NavHost 处理预测性返回",
+      "MIUIX_OS4": "临时状态优先，页面由 NavHost 处理预测性返回"
     },
     "check": "七种返回转场共用实际返回栈，缩放提供三个退出方向。取消保留草稿和位置，完成只退一层。外观返回后能继续打开其他设置。"
   },
@@ -1581,7 +1641,8 @@
       "MATERIAL_YOU": "可选：Photos LiquidBottomTabs",
       "MATERIAL3_EXPRESSIVE": "可选：Photos LiquidBottomTabs",
       "MIUIX": "可选：Photos LiquidBottomTabs",
-      "MOCHI": "可选：Photos LiquidBottomTabs"
+      "MOCHI": "可选：Photos LiquidBottomTabs",
+      "MIUIX_OS4": "可选：Photos LiquidBottomTabs"
     },
     "check": "直接调用 LiquidBottomTabs。均衡、对照和复位共用默认光效。四种预设、19 项参数，可预览、取消、保存和恢复旧值。"
   },
@@ -1607,7 +1668,8 @@
       "MATERIAL_YOU": "可选：登记 SDR 背景",
       "MATERIAL3_EXPRESSIVE": "可选：登记 SDR 背景",
       "MIUIX": "可选：登记 SDR 背景",
-      "MOCHI": "可选：登记 SDR 背景"
+      "MOCHI": "可选：登记 SDR 背景",
+      "MIUIX_OS4": "可选：登记 SDR 背景"
     },
     "check": "排除 HDR、导出画布、独立弹窗及玻璃层本身"
   },
@@ -1633,7 +1695,8 @@
       "MATERIAL_YOU": "实测普通栏或胶囊",
       "MATERIAL3_EXPRESSIVE": "实测普通栏或胶囊",
       "MIUIX": "实测普通栏或胶囊",
-      "MOCHI": "实测普通栏或胶囊"
+      "MOCHI": "实测普通栏或胶囊",
+      "MIUIX_OS4": "实测普通栏或胶囊"
     },
     "check": "自动宽度按最长标签等分，宽度不足回退。列表、悬浮按钮和反馈只避让一次。"
   },
@@ -1659,7 +1722,8 @@
       "MATERIAL_YOU": "可选：阻尼拖动",
       "MATERIAL3_EXPRESSIVE": "可选：阻尼拖动",
       "MIUIX": "可选：阻尼拖动",
-      "MOCHI": "可选：阻尼拖动"
+      "MOCHI": "可选：阻尼拖动",
+      "MIUIX_OS4": "可选：阻尼拖动"
     },
     "check": "按下即放大，跨项触觉反馈。默认镜片由 56 dp 增至 78 dp，图文放大 20% 并参与折射。检查取消、反向与拒绝。"
   },
@@ -1685,7 +1749,8 @@
       "MATERIAL_YOU": "单标题跟随滚动或紧凑栏",
       "MATERIAL3_EXPRESSIVE": "单标题跟随滚动或紧凑栏",
       "MIUIX": "原生标题与分组",
-      "MOCHI": "Mochi 标题与分组"
+      "MOCHI": "Mochi 标题与分组",
+      "MIUIX_OS4": "原生标题与分组"
     },
     "check": "主页面和子页面共用同一标题。核对移动、缩放、字重和折返。检查短窗、大字号、返回、末项与系统栏避让。Miuix 短页慢速下拉能展开标题，回弹过程中正文滚入标题区时保持渐进模糊。"
   },
@@ -1711,7 +1776,8 @@
       "MATERIAL_YOU": "分段 ListItem 与原生交互反馈",
       "MATERIAL3_EXPRESSIVE": "分段 ListItem 与原生交互反馈",
       "MIUIX": "SmallTitle + Card",
-      "MOCHI": "MochiListSection"
+      "MOCHI": "MochiListSection",
+      "MIUIX_OS4": "SmallTitle + Card"
     },
     "check": "MD3 外角 16 dp、连接角 5 dp，分组标题与行内图标对齐。展开和收起允许快速反向，年代连续列表保持原生。"
   },
@@ -1737,7 +1803,8 @@
       "MATERIAL_YOU": "沿用分段行底色和连接圆角",
       "MATERIAL3_EXPRESSIVE": "沿用分段行底色和连接圆角",
       "MIUIX": "沿用分组背景",
-      "MOCHI": "Mochi 分组背景"
+      "MOCHI": "Mochi 分组背景",
+      "MIUIX_OS4": "沿用分组背景"
     },
     "check": "把组合按钮放在开关与输入框之间，检查底色、圆角和行距。禁用按钮仍有轮廓，组外内容不变。"
   },
@@ -1763,7 +1830,8 @@
       "MATERIAL_YOU": "Text",
       "MATERIAL3_EXPRESSIVE": "Text",
       "MIUIX": "SmallTitle",
-      "MOCHI": "MochiListSectionHeader"
+      "MOCHI": "MochiListSectionHeader",
+      "MIUIX_OS4": "SmallTitle"
     },
     "check": "标题语义，分组正文基线对齐"
   },
@@ -1789,7 +1857,8 @@
       "MATERIAL_YOU": "ListItem",
       "MATERIAL3_EXPRESSIVE": "ListItem",
       "MIUIX": "BasicComponent",
-      "MOCHI": "MochiListRow"
+      "MOCHI": "MochiListRow",
+      "MIUIX_OS4": "BasicComponent"
     },
     "check": "MD3 左侧图标跟随语义，24 dp 图标不重复朗读。长说明换行，独立子操作可达，禁用仅降一次对比度。"
   },
@@ -1815,7 +1884,8 @@
       "MATERIAL_YOU": "ListItem",
       "MATERIAL3_EXPRESSIVE": "ListItem",
       "MIUIX": "BasicComponent、Miuix Text 和 Symbol.Next，主标题文字单独过渡",
-      "MOCHI": "MochiListRow，主标题文字单独过渡"
+      "MOCHI": "MochiListRow，主标题文字单独过渡",
+      "MIUIX_OS4": "BasicComponent、Miuix Text 和 Symbol.Next，主标题文字单独过渡"
     },
     "check": "标题从当前选项的文字位置起步，在 25%、50%、75% 处连续移动到顶栏。缩放返回或单独关闭返回仍保留前进动效。图标、摘要及箭头不跟随。"
   },
@@ -1841,7 +1911,8 @@
       "MATERIAL_YOU": "分段 ListItem、共享交互和图标开关",
       "MATERIAL3_EXPRESSIVE": "分段 ListItem、共享交互和图标开关",
       "MIUIX": "SwitchPreference",
-      "MOCHI": "MochiListRow 与 MochiSwitch"
+      "MOCHI": "MochiListRow 与 MochiSwitch",
+      "MIUIX_OS4": "SwitchPreference"
     },
     "check": "点击行、点击滑块和拖动释放分别只提交一次。MD3 的勾叉与选中状态一致，禁用和取消不发切换触觉。"
   },
@@ -1867,7 +1938,8 @@
       "MATERIAL_YOU": "图标行与单选列表",
       "MATERIAL3_EXPRESSIVE": "图标行与单选列表",
       "MIUIX": "WindowDropdownPreference 或原生单选面板",
-      "MOCHI": "短选项使用 MochiDropdown，分组、说明与预览使用选择面板"
+      "MOCHI": "短选项使用 MochiDropdown，分组、说明与预览使用选择面板",
+      "MIUIX_OS4": "GlassDropdownPreference 或 GlassBottomSheet 单选列表"
     },
     "check": "选中项和说明可读。分区标题与选项对齐，长列表延伸至窗口底边，末项停在安全区内。关闭后恢复焦点。"
   },
@@ -1893,7 +1965,8 @@
       "MATERIAL_YOU": "图标行与单选列表",
       "MATERIAL3_EXPRESSIVE": "图标行与单选列表",
       "MIUIX": "WindowDropdownPreference 或原生单选面板",
-      "MOCHI": "Mochi 选择行与语言标签"
+      "MOCHI": "Mochi 选择行与语言标签",
+      "MIUIX_OS4": "GlassBottomSheet 语言列表"
     },
     "check": "只列宿主声明的语言。跟随系统和当前语言优先显示。面板关闭后仅提交一次，重选、取消和预览不写入。切换与恢复均不影响系统和其他应用。"
   },
@@ -1919,7 +1992,8 @@
       "MATERIAL_YOU": "主题色块内的语言或地区标记",
       "MATERIAL3_EXPRESSIVE": "主题色块内的语言或地区标记",
       "MIUIX": "主题色块内的语言或地区标记",
-      "MOCHI": "主题色块内的语言或地区标记"
+      "MOCHI": "主题色块内的语言或地区标记",
+      "MIUIX_OS4": "主题色块内的语言或地区标记"
     },
     "check": "语言码、脚本和地区正确。旗帜只使用两字母地区。纯语言标签用 ICU 补足显示地区，数字地区保留语言标记。固定占位，日夜均清晰，读屏不重复。"
   },
@@ -1945,7 +2019,8 @@
       "MATERIAL_YOU": "Slider + 行",
       "MATERIAL3_EXPRESSIVE": "Slider + 行",
       "MIUIX": "SliderPreference",
-      "MOCHI": "MochiSlider 与基线对齐数值，短整数区间使用 MochiStepper"
+      "MOCHI": "MochiSlider 与基线对齐数值，短整数区间使用 MochiStepper",
+      "MIUIX_OS4": "Slider 与基线对齐的标签和数值"
     },
     "check": "标题与数值按基线对齐，滑轨单独保留 48 dp 触控高度。校验深色对比度、数值编辑、拖动预览、释放写入与复位。"
   },
@@ -1971,7 +2046,8 @@
       "MATERIAL_YOU": "TextField + 行",
       "MATERIAL3_EXPRESSIVE": "TextField + 行",
       "MIUIX": "TextField + 行",
-      "MOCHI": "MochiTextField"
+      "MOCHI": "MochiTextField",
+      "MIUIX_OS4": "TextField + 行"
     },
     "check": "输入中间值与已保存值分开"
   },
@@ -1997,7 +2073,8 @@
       "MATERIAL_YOU": "ListItem",
       "MATERIAL3_EXPRESSIVE": "ListItem",
       "MIUIX": "BasicComponent",
-      "MOCHI": "共享等宽可复制文字与 Mochi 字阶"
+      "MOCHI": "共享等宽可复制文字与 Mochi 字阶",
+      "MIUIX_OS4": "BasicComponent"
     },
     "check": "技术值完整可复制，窄屏上下排"
   },
@@ -2023,7 +2100,8 @@
       "MATERIAL_YOU": "实测宽度、主题色、字型与控件间距",
       "MATERIAL3_EXPRESSIVE": "实测宽度、主题色、字型与控件间距",
       "MIUIX": "实测宽度、主题色、字型与控件间距",
-      "MOCHI": "实测宽度、主题色、字型与控件间距"
+      "MOCHI": "实测宽度、主题色、字型与控件间距",
+      "MIUIX_OS4": "实测宽度、主题色、字型与控件间距"
     },
     "check": "双栏窄屏退回单栏。长值换行、长按复制、空值不复制。标题与表格共用滚动进度，只采样参数文本。"
   },
@@ -2049,7 +2127,8 @@
       "MATERIAL_YOU": "实测宽度、主题色、字型与控件间距",
       "MATERIAL3_EXPRESSIVE": "实测宽度、主题色、字型与控件间距",
       "MIUIX": "实测宽度、主题色、字型与控件间距",
-      "MOCHI": "实测宽度、主题色、字型与控件间距"
+      "MOCHI": "实测宽度、主题色、字型与控件间距",
+      "MIUIX_OS4": "GlassBottomSheet 内的可滚动参数表"
     },
     "check": "双栏窄屏退回单栏。长值换行、长按复制、空值不复制。标题与表格共用滚动进度，只采样参数文本。"
   },
@@ -2075,7 +2154,8 @@
       "MATERIAL_YOU": "实测宽度、主题色、字型与控件间距",
       "MATERIAL3_EXPRESSIVE": "实测宽度、主题色、字型与控件间距",
       "MIUIX": "实测宽度、主题色、字型与控件间距",
-      "MOCHI": "实测宽度、主题色、字型与控件间距"
+      "MOCHI": "实测宽度、主题色、字型与控件间距",
+      "MIUIX_OS4": "实测宽度、主题色、字型与控件间距"
     },
     "check": "双栏窄屏退回单栏。长值换行、长按复制、空值不复制。标题与表格共用滚动进度，只采样参数文本。"
   },
@@ -2101,7 +2181,8 @@
       "MATERIAL_YOU": "InstallerX 流动卡片和分段列表",
       "MATERIAL3_EXPRESSIVE": "InstallerX 流动卡片和 Expressive 分段列表",
       "MIUIX": "InstallerX 动态背景、分段淡出和原生偏好组",
-      "MOCHI": "Mochi 原生分组、应用标识和许可入口"
+      "MOCHI": "Mochi 原生分组、应用标识和许可入口",
+      "MIUIX_OS4": "InstallerX 动态背景、分段淡出和原生偏好组"
     },
     "check": "每个应用只有一个关于页，版本、开发者、项目源码、特有说明与致谢各归其位。核对构建号、版本码、最低和目标 SDK、应用提交哈希与构建时间，技术值可复制。核对分段、滚动、减少动效及年代控件。"
   },
@@ -2127,7 +2208,8 @@
       "MATERIAL_YOU": "共享：可检索列表",
       "MATERIAL3_EXPRESSIVE": "共享：可检索列表",
       "MIUIX": "共享：可检索列表",
-      "MOCHI": "共享：可检索列表"
+      "MOCHI": "共享：可检索列表",
+      "MIUIX_OS4": "共享：可检索列表"
     },
     "check": "单一开源许可入口，分组标题、库名、版本和协议视觉对齐。检查搜索、多许可选择、原文加载、返回位置和长列表性能。"
   },
@@ -2153,7 +2235,8 @@
       "MATERIAL_YOU": "图标偏好、分段单选和色板预览",
       "MATERIAL3_EXPRESSIVE": "图标偏好、分段单选和色板预览",
       "MIUIX": "共享：平级单选",
-      "MOCHI": "Mochi 单选行和独立预览"
+      "MOCHI": "Mochi 单选行和独立预览",
+      "MIUIX_OS4": "小米风格分组中的 Miuix OS4 独立选项"
     },
     "check": "缩略图展示当前配色。检查 18 种预设色、10 种色板、规范说明、MD3 六位自定义色和三档对比度。切换壁纸后可恢复手选色。"
   },
@@ -2179,9 +2262,10 @@
       "MATERIAL_YOU": "BasicAlertDialog",
       "MATERIAL3_EXPRESSIVE": "BasicAlertDialog",
       "MIUIX": "OverlayDialog 或 WindowDialog",
-      "MOCHI": "MochiDialog 使用同窗厚玻璃或原生底色"
+      "MOCHI": "MochiDialog 使用同窗厚玻璃或原生底色",
+      "MIUIX_OS4": "GlassDialog 与自定义内容或 GlassDialogButton 操作"
     },
-    "check": "窗口独立于页面采样。检查错误报告的主题、长文本滚动、复制及关闭。检查输入框、键盘焦点、重复确认、取消与关闭完成的单次回调。 独立窗口和未批准的页面不读取背景。"
+    "check": "检查错误报告的主题、长文本滚动、复制及关闭。检查输入框、键盘焦点、重复确认、取消与关闭完成的单次回调。Miuix OS4 仅可采样获准的页面，独立窗口和未授权页面使用实色背景。"
   },
   "FuyaoConfirmDialog": {
     "group": "弹层",
@@ -2205,7 +2289,8 @@
       "MATERIAL_YOU": "AlertDialog",
       "MATERIAL3_EXPRESSIVE": "AlertDialog",
       "MIUIX": "WindowDialog",
-      "MOCHI": "MochiDialog 原生操作"
+      "MOCHI": "MochiDialog 原生操作",
+      "MIUIX_OS4": "GlassDialog 与 GlassDialogButton"
     },
     "check": "不丢弃脏数据，确认回调最多一次"
   },
@@ -2231,9 +2316,10 @@
       "MATERIAL_YOU": "ModalBottomSheet",
       "MATERIAL3_EXPRESSIVE": "ModalBottomSheet",
       "MIUIX": "WindowBottomSheet",
-      "MOCHI": "MochiSheet 同窗浮层，支持受控毛玻璃与纯色回退"
+      "MOCHI": "MochiSheet 同窗浮层，支持受控毛玻璃与纯色回退",
+      "MIUIX_OS4": "GlassBottomSheet"
     },
-    "check": "检查中断重开和焦点恢复。滚动内容自行避让系统栏，固定按钮保留原生避让，弹层不继承页面采样。"
+    "check": "检查中断重开和焦点恢复。滚动内容自行避让系统栏，固定按钮保留原生避让。玻璃面板只读取获准的页面背景，遮罩和面板本身不参与采样。"
   },
   "FuyaoScrollableSheet": {
     "group": "弹层",
@@ -2257,7 +2343,8 @@
       "MATERIAL_YOU": "ModalBottomSheet",
       "MATERIAL3_EXPRESSIVE": "ModalBottomSheet",
       "MIUIX": "WindowBottomSheet",
-      "MOCHI": "MochiSheet 与共享滚动视口"
+      "MOCHI": "MochiSheet 与共享滚动视口",
+      "MIUIX_OS4": "GlassBottomSheet 与独立滚动视口"
     },
     "check": "标题与正文共用滚动进度，现代主题渐进模糊。列表铺到屏幕底边，末项避让手势区和输入法。保留选择、取消和退出回调。"
   },
@@ -2283,7 +2370,8 @@
       "MATERIAL_YOU": "ModalBottomSheet",
       "MATERIAL3_EXPRESSIVE": "ModalBottomSheet",
       "MIUIX": "WindowBottomSheet",
-      "MOCHI": "单标题与共享安全区"
+      "MOCHI": "单标题与共享安全区",
+      "MIUIX_OS4": "共享单标题、滚动进度与系统栏避让"
     },
     "check": "标题与正文共用滚动进度，现代主题渐进模糊。列表铺到屏幕底边，末项避让手势区和输入法。保留选择、取消和退出回调。"
   },
@@ -2309,7 +2397,8 @@
       "MATERIAL_YOU": "DropdownMenu",
       "MATERIAL3_EXPRESSIVE": "DropdownMenu",
       "MIUIX": "WindowListPopup 或 OverlayDropdownMenu",
-      "MOCHI": "适配：原锚点 Popup 与 MochiListRow"
+      "MOCHI": "适配：原锚点 Popup 与 MochiListRow",
+      "MIUIX_OS4": "WindowListPopup"
     },
     "check": "位置跟随锚点，退出时禁用旧点击"
   },
@@ -2335,7 +2424,8 @@
       "MATERIAL_YOU": "TooltipBox",
       "MATERIAL3_EXPRESSIVE": "TooltipBox",
       "MIUIX": "适配：可读标签",
-      "MOCHI": "MochiTooltip"
+      "MOCHI": "MochiTooltip",
+      "MIUIX_OS4": "适配：可读标签"
     },
     "check": "图标始终保留无障碍名称"
   },
@@ -2361,7 +2451,8 @@
       "MATERIAL_YOU": "SnackbarHost",
       "MATERIAL3_EXPRESSIVE": "SnackbarHost",
       "MIUIX": "SnackbarHost",
-      "MOCHI": "MochiToastHost"
+      "MOCHI": "MochiToastHost",
+      "MIUIX_OS4": "SnackbarHost"
     },
     "check": "年代提示无法交互时在页面保留重试或撤销动作"
   },
@@ -2387,7 +2478,8 @@
       "MATERIAL_YOU": "CircularProgressIndicator",
       "MATERIAL3_EXPRESSIVE": "适配：官方加载组件",
       "MIUIX": "CircularProgressIndicator",
-      "MOCHI": "MochiActivityIndicator"
+      "MOCHI": "MochiActivityIndicator",
+      "MIUIX_OS4": "CircularProgressIndicator"
     },
     "check": "定量数值与实际任务同步，不定量不伪造百分比"
   },
@@ -2413,7 +2505,8 @@
       "MATERIAL_YOU": "LinearProgressIndicator",
       "MATERIAL3_EXPRESSIVE": "LinearProgressIndicator",
       "MIUIX": "LinearProgressIndicator",
-      "MOCHI": "MochiProgressBar"
+      "MOCHI": "MochiProgressBar",
+      "MIUIX_OS4": "LinearProgressIndicator"
     },
     "check": "控件卸载停止帧任务，减弱动效保留语义"
   },
@@ -2439,7 +2532,8 @@
       "MATERIAL_YOU": "共享：进度及文字",
       "MATERIAL3_EXPRESSIVE": "共享：进度及文字",
       "MIUIX": "共享：进度及文字",
-      "MOCHI": "MochiActivityIndicator 与文字"
+      "MOCHI": "MochiActivityIndicator 与文字",
+      "MIUIX_OS4": "共享：进度及文字"
     },
     "check": "保持按钮槽和真实处理计数"
   },
@@ -2465,7 +2559,8 @@
       "MATERIAL_YOU": "共享：正文和动作",
       "MATERIAL3_EXPRESSIVE": "共享：正文和动作",
       "MIUIX": "共享：正文和动作",
-      "MOCHI": "MochiEmptyState"
+      "MOCHI": "MochiEmptyState",
+      "MIUIX_OS4": "共享：正文和动作"
     },
     "check": "第一步明确，空态没有假数据"
   },
@@ -2491,7 +2586,8 @@
       "MATERIAL_YOU": "共享：错误和恢复控件",
       "MATERIAL3_EXPRESSIVE": "共享：错误和恢复控件",
       "MIUIX": "共享：错误和恢复控件",
-      "MOCHI": "Mochi 文字与重试按钮"
+      "MOCHI": "Mochi 文字与重试按钮",
+      "MIUIX_OS4": "共享：错误和恢复控件"
     },
     "check": "失败原因和恢复路径由应用提供"
   },
@@ -2517,7 +2613,8 @@
       "MATERIAL_YOU": "共享：系统反馈",
       "MATERIAL3_EXPRESSIVE": "共享：系统反馈",
       "MIUIX": "适配：原生反馈",
-      "MOCHI": "适配：原生反馈"
+      "MOCHI": "适配：原生反馈",
+      "MIUIX_OS4": "适配：原生反馈"
     },
     "check": "有效点按切页和实际拖动跨格时轻触。重选、位置恢复和动画结束不补震。页面、列表和滚动单选面板调用 scrollEndHaptic，惯性触边只反馈一次。遵循系统触觉设置，输入法按键独立。"
   },
@@ -2543,7 +2640,8 @@
       "MATERIAL_YOU": "MotionScheme",
       "MATERIAL3_EXPRESSIVE": "Expressive MotionScheme",
       "MIUIX": "原生动效",
-      "MOCHI": "LocalMochiReduceMotion 与宿主动效设置"
+      "MOCHI": "LocalMochiReduceMotion 与宿主动效设置",
+      "MIUIX_OS4": "原生动效"
     },
     "check": "正文、折叠箭头、详情、搜索、分页和选择层仅由公共库驱动。关闭全局动画后不保留淡变。关闭预测返回保留前进动效。预览页不接管焦点或返回，取消手势不提交业务操作。"
   },
@@ -2569,7 +2667,8 @@
       "MATERIAL_YOU": "共享：整应用接入",
       "MATERIAL3_EXPRESSIVE": "共享：整应用接入",
       "MIUIX": "共享：整应用接入",
-      "MOCHI": "共享：整应用接入"
+      "MOCHI": "共享：整应用接入",
+      "MIUIX_OS4": "共享：整应用接入"
     },
     "check": "单入口从顶栏打开设置，多入口从末个 Tab 进入。检查个性化、交互与启动、关于和许可。返回后其他设置仍可打开。"
   },
@@ -2595,7 +2694,8 @@
       "MATERIAL_YOU": "共享：声明式页面",
       "MATERIAL3_EXPRESSIVE": "共享：声明式页面",
       "MIUIX": "共享：声明式页面",
-      "MOCHI": "共享：声明式页面"
+      "MOCHI": "共享：声明式页面",
+      "MIUIX_OS4": "共享：声明式页面"
     },
     "check": "预览风格只改变当前面板的组件。实现信息直接展开，设计目标随预览更新。检查旧宿主的原导航栈、搜索和选择。"
   },
@@ -2621,7 +2721,8 @@
       "MATERIAL_YOU": "整页、分组或单行接入，使用宿主偏好",
       "MATERIAL3_EXPRESSIVE": "整页、分组或单行接入，使用宿主偏好",
       "MIUIX": "整页、分组或单行接入，使用宿主偏好",
-      "MOCHI": "整页、分组或单行接入，使用宿主偏好"
+      "MOCHI": "整页、分组或单行接入，使用宿主偏好",
+      "MIUIX_OS4": "整页、分组或单行接入，使用宿主偏好"
     },
     "check": "整页、分组、单行与既有导航图共用本应用语言、外观、风格、主题色、动效和关于。跨主题保留返回栈及滚动位置。连续往返无过期点击，演示存储隔离。"
   },
@@ -2647,7 +2748,8 @@
       "MATERIAL_YOU": "共享：启动屏时长",
       "MATERIAL3_EXPRESSIVE": "共享：启动屏时长",
       "MIUIX": "共享：启动屏时长",
-      "MOCHI": "共享：启动屏时长"
+      "MOCHI": "共享：启动屏时长",
+      "MIUIX_OS4": "共享：启动屏时长"
     },
     "check": "组件演示与正式时长独立。检查标题、数值和选项起点。零值不额外等待，配置重建不重播。"
   },
@@ -2673,7 +2775,8 @@
       "MATERIAL_YOU": "按年代分组，保留风格标识和偏好",
       "MATERIAL3_EXPRESSIVE": "按年代分组，保留风格标识和偏好",
       "MIUIX": "按年代分组，保留风格标识和偏好",
-      "MOCHI": "按年代分组，保留风格标识和偏好"
+      "MOCHI": "按年代分组，保留风格标识和偏好",
+      "MIUIX_OS4": "按年代分组，保留风格标识和偏好"
     },
     "check": "默认开放全部风格，保留宿主导航、显示模式和偏好。应用与系统日夜模式相反时复查文字、图标和弹窗。"
   },
@@ -2699,7 +2802,8 @@
       "MATERIAL_YOU": "按年代分组，保留风格标识和偏好",
       "MATERIAL3_EXPRESSIVE": "按年代分组，保留风格标识和偏好",
       "MIUIX": "按年代分组，保留风格标识和偏好",
-      "MOCHI": "同页分组选择，按稳定 ID 显示风格简介"
+      "MOCHI": "同页分组选择，按稳定 ID 显示风格简介",
+      "MIUIX_OS4": "GlassBottomSheet 内按年代分组的风格与简介"
     },
     "check": "按已接入的风格分组，一次点按选中。稳定 ID 和偏好保留，不重建业务状态。 核对每个名称下的本地化简介，大字和窄窗下不截断。"
   },
@@ -2725,7 +2829,8 @@
       "MATERIAL_YOU": "Kyant 圆形镜片与原版玻璃底栏",
       "MATERIAL3_EXPRESSIVE": "Kyant 圆形镜片与原版玻璃底栏",
       "MIUIX": "Kyant 圆形镜片与原版玻璃底栏",
-      "MOCHI": "Mochi 背景与毛玻璃，Kyant 折射，Photos 底栏"
+      "MOCHI": "Mochi 背景与毛玻璃，Kyant 折射，Photos 底栏",
+      "MIUIX_OS4": "共享顶栏按钮采用 Miuix 玻璃材质，液态玻璃底栏沿用 Photos 组件"
     },
     "check": "返回与操作按钮共用 44 dp 镜片和 48 dp 点击区。各页独立取样。开启顶部模糊时，镜片内不能重新露出清晰的底层文字。弹层和禁采样区不参与。关闭效果或设备不支持时保留原生操作。 检查柔光与均衡对照、长标签按压边界和背景撤销。Mochi 不得自动读取窗口亮度。"
   },
@@ -2751,7 +2856,8 @@
       "MATERIAL_YOU": "共享：排序行联动",
       "MATERIAL3_EXPRESSIVE": "共享：排序行联动",
       "MIUIX": "共享：排序行联动",
-      "MOCHI": "共享：排序行联动"
+      "MOCHI": "共享：排序行联动",
+      "MIUIX_OS4": "共享：排序行联动"
     },
     "check": "实测行距，单次移动一格，取消归位，保留无障碍操作"
   },
@@ -2777,7 +2883,8 @@
       "MATERIAL_YOU": "共享：删除动效",
       "MATERIAL3_EXPRESSIVE": "共享：删除动效",
       "MIUIX": "共享：删除动效",
-      "MOCHI": "共享：删除动效"
+      "MOCHI": "共享：删除动效",
+      "MIUIX_OS4": "共享：删除动效"
     },
     "check": "确认后再移除，撤销中断，私密行禁录制。关闭照片仅使用当前可见 SDR 副本，关闭动效时不取图。会话退出只播放一次，不触发列表移位或文件删除播报。"
   }

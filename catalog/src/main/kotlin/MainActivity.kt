@@ -91,6 +91,7 @@ class MainActivity : FuyaoGlassActivity() {
         }
         val zh = chinese
         val style = LocalAppearance.current.style
+        val styleCount = FuyaoStyle.entries.size
         val search = label("Search by name or API", "搜索名称或接口")
         val updates = label("Updates", "受更新影响")
         val alternatives = label("Alternatives", "替代与关闭")
@@ -127,7 +128,7 @@ class MainActivity : FuyaoGlassActivity() {
                 AppPage("preview", label("Scenes", "场景"), directory("preview"), Icons.TwoTone.Preview,
                     UiR.drawable.eclair_ic_menu_view),
             ),
-            about = About(label("Compare twelve Android design styles.", "对照体验十二种 Android 设计风格。"),
+            about = About(label("Compare $styleCount Android design styles.", "对照体验 $styleCount 种 Android 设计风格。"),
                 author = "扶摇skyrocketing", version = BuildConfig.MARKETING_VERSION,
                 features = listOf(
                     AppRow.Info("components", label("Components", "组件"), label(

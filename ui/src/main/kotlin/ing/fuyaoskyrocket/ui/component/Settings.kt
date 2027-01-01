@@ -264,8 +264,9 @@ fun FuyaoAppearancePage(
 
 @Composable
 fun ThemeCatalog.styleChoices(): List<AppPreferenceOption<FuyaoStyle>> {
-    val group = styles.size > 3 && styles.any { it.sectionTitle != styles.first().sectionTitle }
-    return styles.map { style ->
+    val sections = styles.groupBy { it.sectionTitle }
+    val group = styles.size > 3 && sections.size > 1
+    return sections.values.flatten().map { style ->
         AppPreferenceOption(style, style.label, summary = stringResource(style.descriptionRes),
             section = if (group) stringResource(style.sectionTitle) else null)
     }

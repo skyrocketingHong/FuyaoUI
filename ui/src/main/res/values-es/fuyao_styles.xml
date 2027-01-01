@@ -10,5 +10,6 @@
     <string name="fuyao_style_material_you_description">Colores del fondo de pantalla, grupos redondeados e interruptores con marcas de estado.</string>
     <string name="fuyao_style_material3_expressive_description">Listas segmentadas y botones llamativos que cambian de forma al pulsarlos.</string>
     <string name="fuyao_style_miuix_description">Títulos grandes que se contraen, grupos redondeados, iconos finos y desplazamiento elástico.</string>
+    <string name="fuyao_style_miuix_os4_description">A partir de Android 13, la barra de navegación es flotante y los cuadros de diálogo y paneles inferiores admiten un efecto de cristal.</string>
     <string name="fuyao_style_mochi_description">Curvas suaves, interruptores que se estiran y botones de vidrio opcionales en la barra.</string>
 </resources>

@@ -10,5 +10,6 @@
     <string name="fuyao_style_material_you_description">Cores do papel de parede, grupos arredondados e interruptores com símbolos de estado.</string>
     <string name="fuyao_style_material3_expressive_description">Listas segmentadas e botões marcantes que mudam de forma ao toque.</string>
     <string name="fuyao_style_miuix_description">Títulos grandes que encolhem na rolagem, grupos arredondados, ícones finos e rolagem elástica.</string>
+    <string name="fuyao_style_miuix_os4_description">A partir do Android 13, a barra de navegação é flutuante e as caixas de diálogo e os painéis inferiores podem ter efeito de vidro.</string>
     <string name="fuyao_style_mochi_description">Curvas suaves, interruptores elásticos e botões de vidro opcionais na barra.</string>
 </resources>

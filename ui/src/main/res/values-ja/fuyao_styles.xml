@@ -10,5 +10,6 @@
     <string name="fuyao_style_material_you_description">壁紙に合わせた配色、角丸の設定グループ、チェックとバツ付きのスイッチが特徴です。</string>
     <string name="fuyao_style_material3_expressive_description">区切られたリストと、押すと形が変わる大胆なボタンを使います。</string>
     <string name="fuyao_style_miuix_description">スクロールで縮む大きな見出し、角丸のグループ、細い線のアイコンと弾む動きが特徴です。</string>
+    <string name="fuyao_style_miuix_os4_description">Android 13 以降では、ナビゲーションバーが画面に浮かび、ダイアログやボトムシートにガラスのような効果を適用できます。</string>
     <string name="fuyao_style_mochi_description">滑らかな曲線と指に合わせて伸びるスイッチが特徴です。ツールバーにはガラス効果を選べます。</string>
 </resources>

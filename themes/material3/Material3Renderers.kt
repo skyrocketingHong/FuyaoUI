@@ -1038,12 +1038,9 @@ internal object Material3Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun RenderNavigationBar(
-        state: NavigationItems,
-        modifier: Modifier,
-        color: Color,
-        divider: Boolean,
-    ) {
+    override fun RenderNavigationBar(state: NavigationItems, background: DockBackground?) {
+        val modifier = Modifier.barBackground(background)
+        val color = background.barColor()
         if (AppUiTheme.motion.feedback == TouchFeedback.ShapeMorph) {
             androidx.compose.material3.ShortNavigationBar(modifier = modifier, containerColor = color) {
                 state.ForItems { item, selected, click, mod, enabled ->

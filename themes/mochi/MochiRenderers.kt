@@ -693,13 +693,8 @@ internal object MochiRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun RenderNavigationBar(
-        state: NavigationItems,
-        modifier: Modifier,
-        color: Color,
-        divider: Boolean,
-    ) {
-        MochiDestinations(state, rail = false, modifier = modifier)
+    override fun RenderNavigationBar(state: NavigationItems, background: DockBackground?) {
+        MochiDestinations(state, rail = false, modifier = Modifier.barBackground(background))
     }
 
     @Composable

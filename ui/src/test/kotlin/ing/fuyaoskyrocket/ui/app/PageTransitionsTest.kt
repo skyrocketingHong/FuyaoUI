@@ -68,7 +68,7 @@ class PageTransitionsTest {
         for (animation in BackAnimation.entries) {
             val expected = popPath(FuyaoStyle.MATERIAL_YOU, animation, 1, 96)?.current?.millis ?: 0
             for (style in listOf(FuyaoStyle.MATERIAL_YOU, FuyaoStyle.MATERIAL3_EXPRESSIVE,
-                FuyaoStyle.MIUIX, FuyaoStyle.MOCHI)) {
+                FuyaoStyle.MIUIX, FuyaoStyle.MIUIX_OS4, FuyaoStyle.MOCHI)) {
                 assertEquals(expected, pageTransitions(style, animation, true, false, 96).titlePopMillis)
                 assertEquals(0, pageTransitions(style, animation, false, false, 96).titlePopMillis)
             }

@@ -8,6 +8,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -77,12 +78,23 @@ class DockBackground internal constructor(
     /** Draw only registered layers, in root coordinates, for the active dock renderer. */
     fun drawSources(scope: DrawScope, origin: Offset) = with(scope) {
         drawRect(surface)
-        if (origin.isSpecified && owner.recording) {
-            owner.drawOrder.forEach { source ->
-                if (source.position.isSpecified && !source.layer.isReleased) {
-                    val offset = source.position - origin
-                    translate(offset.x, offset.y) { drawLayer(source.layer) }
-                }
+        drawLayers(origin)
+    }
+
+    /** Native glass filters may record a smaller texture. Keep its base and animated
+     * tint at texture size and downscale only the registered full-resolution layers. */
+    internal fun drawBarSource(scope: DrawScope, origin: Offset, downscale: Float) = with(scope) {
+        drawRect(surface)
+        scale(1f / downscale, pivot = Offset.Zero) { drawLayers(origin) }
+        drawRect(surface.copy(alpha = opacity()))
+    }
+
+    private fun DrawScope.drawLayers(origin: Offset) {
+        if (!origin.isSpecified || !owner.recording) return
+        owner.drawOrder.forEach { source ->
+            if (source.position.isSpecified && !source.layer.isReleased) {
+                val offset = source.position - origin
+                translate(offset.x, offset.y) { drawLayer(source.layer) }
             }
         }
     }

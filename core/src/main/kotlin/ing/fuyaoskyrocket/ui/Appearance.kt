@@ -50,6 +50,7 @@ enum class FuyaoStyle(val label: String, internal val legacyKey: String, val eff
     MATERIAL3_EXPRESSIVE("Android 16 Material 3 Expressive", "EXPRESSIVE", true),
     MIUIX("Miuix", "MIUIX", true),
     MOCHI("Mochi", "MOCHI", true),
+    MIUIX_OS4("Miuix OS4", "MIUIX", true),
 }
 
 @OptIn(ExperimentalVersionOverloading::class)

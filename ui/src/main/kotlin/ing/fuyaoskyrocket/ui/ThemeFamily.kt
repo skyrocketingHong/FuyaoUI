@@ -20,6 +20,6 @@ val ThemeVariant.family: ThemeFamily
         ThemeVariant.MATERIAL_ROUNDED -> ThemeFamily.MATERIAL_ROUNDED
         ThemeVariant.MATERIAL_YOU -> ThemeFamily.MATERIAL_YOU
         ThemeVariant.MATERIAL3_EXPRESSIVE -> ThemeFamily.EXPRESSIVE
-        ThemeVariant.MIUIX -> ThemeFamily.MIUIX
+        ThemeVariant.MIUIX, ThemeVariant.MIUIX_OS4 -> ThemeFamily.MIUIX
         ThemeVariant.MOCHI -> ThemeFamily.MOCHI
     }

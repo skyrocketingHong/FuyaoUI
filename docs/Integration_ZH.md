@@ -55,7 +55,7 @@ python3 tools/consumers.py Keyboard
 
 | 应用 | 接入 FuyaoUI 的范围 | 宿主保留的职责 |
 | --- | --- | --- |
-| **Locale** | 应用、系统语言、配置与设置四页共用分页器和原生标签、底栏或侧栏；全部 12 套主题统一搜索、列表、语言行、单选窗、关于与转场。 | 唯一导航控制器、旧主题标识、外观事务、语言顺序草稿、特权操作、磁贴与来源声明。 |
+| **Locale** | 应用、系统语言、配置与设置四页共用分页器和原生标签、底栏或侧栏；全部 13 套主题统一搜索、列表、语言行、单选窗、关于与转场。 | 唯一导航控制器、旧主题标识、外观事务、语言顺序草稿、特权操作、磁贴与来源声明。 |
 | **Photos** | 地图、卡片、元数据、色彩与设置共用分页器；设置、镜头页、导入卡、导出质量与关于使用库组件。 | 地图暂未开放占位、HDR/视频/编辑/导出归属、显式安全 SDR 采样，以及全屏照片与镜头名共享元素。 |
 | **Color** | `FuyaoGlassActivity` 托管设置与关于；固定 48 dp 标题、9 种色彩空间标签、可滚结果列表和照片信息面板复用库组件。 | 取色算法、放大镜、图像视口、广色域与折叠布局；仅结果列表滚动，无主底栏。 |
 | **Keyboard** | 桌面与输入法设置共用启动屏时长；首次安装、引导、设置目录、偏好、滑杆、弹窗、预览标签和关于接入库界面。 | 类型化 Compose 业务路由、Rime 方案部署、剪贴板隐私、按键皮肤、语音与输入法服务；输入法系统栏保持独立。 |
@@ -63,7 +63,9 @@ python3 tools/consumers.py Keyboard
 接入要点：
 
 - `FuyaoGlassNavigation` 统一提供顶部玻璃按钮与可选底栏（多页应用把同一份目的地列表传给导航和设置；各应用均单独提供顶部开关，单工作区不展示底栏设置）。
-- Locale 通过 `SettingsPages` 保留偏好提交与错误反馈；Photos 将设置路由并入现有导航图；Keyboard 首次安装可嵌入 `FuyaoSettings`，初始化完成后用 `SettingsPages` 与业务页共用同一导航图；Color 和 Catalog 直接使用整应用入口。Catalog 提供 12 套主题。各应用需先接入含 Mochi 的库制品，选择器仅展示已装配风格。
+- Locale 通过 `SettingsPages` 保留偏好提交与错误反馈；Photos 将设置路由并入现有导航图；Keyboard 首次安装可嵌入 `FuyaoSettings`，初始化完成后用 `SettingsPages` 与业务页共用同一导航图；Color 和 Catalog 直接使用整应用入口。Catalog 提供 13 套主题。选择器仅展示应用与库共同支持的风格。
+- 新增的 `FuyaoStyle.MIUIX_OS4` 与 `MIUIX` 共用 `ThemeFamily.MIUIX`。使用穷举 `when` 的宿主需补齐新分支，存储继续使用名称。
+- `ui` 将 OS4 渲染器限定在 API 33 及以上，并在[库清单](../ui/src/main/AndroidManifest.xml)中仅为 `miuix-blur` 声明合并例外。升级时复核 Glass 和 Blur 的最低版本、API 调用、宿主清单与 Android 8 的回退测试。
 - 保持 miuix 编译与运行时版本一致（Locale 同步 UI/符号/模糊模块且 Kotlin 元数据仅放 KSP；Photos 通过公共主题使用 MaterialKolor）。
 - Photos 和 Locale 使用 `:app:assembleDebug` 构建可调试的独立 Beta 包。手动安装前核对包名、ABI、签名和版本码，禁止卸载清数据或强制降级。
 

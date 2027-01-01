@@ -554,12 +554,7 @@ internal interface ChromeRenderer {
     }
 
     @Composable
-    fun RenderNavigationBar(
-        state: NavigationItems,
-        modifier: Modifier,
-        color: Color,
-        divider: Boolean,
-    ) {
+    fun RenderNavigationBar(state: NavigationItems, background: DockBackground?) {
         error("Vintage styles use top tabs")
     }
 

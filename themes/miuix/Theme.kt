@@ -15,7 +15,8 @@ import androidx.compose.ui.text.font.FontWeight
 import ing.fuyaoskyrocket.ui.AppPalette
 import ing.fuyaoskyrocket.ui.AppTextStyles
 import ing.fuyaoskyrocket.ui.AppControlFamily
-import ing.fuyaoskyrocket.ui.FuyaoStyle
+import ing.fuyaoskyrocket.ui.component.MiuixRenderers
+import ing.fuyaoskyrocket.ui.component.SkinRenderers
 import ing.fuyaoskyrocket.ui.AppUiMetrics
 import ing.fuyaoskyrocket.ui.AppUiThemeValues
 import ing.fuyaoskyrocket.ui.LocalAppUiTheme
@@ -35,6 +36,7 @@ import top.yukonga.miuix.kmp.theme.ThemeController
 @Composable
 internal fun MiuixAppTheme(
     darkTheme: Boolean,
+    renderers: SkinRenderers = MiuixRenderers,
     content: @Composable () -> Unit,
 ) {
     val appearance = LocalAppearance.current
@@ -70,19 +72,20 @@ internal fun MiuixAppTheme(
     MiuixTheme(controller = controller) {
         if (darkTheme && appearance.pureBlack) {
             MiuixTheme(colors = MiuixTheme.colorScheme.copy(surface = Color.Black)) {
-                MiuixRoles(content)
+                MiuixRoles(renderers, content)
             }
-        } else MiuixRoles(content)
+        } else MiuixRoles(renderers, content)
     }
 }
 
 @Composable
-private fun MiuixRoles(content: @Composable () -> Unit) {
+private fun MiuixRoles(renderers: SkinRenderers, content: @Composable () -> Unit) {
     CompositionLocalProvider(
         LocalAppUiTheme provides AppUiThemeValues(
             palette = MiuixTheme.colorScheme.toAppPalette(),
             textStyles = miuixAppTextStyles(),
-            style = FuyaoStyle.MIUIX,
+            style = LocalAppearance.current.style,
+            renderers = renderers,
             metrics = AppUiMetrics.Modern.copy(listPreferredItemPaddingHorizontal = 16.dp, toolbarHeight = 50.dp, iconButtonSize = 40.dp),
             policy = ModernPresentationPolicy.copy(controls = AppControlFamily.Miuix),
         ),

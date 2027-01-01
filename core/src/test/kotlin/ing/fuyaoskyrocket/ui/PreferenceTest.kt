@@ -19,6 +19,22 @@ class PreferenceTest {
         }
     } as SharedPreferences
 
+    @Test fun os4PreservesTheExistingMiuixPreferenceAndSurvivesRestrictedCatalogs() {
+        val all = ThemeCatalog()
+        values["style"] = "MIUIX"
+        val original = all.read(store)
+        assertEquals(FuyaoStyle.MIUIX, original.style)
+        val os4 = original.copy(style = FuyaoStyle.MIUIX_OS4)
+        all.save(store, original, os4)
+        assertEquals(os4, all.read(store))
+        assertEquals(os4.style, all.previousVariant(original.style, store))
+        val legacy = ThemeCatalog(listOf(original.style), original.style)
+        val fallback = legacy.read(store)
+        assertEquals(original, fallback)
+        legacy.save(store, fallback, fallback.copy(blur = true))
+        assertEquals(os4.copy(blur = true), all.read(store))
+    }
+
     @Test fun mochiSurvivesRestrictedCatalogsAndUnrelatedWrites() {
         val all = ThemeCatalog()
         val saved = Appearance(style = FuyaoStyle.MOCHI, mode = DisplayMode.DARK,

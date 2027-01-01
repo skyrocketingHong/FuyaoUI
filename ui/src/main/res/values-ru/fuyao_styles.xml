@@ -10,5 +10,6 @@
     <string name="fuyao_style_material_you_description">Цвета обоев, скруглённые группы настроек и переключатели с галочкой и крестиком.</string>
     <string name="fuyao_style_material3_expressive_description">Сегментированные списки и выразительные кнопки, меняющие форму при нажатии.</string>
     <string name="fuyao_style_miuix_description">При прокрутке крупный заголовок уменьшается. Скруглённые группы, тонкие значки и упругий возврат.</string>
+    <string name="fuyao_style_miuix_os4_description">В Android 13 и новее доступны плавающая панель навигации и эффект стекла для диалоговых окон и нижних панелей.</string>
     <string name="fuyao_style_mochi_description">Плавные контуры, упругие переключатели и кнопки с эффектом стекла на панели по желанию.</string>
 </resources>

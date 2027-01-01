@@ -1115,13 +1115,8 @@ internal object MiuixRenderers : SkinRenderers {
     }
 
     @Composable
-    override fun RenderNavigationBar(
-        state: NavigationItems,
-        modifier: Modifier,
-        color: Color,
-        divider: Boolean,
-    ) {
-        MiBar(modifier, color = color, showDivider = divider) {
+    override fun RenderNavigationBar(state: NavigationItems, background: DockBackground?) {
+        MiBar(Modifier.barBackground(background), color = background.barColor(), showDivider = background == null) {
             state.ForItems { item, selected, click, mod, enabled ->
                 MiItem(selected, click, item.icon, item.label, modifier = mod, enabled = enabled)
             }

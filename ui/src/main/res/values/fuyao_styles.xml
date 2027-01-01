@@ -10,5 +10,6 @@
     <string name="fuyao_style_material_you_description">Wallpaper colors, rounded settings groups and switches with check and cross icons.</string>
     <string name="fuyao_style_material3_expressive_description">Segmented lists and bold buttons that change shape when pressed.</string>
     <string name="fuyao_style_miuix_description">Large titles collapse as you scroll. Rounded groups pair with fine icons and elastic scrolling.</string>
+    <string name="fuyao_style_miuix_os4_description">Android 13 and later support a floating navigation bar and glass effects for dialogs and bottom sheets.</string>
     <string name="fuyao_style_mochi_description">Smooth curves, switches that stretch under your finger and optional glass toolbar buttons.</string>
 </resources>

@@ -3,6 +3,8 @@
 <a id="android-reference-apps"></a>
 ## Android 参考应用
 
+2027 年 1 月 1 日核对 [InstallerX-Revived main](https://github.com/wxxsfxyzm/InstallerX-Revived/tree/261655663bee06422e8b4281a10e2496b2f87a5e)。Miuix OS4 参考 `ui-miuix` 的主题控制器、悬浮底栏与下拉选择，以及 `app` 的 `MiuixSettingsPage`、`InstallerMiuixComponents`、`InstallerMiuixDialogs`。上游快照对应 miuix rc08，FuyaoUI 使用已锁定的 rc06，适配宽度上限并保留宿主采样边界。
+
 2026 年 12 月 15 日核对下列固定版本。行为验收见[触觉与动效](motion.md#android-feedback)和[MD3 设置](fuyaoui.md#material-settings)。项目内的 `NOTICE` 记录适配来源与许可。
 
 - [InstallerX-Revived dev](https://github.com/wxxsfxyzm/InstallerX-Revived/tree/f1750a1cc1381dfa7b94af03fd746a097564227b) 的 `MiuixThemeSettingsPage`、`MiuixAdaptiveComponents` 用于确认滚动修饰符次序。MD3 的 `ThemeSettingsPage`、`BaseWidget`、`SwitchWidget`、`SegmentedColumn` 和 `ColorSwatch` 用于核对图标、分组、开关、色板和展开动效。`ScaleNavTransition.kt` 和 `NavTransitionGeometry.kt` 用于核对缩放手势、圆角与释放转场。返回动画适配 AndroidX NavHost。miuix 的触边实现以实际解析到的 `ScrollEndHaptic.kt` 为准。

@@ -10,5 +10,6 @@
     <string name="fuyao_style_material_you_description">可從桌布取色，設定按圓角卡片分組，開關帶有勾叉標記。</string>
     <string name="fuyao_style_material3_expressive_description">分段清單搭配鮮明的形狀，按下按鈕時輪廓會變化。</string>
     <string name="fuyao_style_miuix_description">大標題隨捲動收合，圓角群組搭配細線圖示與彈性回捲。</string>
+    <string name="fuyao_style_miuix_os4_description">Android 13 以上版本支援浮動導覽列，對話框和底部面板可呈現玻璃質感。</string>
     <string name="fuyao_style_mochi_description">圓角曲線平滑銜接，開關隨手指伸縮，浮動按鈕可呈現玻璃質感。</string>
 </resources>

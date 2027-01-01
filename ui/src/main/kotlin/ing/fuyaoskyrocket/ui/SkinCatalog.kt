@@ -7,7 +7,7 @@ internal val FuyaoStyle.sectionTitle: Int get() = when (this) {
     FuyaoStyle.MATERIAL_LOLLIPOP, FuyaoStyle.MATERIAL_ROUNDED -> R.string.fuyao_styles_material
     FuyaoStyle.MATERIAL_YOU, FuyaoStyle.MATERIAL3_EXPRESSIVE -> R.string.fuyao_styles_modern
     FuyaoStyle.MOCHI -> R.string.fuyao_styles_mochi
-    FuyaoStyle.MIUIX -> R.string.fuyao_styles_miuix
+    FuyaoStyle.MIUIX, FuyaoStyle.MIUIX_OS4 -> R.string.fuyao_styles_miuix
 }
 
 internal val FuyaoStyle.hasAccent get() = capabilities.accent
@@ -52,7 +52,7 @@ internal val FuyaoStyle.capabilities: SkinCapabilities
         FuyaoStyle.MATERIAL_ROUNDED -> rounded
         FuyaoStyle.MATERIAL_YOU -> you
         FuyaoStyle.MATERIAL3_EXPRESSIVE -> expressive
-        FuyaoStyle.MIUIX -> miuixOptions
+        FuyaoStyle.MIUIX, FuyaoStyle.MIUIX_OS4 -> miuixOptions
         FuyaoStyle.MOCHI -> mochiOptions
     }
 
@@ -79,5 +79,6 @@ internal val FuyaoStyle.descriptionRes: Int
         FuyaoStyle.MATERIAL_YOU -> R.string.fuyao_style_material_you_description
         FuyaoStyle.MATERIAL3_EXPRESSIVE -> R.string.fuyao_style_material3_expressive_description
         FuyaoStyle.MIUIX -> R.string.fuyao_style_miuix_description
+        FuyaoStyle.MIUIX_OS4 -> R.string.fuyao_style_miuix_os4_description
         FuyaoStyle.MOCHI -> R.string.fuyao_style_mochi_description
     }

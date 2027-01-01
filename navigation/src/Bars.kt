@@ -17,15 +17,22 @@ internal fun NavigationItems.ForItems(render: @Composable (Destination, Boolean,
 
 @Composable
 fun FuyaoNavigationBar(state: NavigationItems, background: DockBackground? = null) {
+    skin.RenderNavigationBar(state, background)
+}
+
+@Composable
+internal fun Modifier.barBackground(background: DockBackground?): Modifier {
+    if (background == null) return this
     val appearance = LocalAppearance.current
     val radius = with(LocalDensity.current) {
-        if (background != null) appearance.navigationBlur.coerceIn(0, 36).dp.toPx() else 0f
+        appearance.navigationBlur.coerceIn(0, 36).dp.toPx()
     }
     val effect = remember(radius) { if (radius > 0f) BlurEffect(radius, radius, TileMode.Clamp) else null }
-    val modifier = background?.modifier(effect) ?: Modifier
-    val color = if (background == null) AppUiTheme.palette.surface else Color.Transparent
-    skin.RenderNavigationBar(state, modifier, color, background == null)
+    return then(background.modifier(effect))
 }
+
+@Composable
+internal fun DockBackground?.barColor() = if (this == null) AppUiTheme.palette.surface else Color.Transparent
 
 @Composable
 fun FuyaoNavigationRail(state: NavigationItems) {

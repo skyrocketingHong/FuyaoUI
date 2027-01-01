@@ -541,12 +541,7 @@ internal object Material2Renderers : SkinRenderers {
     }
 
     @Composable
-    override fun RenderNavigationBar(
-        state: NavigationItems,
-        modifier: Modifier,
-        color: Color,
-        divider: Boolean,
-    ) {
+    override fun RenderNavigationBar(state: NavigationItems, background: DockBackground?) {
         androidx.compose.material.BottomNavigation(
             windowInsets = WindowInsets.navigationBars.only(WindowInsetsSides.Bottom),
             backgroundColor = AppUiTheme.palette.surface, contentColor = AppUiTheme.palette.surfaceContent,

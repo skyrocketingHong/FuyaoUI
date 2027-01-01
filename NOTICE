@@ -179,3 +179,23 @@ ArrowPreference.kt and Component.kt from compose-miuix-ui/miuix 0.9.5-rc06
 (5c732e1), Copyright 2025 compose-miuix-ui contributors, Apache-2.0.
 The MochiListRow source adaptation exposes the primary text modifier and
 preserves the row layout and line limits. See LICENSES/Apache-2.0.txt.
+
+Miuix OS4 in themes/miuixos4 adapts the Miuix controls and layout in
+InstallerX-Revived at 261655663bee06422e8b4281a10e2496b2f87a5e (main).
+Copyright (C) 2025-2026 InstallerX Revived contributors, GPL-3.0-only.
+See LICENSES/InstallerX-Revived-GPL-3.0.txt.
+https://github.com/wxxsfxyzm/InstallerX-Revived/tree/261655663bee06422e8b4281a10e2496b2f87a5e
+Paths relative to each module's src/main/java/com/rosan/installer/ui:
+  ui-miuix: miuix/theme/MiuixInstallerTheme.kt and MiuixBackdrop.kt
+            miuix/widgets/MiuixGlassNavigationBar.kt and MiuixAdaptiveComponents.kt
+  app: family/miuix/settings/MiuixSettingsPage.kt
+       family/miuix/widgets/InstallerMiuixComponents.kt and InstallerMiuixDialogs.kt
+FuyaoUI shares its Miuix theme controller, measured title and approved viewport
+layers. OS4 uses the native floating bar and rail, dialog, sheet and dropdown.
+The explicit liquid-glass mode retains the Photos dock. The rail occupies its
+own column. The native controls use miuix-glass and miuix-blur 0.9.5-rc06,
+Apache-2.0, Copyright 2026 compose-miuix-ui contributors. The bar width limit
+follows GlassNavigationBarDefaults.maxWidth in miuix 0.9.5-rc08.
+https://github.com/compose-miuix-ui/miuix/tree/5c732e1181e5d7d1d19b36fcd1c93fdc6cc5014e
+https://github.com/compose-miuix-ui/miuix/tree/14a5fe7c8f897f65f3041bc3348b19a1b7fc89cd
+See LICENSES/Apache-2.0.txt.

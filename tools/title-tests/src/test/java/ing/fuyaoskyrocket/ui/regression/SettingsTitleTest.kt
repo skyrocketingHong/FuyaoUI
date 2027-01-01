@@ -127,6 +127,7 @@ class SettingsTitleTest {
     @Test fun wrapped() { host(); verifyTitle(title) }
     @Test fun lazy() { host(lazy = true); verifyTitle(title) }
     @Test fun miuix() { host(style = FuyaoStyle.MIUIX); verifyTitle(title) }
+    @Test fun miuixOs4() { host(style = FuyaoStyle.MIUIX_OS4); verifyTitle(title) }
     @Test fun mochi() { host(style = FuyaoStyle.MOCHI); verifyTitle(title) }
     @Test fun expressive() { host(style = FuyaoStyle.MATERIAL3_EXPRESSIVE); verifyTitle(title) }
 

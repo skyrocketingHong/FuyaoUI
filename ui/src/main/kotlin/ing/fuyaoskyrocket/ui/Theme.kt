@@ -17,6 +17,7 @@ import ing.fuyaoskyrocket.ui.lollipop.LollipopAppTheme
 import ing.fuyaoskyrocket.ui.material.MaterialAppTheme
 import ing.fuyaoskyrocket.ui.material2.RoundedMaterialTheme
 import ing.fuyaoskyrocket.ui.miuix.MiuixAppTheme
+import ing.fuyaoskyrocket.ui.component.MiuixOs4AppTheme
 
 /** Null preserves the host blur switch for low-level navigation integrations. */
 val LocalGlassStyle = compositionLocalOf<GlassStyle?> { null }
@@ -25,6 +26,7 @@ enum class GlassFinish { Theme, Fuyao, Regular, Thick, Frosted }
 val LocalGlassFinish = compositionLocalOf { GlassFinish.Theme }
 internal const val GlassFinishKey = "glass.mochi_toolbar_finish"
 
+private val LocalInTheme = staticCompositionLocalOf { false }
 val LocalAppearance = compositionLocalOf { Appearance() }
 val LocalDockHeight = compositionLocalOf { 0.dp }
 
@@ -40,6 +42,7 @@ internal fun DisplayMode.isDark(): Boolean = when (this) {
 
 @Composable
 fun FuyaoTheme(appearance: Appearance, materialColors: androidx.compose.material3.ColorScheme? = null, content: @Composable () -> Unit) {
+    val nested = LocalInTheme.current
     val dark = appearance.mode.isDark()
     val stableContent = rememberUpdatedState(content)
     val page = remember { movableContentOf { stableContent.value() } }
@@ -51,6 +54,7 @@ fun FuyaoTheme(appearance: Appearance, materialColors: androidx.compose.material
         else WorkspaceColors(dark, page)
     }
     CompositionLocalProvider(
+        LocalInTheme provides true,
         LocalAppearance provides appearance,
         LocalViewportOverlay provides null,
         LocalGlassButton provides null,
@@ -68,7 +72,8 @@ fun FuyaoTheme(appearance: Appearance, materialColors: androidx.compose.material
             FuyaoStyle.MATERIAL_YOU -> MaterialAppTheme(dark, colors = materialColors, content = body)
             FuyaoStyle.MATERIAL3_EXPRESSIVE -> MaterialAppTheme(dark, expressive = true, colors = materialColors, content = body)
             FuyaoStyle.MOCHI -> ing.fuyaoskyrocket.ui.mochi.MochiAppTheme(dark, body)
-            FuyaoStyle.MIUIX -> MiuixAppTheme(dark, body)
+            FuyaoStyle.MIUIX -> MiuixAppTheme(dark, content = body)
+            FuyaoStyle.MIUIX_OS4 -> MiuixOs4AppTheme(dark, nested, body)
         }
     }
 }

@@ -27,9 +27,13 @@ dependencies {
         api(libs.miuix)
         api(libs.preferences)
         api(libs.miuixIcons)
+        api(libs.miuixGlass)
+        api(libs.miuixBlur)
     }
     implementation(libs.miuixIcons)
     implementation(libs.miuix)
+    implementation(libs.miuixGlass)
+    implementation(libs.miuixBlur)
     implementation(libs.preferences)
     testImplementation(libs.junit)
 }

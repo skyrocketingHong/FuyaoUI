@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODULES = ['core/src/main', 'ui/src/main/kotlin', 'themes', 'rendering', 'navigation/src', 'navigation/liquidglass/src/main', 'alwave/src/main']
 HOSTS = ('Color', 'Locale', 'Photos', 'Keyboard')
 THEMES = ('eclair', 'froyo', 'gingerbread', 'honeycomb', 'icecreamsandwich', 'kitkat', 'lollipop',
-          'material2', 'material3', 'expressive', 'miuix', 'mochi')
+          'material2', 'material3', 'expressive', 'miuix', 'mochi', 'miuixos4')
 
 
 def unique(values):
@@ -31,6 +31,18 @@ def versions():
 
 
 def aliases(key):
+    result = component_aliases(key)
+    if key in ('FuyaoTheme', 'FuyaoApp', 'FuyaoScreen', 'FuyaoSettings', 'FuyaoNavigationHost',
+               'FuyaoNavigationBar', 'FuyaoNavigationRail', 'FuyaoTopAppBar', 'FuyaoToolbarAction',
+               'FuyaoGlassNavigation',
+               'FuyaoDialog', 'FuyaoConfirmDialog', 'FuyaoBottomSheet',
+               'FuyaoScrollableSheet', 'FuyaoValueSheet', 'FuyaoChoicePreference',
+               'FuyaoAppLanguagePreference', 'FuyaoStylePreference', 'FuyaoAppearancePage'):
+        result += ['miuixGlass', 'miuixBlur']
+    return result
+
+
+def component_aliases(key):
     if key in ('FuyaoApp', 'FuyaoSettings', 'FuyaoAppLanguagePreference'):
         return ['activity', 'navigation', 'foundation', 'material3', 'materialKolor', 'mochi', 'miuix', 'preferences', 'icons', 'extended', 'miuixIcons']
     if key.startswith('FuyaoALWave'):
@@ -84,7 +96,7 @@ def verify_skin_boundaries():
     ui = ROOT / 'ui/src/main/kotlin/ing/fuyaoskyrocket/ui'
     forbidden = re.compile(r'\b(?:AppControlFamily|ThemeBackend|ThemeFamily|FuyaoStyle|ThemeVariant)\.[A-Z]|'
                            r'\bpolicy\.controls\b|\bstyle\.effects\b|'
-                           r'^(?:import )?(?:ui\.feice\.mochi|top\.yukonga\.miuix\.kmp\.(?:basic|preference|window))\.', re.M)
+                           r'^(?:import )?(?:ui\.feice\.mochi|top\.yukonga\.miuix\.kmp\.(?:basic|preference|window|glass))\.', re.M)
     for folder in (ui / 'component', ui / 'app', ROOT / 'navigation/src'):
         for path in folder.rglob('*.kt'):
             code = re.sub(r'/\*.*?\*/|//[^\n]*', '', path.read_text(), flags=re.S)

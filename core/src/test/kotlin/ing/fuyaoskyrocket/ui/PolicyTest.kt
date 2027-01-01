@@ -18,8 +18,10 @@ class PolicyTest {
 
     @Test fun stableStylesAndFallbacks() {
         val catalog = ThemeCatalog()
-        assertEquals(12, catalog.styles.size)
-        assertEquals(FuyaoStyle.MOCHI, catalog.styles.last())
+        assertEquals(13, catalog.styles.size)
+        assertEquals(FuyaoStyle.MOCHI, catalog.styles[11])
+        assertEquals("Miuix OS4", catalog.resolve("MIUIX_OS4").label)
+        assertEquals(FuyaoStyle.MIUIX_OS4, catalog.previousVariant(FuyaoStyle.MIUIX, "MIUIX_OS4"))
         assertEquals(FuyaoStyle.MATERIAL_YOU, catalog.default)
         catalog.styles.forEach { assertSame(it, catalog.resolve(it.name)) }
         val reduced = ThemeCatalog(listOf(FuyaoStyle.MIUIX), FuyaoStyle.MIUIX)

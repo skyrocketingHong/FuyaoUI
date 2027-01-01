@@ -10,5 +10,6 @@
     <string name="fuyao_style_material_you_description">Farben aus dem Hintergrundbild, abgerundete Gruppen und Schalter mit Haken und Kreuz.</string>
     <string name="fuyao_style_material3_expressive_description">Segmentierte Listen und markante Tasten, die beim Drücken ihre Form ändern.</string>
     <string name="fuyao_style_miuix_description">Große Titel werden beim Scrollen kleiner. Runde Gruppen, feine Symbole und elastisches Scrollen.</string>
+    <string name="fuyao_style_miuix_os4_description">Ab Android 13 sind eine schwebende Navigationsleiste und Glaseffekte für Dialoge und untere Bedienfelder verfügbar.</string>
     <string name="fuyao_style_mochi_description">Fließende Rundungen, dehnbare Schalter und optionale Glastasten in der Symbolleiste.</string>
 </resources>
